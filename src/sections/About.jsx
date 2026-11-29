@@ -43,10 +43,10 @@ export default function About() {
   return (
     <section className="ab" id="about">
       <header className="ab__head">
-        <p className="ab__eyebrow">عن تشاركي</p>
         <h2>
           منصة رقمية <Underline>للعمل الإنساني</Underline>
         </h2>
+        <p className="ab__eyebrow">عن تشاركي</p>
         <p>
           تشاركي توظّف التقنية والشراكات لتحويل العطاء والتكافل إلى مشاريع إنسانية فاعلة وموثوقة، بهدف الوصول إلى المجتمعات المستهدفة والإسهام في إحداث أثر حقيقي ومستدام، وفق نهج يقوم على المسؤولية والشفافية.
         </p>

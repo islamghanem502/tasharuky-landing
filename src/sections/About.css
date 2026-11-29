@@ -8,7 +8,7 @@
   padding-inline: var(--gutter);
   text-align: center;
 }
-.ab__eyebrow { font-size: 15px; font-weight: 500; color: var(--teal); margin-bottom: 14px; }
+.ab__eyebrow { font-size: 15px; font-weight: 500; color: var(--teal); margin-top: 18px; }
 .ab__head h2 { font: 400 clamp(38px, 4.8vw, 72px)/1.18 var(--font-display); color: var(--ink); text-wrap: balance; }
 .ab__head p:last-child {
   margin: 26px auto 0;
