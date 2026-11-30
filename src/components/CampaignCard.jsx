@@ -38,19 +38,29 @@ export default function CampaignCard({ campaign }) {
     >
       {/* the photo sits inside an 8px frame; its corners follow the card's (22 - 8 = 14) */}
       <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-[#e9edf0] select-none">
-        <img src={image} alt="" loading="lazy" draggable="false" className="size-full object-cover transition-[scale] duration-700 ease-soft group-hover/card:scale-[1.04]" />
+        {image ? (
+          <img src={image} alt="" loading="lazy" draggable="false" className="size-full object-cover transition-[scale] duration-700 ease-soft group-hover/card:scale-[1.04]" />
+        ) : (
+          // no cover for this campaign: a quiet panel with a band of tatreez instead of a broken image
+          <div className="grid size-full place-items-center bg-teal-soft" aria-hidden="true">
+            <span className="tatreez block h-[21px] w-[168px] opacity-80" />
+          </div>
+        )}
         <span className={`absolute top-3.5 right-3.5 rounded-lg px-2.5 py-1 text-xs font-bold ${done ? 'bg-teal-dark text-white' : 'bg-white/94 text-teal-dark'}`}>
           {done ? 'مكتملة' : sector}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col px-2.5 pt-4 pb-2">
-        <h3 className="text-xl leading-[1.4] font-extrabold">{name}</h3>
-        {/* two lines at most, and always two lines tall, so the cards line up */}
-        <p className="mt-1 line-clamp-2 min-h-[3.2em] text-sm leading-[1.6] text-muted">{text}</p>
+        <div className="mb-3">
+          <h3 className="text-xl leading-[1.4] font-extrabold">{name}</h3>
+          {/* two lines at most; many campaigns on the site have no short text, so it is left out then */}
+          {text && <p className="mt-1 line-clamp-2 text-sm leading-[1.6] text-muted">{text}</p>}
+        </div>
 
-        {/* the panel takes the colour of how far the campaign is; the circle stays white above the liquid */}
-        <div className="mt-3 mb-[18px] flex items-center gap-3.5 rounded-2xl bg-(--panel) p-3 [--liquid-empty:#fff]" style={tones[toneOf(progress)]}>
+        {/* the panel and the button sit at the bottom, so cards side by side line up whatever their text.
+            The panel takes the colour of how far the campaign is; the circle stays white above the liquid */}
+        <div className="mt-auto mb-[18px] flex items-center gap-3.5 rounded-2xl bg-(--panel) p-3 [--liquid-empty:#fff]" style={tones[toneOf(progress)]}>
           <Liquid percent={progress} run={seen} />
           <div>
             <p className="text-[13px] font-bold text-(--liquid-ink)">{done ? 'اكتمل الهدف' : 'تم جمع'}</p>
@@ -62,9 +72,9 @@ export default function CampaignCard({ campaign }) {
         </div>
 
         {done ? (
-          <p className="mt-auto grid h-11 place-items-center rounded-xl bg-teal-soft text-[15px] font-bold text-teal-dark">شكرًا لكل من ساهم في إكمالها</p>
+          <p className="grid h-11 place-items-center rounded-xl bg-teal-soft text-[15px] font-bold text-teal-dark">شكرًا لكل من ساهم في إكمالها</p>
         ) : (
-          <div className="mt-auto flex items-center justify-between gap-3">
+          <div className="flex items-center justify-between gap-3">
             <Button small arrow onClick={() => donate({ campaign })}>
               ادعم الآن
             </Button>

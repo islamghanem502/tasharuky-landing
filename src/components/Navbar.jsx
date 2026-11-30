@@ -1,21 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router'
 import { nav } from '../data/site'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { gsap, useGSAP } from '../lib/gsap'
 import Button from './Button'
 
 // 'top' is the hero: no link is marked there
-const sections = ['top', ...nav.map((item) => item.href.slice(1))]
+const sections = ['top', ...nav.map((item) => item.section)]
 
 const link = 'relative z-[1] rounded-xl px-[18px] py-[9px] text-[15px] font-semibold text-[#475467] transition-colors duration-200 hover:text-teal-dark aria-[current]:text-teal-dark'
 
 // A floating bar that stays at the top while the page scrolls (sticky).
 // It sits in the page flow under the tatreez band; the negative margin lets the hero start under it.
+// The links are router links: "الحملات" opens the campaigns page, the others go to a section of the
+// home page from anywhere. The link you are on is marked: on the home page by the section on screen,
+// elsewhere by the page.
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hovered, setHovered] = useState(null)
-  const active = `#${useActiveSection(sections)}`
+  const { pathname } = useLocation()
+  const inView = useActiveSection(sections)
+  const active = pathname === '/' ? nav.find((item) => item.section === inView)?.to : nav.find((item) => item.to === pathname)?.to
   const linksRef = useRef(null)
   const pillRef = useRef(null)
   const menuRef = useRef(null)
@@ -34,7 +40,7 @@ export default function Navbar() {
   const target = hovered || active
   useGSAP(() => {
     const place = (animate) => {
-      const a = linksRef.current.querySelector(`[href="${target}"]`)
+      const a = target && linksRef.current.querySelector(`[data-to="${target}"]`)
       if (!a) {
         gsap.to(pillRef.current, { opacity: 0, duration: 0.25 })
         shown.current = false
@@ -69,16 +75,23 @@ export default function Navbar() {
           scrolled || open ? 'bg-white/92 shadow-lift' : 'bg-white/85 shadow-soft'
         }`}
       >
-        <a href="#top" className="justify-self-start" aria-label="تشاركي" onClick={close}>
+        <Link to="/#top" className="justify-self-start" aria-label="تشاركي" onClick={close}>
           <img src="/brand/logo.png" alt="تشاركي" width="137" height="36" className="h-[30px] w-auto desk:h-[34px]" />
-        </a>
+        </Link>
 
         <nav ref={linksRef} className="relative hidden gap-1 desk:flex" aria-label="القائمة" onMouseLeave={() => setHovered(null)}>
           <span ref={pillRef} className="absolute inset-y-0 left-0 rounded-xl bg-teal-soft opacity-0" aria-hidden="true" />
           {nav.map((item) => (
-            <a key={item.href} href={item.href} className={link} aria-current={item.href === active || undefined} onMouseEnter={() => setHovered(item.href)}>
+            <Link
+              key={item.to}
+              to={item.to}
+              data-to={item.to}
+              className={link}
+              aria-current={item.to === active ? 'page' : undefined}
+              onMouseEnter={() => setHovered(item.to)}
+            >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -102,15 +115,15 @@ export default function Navbar() {
       {open && (
         <nav ref={menuRef} className="wrap pointer-events-auto mt-2 grid gap-0.5 rounded-[18px] border border-line/80 bg-surface p-2 shadow-lift" aria-label="القائمة">
           {nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
+            <Link
+              key={item.to}
+              to={item.to}
               onClick={close}
-              aria-current={item.href === active || undefined}
+              aria-current={item.to === active ? 'page' : undefined}
               className="rounded-xl px-3.5 py-[13px] text-base font-semibold active:bg-teal-soft active:text-teal-dark aria-[current]:bg-teal-soft aria-[current]:text-teal-dark"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
       )}

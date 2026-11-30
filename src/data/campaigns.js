@@ -1,29 +1,35 @@
-// Campaigns shown on the page. Photos live in /public/campaigns.
-// Amounts are in USD.
+import { ALL } from './allCampaigns'
 
-const campaign = (id, image, sector, name, text, goal, raised, backers) => ({
-  id,
-  image: `/campaigns/${image}.webp`,
-  sector,
-  name,
-  text,
-  goal,
-  raised,
-  backers,
-})
+// Campaigns. Amounts are in USD.
+//   campaigns: every campaign on tasharuky.com, for the campaigns page (see allCampaigns.js)
+//   featured:  the 13 shown in the landing page's row, in this order, with shorter names and their own
+//              hand-cropped photos (/public/campaigns); their amounts come from the full list, so the
+//              two always agree.
 
-export const campaigns = [
-  campaign(293, 'water', 'الطوارئ والأزمات', 'سقيا وحياة', 'تأمين مياه الشرب للأسر النازحة في غزة', 55000, 50722, 1252),
-  campaign(316, 'safety', 'الأمن الغذائي', 'عطاء وأمان', 'لنواصل الدعم للأسر النازحة في غزة', 150000, 113565, 2010),
-  campaign(51, 'winter', 'الطوارئ والأزمات', 'معًا لشتاء أكثر دفئًا', 'إغاثة الأطفال والأسر النازحة في غزة', 30000, 21870, 608),
-  campaign(66, 'orphans', 'الحماية', 'إكفلني', 'دعم وكفالة 500 يتيم في غزة', 30000, 10787, 98),
-  campaign(150, 'grt', 'الطوارئ والأزمات', 'فريق إنقاذ غزة', 'الاستجابة الطارئة لفريق الإنقاذ في غزة', 25000, 16682, 229),
-  campaign(183, 'students', 'التعليم والتدريب', 'كفالة 1000 طالب', 'إغاثة وكفالة طلاب فقدوا بيوتهم في غزة', 50000, 28150, 103),
-  campaign(340, 'quran', 'التعليم والتدريب', 'بقاء النور', 'كفالة محفّظي القرآن واستمرار حلقات الذكر لطلاب غزة', 12000, 4765, 64),
-  campaign(237, 'million', 'الأمن الغذائي', 'مليون لتر مياه', 'حملة مليون لتر مياه لأجل غزة', 20000, 8093, 127),
-  campaign(287, 'together', 'الأمن الغذائي', 'معًا نواصل العطاء', 'إغاثة الأسر في غزة والسودان واليمن', 50000, 10995, 266),
-  campaign(137, 'tents', 'التعليم والتدريب', 'فصول وخيم تعليمية', 'فصول وخيم تعليمية لأطفال غزة', 12000, 2484, 20),
-  campaign(343, 'belong', 'الحماية', 'ننتمي معًا', 'الاحتياجات الأساسية لذوي الاحتياجات الخاصة في غزة', 50000, 2744, 76),
-  campaign(36, 'mushaf', 'التعليم والتدريب', 'المصحف الشريف في أفريقيا', 'توفير المصحف الشريف في أفريقيا', 10000, 5835, 192),
-  campaign(203, 'medicine', 'التعليم والتدريب', 'التعليم حياة', 'دعم طلاب الطب في غزة لمستقبل صحي واعد', 21271, 21271, 270),
+export const campaigns = ALL.map(([id, image, sector, name, text, goal, raised, backers]) => ({ id, image, sector, name, text, goal, raised, backers }))
+
+const byId = new Map(campaigns.map((c) => [c.id, c]))
+
+// id, photo, sector, short name, one line on it
+const pick = (id, photo, sector, name, text) => ({ ...byId.get(id), image: `/campaigns/${photo}.webp`, sector, name, text })
+
+export const featured = [
+  pick(293, 'water', 'الطوارئ والأزمات', 'سقيا وحياة', 'تأمين مياه الشرب للأسر النازحة في غزة'),
+  pick(316, 'safety', 'الأمن الغذائي', 'عطاء وأمان', 'لنواصل الدعم للأسر النازحة في غزة'),
+  pick(51, 'winter', 'الطوارئ والأزمات', 'معًا لشتاء أكثر دفئًا', 'إغاثة الأطفال والأسر النازحة في غزة'),
+  pick(66, 'orphans', 'الحماية', 'إكفلني', 'دعم وكفالة 500 يتيم في غزة'),
+  pick(150, 'grt', 'الطوارئ والأزمات', 'فريق إنقاذ غزة', 'الاستجابة الطارئة لفريق الإنقاذ في غزة'),
+  pick(183, 'students', 'التعليم والتدريب', 'كفالة 1000 طالب', 'إغاثة وكفالة طلاب فقدوا بيوتهم في غزة'),
+  pick(340, 'quran', 'التعليم والتدريب', 'بقاء النور', 'كفالة محفّظي القرآن واستمرار حلقات الذكر لطلاب غزة'),
+  pick(237, 'million', 'الأمن الغذائي', 'مليون لتر مياه', 'حملة مليون لتر مياه لأجل غزة'),
+  pick(287, 'together', 'الأمن الغذائي', 'معًا نواصل العطاء', 'إغاثة الأسر في غزة والسودان واليمن'),
+  pick(137, 'tents', 'التعليم والتدريب', 'فصول وخيم تعليمية', 'فصول وخيم تعليمية لأطفال غزة'),
+  pick(343, 'belong', 'الحماية', 'ننتمي معًا', 'الاحتياجات الأساسية لذوي الاحتياجات الخاصة في غزة'),
+  pick(36, 'mushaf', 'التعليم والتدريب', 'المصحف الشريف في أفريقيا', 'توفير المصحف الشريف في أفريقيا'),
+  pick(203, 'medicine', 'التعليم والتدريب', 'التعليم حياة', 'دعم طلاب الطب في غزة لمستقبل صحي واعد'),
 ]
+
+// the sectors, most campaigns first
+export const sectors = [...campaigns.reduce((m, c) => m.set(c.sector, (m.get(c.sector) || 0) + 1), new Map())]
+  .sort((a, b) => b[1] - a[1])
+  .map(([name, count]) => ({ name, count }))
