@@ -1,4 +1,5 @@
 import { footerLinks } from '../data/site'
+import TatreezBand from './TatreezBand'
 import styles from './Footer.module.css'
 
 const year = new Date().getFullYear()
@@ -28,6 +29,9 @@ export default function Footer() {
         <p>كيانات قانونية غير ربحية في الولايات المتحدة والمملكة المتحدة.</p>
         <p>© {year} تشاركي. جميع الحقوق محفوظة.</p>
       </div>
+
+      {/* the page ends with the same tatreez it starts with */}
+      <TatreezBand />
     </footer>
   )
 }

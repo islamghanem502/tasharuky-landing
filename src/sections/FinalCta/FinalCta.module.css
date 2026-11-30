@@ -1,41 +1,81 @@
+/* On the page grey; the footer rises over its bottom */
 .cta {
-  padding-block: 56px calc(56px + var(--sheet-r)); /* the footer rises over its bottom */
-  background: var(--teal-dark);
-  color: #fff;
+  padding-block: 72px calc(72px + var(--sheet-r));
+  background: var(--bg);
 }
 
-.inner {
+/* a warm white card; the sprout stands on its bottom edge */
+.card {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px 48px;
+  align-items: flex-end;
+  gap: 40px;
+  padding: 44px 52px 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--paper);
+  box-shadow: var(--shadow-lg);
 }
 
-.cta h2 {
-  font-size: 32px;
+.text {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 44px;
+}
+
+.eyebrow {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--teal-dark);
+}
+
+.text h2 {
+  margin-top: 8px;
+  font-size: 36px;
   font-weight: 800;
   line-height: 1.4;
   text-wrap: balance;
 }
 
-.cta p {
-  margin-top: 6px;
+.text h2 + p {
+  max-width: 34em;
+  margin-top: 10px;
   font-size: 17px;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--muted);
+}
+
+.button {
+  margin-top: 26px;
+}
+
+.plant {
+  flex: none;
+  width: 150px;
 }
 
 @media (max-width: 768px) {
   .cta {
-    padding-block: 40px calc(40px + var(--sheet-r));
+    padding-block: 48px calc(48px + var(--sheet-r));
   }
-  .inner {
-    flex-direction: column;
-    align-items: stretch;
+  .card {
+    gap: 8px;
+    padding: 28px 22px 0;
+    border-radius: 22px;
   }
-  .cta h2 {
+  .text {
+    padding-bottom: 28px;
+  }
+  .text h2 {
     font-size: 24px;
   }
-  .cta p {
-    font-size: 16px;
+  .text h2 + p {
+    font-size: 15px;
+  }
+  .button {
+    margin-top: 20px;
+  }
+  .plant {
+    width: 76px;
+    margin-inline-start: -12px;
   }
 }

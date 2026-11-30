@@ -25,6 +25,12 @@ export const steps = [
   { title: 'التوثيق ومشاركة النتائج', text: 'نوثّق مراحل التنفيذ ونتائجها ونشاركها معك أولًا بأول.' },
 ]
 
+// Two reasons to trust us (the about section)
+export const aboutPoints = [
+  { title: 'فرصة للمشاركة وصناعة الأثر', text: 'نعرض فكرة كل مشروع وهدفه والفئات المستفيدة منه، لتشارك في أثر تراه بعينك.' },
+  { title: 'ثقة تُبنى بالشفافية والمتابعة', text: 'نتابع كل مرحلة من التنفيذ، ونشاركك النتائج أولًا بأول.' },
+]
+
 export const entities = [
   { name: 'TASHARUKY GLOBAL FOUNDATION INC.', place: 'ولاية وايومنغ، الولايات المتحدة الأمريكية' },
   { name: 'TASHARUKY GLOBAL FOUNDATION LTD', place: 'إنجلترا وويلز، المملكة المتحدة' },
