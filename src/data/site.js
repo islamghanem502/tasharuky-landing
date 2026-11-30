@@ -10,11 +10,12 @@ export const nav = [
 export const donateHref = '#campaigns'
 export const sponsorHref = '#campaign-66' // the orphan sponsorship campaign
 
+// label: under the number. text: one line on what it means (the numbers section).
 export const stats = [
-  { value: 11667, label: 'داعم شاركوا في صناعة الأثر' },
-  { value: 100, label: 'حملة نشطة' },
-  { value: 18, label: 'مشروعًا مكتملًا' },
-  { value: 18, label: 'دولة نعمل بها' },
+  { value: 11667, label: 'داعم شاركوا في صناعة الأثر', text: 'أفراد ومؤسسات ساهموا معنا في حملات ذات أثر حقيقي.' },
+  { value: 100, label: 'حملة نشطة', text: 'حملات إنسانية وتنموية مصممة لأثر مستدام.' },
+  { value: 18, label: 'مشروعًا مكتملًا', text: 'مشاريع وصلت لهدفها، ونُفّذت ووُثّقت نتائجها.' },
+  { value: 18, label: 'دولة نعمل بها', text: 'نوسّع أثر العطاء ليصل لمجتمعات حول العالم.' },
 ]
 
 export const steps = [

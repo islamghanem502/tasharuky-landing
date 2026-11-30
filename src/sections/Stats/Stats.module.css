@@ -1,54 +1,82 @@
+/* Dark (ink), like the tatreez band and the footer */
 .stats {
-  padding-bottom: var(--sheet-r); /* the campaigns section rises over its bottom */
-  background: var(--surface);
-  border-top: 1px solid var(--line);
+  --underline: var(--mark);
+  --eyebrow: var(--mark);
+  background: var(--ink);
+  color: #fff;
+}
+
+.tatreez {
+  display: block;
+  width: 168px; /* 8 diamonds */
+  height: 21px;
+  margin: -12px auto 48px;
+  background: url('/brand/tatreez.svg') center / auto 100% repeat-x;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .item {
-  display: grid;
-  gap: 2px;
-  padding: 28px 24px;
+  padding: 8px 28px;
   text-align: center;
 }
 .item + .item {
-  border-inline-start: 1px solid var(--line);
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .item b {
-  font-size: 34px;
+  display: block;
+  font-size: 48px;
   font-weight: 800;
-  line-height: 1.2;
-  color: var(--teal-dark);
+  line-height: 1.15;
+  color: var(--mark);
   font-variant-numeric: tabular-nums;
 }
 
-.item span {
-  font-size: 15px;
-  color: var(--muted);
+.item h3 {
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 800;
 }
 
-@media (max-width: 768px) {
+.item p {
+  max-width: 16em;
+  margin: 6px auto 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* tablets and phones: two by two */
+@media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr 1fr;
-  }
-  .item {
-    padding: 18px 8px;
+    row-gap: 32px;
   }
   .item:nth-child(3) {
     border-inline-start: 0;
   }
-  .item:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
+}
+
+@media (max-width: 768px) {
+  .tatreez {
+    margin-bottom: 36px;
+  }
+  .item {
+    padding: 4px 12px;
   }
   .item b {
-    font-size: 26px;
+    font-size: 32px;
   }
-  .item span {
-    font-size: 14px;
+  .item h3 {
+    font-size: 15px;
+  }
+  .item p {
+    font-size: 13px;
   }
 }

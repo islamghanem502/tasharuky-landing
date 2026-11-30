@@ -1,11 +1,9 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router'
-import { stats } from '../../data/site'
-import { number } from '../../lib/format'
+import TatreezBand from '../../components/TatreezBand'
 import AuthForm from './AuthForm'
 import styles from './Auth.module.css'
 
-const PHOTO = '/auth/girls.webp'
 const year = new Date().getFullYear()
 
 const titles = {
@@ -13,7 +11,7 @@ const titles = {
   register: 'إنشاء حساب',
 }
 
-// Login and sign up share this page: the form on one side, a photo on the other.
+// Login and sign up share this page: the form in a card, with soft rings around it.
 export default function Auth({ mode }) {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -22,6 +20,7 @@ export default function Auth({ mode }) {
   return (
     <div className={styles.page}>
       <title>{`${titles[mode]} — تشاركي`}</title>
+      <TatreezBand />
 
       <div className={styles.side}>
         <header className={styles.top}>
@@ -33,7 +32,7 @@ export default function Auth({ mode }) {
           </Link>
         </header>
 
-        <main className={styles.body}>
+        <main className={styles.card}>
           {/* the two tabs; the white pill slides to the open one */}
           <nav className={styles.tabs} data-mode={mode} aria-label="الحساب">
             <Link to="/login" replace aria-current={mode === 'login' ? 'page' : undefined}>
@@ -50,16 +49,6 @@ export default function Auth({ mode }) {
 
         <footer className={styles.foot}>© {year} تشاركي</footer>
       </div>
-
-      <aside className={styles.panel} aria-hidden="true">
-        <img src={PHOTO} alt="" />
-        <div className={styles.quote}>
-          <p>كل مساهمة منك تصنع أثرًا يمكن تتبعه بوضوح</p>
-          <span>
-            <b>{number(stats[0].value)}</b> {stats[0].label}
-          </span>
-        </div>
-      </aside>
     </div>
   )
 }

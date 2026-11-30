@@ -1,6 +1,7 @@
 .hero {
   padding-top: calc(var(--nav-top) + var(--nav-h) + 48px); /* the navbar floats over this space */
-  padding-bottom: 96px; /* room for the note under the photos */
+  /* room for the note under the photos, and for the campaigns section that rises over the bottom */
+  padding-bottom: calc(96px + var(--sheet-r));
   background: var(--surface);
 }
 
@@ -127,7 +128,7 @@
 @media (max-width: 900px) {
   .hero {
     padding-top: calc(var(--nav-top) + var(--nav-h) + 28px);
-    padding-bottom: 84px;
+    padding-bottom: calc(84px + var(--sheet-r));
   }
   .grid {
     grid-template-columns: 1fr;
