@@ -8,6 +8,8 @@ html {
   /* no blue flash on tap (phones) */
   -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
+  /* links to a section stop below the sticky navbar */
+  scroll-padding-top: calc(var(--nav-top) + var(--nav-h) + 12px);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -77,6 +79,23 @@ button {
   outline-offset: 3px;
 }
 
+/* "Skip to content" for keyboard users: hidden until it gets focus */
+.skip {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+
 /* Page width */
 .container {
   width: min(var(--container), 100% - var(--gutter) * 2);
@@ -97,6 +116,7 @@ button {
   *::after {
     animation-duration: 1ms !important;
     animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
     transition-delay: 0ms !important;
   }

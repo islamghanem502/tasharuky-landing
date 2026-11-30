@@ -8,9 +8,7 @@ export const nav = [
 ]
 
 export const donateHref = '#campaigns'
-
-// Quick amounts shown on every campaign card (USD)
-export const amounts = [25, 50, 100]
+export const sponsorHref = '#campaign-66' // the orphan sponsorship campaign
 
 export const stats = [
   { value: 11667, label: 'داعم شاركوا في صناعة الأثر' },

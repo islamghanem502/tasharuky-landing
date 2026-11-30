@@ -1,79 +1,52 @@
-import { useState } from 'react'
-import { amounts } from '../data/site'
 import { useInView } from '../hooks/useInView'
 import { donate } from '../lib/donate'
 import { money, number, percent } from '../lib/format'
-import Count from './Count'
+import Liquid from './Liquid'
 import styles from './CampaignCard.module.css'
 
-const TICKS = 40 // the meter is 40 lines; each one is 2.5% of the goal
-const STEP = 18 // ms between lines lighting up (same as in the CSS)
-const linear = (t) => t
+// Points forward in Arabic
+const Chevron = () => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M14 6l-6 6 6 6" />
+  </svg>
+)
 
-// A campaign as a story: photo on one side, the meter and the donation on the other.
-// The meter lights up when the card is seen. The highlighted line after it is the donor's place.
+// Photo, name, how much is raised (the circle fills when the card is seen), and one donate button.
+// A link to #campaign-<id> scrolls the page and the row to this card.
 export default function CampaignCard({ campaign }) {
   const [ref, inView] = useInView(0.4)
-  const [amount, setAmount] = useState(amounts[1])
-  const { name, text, sector, image, goal, raised, backers } = campaign
-  const progress = percent(raised, goal)
-  const left = Math.max(0, goal - raised)
-  const done = left === 0
-
-  const lit = done ? TICKS : Math.floor((progress / 100) * TICKS)
-  const mine = done ? 0 : Math.min(TICKS - lit, Math.max(1, Math.ceil((amount / goal) * TICKS)))
+  const { id, name, sector, image, goal, raised, backers } = campaign
+  const done = raised >= goal
 
   return (
-    <article ref={ref} className={styles.card} data-in={inView || undefined}>
-      <div className={styles.photo}>
+    <article ref={ref} id={`campaign-${id}`} className={styles.card}>
+      <div className={styles.media}>
         <img src={image} alt="" loading="lazy" draggable="false" />
+        <span className={styles.tag} data-done={done || undefined}>
+          {done ? 'مكتملة' : sector}
+        </span>
       </div>
 
       <div className={styles.body}>
-        <p className={styles.meta}>
-          <span>{sector}</span>
-          {number(backers)} داعم
-        </p>
         <h3>{name}</h3>
-        <p className={styles.text}>{text}</p>
 
-        <div className={styles.meter} role="img" aria-label={`تم جمع ${progress}% من الهدف`}>
-          {Array.from({ length: TICKS }, (_, i) => (
-            <span key={i} data-lit={i < lit || undefined} data-mine={(i >= lit && i < lit + mine) || undefined} style={{ '--i': i }} />
-          ))}
+        <div className={styles.progress}>
+          {/* whole numbers only, so 99.6% never shows as 100% */}
+          <Liquid percent={Math.floor(percent(raised, goal))} run={inView} />
+          <p>
+            <b>{money(raised)}</b> من {number(backers)} داعم
+            <br />
+            الهدف {money(goal)}
+          </p>
         </div>
 
-        <p className={styles.numbers}>
-          <span>
-            <b>
-              <Count to={progress} run={inView} duration={lit * STEP + 300} ease={linear} decimals={progress % 1 ? 1 : 0} />%
-            </b>{' '}
-            من {money(goal)}
-          </span>
-          <span>{done ? 'اكتمل الهدف' : <>باقي <b>{money(left)}</b></>}</span>
-        </p>
-
         {done ? (
-          <p className={styles.thanks}>وصلت للهدف بفضل {number(backers)} داعم</p>
+          <p className={styles.thanks}>اكتمل الهدف، شكرًا لكل من ساهم</p>
         ) : (
-          <>
-            <div className={styles.give}>
-              <div className={styles.amounts} role="radiogroup" aria-label="مبلغ التبرع">
-                {amounts.map((value) => (
-                  <button key={value} type="button" role="radio" aria-checked={amount === value} onClick={() => setAmount(value)}>
-                    {money(value)}
-                  </button>
-                ))}
-              </div>
-              <button type="button" className={styles.donate} onClick={() => donate({ campaign, amount })}>
-                تبرع
-              </button>
-            </div>
-            <p className={styles.you}>
-              <i aria-hidden="true" />
-              مكانك هنا: الداعم رقم {number(backers + 1)}
-            </p>
-          </>
+          <button type="button" className={styles.donate} onClick={() => donate({ campaign })}>
+            تبرع الآن
+            <Chevron />
+          </button>
         )}
       </div>
     </article>
