@@ -25,7 +25,7 @@ src/
     campaigns.js     the campaigns list
   components/        small parts used by more than one section
   sections/          one folder per section (Hero, Stats, Campaigns, HowItWorks, About, FinalCta)
-  hooks/             useInView, useRail (the campaigns row)
+  hooks/             useInView, useRail (the campaigns row), useActiveSection (navbar highlight)
   lib/               format (money, numbers), donate, auth
 public/              images (hero, campaigns, about, auth, brand)
 ```

@@ -1,20 +1,41 @@
 .orbit {
   position: relative;
-  width: min(100%, 500px);
+  width: 100%;
   aspect-ratio: 1;
-  margin-inline: auto;
+}
+
+/* a soft teal disc inside the ring, so the photos sit on something */
+.orbit::before {
+  content: '';
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #fff 0%, var(--teal-soft) 75%);
+}
+
+/* a faint shadow on the floor, under the disc */
+.orbit::after {
+  content: '';
+  position: absolute;
+  bottom: 2%;
+  left: 22%;
+  right: 22%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(33, 41, 59, 0.16), transparent);
 }
 
 .ring {
   position: absolute;
   inset: 10%;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(47, 149, 151, 0.25);
   border-radius: 50%;
 }
 
 /* every photo sits in the centre; Orbit.jsx moves it with transform */
 .item {
   position: absolute;
+  z-index: 1;
   top: 18%;
   left: 18%;
   width: 64%;
@@ -22,6 +43,10 @@
   overflow: hidden;
   border-radius: 50%;
   background: var(--line);
+  /* a white frame and a shadow under it */
+  box-shadow:
+    0 0 0 6px #fff,
+    0 28px 50px -18px rgba(33, 41, 59, 0.45);
   will-change: transform;
 }
 
