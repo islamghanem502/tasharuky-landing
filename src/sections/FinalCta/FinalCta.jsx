@@ -1,18 +1,28 @@
 import Button from '../../components/Button'
 import { donateHref } from '../../data/site'
+import { useInView } from '../../hooks/useInView'
+import Sprout from './Sprout'
 import styles from './FinalCta.module.css'
 
+// The last call: a warm card where a sprout grows in the corner, like a donation that grows.
 export default function FinalCta() {
+  const [ref, inView] = useInView(0.5)
+
   return (
     <section className={`sheet ${styles.cta}`}>
-      <div className={`container ${styles.inner}`}>
-        <div>
-          <h2>كل مساهمة منك تصنع أثرًا يمكن تتبعه بوضوح</h2>
+      <div ref={ref} className={`container ${styles.card}`}>
+        <div className={styles.text}>
+          <p className={styles.eyebrow}>ابدأ أثرك اليوم</p>
+          <h2>كل مساهمة منك بذرة، تكبر أثرًا يمكن تتبعه بوضوح</h2>
           <p>اختر الحملة الأقرب لقلبك، وتابع أثر تبرعك خطوة بخطوة حتى يصل لمستحقيه.</p>
+          <Button href={donateHref} className={styles.button}>
+            تبرع الآن
+          </Button>
         </div>
-        <Button href={donateHref} variant="light">
-          تبرع الآن
-        </Button>
+
+        <div className={styles.plant}>
+          <Sprout grow={inView} />
+        </div>
       </div>
     </section>
   )

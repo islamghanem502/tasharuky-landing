@@ -3,10 +3,83 @@
   background: var(--bg);
 }
 
-.art {
-  overflow: hidden;
+/* text on the right, the drawing on the left */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 56px;
 }
 
+/* ---- trust points: a tatreez diamond as the bullet ---- */
+
+.points {
+  display: grid;
+  gap: 18px;
+  margin: -8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.points li {
+  position: relative;
+  padding-inline-start: 36px;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 0;
+  width: 21px;
+  height: 21px;
+  background: url('/brand/tatreez.svg') center / contain no-repeat;
+}
+.points h3 {
+  font-size: 17px;
+  font-weight: 800;
+}
+.points p {
+  margin-top: 2px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ---- the two registered non-profits ---- */
+
+.entities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.entities li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.entities b {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-align: start;
+}
+.entities span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---- the drawing, in a white frame ---- */
+
+.art {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
 .art svg {
   display: block;
   width: 100%;
@@ -29,7 +102,9 @@
 .photo {
   opacity: 0;
   filter: grayscale(1);
-  transition: opacity 1200ms ease 1800ms, filter 1800ms ease 2600ms;
+  transition:
+    opacity 1200ms ease 1800ms,
+    filter 1800ms ease 2600ms;
 }
 
 /* the hands meet once the drawing is in view */
@@ -42,41 +117,20 @@
   filter: none;
 }
 
-/* the two registered non-profits behind the platform */
-.entities {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 32px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.entities li {
-  display: grid;
-  gap: 2px;
-  padding: 12px 18px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-  text-align: center;
-}
-.entities b {
-  font-size: 13px;
-  letter-spacing: 0.02em;
-}
-.entities span {
-  font-size: 13px;
-  color: var(--muted);
+/* tablets and phones: the drawing on top, whole, then the text */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .art {
+    order: -1;
+    border-radius: 20px;
+  }
 }
 
-/* phones: the drawing is wider than the screen, centred on the heart */
-@media (max-width: 768px) {
-  .art svg {
-    width: 220%;
-    margin-inline-start: -60%;
-  }
-  .entities {
-    margin-top: 24px;
+@media (max-width: 560px) {
+  .entities li {
+    flex: 1 1 100%;
   }
 }

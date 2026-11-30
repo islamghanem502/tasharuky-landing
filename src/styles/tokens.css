@@ -13,6 +13,7 @@
   --line: #e4e7ec;
   --bg: #f6f6f6;
   --surface: #ffffff;
+  --paper: #fbf9f4; /* warm white, for the last call card */
 
   /* Marker colour for the highlighted words */
   --mark: #f3c75a;
