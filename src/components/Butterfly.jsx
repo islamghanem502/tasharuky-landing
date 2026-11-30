@@ -10,10 +10,12 @@ import styles from './Butterfly.module.css'
 // What the wings do in each mood: lo/hi = how far they fold (degrees), freq = beats per second,
 // float = how much the body drifts.
 const MOODS = {
-  rest: { lo: 60, hi: 84, freq: 0.38, float: 0 },
-  flutter: { lo: 3, hi: 72, freq: 2.7, float: 0.6 },
-  startled: { lo: 2, hi: 78, freq: 3.7, float: 1.2 },
+  rest: { lo: 50, hi: 80, freq: 0.22, float: 0 }, // wings slowly open and close
+  flutter: { lo: 12, hi: 60, freq: 1.6, float: 0.25 }, // a few soft beats now and then
+  flying: { lo: 8, hi: 58, freq: 1.9, float: 0.3 }, // on the way in
+  startled: { lo: 6, hi: 70, freq: 2.6, float: 0.6 },
 }
+const FLIGHT = 2800 // ms to fly in and land (same as in the CSS)
 
 const RAD = Math.PI / 180
 
@@ -45,7 +47,7 @@ export default function Butterfly({ arrive = true, delay = 0, className = '' }) 
 
   // when it arrives, it flutters until it has landed
   useEffect(() => {
-    if (arrive) landed.current = performance.now() + delay + 1600
+    if (arrive) landed.current = performance.now() + delay + FLIGHT
   }, [arrive, delay])
 
   useEffect(() => {
@@ -84,7 +86,7 @@ export default function Butterfly({ arrive = true, delay = 0, className = '' }) 
     let time = 0
     let phase = 0
     let mood = 'rest'
-    let moodLeft = random(3, 5) // seconds
+    let moodLeft = random(8, 12) // seconds
     const now = { ...MOODS.rest } // eases toward the current mood
 
     const tick = (t) => {
@@ -93,14 +95,14 @@ export default function Butterfly({ arrive = true, delay = 0, className = '' }) 
       last = t
       time += dt
 
-      // rest for a while, flutter a little, rest again
+      // rest a long while, flutter softly for a moment, rest again
       if ((moodLeft -= dt) <= 0) {
         mood = mood === 'rest' ? 'flutter' : 'rest'
-        moodLeft = mood === 'rest' ? random(4, 7) : random(1.2, 2)
+        moodLeft = mood === 'rest' ? random(8, 12) : random(0.8, 1.3)
       }
       const flying = t < landed.current
-      const target = t < startled.current ? MOODS.startled : flying ? MOODS.flutter : MOODS[mood]
-      const k = 1 - Math.exp(-dt * 3.2)
+      const target = t < startled.current ? MOODS.startled : flying ? MOODS.flying : MOODS[mood]
+      const k = 1 - Math.exp(-dt * 2.2) // eases slowly from one mood to the next
       for (const key of ['lo', 'hi', 'freq', 'float']) now[key] += (target[key] - now[key]) * k
       phase += dt * now.freq
 
@@ -192,49 +194,52 @@ export default function Butterfly({ arrive = true, delay = 0, className = '' }) 
       onPointerDown={startle}
       aria-hidden="true"
     >
-      <div className={styles.flight}>
-        <div ref={moverRef} className={styles.mover}>
-          <svg viewBox="0 0 200 200">
-            <defs>
-              <linearGradient id={`bf-line-${id}`} x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stopColor="var(--teal-dark)" />
-                <stop offset="0.55" stopColor="var(--teal)" />
-                <stop offset="1" stopColor="var(--brick)" />
-              </linearGradient>
-              <linearGradient id={`bf-fill-${id}`} x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stopColor="var(--teal)" stopOpacity="0.1" />
-                <stop offset="1" stopColor="var(--brick)" stopOpacity="0.06" />
-              </linearGradient>
-            </defs>
+      {/* two wrappers move across and down with different easing, so the way in is a soft curve */}
+      <div className={styles.flyX}>
+        <div className={styles.flyY}>
+          <div ref={moverRef} className={styles.mover}>
+            <svg viewBox="0 0 200 200">
+              <defs>
+                <linearGradient id={`bf-line-${id}`} x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stopColor="var(--teal-dark)" />
+                  <stop offset="0.55" stopColor="var(--teal)" />
+                  <stop offset="1" stopColor="var(--brick)" />
+                </linearGradient>
+                <linearGradient id={`bf-fill-${id}`} x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stopColor="var(--teal)" stopOpacity="0.1" />
+                  <stop offset="1" stopColor="var(--brick)" stopOpacity="0.06" />
+                </linearGradient>
+              </defs>
 
-            <g ref={bodyRef}>
-              {wing(wings.hind, hindLRef, -1)}
-              {wing(wings.fore, foreLRef, -1)}
-              {wing(wings.hind, hindRRef, 1)}
-              {wing(wings.fore, foreRRef, 1)}
+              <g ref={bodyRef}>
+                {wing(wings.hind, hindLRef, -1)}
+                {wing(wings.fore, foreLRef, -1)}
+                {wing(wings.hind, hindRRef, 1)}
+                {wing(wings.fore, foreRRef, 1)}
 
-              {/* head, body and antennae */}
-              <g className={styles.body} stroke={stroke}>
-                <circle cx="100" cy="78" r="3.8" />
-                <ellipse cx="96.2" cy="77.8" rx="1.2" ry="1.9" fill={stroke} fillOpacity={0.3} />
-                <ellipse cx="103.8" cy="77.8" rx="1.2" ry="1.9" fill={stroke} fillOpacity={0.3} />
-                <path d="M96.4 83.2C94.6 90.5 94.8 103 97.2 112C98.8 113.4 101.2 113.4 102.8 112C105.2 103 105.4 90.5 103.6 83.2C102 81.2 98 81.2 96.4 83.2Z" fill="var(--paper)" />
-                <path d="M97.3 112.2C96.3 128 96.9 149 100 169C103.1 149 103.7 128 102.7 112.2" fill="var(--paper)" />
-                {[120, 129, 138, 147, 155, 162].map((y, i) => {
-                  const w = 2.5 - i * 0.34
-                  return <path key={y} d={`M${100 - w} ${y}Q100 ${y + 1.5} ${100 + w} ${y}`} strokeOpacity={0.55} />
-                })}
-                <g ref={antLRef}>
-                  <path d="M98.6 74.5C95.8 63.5 89.5 55.5 81.8 50.8" />
-                  <ellipse cx="80.6" cy="49.9" rx="2.3" ry="1.15" transform="rotate(28 80.6 49.9)" fill={stroke} />
-                </g>
-                <g ref={antRRef}>
-                  <path d="M101.4 74.5C104.2 63.5 110.5 55.5 118.2 50.8" />
-                  <ellipse cx="119.4" cy="49.9" rx="2.3" ry="1.15" transform="rotate(-28 119.4 49.9)" fill={stroke} />
+                {/* head, body and antennae */}
+                <g className={styles.body} stroke={stroke}>
+                  <circle cx="100" cy="78" r="3.8" />
+                  <ellipse cx="96.2" cy="77.8" rx="1.2" ry="1.9" fill={stroke} fillOpacity={0.3} />
+                  <ellipse cx="103.8" cy="77.8" rx="1.2" ry="1.9" fill={stroke} fillOpacity={0.3} />
+                  <path d="M96.4 83.2C94.6 90.5 94.8 103 97.2 112C98.8 113.4 101.2 113.4 102.8 112C105.2 103 105.4 90.5 103.6 83.2C102 81.2 98 81.2 96.4 83.2Z" fill="var(--paper)" />
+                  <path d="M97.3 112.2C96.3 128 96.9 149 100 169C103.1 149 103.7 128 102.7 112.2" fill="var(--paper)" />
+                  {[120, 129, 138, 147, 155, 162].map((y, i) => {
+                    const w = 2.5 - i * 0.34
+                    return <path key={y} d={`M${100 - w} ${y}Q100 ${y + 1.5} ${100 + w} ${y}`} strokeOpacity={0.55} />
+                  })}
+                  <g ref={antLRef}>
+                    <path d="M98.6 74.5C95.8 63.5 89.5 55.5 81.8 50.8" />
+                    <ellipse cx="80.6" cy="49.9" rx="2.3" ry="1.15" transform="rotate(28 80.6 49.9)" fill={stroke} />
+                  </g>
+                  <g ref={antRRef}>
+                    <path d="M101.4 74.5C104.2 63.5 110.5 55.5 118.2 50.8" />
+                    <ellipse cx="119.4" cy="49.9" rx="2.3" ry="1.15" transform="rotate(-28 119.4 49.9)" fill={stroke} />
+                  </g>
                 </g>
               </g>
-            </g>
-          </svg>
+            </svg>
+          </div>
         </div>
       </div>
     </div>
