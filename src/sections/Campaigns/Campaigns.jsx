@@ -57,9 +57,8 @@ export default function Campaigns() {
       </div>
 
       <div ref={ref} className={styles.rail}>
-        {list.map((c, i) => (
-          // the first cards on screen come in one after another
-          <CampaignCard key={c.id} campaign={c} delay={i < 5 ? i * 120 : 0} />
+        {list.map((c) => (
+          <CampaignCard key={c.id} campaign={c} />
         ))}
       </div>
 

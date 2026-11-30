@@ -5,7 +5,7 @@ import { number } from '../../lib/format'
 import AuthForm from './AuthForm'
 import styles from './Auth.module.css'
 
-const PHOTO = '/campaigns/safety.webp'
+const PHOTO = '/auth/girls.webp'
 const year = new Date().getFullYear()
 
 const titles = {

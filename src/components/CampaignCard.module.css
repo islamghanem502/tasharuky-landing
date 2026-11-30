@@ -1,214 +1,202 @@
 .card {
-  --ease: cubic-bezier(0.76, 0, 0.24, 1); /* slow start, slow end */
   --out: cubic-bezier(0.22, 1, 0.36, 1); /* quick start, soft landing */
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  border-radius: 18px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
   background: var(--surface);
-  box-shadow: 0 1px 2px rgba(33, 41, 59, 0.06), 0 12px 32px -20px rgba(33, 41, 59, 0.35);
+  transition: box-shadow 300ms, border-color 300ms;
+}
+.card:hover {
+  border-color: transparent;
+  box-shadow: 0 18px 40px -24px rgba(33, 41, 59, 0.35);
 }
 
 /* ---- photo ---- */
 
 .photo {
   position: relative;
-  aspect-ratio: 4 / 4.6;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
+  border-radius: 14px;
+  background: #e9edf0;
   user-select: none;
 }
 
-/* the photo settles from a slight zoom while a cover lifts off it, so it seems to rise in.
-   (a cover, not clip-path: a fully clipped image is never lazy-loaded) */
-.media {
-  position: absolute;
-  inset: 0;
-  transition: transform 900ms var(--out);
-}
-.media img {
+/* Always visible, a bit larger than its frame so it has room to move.
+   In view: it settles from a closer zoom. Hover: it leans in a little.
+   In the row it drifts against the card's movement (--drift comes from useRail). */
+.photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.25);
-  transition: transform 1800ms var(--out) var(--delay);
+  scale: 1.22;
+  translate: calc(var(--drift, 0) * -4%) 0;
+  transition: scale 1600ms var(--out);
 }
-.media::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: #e9edf0;
-  transform-origin: top;
-  transition: transform 1100ms var(--ease) var(--delay);
-}
-.card[data-in] .media img {
-  transform: none;
-}
-.card[data-in] .media::after {
-  transform: scaleY(0);
+.card[data-in] .photo img {
+  scale: 1.1;
 }
 @media (hover: hover) {
-  .card:hover .media {
-    transform: scale(1.04);
+  .card[data-in]:hover .photo img {
+    scale: 1.16;
+    transition-duration: 900ms;
   }
-}
-
-/* text fades in once the photo is mostly up */
-.sector,
-.caption,
-.bar {
-  opacity: 0;
-  transition: opacity 600ms ease calc(var(--delay) + 700ms);
-}
-.caption > * {
-  transform: translateY(12px);
-  transition: transform 800ms var(--out) calc(var(--delay) + 700ms);
-}
-.card[data-in] :is(.sector, .caption, .bar) {
-  opacity: 1;
-}
-.card[data-in] .caption > * {
-  transform: none;
 }
 
 .sector {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  color: #fff;
-  font-size: 13px;
+  top: 10px;
+  right: 10px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
   font-weight: 700;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
 }
 
-.caption {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 64px 18px 18px;
-  background: linear-gradient(to top, rgba(14, 18, 28, 0.88), rgba(14, 18, 28, 0));
-  color: #fff;
-}
-.caption h3 {
-  font-size: 21px;
-  font-weight: 800;
-  line-height: 1.35;
-}
-.caption p {
+/* ---- text and numbers ---- */
+
+.body {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-top: 4px;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px 8px 6px;
+}
+
+.body h3 {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+/* one line, so every card lines up */
+.text {
+  overflow: hidden;
+  margin-top: 2px;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.numbers {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.caption b {
-  font-size: 17px;
+.numbers span b {
+  font-size: 16px;
   font-weight: 800;
-  color: #fff;
+  color: var(--ink);
+}
+.percent {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--teal-dark);
 }
 
-.done {
-  display: inline-block;
-  margin-bottom: 6px;
-  padding: 1px 10px;
-  border-radius: 6px;
-  background: var(--teal);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-/* the funded share, drawn along the bottom edge of the photo from the right */
 .bar {
-  position: absolute;
-  inset: auto 0 0;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.22);
+  position: relative;
+  height: 6px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #edf0f3;
 }
+/* fills from the right with the same timing as the counting % */
 .bar::after {
   content: '';
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   background: var(--teal);
   transform: scaleX(0);
   transform-origin: right;
-  /* same timing and easing as the counting % */
-  transition: transform 1400ms cubic-bezier(0.33, 1, 0.68, 1) calc(var(--delay) + 800ms);
+  transition: transform 1400ms cubic-bezier(0.33, 1, 0.68, 1) 200ms;
 }
 .card[data-in] .bar::after {
   transform: scaleX(var(--progress));
 }
 
-/* ---- donate ---- */
-
-.foot {
-  display: grid;
-  gap: 10px;
-  padding: 14px;
-}
-
-.left {
+.meta {
   display: flex;
   justify-content: space-between;
-  font-size: 15px;
+  margin-top: 6px;
+  font-size: 13px;
   color: var(--muted);
-}
-.left b {
-  color: var(--brick);
   font-variant-numeric: tabular-nums;
 }
 
-.thanks {
-  padding: 13px 0;
-  text-align: center;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--teal-dark);
-}
+/* ---- donate ---- */
 
-/* amounts and the donate button are one control */
 .give {
   display: flex;
-  height: 46px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
+  gap: 8px;
+  margin-top: 16px;
 }
 
+/* the chosen amount sits on a white pill, like a switch */
 .amounts {
   display: flex;
   flex: 1;
-  padding: 4px;
   gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--bg);
 }
 .amounts button {
   flex: 1;
+  height: 38px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 9px;
   background: transparent;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-  transition: background-color 150ms, color 150ms;
+  transition: background-color 200ms, color 200ms, box-shadow 200ms;
 }
 .amounts button:hover {
   color: var(--ink);
 }
 .amounts button[aria-checked='true'] {
-  background: var(--teal-soft);
-  color: var(--teal-dark);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(33, 41, 59, 0.14);
 }
 
 .donate {
   flex: none;
   padding: 0 20px;
   border: 0;
+  border-radius: 12px;
   background: var(--brick);
   color: #fff;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 800;
-  transition: background-color 150ms;
+  transition: background-color 150ms, transform 150ms;
 }
 .donate:hover {
   background: var(--brick-dark);
+}
+.donate:active {
+  transform: scale(0.97);
+}
+
+.thanks {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  margin-top: 16px;
+  border-radius: 12px;
+  background: var(--teal-soft);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--teal-dark);
 }

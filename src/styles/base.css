@@ -5,6 +5,8 @@
 }
 
 html {
+  /* no blue flash on tap (phones) */
+  -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
   /* anchors land below the fixed navbar */
   scroll-padding-top: var(--nav-h);
@@ -42,6 +44,11 @@ button {
   font: inherit;
   color: inherit;
   cursor: pointer;
+}
+
+::selection {
+  background: var(--teal-soft);
+  color: var(--teal-dark);
 }
 
 :focus-visible {
