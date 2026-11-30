@@ -17,8 +17,15 @@ export default function Liquid({ percent, run }) {
         return
       }
       gsap.to(root.current, { '--level': `${percent}%`, duration: 1.6, ease: 'power3.out' })
-      // the wave on top: two waves wide, sliding by one to loop
-      gsap.to('.liquid-wave', { xPercent: -50, duration: 2.6, ease: 'none', repeat: -1 })
+      // the wave on top: two waves wide, sliding by one to loop; it rests while the circle is off screen,
+      // so a page with many campaigns only moves the ones you can see
+      gsap.to('.liquid-wave', {
+        xPercent: -50,
+        duration: 2.6,
+        ease: 'none',
+        repeat: -1,
+        scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', toggleActions: 'play pause resume pause' },
+      })
     },
     { scope: root, dependencies: [run, percent] },
   )

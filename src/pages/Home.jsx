@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { useLocation } from 'react-router'
 import Footer from '../components/Footer'
 import Navbar from '../components/Navbar'
 import TatreezBand from '../components/TatreezBand'
@@ -10,6 +12,14 @@ import Stats from '../sections/Stats/Stats'
 
 // The landing page, top to bottom.
 export default function Home() {
+  // a link to /#section (from the navbar, the footer, or another page) scrolls to that section;
+  // `key` changes on every click, so the same link works twice
+  const { hash, key } = useLocation()
+  useEffect(() => {
+    const el = hash && document.getElementById(hash.slice(1))
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth' }))
+  }, [hash, key])
+
   return (
     <>
       <title>تشاركي — منصة رقمية للعمل الإنساني</title>

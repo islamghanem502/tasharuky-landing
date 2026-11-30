@@ -1,10 +1,12 @@
 // Everything here stays inside this page: no links to the live site.
 // Replace '#' with real URLs when the pages exist.
 
+// The navbar. `to` is where the link goes (a page, or a section of the home page as /#id);
+// `section` is the home page section that marks it as the one you are on.
 export const nav = [
-  { label: 'الحملات', href: '#campaigns' },
-  { label: 'كيف نعمل', href: '#how' },
-  { label: 'عن تشاركي', href: '#about' },
+  { label: 'الحملات', to: '/campaigns', section: 'campaigns' },
+  { label: 'كيف نعمل', to: '/#how', section: 'how' },
+  { label: 'عن تشاركي', to: '/#about', section: 'about' },
 ]
 
 export const donateHref = '#campaigns'
@@ -40,9 +42,9 @@ export const footerLinks = [
   {
     title: 'تشاركي',
     links: [
-      { label: 'عن تشاركي', href: '#about' },
-      { label: 'كيف نعمل', href: '#how' },
-      { label: 'الحملات', href: '#campaigns' },
+      { label: 'عن تشاركي', href: '/#about' },
+      { label: 'كيف نعمل', href: '/#how' },
+      { label: 'كل الحملات', href: '/campaigns' },
     ],
   },
   {

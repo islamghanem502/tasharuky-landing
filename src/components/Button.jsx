@@ -17,10 +17,10 @@ const Arrow = () => (
 
 // Each variant sets the button's colours, its arrow box, and the glow under it
 const variants = {
-  primary: 'bg-brick text-white hover:bg-brick-dark shadow-[0_10px_24px_-14px_rgb(131_46_36/0.45)] hover:shadow-[0_16px_30px_-14px_rgb(131_46_36/0.45)]',
-  teal: 'bg-teal text-white hover:bg-teal-dark shadow-[0_10px_24px_-14px_rgb(12_119_118/0.45)] hover:shadow-[0_16px_30px_-14px_rgb(12_119_118/0.45)]',
-  light: 'bg-white text-ink hover:bg-teal-soft shadow-[0_10px_24px_-14px_rgb(0_0_0/0.25)]',
-  outline: 'border-line bg-transparent text-ink hover:bg-surface',
+  primary: 'border-transparent bg-brick text-white hover:bg-brick-dark shadow-[0_10px_24px_-14px_rgb(131_46_36/0.45)] hover:shadow-[0_16px_30px_-14px_rgb(131_46_36/0.45)]',
+  teal: 'border-transparent bg-teal text-white hover:bg-teal-dark shadow-[0_10px_24px_-14px_rgb(12_119_118/0.45)] hover:shadow-[0_16px_30px_-14px_rgb(12_119_118/0.45)]',
+  light: 'border-transparent bg-white text-ink hover:bg-teal-soft shadow-[0_10px_24px_-14px_rgb(0_0_0/0.25)]',
+  outline: 'border-line bg-surface text-ink shadow-soft hover:border-teal/50 hover:text-teal-dark',
 }
 const boxes = {
   primary: 'bg-white text-brick',
@@ -34,7 +34,7 @@ const boxes = {
 // arrow: the white arrow box at the end (on by default, off for small buttons)
 export default function Button({ to, href, variant = 'primary', small, full, arrow = !small, className = '', children, ...rest }) {
   const classes = [
-    'group inline-flex items-center justify-center gap-3.5 border-[1.5px] border-transparent font-bold leading-none whitespace-nowrap',
+    'group inline-flex items-center justify-center gap-3.5 border-[1.5px] font-bold leading-none whitespace-nowrap',
     'rounded-xl transition-[background-color,border-color,box-shadow,transform] duration-250 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]',
     small ? 'h-11 text-[15px]' : 'h-[52px] text-base',
     arrow ? (small ? 'ps-[18px] pe-[5px]' : 'ps-[22px] pe-1.5') : small ? 'px-5' : 'px-[26px]',
