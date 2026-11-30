@@ -1,20 +1,51 @@
+import { Link } from 'react-router'
 import styles from './Button.module.css'
 
-// A link when it has href, otherwise a button.
-// variant: 'primary' | 'secondary' | 'light'
-export default function Button({ href, variant = 'primary', small, full, className = '', children, ...rest }) {
-  const classes = [styles.button, styles[variant], small && styles.small, full && styles.full, className].filter(Boolean).join(' ')
+// Points forward in Arabic (up and to the left)
+const Arrow = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M17 17 7 7M7 16V7h9" />
+  </svg>
+)
 
+// A page link with `to`, a normal link with `href`, otherwise a button.
+// variant: 'primary' (brick) | 'teal' | 'light' (for dark backgrounds) | 'outline'
+// arrow: the white arrow box at the end (on by default, off for small buttons)
+export default function Button({ to, href, variant = 'primary', small, full, arrow = !small, className = '', children, ...rest }) {
+  const classes = [styles.button, styles[variant], small && styles.small, full && styles.full, arrow && styles.withArrow, className]
+    .filter(Boolean)
+    .join(' ')
+
+  const content = (
+    <>
+      {children}
+      {arrow && (
+        // two arrows: on hover the first flies out and the second flies in
+        <span className={styles.arrow} aria-hidden="true">
+          <Arrow />
+          <Arrow />
+        </span>
+      )}
+    </>
+  )
+
+  if (to) {
+    return (
+      <Link to={to} className={classes} {...rest}>
+        {content}
+      </Link>
+    )
+  }
   if (href) {
     return (
       <a href={href} className={classes} {...rest}>
-        {children}
+        {content}
       </a>
     )
   }
   return (
     <button type="button" className={classes} {...rest}>
-      {children}
+      {content}
     </button>
   )
 }
