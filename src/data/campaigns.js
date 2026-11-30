@@ -1,12 +1,12 @@
-import { ALL } from './allCampaigns'
+import { LIST } from './campaignList'
 
 // Campaigns. Amounts are in USD.
-//   campaigns: every campaign on tasharuky.com, for the campaigns page (see allCampaigns.js)
+//   campaigns: 30 real campaigns from tasharuky.com, for the campaigns page (see campaignList.js)
 //   featured:  the 13 shown in the landing page's row, in this order, with shorter names and their own
-//              hand-cropped photos (/public/campaigns); their amounts come from the full list, so the
+//              hand-cropped photos (/public/campaigns); their amounts come from the same list, so the
 //              two always agree.
 
-export const campaigns = ALL.map(([id, image, sector, name, text, goal, raised, backers]) => ({ id, image, sector, name, text, goal, raised, backers }))
+export const campaigns = LIST.map(([id, image, sector, name, text, goal, raised, backers]) => ({ id, image, sector, name, text, goal, raised, backers }))
 
 const byId = new Map(campaigns.map((c) => [c.id, c]))
 
