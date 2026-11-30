@@ -1,24 +1,27 @@
-import { useEffect, useState } from 'react'
+import { useRef } from 'react'
+import { gsap, reduced, useGSAP } from '../lib/gsap'
 import { number } from '../lib/format'
 
-const easeOut = (t) => 1 - Math.pow(1 - t, 3)
+// Counts up from 0 to `to` once `run` is true (after `delay` ms). The digits are written straight to the
+// page by GSAP, so counting does not re-render React on every frame.
+export default function Count({ to, run, delay = 0, duration = 1400 }) {
+  const ref = useRef(null)
 
-// Counts up from 0 to `to` once `run` is true (after `delay` ms).
-export default function Count({ to, run, delay = 0, duration = 1400, decimals = 0, ease = easeOut }) {
-  const [value, setValue] = useState(0)
-
-  useEffect(() => {
+  useGSAP(() => {
     if (!run) return
-    let frame = 0
-    const start = performance.now() + delay
-    const tick = (now) => {
-      const t = Math.min(1, Math.max(0, (now - start) / duration))
-      setValue(to * ease(t))
-      if (t < 1) frame = requestAnimationFrame(tick)
+    if (reduced()) {
+      ref.current.textContent = number(to)
+      return
     }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [to, run, delay, duration, ease])
+    const value = { n: 0 }
+    gsap.to(value, {
+      n: to,
+      duration: duration / 1000,
+      delay: delay / 1000,
+      ease: 'power3.out',
+      onUpdate: () => (ref.current.textContent = number(Math.round(value.n))),
+    })
+  }, [run, to])
 
-  return decimals ? value.toFixed(decimals) : number(Math.round(value))
+  return <span ref={ref}>0</span>
 }

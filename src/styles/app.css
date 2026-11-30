@@ -1,0 +1,182 @@
+@import 'tailwindcss';
+
+/* ── Design tokens: change the look of the whole page from here ─────────────
+   Every colour, font and shadow below becomes a Tailwind class:
+   --color-brick → bg-brick / text-brick / border-brick, --shadow-lift → shadow-lift, and so on. */
+@theme {
+  /* brand colours (from the Tasharuky logo) */
+  --color-teal: #2f9597;
+  --color-teal-dark: #0c7776;
+  --color-teal-soft: #e8f4f4;
+  --color-brick: #832e24;
+  --color-brick-dark: #69251d;
+
+  /* text and surfaces */
+  --color-ink: #21293b;
+  --color-muted: #667085;
+  --color-line: #e4e7ec;
+  --color-page: #f6f6f6;
+  --color-surface: #ffffff;
+  --color-paper: #fbf9f4; /* warm white, for the last card */
+  --color-mark: #f3c75a; /* the marker behind highlighted words */
+  --color-error: #b42318;
+
+  --font-sans: 'Cairo Variable', system-ui, sans-serif;
+  /* the page reads at one line height (1.7) unless a heading sets its own, as before Tailwind */
+  --text-xs--line-height: 1.7;
+  --text-sm--line-height: 1.7;
+  --text-base--line-height: 1.7;
+  --text-lg--line-height: 1.7;
+  --text-xl--line-height: 1.7;
+
+  /* Breakpoints, matching the page's original layout steps (min-width, so md: means 769px and up).
+     desk is the step where the navbar shows its links and the two-column sections sit side by side. */
+  --breakpoint-sm: 641px;
+  --breakpoint-md: 769px;
+  --breakpoint-desk: 901px;
+  --breakpoint-lg: 1025px;
+
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px -12px rgb(15 23 42 / 0.18);
+  --shadow-lift: 0 1px 2px rgb(15 23 42 / 0.05), 0 24px 56px -20px rgb(15 23 42 / 0.28);
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 14px 38px -16px rgb(33 41 59 / 0.16);
+  --shadow-card-hover: 0 1px 2px rgb(15 23 42 / 0.04), 0 20px 44px -18px rgb(33 41 59 / 0.28);
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swing: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-drop: drop 250ms var(--ease-soft);
+  --animate-spin-fast: spin 700ms linear infinite;
+  --animate-wave: wave 2600ms linear infinite;
+
+  @keyframes drop {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+    }
+  }
+  @keyframes wave {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* ── Layout measures that change with the screen (used as var(--…) in classes) ── */
+@layer base {
+  :root {
+    --gutter: clamp(20px, 5vw, 80px); /* the smallest space at the screen edges */
+    --section-y: 96px;
+    --nav-h: 64px; /* the floating navbar */
+    --nav-top: 16px;
+    --curve: 56px; /* how far the curved bottom of "how it works" reaches down */
+    --sheet-r: 28px; /* the rounded top of a section that rises over the one before it */
+  }
+  @media (max-width: 1024px) {
+    :root {
+      --section-y: 76px;
+    }
+  }
+  @media (max-width: 768px) {
+    :root {
+      --gutter: 20px;
+      --section-y: 56px;
+      --nav-h: 58px;
+      --nav-top: 10px;
+      --sheet-r: 20px;
+      --curve: 32px;
+    }
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent; /* no blue flash on tap */
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-top) + var(--nav-h) + 12px); /* section links stop below the navbar */
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-page font-sans text-base/[1.7] text-ink antialiased;
+  }
+  ::selection {
+    @apply bg-teal-soft text-teal-dark;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-3 outline-teal;
+  }
+
+  /* a thin brick scrollbar on a dark ink track */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-brick hover:bg-brick-dark;
+  }
+  @supports (-moz-appearance: none) {
+    html {
+      scrollbar-color: var(--color-brick) var(--color-ink);
+      scrollbar-width: thin;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+/* ── A few utilities the page is built from ───────────────────────────────── */
+
+/* the page width, and a wider one for rows of cards (48px from the screen edges at most) */
+@utility wrap {
+  width: min(1120px, 100% - var(--gutter) * 2);
+  margin-inline: auto;
+}
+@utility wrap-wide {
+  width: min(1280px, 100% - 2 * min(48px, var(--gutter)));
+  margin-inline: auto;
+}
+
+/* the same vertical space for every section */
+@utility section-y {
+  padding-block: var(--section-y);
+  /* the section before a .sheet gets the overlap back at its bottom */
+  &:has(+ .sheet) {
+    padding-bottom: calc(var(--section-y) + var(--sheet-r));
+  }
+}
+
+/* a section that rises over the one before it: rounded top, a soft shadow above */
+@utility sheet {
+  position: relative;
+  margin-top: calc(-1 * var(--sheet-r));
+  border-radius: var(--sheet-r) var(--sheet-r) 0 0;
+  box-shadow: 0 -14px 34px -14px rgb(33 41 59 / 0.1);
+}
+
+/* the tatreez pattern, drawn at its real size so it stays sharp */
+@utility tatreez {
+  /* the image only, so a bg-* colour class can still sit under it */
+  background-image: url('/brand/tatreez.svg');
+  background-position: center;
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+}
+
+/* hide a scrollbar but keep scrolling */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

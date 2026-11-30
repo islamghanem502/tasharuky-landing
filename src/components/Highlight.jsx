@@ -1,13 +1,30 @@
-import { useInView } from '../hooks/useInView'
-import styles from './Highlight.module.css'
+import { useRef } from 'react'
+import { gsap, onceInView, reduced, useGSAP } from '../lib/gsap'
 
-// A marker stroke behind the key words of a heading.
+// A marker stroke behind the key words of a heading, painted in from the right (the way Arabic reads).
 export default function Highlight({ children, delay = 0 }) {
-  const [ref, inView] = useInView(0.8)
+  const root = useRef(null)
+
+  useGSAP(
+    () => {
+      if (reduced()) return
+      gsap.fromTo(
+        '.hl-stroke',
+        { clipPath: 'inset(0 0 0 100%)' },
+        { clipPath: 'inset(0 0 0 0%)', duration: 0.9, ease: 'power2.inOut', delay: delay / 1000, scrollTrigger: onceInView(root.current, 0.2) },
+      )
+    },
+    { scope: root },
+  )
 
   return (
-    <span ref={ref} className={styles.highlight} data-on={inView || undefined} style={{ '--delay': `${delay}ms` }}>
-      <svg className={styles.stroke} viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">
+    <span ref={root} className="relative isolate inline-block">
+      <svg
+        className="hl-stroke absolute top-[28%] -left-[0.12em] z-0 h-[64%] w-[calc(100%+0.24em)] overflow-visible fill-mark stroke-mark mix-blend-multiply"
+        viewBox="0 0 200 40"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
         <defs>
           <filter id="highlight-rough" x="-5%" y="-20%" width="110%" height="140%">
             <feTurbulence type="fractalNoise" baseFrequency="0.9 0.06" numOctaves="2" seed="3" />
@@ -20,7 +37,7 @@ export default function Highlight({ children, delay = 0 }) {
           <path d="M22 37.5C70 38.6 122 37.4 178 37.6" fill="none" strokeWidth="1.4" opacity=".45" />
         </g>
       </svg>
-      <span className={styles.text}>{children}</span>
+      <span className="relative z-[1]">{children}</span>
     </span>
   )
 }

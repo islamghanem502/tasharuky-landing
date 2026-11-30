@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { login, register } from '../../lib/auth'
+import { gsap, reduced, useGSAP } from '../../lib/gsap'
 import Field from './Field'
-import styles from './Auth.module.css'
 
 const modes = {
   login: {
@@ -34,6 +34,12 @@ export default function AuthForm({ mode }) {
   const [errors, setErrors] = useState({})
   const [busy, setBusy] = useState(false)
   const navigate = useNavigate()
+  const root = useRef(null)
+
+  // fades in each time the tab changes (a new form is mounted for each mode)
+  useGSAP(() => {
+    if (!reduced()) gsap.from(root.current, { y: 8, opacity: 0, duration: 0.4 })
+  })
 
   const onSubmit = async (e) => {
     e.preventDefault()
@@ -63,11 +69,11 @@ export default function AuthForm({ mode }) {
   }
 
   return (
-    <div className={styles.formWrap}>
-      <h1 className={styles.heading}>{heading}</h1>
-      <p className={styles.text}>{text}</p>
+    <div ref={root}>
+      <h1 className="text-[26px] leading-[1.3] font-extrabold md:text-3xl">{heading}</h1>
+      <p className="mt-1.5 text-muted">{text}</p>
 
-      <form className={styles.form} onSubmit={onSubmit} onInput={onInput} noValidate>
+      <form className="mt-7 grid gap-[18px]" onSubmit={onSubmit} onInput={onInput} noValidate>
         {mode === 'register' && <Field label="الاسم الكامل" name="name" autoComplete="name" error={errors.name} />}
 
         <Field
@@ -90,29 +96,33 @@ export default function AuthForm({ mode }) {
         />
 
         {mode === 'login' && (
-          <div className={styles.row}>
-            <label className={styles.check}>
-              <input type="checkbox" name="remember" defaultChecked />
+          <div className="flex items-center justify-between text-sm">
+            <label className="flex cursor-pointer items-center gap-2">
+              <input type="checkbox" name="remember" defaultChecked className="m-0 size-[18px] accent-teal-dark" />
               تذكرني
             </label>
             {/* TODO: link to the reset password page */}
-            <a href="#" className={styles.link}>
+            <a href="#" className="font-bold text-teal-dark hover:underline">
               نسيت كلمة المرور؟
             </a>
           </div>
         )}
 
         {errors.form && (
-          <p className={styles.formError} role="alert">
+          <p className="rounded-[10px] bg-[#fef3f2] px-3.5 py-2.5 text-sm text-error" role="alert">
             {errors.form}
           </p>
         )}
 
-        <button type="submit" className={styles.submit} disabled={busy}>
-          {busy ? <span className={styles.spinner} aria-label="جارٍ الإرسال" /> : submit}
+        <button
+          type="submit"
+          className="mt-1 grid h-[50px] place-items-center rounded-xl border-0 bg-brick text-base font-extrabold text-white transition-colors duration-150 hover:bg-brick-dark disabled:cursor-wait"
+          disabled={busy}
+        >
+          {busy ? <span className="size-5 animate-spin-fast rounded-full border-2 border-white/35 border-t-white" aria-label="جارٍ الإرسال" /> : submit}
         </button>
 
-        {mode === 'register' && <p className={styles.terms}>بإنشاء الحساب فإنك توافق على شروط الاستخدام وسياسة الخصوصية.</p>}
+        {mode === 'register' && <p className="text-center text-[13px] text-muted">بإنشاء الحساب فإنك توافق على شروط الاستخدام وسياسة الخصوصية.</p>}
       </form>
     </div>
   )
