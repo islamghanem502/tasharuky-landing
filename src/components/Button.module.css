@@ -118,6 +118,14 @@
   padding-inline: 20px;
   font-size: 15px;
 }
+.small.withArrow {
+  padding-inline: 18px 5px;
+}
+.small .arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
 
 .full {
   width: 100%;
