@@ -44,8 +44,8 @@ export default function CampaignCard({ campaign }) {
         {done ? (
           <p className={styles.thanks}>شكرًا لكل من ساهم في إكمالها</p>
         ) : (
-          <Button full className={styles.donate} onClick={() => donate({ campaign })}>
-            تبرع الآن
+          <Button small arrow className={styles.donate} onClick={() => donate({ campaign })}>
+            ادعم الآن
           </Button>
         )}
       </div>
