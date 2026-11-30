@@ -5,7 +5,7 @@ const year = new Date().getFullYear()
 
 export default function Footer() {
   return (
-    <footer className={styles.footer}>
+    <footer className={`sheet ${styles.footer}`}>
       <div className={`container ${styles.top}`}>
         <div className={styles.brand}>
           <img src="/brand/logo.png" alt="تشاركي" width="137" height="36" />

@@ -9,13 +9,15 @@ import styles from './CampaignCard.module.css'
 // low = needs help most, mid = on its way, high = almost there, done = reached its goal.
 const toneOf = (p) => (p >= 100 ? 'done' : p >= 70 ? 'high' : p >= 35 ? 'mid' : 'low')
 
-// Photo, name and short text, how much is raised (the circle fills when the card is seen), and a donate button.
+// Photo (framed inside the card), name and short text, how much is raised (the circle fills when the
+// card is seen), then the donate button with what is still needed.
 // A link to #campaign-<id> scrolls the page and the row to this card.
 export default function CampaignCard({ campaign }) {
   const [ref, inView] = useInView(0.4)
   const { id, name, text, sector, image, goal, raised, backers } = campaign
   const progress = Math.floor(percent(raised, goal)) // whole numbers, so 99.6% never shows as 100%
   const done = progress >= 100
+  const left = Math.max(0, goal - raised)
 
   return (
     <article ref={ref} id={`campaign-${id}`} className={styles.card}>
@@ -44,9 +46,14 @@ export default function CampaignCard({ campaign }) {
         {done ? (
           <p className={styles.thanks}>شكرًا لكل من ساهم في إكمالها</p>
         ) : (
-          <Button small arrow className={styles.donate} onClick={() => donate({ campaign })}>
-            ادعم الآن
-          </Button>
+          <div className={styles.foot}>
+            <Button small arrow onClick={() => donate({ campaign })}>
+              ادعم الآن
+            </Button>
+            <p className={styles.left}>
+              باقي <b>{money(left)}</b>
+            </p>
+          </div>
         )}
       </div>
     </article>

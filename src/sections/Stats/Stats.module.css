@@ -1,7 +1,7 @@
 .stats {
+  padding-bottom: var(--sheet-r); /* the campaigns section rises over its bottom */
   background: var(--surface);
   border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
 }
 
 .grid {

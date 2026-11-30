@@ -1,24 +1,29 @@
 .campaigns {
   overflow: hidden;
+  background: var(--bg);
 }
 
 /* ---- the row of cards ---- */
 
-/* Full width so it can scroll to the screen edges; the padding lines its first card up with the page content.
-   Card widths are % of that content width: 3 fill it on laptops, 2 on tablets, 1 and a peek on phones. */
+/* The row stays inside the content width (like the title), reaching only --bleed further on each side:
+   enough room for the card shadows, and cards fade out there instead of being cut.
+   Card widths are % of the content width: 3 on laptops, 2 on tablets, 1 and a peek on phones. */
 .rail {
-  --edge: max(var(--gutter), (100% - var(--container)) / 2);
+  --bleed: 20px;
   --gap: 24px;
   display: flex;
   gap: var(--gap);
-  padding: 8px var(--edge) 40px; /* room for the card shadows */
+  margin-inline: calc(-1 * var(--bleed));
+  padding: 8px var(--bleed) 48px; /* top and bottom: room for the card shadows */
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-behavior: auto; /* useRail does the smooth moves */
-  scroll-padding-inline: var(--edge);
+  scroll-padding-inline: var(--bleed);
   scrollbar-width: none;
   cursor: grab;
   user-select: none; /* dragging should move the row, not select text */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--bleed), #000 calc(100% - var(--bleed)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--bleed), #000 calc(100% - var(--bleed)), transparent);
 }
 .rail::-webkit-scrollbar {
   display: none;
@@ -121,6 +126,9 @@
 @media (max-width: 768px) {
   .rail {
     --gap: 14px;
+  }
+  .controls {
+    margin-top: -16px; /* the row's shadow room is enough space */
   }
   /* phones swipe; the bar is enough */
   .arrows {

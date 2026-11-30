@@ -25,11 +25,13 @@
 
   /* Layout */
   --container: 1120px;
+  --container-wide: 1280px; /* for rows of cards (.container.wide) */
   --gutter: clamp(20px, 5vw, 80px); /* the smallest space at the screen edges */
   --section-y: 96px;
   --radius: 14px;
   --nav-h: 64px; /* height of the floating navbar */
   --nav-top: 16px; /* its distance from the top of the screen */
+  --sheet-r: 28px; /* rounded top of a section that rises over the one before it (.sheet) */
 
   /* Shadows */
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -12px rgba(15, 23, 42, 0.18);
@@ -48,5 +50,6 @@
     --section-y: 56px;
     --nav-h: 58px;
     --nav-top: 10px;
+    --sheet-r: 20px;
   }
 }
