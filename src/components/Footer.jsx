@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { footerLinks } from '../data/site'
 import TatreezBand from './TatreezBand'
 
@@ -16,11 +17,17 @@ export default function Footer() {
         {footerLinks.map((group) => (
           <nav key={group.title} className="grid content-start gap-2.5" aria-label={group.title}>
             <h3 className="mb-1 text-base font-bold text-white">{group.title}</h3>
-            {group.links.map((link) => (
-              <a key={link.label} href={link.href} className="transition-colors hover:text-white">
-                {link.label}
-              </a>
-            ))}
+            {group.links.map((link) =>
+              link.href.startsWith('/') ? (
+                <Link key={link.label} to={link.href} className="transition-colors hover:text-white">
+                  {link.label}
+                </Link>
+              ) : (
+                <a key={link.label} href={link.href} className="transition-colors hover:text-white">
+                  {link.label}
+                </a>
+              ),
+            )}
           </nav>
         ))}
       </div>
