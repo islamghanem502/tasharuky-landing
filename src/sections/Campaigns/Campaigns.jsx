@@ -1,24 +1,33 @@
 import { useState } from 'react'
-import Button from '../../components/Button'
 import CampaignCard from '../../components/CampaignCard'
 import Highlight from '../../components/Highlight'
 import SectionHeader from '../../components/SectionHeader'
 import { campaigns } from '../../data/campaigns'
+import { useRail } from '../../hooks/useRail'
 import styles from './Campaigns.module.css'
 
 const ALL = 'الكل'
 const sectors = [ALL, ...new Set(campaigns.map((c) => c.sector))]
-const FIRST = 6 // cards shown before "show all"
+
+const Arrow = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M15 6l-6 6 6 6" />
+  </svg>
+)
 
 export default function Campaigns() {
   const [sector, setSector] = useState(ALL)
-  const [showAll, setShowAll] = useState(false)
+  const { ref, barRef, atStart, atEnd, go, reset } = useRail()
 
   const list = sector === ALL ? campaigns : campaigns.filter((c) => c.sector === sector)
-  const shown = showAll ? list : list.slice(0, FIRST)
+
+  const pick = (name) => {
+    setSector(name)
+    reset()
+  }
 
   return (
-    <section id="campaigns" className="section">
+    <section id="campaigns" className={`section ${styles.campaigns}`}>
       <div className="container">
         <SectionHeader
           title={
@@ -26,30 +35,37 @@ export default function Campaigns() {
               مشاريع <Highlight>موثوقة</Highlight> تنتظر دعمك
             </>
           }
-          text="اختر حملة، وتابع ما تم جمعه وما تبقّى قبل أن تتبرع."
-        />
+          text="اللون في كل صورة هو ما تم جمعه، والرمادي ما ينتظر دعمك."
+        >
+          <div className={styles.arrows}>
+            <button type="button" onClick={() => go(-1)} disabled={atStart} aria-label="السابق" className={styles.prev}>
+              <Arrow />
+            </button>
+            <button type="button" onClick={() => go(1)} disabled={atEnd} aria-label="التالي">
+              <Arrow />
+            </button>
+          </div>
+        </SectionHeader>
 
         <div className={styles.filters} role="tablist" aria-label="القطاعات">
           {sectors.map((name) => (
-            <button key={name} type="button" role="tab" aria-selected={sector === name} className={styles.filter} onClick={() => setSector(name)}>
+            <button key={name} type="button" role="tab" aria-selected={sector === name} onClick={() => pick(name)}>
               {name}
             </button>
           ))}
         </div>
+      </div>
 
-        <div className={styles.grid}>
-          {shown.map((c) => (
-            <CampaignCard key={c.id} campaign={c} />
-          ))}
+      <div ref={ref} className={styles.rail}>
+        {list.map((c) => (
+          <CampaignCard key={c.id} campaign={c} />
+        ))}
+      </div>
+
+      <div className="container">
+        <div className={styles.track} aria-hidden="true">
+          <span ref={barRef} />
         </div>
-
-        {list.length > FIRST && (
-          <div className={styles.more}>
-            <Button variant="secondary" onClick={() => setShowAll(!showAll)}>
-              {showAll ? 'عرض أقل' : `عرض كل الحملات (${list.length})`}
-            </Button>
-          </div>
-        )}
       </div>
     </section>
   )
