@@ -1,40 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="39" height="39" viewBox="0 0 39 39">
-<!-- Tatreez (Palestinian cross-stitch) diamond, repeated as a pattern. Brick outline, teal middle, gold centre. -->
-<rect x="18" y="0" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="15" y="3" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="21" y="3" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="12" y="6" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="24" y="6" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="9" y="9" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="18" y="9" width="2.4" height="2.4" fill="#2f9597"/>
-<rect x="27" y="9" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="6" y="12" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="15" y="12" width="2.4" height="2.4" fill="#2f9597"/>
-<rect x="21" y="12" width="2.4" height="2.4" fill="#2f9597"/>
-<rect x="30" y="12" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="3" y="15" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="12" y="15" width="2.4" height="2.4" fill="#2f9597"/>
-<rect x="24" y="15" width="2.4" height="2.4" fill="#2f9597"/>
-<rect x="33" y="15" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="0" y="18" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="9" y="18" width="2.4" height="2.4" fill="#2f9597"/>
-<rect x="18" y="18" width="2.4" height="2.4" fill="#f3c75a"/>
-<rect x="27" y="18" width="2.4" height="2.4" fill="#2f9597"/>
-<rect x="36" y="18" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="3" y="21" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="12" y="21" width="2.4" height="2.4" fill="#2f9597"/>
-<rect x="24" y="21" width="2.4" height="2.4" fill="#2f9597"/>
-<rect x="33" y="21" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="6" y="24" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="15" y="24" width="2.4" height="2.4" fill="#2f9597"/>
-<rect x="21" y="24" width="2.4" height="2.4" fill="#2f9597"/>
-<rect x="30" y="24" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="9" y="27" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="18" y="27" width="2.4" height="2.4" fill="#2f9597"/>
-<rect x="27" y="27" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="12" y="30" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="24" y="30" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="15" y="33" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="21" y="33" width="2.4" height="2.4" fill="#c0503f"/>
-<rect x="18" y="36" width="2.4" height="2.4" fill="#c0503f"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21">
+<!-- Tatreez (Palestinian cross-stitch) diamond for the thin band at the top of the page.
+     Each stitch is 2px with a 1px gap, so it stays sharp on every screen. -->
+<rect x="9" y="0" width="2" height="2" fill="#c0503f"/>
+<rect x="6" y="3" width="2" height="2" fill="#c0503f"/>
+<rect x="12" y="3" width="2" height="2" fill="#c0503f"/>
+<rect x="3" y="6" width="2" height="2" fill="#c0503f"/>
+<rect x="9" y="6" width="2" height="2" fill="#2f9597"/>
+<rect x="15" y="6" width="2" height="2" fill="#c0503f"/>
+<rect x="0" y="9" width="2" height="2" fill="#c0503f"/>
+<rect x="6" y="9" width="2" height="2" fill="#2f9597"/>
+<rect x="9" y="9" width="2" height="2" fill="#f3c75a"/>
+<rect x="12" y="9" width="2" height="2" fill="#2f9597"/>
+<rect x="18" y="9" width="2" height="2" fill="#c0503f"/>
+<rect x="3" y="12" width="2" height="2" fill="#c0503f"/>
+<rect x="9" y="12" width="2" height="2" fill="#2f9597"/>
+<rect x="15" y="12" width="2" height="2" fill="#c0503f"/>
+<rect x="6" y="15" width="2" height="2" fill="#c0503f"/>
+<rect x="12" y="15" width="2" height="2" fill="#c0503f"/>
+<rect x="9" y="18" width="2" height="2" fill="#c0503f"/>
 </svg>

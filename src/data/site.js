@@ -9,9 +9,6 @@ export const nav = [
 
 export const donateHref = '#campaigns'
 
-// The strip above the navbar points to this campaign (id from campaigns.js)
-export const featured = { id: 51, lead: 'الشتاء بدأ في غزة،', short: 'حملة الشتاء' }
-
 // Quick amounts shown on every campaign card (USD)
 export const amounts = [25, 50, 100]
 

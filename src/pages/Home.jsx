@@ -1,6 +1,6 @@
 import Footer from '../components/Footer'
 import Navbar from '../components/Navbar'
-import TopBar from '../components/TopBar'
+import TatreezBand from '../components/TatreezBand'
 import About from '../sections/About/About'
 import Campaigns from '../sections/Campaigns/Campaigns'
 import FinalCta from '../sections/FinalCta/FinalCta'
@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <>
       <title>تشاركي — منصة رقمية للعمل الإنساني</title>
-      <TopBar />
+      <TatreezBand />
       <Navbar />
       <main>
         <Hero />
