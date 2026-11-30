@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { donateHref, nav } from '../data/site'
 import Button from './Button'
 import styles from './Navbar.module.css'
@@ -33,6 +34,9 @@ export default function Navbar() {
         </nav>
 
         <div className={styles.actions}>
+          <Link to="/login" className={styles.login}>
+            تسجيل الدخول
+          </Link>
           <Button href={donateHref} small onClick={close}>
             تبرع الآن
           </Button>
@@ -50,6 +54,7 @@ export default function Navbar() {
               {item.label}
             </a>
           ))}
+          <Link to="/login">تسجيل الدخول</Link>
         </nav>
       )}
     </header>

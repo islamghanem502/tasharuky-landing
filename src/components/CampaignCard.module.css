@@ -1,5 +1,6 @@
 .card {
-  --reveal: 1600ms cubic-bezier(0.65, 0, 0.35, 1);
+  --ease: cubic-bezier(0.76, 0, 0.24, 1); /* slow start, slow end */
+  --out: cubic-bezier(0.22, 1, 0.36, 1); /* quick start, soft landing */
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -14,65 +15,59 @@
   position: relative;
   aspect-ratio: 4 / 4.6;
   overflow: hidden;
-  background: #2a2f3a;
   user-select: none;
 }
 
-.photo img {
+/* the photo settles from a slight zoom while a cover lifts off it, so it seems to rise in.
+   (a cover, not clip-path: a fully clipped image is never lazy-loaded) */
+.media {
   position: absolute;
   inset: 0;
+  transition: transform 900ms var(--out);
+}
+.media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1.25);
+  transition: transform 1800ms var(--out) var(--delay);
 }
-
-.gray {
-  filter: grayscale(1) contrast(1.05) brightness(0.92);
-}
-
-/* colour covers the funded share, from the right (the way Arabic reads) */
-.color {
-  clip-path: inset(0 0 0 100%);
-  transition: clip-path var(--reveal);
-}
-.card[data-in] .color {
-  clip-path: inset(0 0 0 calc(100% - var(--progress) * 1%));
-}
-
-/* the white line where colour meets grey, with the % on it */
-.edge {
+.media::after {
+  content: '';
   position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: 2px;
-  background: #fff;
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
-  opacity: 0;
-  transition: right var(--reveal), opacity 300ms;
+  inset: 0;
+  background: #e9edf0;
+  transform-origin: top;
+  transition: transform 1100ms var(--ease) var(--delay);
 }
-.card[data-in] .edge {
-  right: calc(var(--progress) * 1%);
+.card[data-in] .media img {
+  transform: none;
+}
+.card[data-in] .media::after {
+  transform: scaleY(0);
+}
+@media (hover: hover) {
+  .card:hover .media {
+    transform: scale(1.04);
+  }
+}
+
+/* text fades in once the photo is mostly up */
+.sector,
+.caption,
+.bar {
+  opacity: 0;
+  transition: opacity 600ms ease calc(var(--delay) + 700ms);
+}
+.caption > * {
+  transform: translateY(12px);
+  transition: transform 800ms var(--out) calc(var(--delay) + 700ms);
+}
+.card[data-in] :is(.sector, .caption, .bar) {
   opacity: 1;
 }
-
-.edge b {
-  position: absolute;
-  top: 38%;
-  left: 8px;
-  padding: 3px 9px;
-  border-radius: 8px;
-  background: #fff;
-  color: var(--teal-dark);
-  font-size: 15px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-/* narrow colour: put the label on the grey side */
-.edgeOut b {
-  left: auto;
-  right: 8px;
+.card[data-in] .caption > * {
+  transform: none;
 }
 
 .sector {
@@ -88,8 +83,8 @@
 .caption {
   position: absolute;
   inset: auto 0 0;
-  padding: 56px 18px 16px;
-  background: linear-gradient(to top, rgba(14, 18, 28, 0.85), rgba(14, 18, 28, 0));
+  padding: 64px 18px 18px;
+  background: linear-gradient(to top, rgba(14, 18, 28, 0.88), rgba(14, 18, 28, 0));
   color: #fff;
 }
 .caption h3 {
@@ -98,10 +93,18 @@
   line-height: 1.35;
 }
 .caption p {
-  margin-top: 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 4px;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.8);
   font-variant-numeric: tabular-nums;
+}
+.caption b {
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
 }
 
 .done {
@@ -112,6 +115,27 @@
   background: var(--teal);
   font-size: 13px;
   font-weight: 700;
+}
+
+/* the funded share, drawn along the bottom edge of the photo from the right */
+.bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--teal);
+  transform: scaleX(0);
+  transform-origin: right;
+  /* same timing and easing as the counting % */
+  transition: transform 1400ms cubic-bezier(0.33, 1, 0.68, 1) calc(var(--delay) + 800ms);
+}
+.card[data-in] .bar::after {
+  transform: scaleX(var(--progress));
 }
 
 /* ---- donate ---- */

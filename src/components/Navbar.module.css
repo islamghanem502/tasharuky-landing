@@ -41,6 +41,15 @@
   gap: 8px;
 }
 
+.login {
+  padding: 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.login:hover {
+  color: var(--teal-dark);
+}
+
 /* menu button, phones only */
 .toggle {
   display: none;
@@ -89,7 +98,8 @@
 }
 
 @media (max-width: 768px) {
-  .links {
+  .links,
+  .login {
     display: none;
   }
   .actions {

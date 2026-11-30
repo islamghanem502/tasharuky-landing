@@ -35,7 +35,7 @@ export default function Campaigns() {
               مشاريع <Highlight>موثوقة</Highlight> تنتظر دعمك
             </>
           }
-          text="اللون في كل صورة هو ما تم جمعه، والرمادي ما ينتظر دعمك."
+          text="اختر الحملة والمبلغ، وتبرع مباشرة من البطاقة."
         >
           <div className={styles.arrows}>
             <button type="button" onClick={() => go(-1)} disabled={atStart} aria-label="السابق" className={styles.prev}>
@@ -57,8 +57,9 @@ export default function Campaigns() {
       </div>
 
       <div ref={ref} className={styles.rail}>
-        {list.map((c) => (
-          <CampaignCard key={c.id} campaign={c} />
+        {list.map((c, i) => (
+          // the first cards on screen come in one after another
+          <CampaignCard key={c.id} campaign={c} delay={i < 5 ? i * 120 : 0} />
         ))}
       </div>
 

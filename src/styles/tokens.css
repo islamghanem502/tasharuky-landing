@@ -17,6 +17,9 @@
   /* Marker colour for the highlighted words */
   --mark: #f3c75a;
 
+  /* Form errors */
+  --error: #b42318;
+
   /* Type */
   --font: 'Cairo Variable', system-ui, sans-serif;
 

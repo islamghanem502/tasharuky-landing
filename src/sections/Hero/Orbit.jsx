@@ -16,10 +16,13 @@ export default function Orbit({ photos }) {
   const items = useRef([])
 
   useEffect(() => {
+    // keep our own copies: React clears the refs before this effect is cleaned up
+    const box = stage.current
+    const els = [...items.current]
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const step = (2 * Math.PI) / photos.length
     const start = (200 / 180) * Math.PI // where the next photo waits
-    let size = stage.current.offsetWidth
+    let size = box.offsetWidth
     let clock = 0
     let last = performance.now()
     let swapAt = -TRAVEL
@@ -31,7 +34,7 @@ export default function Orbit({ photos }) {
     const place = (i, radius, angle, scale) => {
       const x = radius * Math.cos(angle)
       const y = radius * Math.sin(angle)
-      items.current[i].style.transform = `translate(${x}px, ${y}px) scale(${scale})`
+      els[i].style.transform = `translate(${x}px, ${y}px) scale(${scale})`
     }
 
     const tick = (now) => {
@@ -44,7 +47,7 @@ export default function Orbit({ photos }) {
         focus = queue.shift()
         queue.push(leaving)
         swapAt = clock
-        items.current.forEach((el) => el.removeAttribute('data-lit'))
+        els.forEach((el) => el.removeAttribute('data-lit'))
       }
 
       const radius = size * 0.4
@@ -59,14 +62,14 @@ export default function Orbit({ photos }) {
         else place(i, radius, angle + step * (moving ? k + 1 - e : k), SMALL)
       })
 
-      items.current.forEach((el, i) => (el.style.zIndex = i === focus ? 1 : 2))
-      if (!moving) items.current[focus].setAttribute('data-lit', '')
+      els.forEach((el, i) => (el.style.zIndex = i === focus ? 1 : 2))
+      if (!moving) els[focus].setAttribute('data-lit', '')
 
       frame = requestAnimationFrame(tick)
     }
 
-    const resize = new ResizeObserver(() => (size = stage.current.offsetWidth))
-    resize.observe(stage.current)
+    const resize = new ResizeObserver(() => (size = box.offsetWidth))
+    resize.observe(box)
     frame = requestAnimationFrame(tick)
 
     return () => {
