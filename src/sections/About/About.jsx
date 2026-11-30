@@ -1,30 +1,16 @@
 import { useRef } from 'react'
 import SectionHeader from '../../components/SectionHeader'
 import Underline from '../../components/Underline'
-import { aboutPoints, entities } from '../../data/site'
-import { gsap, onceInView, reduced, useGSAP } from '../../lib/gsap'
-import { LEFT_D, RIGHT_D, WINDOW_BOX, WINDOW_D } from './handsArt'
+import { aboutPoints, entities, stats } from '../../data/site'
+import Globe from './Globe'
 
-// The part of the drawing around the heart (the arms run on past it, cut by the frame).
-const VIEW = '476 372 720 400'
+// how many countries we work in, as the numbers section says
+const countries = stats.find((s) => s.label.includes('دولة')).value
 
-// Text and trust points on one side; on the other, two hands slide in, meet in a heart,
-// and the photo inside fades in, then takes on its colour.
+// Text and trust points on one side; on the other, the planet with the network of the
+// countries we work in, and their number above it.
 export default function About() {
   const root = useRef(null)
-
-  useGSAP(
-    () => {
-      if (reduced()) return
-      gsap
-        .timeline({ scrollTrigger: onceInView('.about-art', 0.35) })
-        .from('.about-left', { x: -820, duration: 2.2, ease: 'expo.out' }, 0)
-        .from('.about-right', { x: 820, duration: 2.2, ease: 'expo.out' }, 0)
-        .from('.about-photo', { opacity: 0, duration: 1.2, ease: 'sine.out' }, 1.8)
-        .fromTo('.about-photo', { filter: 'grayscale(1)' }, { filter: 'grayscale(0)', duration: 1.8, ease: 'sine.inOut' }, 2.6)
-    },
-    { scope: root },
-  )
 
   return (
     <section ref={root} id="about" className="section-y bg-page pt-[calc(var(--section-y)+var(--curve))]">
@@ -67,27 +53,9 @@ export default function About() {
           </ul>
         </div>
 
-        {/* the drawing, in a white frame; on tablets and phones it comes first, whole */}
-        <div className="about-art -order-1 overflow-hidden rounded-[20px] border border-line bg-surface shadow-soft desk:order-none desk:rounded-3xl">
-          <svg viewBox={VIEW} role="img" aria-label="يدان تلتقيان فتصنعان قلبًا" className="block h-auto w-full">
-            <defs>
-              <clipPath id="heart-window">
-                <path d={WINDOW_D} />
-              </clipPath>
-            </defs>
-            <image
-              className="about-photo"
-              href="/about/inside.webp"
-              x={WINDOW_BOX.x}
-              y={WINDOW_BOX.y}
-              width={WINDOW_BOX.w}
-              height={WINDOW_BOX.h}
-              preserveAspectRatio="xMidYMid slice"
-              clipPath="url(#heart-window)"
-            />
-            <path className="about-left fill-brick" d={LEFT_D} fillRule="evenodd" />
-            <path className="about-right fill-teal" d={RIGHT_D} fillRule="evenodd" />
-          </svg>
+        {/* the globe, in a white frame; on tablets and phones it comes first */}
+        <div className="-order-1 overflow-hidden rounded-[20px] border border-line bg-surface shadow-soft desk:order-none desk:rounded-3xl">
+          <Globe countries={countries} />
         </div>
       </div>
     </section>
