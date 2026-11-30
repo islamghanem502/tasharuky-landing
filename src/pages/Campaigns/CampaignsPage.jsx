@@ -2,15 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import Button from '../../components/Button'
 import CampaignCard from '../../components/CampaignCard'
-import Count from '../../components/Count'
+import Dropdown from '../../components/Dropdown'
 import Footer from '../../components/Footer'
 import Highlight from '../../components/Highlight'
 import Navbar from '../../components/Navbar'
 import TatreezBand from '../../components/TatreezBand'
 import { campaigns, sectors } from '../../data/campaigns'
-import { Flip, gsap, reduced, ScrollTrigger, useGSAP } from '../../lib/gsap'
-
-const PAGE = 12 // cards shown at first, and added by "show more"
+import { gsap, reduced, ScrollTrigger, useGSAP } from '../../lib/gsap'
 
 // Arabic written more than one way (hamza on alef, taa marbuta, alef maqsura, tashkeel) made the same,
 // so a search finds a campaign however it is typed.
@@ -49,13 +47,6 @@ const STATUSES = [
   { id: 'done', label: 'مكتملة' },
 ]
 
-// what the header says, worked out from the list itself
-const totals = {
-  count: campaigns.length,
-  done: campaigns.filter(isDone).length,
-  raised: campaigns.reduce((sum, c) => sum + c.raised, 0),
-}
-
 const Search = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
     <circle cx="11" cy="11" r="7" />
@@ -66,22 +57,18 @@ const Search = () => (
 const chip =
   'inline-flex h-10 flex-none items-center gap-2 rounded-full border px-4 text-sm font-bold whitespace-nowrap transition-colors duration-200'
 
-// Every campaign, in a tidy grid: search, choose a sector, show only those that still need support
+// The campaigns in a tidy grid: search, choose a sector, show only those that still need support
 // (or only the completed ones), and sort. The choices live in the address, so a filtered list can be
-// shared. When the list changes, GSAP Flip moves the cards that stay to their new places and fades in
-// the new ones.
+// shared. When the list changes, the cards simply fade in where they now are.
 export default function CampaignsPage() {
   const [params, setParams] = useSearchParams()
   const q = params.get('q') || ''
   const sector = params.get('sector') || ''
   const status = params.get('status') || 'all'
   const sort = params.get('sort') || 'suggested'
-  const [shown, setShown] = useState(PAGE)
   const [text, setText] = useState(q) // what is in the search box, kept here so typing never waits for the list
   const root = useRef(null)
-  const flip = useRef(null) // where the cards were, just before the list changed
   const chips = useRef(null)
-  const [counted, setCounted] = useState(false)
 
   // open at the top (braces: scrollTo returns a promise in newer browsers, and an effect may only return a cleanup)
   useEffect(() => {
@@ -102,26 +89,18 @@ export default function CampaignsPage() {
     firstChip.current = false
   }, [sector])
 
-  // change one choice (the rest stay), from the first page of results.
+  // change one choice (the rest stay).
   // It starts from the address as it is now, not as it was at the last render: the router applies a
   // change a moment later, and two quick choices must not undo each other.
   const choose = (key, value, fallback = '') => {
-    flip.current = Flip.getState('.campaign-card')
     const next = new URLSearchParams(window.location.search)
     if (!value || value === fallback) next.delete(key)
     else next.set(key, value)
     setParams(next, { replace: true, preventScrollReset: true })
-    setShown(PAGE)
   }
   const clear = () => {
-    flip.current = Flip.getState('.campaign-card')
     setText('')
     setParams({}, { replace: true, preventScrollReset: true })
-    setShown(PAGE)
-  }
-  const more = () => {
-    flip.current = Flip.getState('.campaign-card')
-    setShown((n) => n + PAGE)
   }
 
   const list = useMemo(() => {
@@ -139,43 +118,39 @@ export default function CampaignsPage() {
     const order = SORTS.find((s) => s.id === sort)?.by
     return order ? [...found].sort(order) : found
   }, [q, sector, status, sort])
-  const visible = list.slice(0, shown)
+  const shownIds = list.map((c) => c.id).join()
   const filtered = q || sector || status !== 'all' || sort !== 'suggested'
 
   // the header comes in, and the first cards rise one after another
   useGSAP(
     () => {
-      setCounted(true)
       if (reduced()) return
       gsap
         .timeline()
-        .from('.page-in', { y: 16, opacity: 0, duration: 0.8, stagger: 0.08 })
-        .from('.campaign-card', { y: 28, opacity: 0, duration: 0.8, stagger: 0.06, clearProps: 'transform,opacity' }, 0.25)
+        .from('.page-in', { y: 16, opacity: 0, duration: 0.8, stagger: 0.08, clearProps: 'transform,opacity' })
+        .from(gsap.utils.toArray('.campaign-card').slice(0, 6), { y: 24, opacity: 0, duration: 0.7, stagger: 0.07, clearProps: 'transform,opacity' }, 0.25)
     },
     { scope: root },
   )
 
-  // after the list changes: cards that stayed glide to their new places, new ones fade in
+  // when the list changes, nothing flies about: the cards fade in where they now are, a moment apart
+  // (only when the cards themselves change, so typing that finds the same ones does nothing)
+  const firstList = useRef(true)
   useGSAP(
     () => {
-      const state = flip.current
-      flip.current = null
-      if (!state) return
-      if (reduced()) {
-        ScrollTrigger.refresh()
+      if (firstList.current) {
+        firstList.current = false
         return
       }
-      Flip.from(state, {
-        targets: '.campaign-card',
-        duration: 0.55,
-        ease: 'power2.inOut',
-        absolute: true,
-        nested: true,
-        onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, delay: 0.15, stagger: 0.03 }),
-        onComplete: () => ScrollTrigger.refresh(),
-      })
+      ScrollTrigger.refresh() // the cards moved: their "seen" lines move with them
+      if (reduced()) return
+      gsap.fromTo(
+        gsap.utils.toArray('.campaign-card').slice(0, 9),
+        { opacity: 0, y: 8 },
+        { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out', stagger: 0.035, overwrite: true, clearProps: 'transform,opacity' },
+      )
     },
-    { scope: root, dependencies: [list, shown] },
+    { scope: root, dependencies: [shownIds] },
   )
 
   return (
@@ -185,8 +160,8 @@ export default function CampaignsPage() {
       <Navbar />
 
       <main id="main">
-        {/* the page's head: where you are, what this is, and what the list adds up to */}
-        <header className="bg-surface pt-[calc(var(--nav-top)+var(--nav-h)+28px)] pb-[calc(48px+var(--sheet-r))] md:pt-[calc(var(--nav-top)+var(--nav-h)+48px)] md:pb-[calc(64px+var(--sheet-r))]">
+        {/* the page's head: where you are, and what this is */}
+        <header className="bg-surface pt-[calc(var(--nav-top)+var(--nav-h)+28px)] pb-[calc(40px+var(--sheet-r))] md:pt-[calc(var(--nav-top)+var(--nav-h)+48px)] md:pb-[calc(52px+var(--sheet-r))]">
           <div className="wrap-wide">
             <nav aria-label="مسار الصفحة" className="page-in flex items-center gap-2 text-sm text-muted">
               <Link to="/" className="transition-colors hover:text-ink">
@@ -198,47 +173,22 @@ export default function CampaignsPage() {
               </span>
             </nav>
 
-            <div className="mt-4 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-              <div className="max-w-[40em]">
-                <h1 className="page-in text-[34px] leading-[1.3] font-extrabold md:text-[46px]">
-                  كل <Highlight delay={300}>الحملات</Highlight>
-                </h1>
-                <p className="page-in mt-3 text-base text-muted md:text-lg">
-                  كل حملة هنا موثّقة. اختر القطاع الأقرب لقلبك، وتابع ما جُمع لها وما تبقّى حتى تكتمل.
-                </p>
-              </div>
-
-              {/* three figures from the list itself */}
-              <dl className="page-in grid flex-none grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-page/60 py-3">
-                <div className="flex flex-col px-4 text-center md:px-6">
-                  <dt className="text-xs font-semibold text-muted md:text-[13px]">حملة</dt>
-                  <dd className="order-first text-xl font-extrabold tabular-nums md:text-2xl">
-                    <Count to={totals.count} run={counted} />
-                  </dd>
-                </div>
-                <div className="flex flex-col px-4 text-center md:px-6">
-                  <dt className="text-xs font-semibold text-muted md:text-[13px]">اكتملت</dt>
-                  <dd className="order-first text-xl font-extrabold text-teal-dark tabular-nums md:text-2xl">
-                    <Count to={totals.done} run={counted} />
-                  </dd>
-                </div>
-                <div className="flex flex-col px-4 text-center md:px-6">
-                  <dt className="text-xs font-semibold text-muted md:text-[13px]">جُمعت لها</dt>
-                  <dd className="order-first text-xl font-extrabold text-brick tabular-nums md:text-2xl" dir="ltr">
-                    $<Count to={totals.raised} run={counted} duration={1800} />
-                  </dd>
-                </div>
-              </dl>
-            </div>
+            <h1 className="page-in mt-4 text-[34px] leading-[1.3] font-extrabold md:text-[46px]">
+              كل <Highlight delay={300}>الحملات</Highlight>
+            </h1>
+            <p className="page-in mt-3 max-w-[36em] text-base text-muted md:text-lg">
+              كل حملة هنا موثّقة. اختر القطاع الأقرب لقلبك، وتابع ما جُمع لها وما تبقّى حتى تكتمل.
+            </p>
           </div>
         </header>
 
         <section className="sheet bg-page pt-8 pb-[calc(var(--section-y)+var(--sheet-r))] md:pt-10" aria-label="الحملات">
           <div className="wrap-wide">
             {/* ── the choices ── */}
-            <div className="page-in grid gap-4">
-              <div className="flex flex-col gap-3 md:flex-row md:items-center">
-                <label className="relative flex h-12 items-center rounded-xl border border-line bg-surface ps-11 transition-[border-color,box-shadow] focus-within:border-teal focus-within:shadow-[0_0_0_4px_rgb(47_149_151/0.14)] md:w-[340px]">
+            {/* above the cards, so the sort menu opens over them */}
+            <div className="page-in relative z-20 grid gap-4">
+              <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+                <label className="relative flex h-12 items-center rounded-xl border border-line bg-surface ps-11 transition-[border-color,box-shadow] focus-within:border-teal focus-within:shadow-[0_0_0_4px_rgb(47_149_151/0.14)] lg:w-[340px]">
                   <span className="pointer-events-none absolute start-4 text-muted">
                     <Search />
                   </span>
@@ -255,9 +205,14 @@ export default function CampaignsPage() {
                   />
                 </label>
 
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center md:ms-auto">
-                  {/* status: a white pill under the chosen one */}
-                  <div role="radiogroup" aria-label="حالة الحملة" className="flex rounded-xl bg-line/60 p-1 sm:flex-1 md:flex-none">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:ms-auto">
+                  {/* status: three equal parts, and a white pill that slides under the chosen one */}
+                  <div role="radiogroup" aria-label="حالة الحملة" className="relative grid h-12 grid-cols-3 rounded-xl bg-line/60 p-1 sm:flex-1 lg:w-[324px] lg:flex-none">
+                    <span
+                      className="absolute inset-y-1 start-1 w-[calc((100%-8px)/3)] rounded-[9px] bg-surface shadow-[0_1px_3px_rgb(33_41_59/0.12)] transition-transform duration-400 ease-swing motion-reduce:transition-none"
+                      style={{ transform: `translateX(${-100 * Math.max(0, STATUSES.findIndex((s) => s.id === status))}%)` }}
+                      aria-hidden="true"
+                    />
                     {STATUSES.map((s) => (
                       <button
                         key={s.id}
@@ -265,30 +220,14 @@ export default function CampaignsPage() {
                         role="radio"
                         aria-checked={status === s.id}
                         onClick={() => choose('status', s.id, 'all')}
-                        className="flex-1 rounded-[9px] px-3.5 py-2 text-sm font-bold whitespace-nowrap text-muted transition-[background-color,color,box-shadow] duration-200 aria-checked:bg-surface aria-checked:text-ink aria-checked:shadow-[0_1px_3px_rgb(33_41_59/0.12)] md:flex-none"
+                        className="relative rounded-[9px] px-2 text-sm font-bold whitespace-nowrap text-muted transition-colors duration-300 hover:text-ink aria-checked:text-ink"
                       >
                         {s.label}
                       </button>
                     ))}
                   </div>
 
-                  <label className="relative sm:flex-none">
-                    <span className="sr-only">ترتيب الحملات</span>
-                    <select
-                      value={sort}
-                      onChange={(e) => choose('sort', e.target.value, 'suggested')}
-                      className="h-12 w-full cursor-pointer appearance-none rounded-xl border border-line bg-surface ps-4 pe-10 text-sm font-bold outline-none focus-visible:border-teal"
-                    >
-                      {SORTS.map((s) => (
-                        <option key={s.id} value={s.id}>
-                          {s.label}
-                        </option>
-                      ))}
-                    </select>
-                    <svg className="pointer-events-none absolute end-3.5 top-1/2 -translate-y-1/2 text-muted" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="m6 9 6 6 6-6" />
-                    </svg>
-                  </label>
+                  <Dropdown label="الترتيب" value={sort} options={SORTS} onChange={(id) => choose('sort', id, 'suggested')} className="sm:w-[230px] sm:flex-none" />
                 </div>
               </div>
 
@@ -319,7 +258,6 @@ export default function CampaignsPage() {
                 {list.length ? (
                   <>
                     {howMany(list.length)}
-                    {list.length > visible.length && <> · تظهر {visible.length}</>}
                   </>
                 ) : (
                   'لا نتائج'
@@ -335,7 +273,7 @@ export default function CampaignsPage() {
             {/* ── the campaigns ── */}
             {list.length ? (
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
-                {visible.map((c) => (
+                {list.map((c) => (
                   <CampaignCard key={c.id} campaign={c} />
                 ))}
               </div>
@@ -350,16 +288,6 @@ export default function CampaignsPage() {
               </div>
             )}
 
-            {/* ── more ── */}
-            {list.length > visible.length ? (
-              <div className="mt-10 flex justify-center">
-                <Button variant="outline" onClick={more} className="max-sm:w-full">
-                  عرض المزيد ({Math.min(PAGE, list.length - visible.length)} من {list.length - visible.length})
-                </Button>
-              </div>
-            ) : (
-              list.length > PAGE && <p className="mt-10 text-center text-sm text-muted">هذه كل الحملات · شكرًا لأنك وصلت إلى هنا</p>
-            )}
           </div>
         </section>
       </main>

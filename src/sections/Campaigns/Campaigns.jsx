@@ -3,7 +3,7 @@ import Button from '../../components/Button'
 import CampaignCard from '../../components/CampaignCard'
 import Highlight from '../../components/Highlight'
 import SectionHeader from '../../components/SectionHeader'
-import { campaigns, featured } from '../../data/campaigns'
+import { featured } from '../../data/campaigns'
 import { useRail } from '../../hooks/useRail'
 import { gsap, onceInView, reduced, useGSAP } from '../../lib/gsap'
 
@@ -82,7 +82,7 @@ export default function Campaigns() {
         {/* and the way to every campaign */}
         <div className="mt-9 flex justify-center md:mt-11">
           <Button to="/campaigns" variant="outline" className="max-sm:w-full">
-            عرض كل الحملات ({campaigns.length})
+            عرض كل الحملات
           </Button>
         </div>
       </div>
