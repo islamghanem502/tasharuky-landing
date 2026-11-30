@@ -26,71 +26,61 @@
     background-color 250ms,
     border-color 250ms,
     box-shadow 250ms,
-    transform 150ms;
+    transform 250ms;
 }
 .button:hover {
   background: var(--bg-hover);
-  box-shadow: 0 14px 28px -14px var(--glow);
+  box-shadow: 0 16px 30px -14px var(--glow);
+  transform: translateY(-2px);
 }
 .button:active {
-  transform: scale(0.97);
+  transform: translateY(0) scale(0.98);
+}
+
+/* ---- rolling text ---- */
+
+.roll {
+  display: grid;
+  overflow: hidden;
+  line-height: 1.6; /* room for Arabic letters above and below */
+}
+.roll > span {
+  grid-area: 1 / 1; /* both copies in the same spot */
+  transition: transform 500ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.roll > span:last-child {
+  transform: translateY(100%);
+}
+.button:hover .roll > span:first-child {
+  transform: translateY(-100%);
+}
+.button:hover .roll > span:last-child {
+  transform: none;
 }
 
 /* ---- the arrow box at the end ---- */
 
-/* room for the arrow box on the left (6 + 40 + 6) */
 .withArrow {
-  position: relative;
-  padding-inline: 22px 52px;
-}
-.withArrow:hover {
-  background: var(--bg); /* the white panel does the change */
-}
-
-/* The white panel sits 6px inside the button with the same text, so the text lines up.
-   clip-path shows only its left 40px (the arrow box) until hover. (The site is RTL: left is the end.) */
-.fill {
-  position: absolute;
-  inset: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-inline: 16px 46px;
-  border-radius: 9px;
-  background: var(--box);
-  color: var(--box-fg);
-  clip-path: inset(0 calc(100% - 40px) 0 0 round 9px);
-  transition: clip-path 500ms cubic-bezier(0.65, 0, 0.35, 1);
-}
-.button:hover .fill {
-  clip-path: inset(0 0 0 0 round 9px);
+  padding-inline: 22px 6px;
 }
 
 .arrow {
-  position: absolute;
-  top: 0;
-  left: 0;
   display: grid;
   place-items: center;
   width: 40px;
-  height: 100%;
-  overflow: hidden;
+  height: 40px;
+  border-radius: 9px;
+  background: var(--box);
+  color: var(--box-fg);
 }
+/* on hover the arrow turns to point straight ahead (left in Arabic) */
 .arrow svg {
-  grid-area: 1 / 1; /* both arrows in the same spot */
   width: 18px;
   height: 18px;
-  transition: transform 450ms cubic-bezier(0.65, 0, 0.35, 1);
+  transition: transform 500ms cubic-bezier(0.65, 0, 0.35, 1);
 }
-/* the second arrow waits outside, bottom right */
-.arrow svg:last-child {
-  transform: translate(160%, 160%);
-}
-.button:hover .arrow svg:first-child {
-  transform: translate(-160%, -160%);
-}
-.button:hover .arrow svg:last-child {
-  transform: none;
+.button:hover .arrow svg {
+  transform: rotate(-45deg);
 }
 
 /* ---- variants ---- */

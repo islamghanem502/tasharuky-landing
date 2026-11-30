@@ -8,8 +8,6 @@ html {
   /* no blue flash on tap (phones) */
   -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
-  /* anchors land below the floating navbar */
-  scroll-padding-top: calc(var(--bar-h) + var(--nav-top) + var(--nav-h) + 16px);
   -webkit-text-size-adjust: 100%;
 }
 

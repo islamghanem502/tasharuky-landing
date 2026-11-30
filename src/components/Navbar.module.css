@@ -1,6 +1,6 @@
-/* A floating bar, as wide as the page content, with a soft shadow */
+/* A floating bar at the top of the page (it does not follow the scroll), as wide as the content */
 .navbar {
-  position: fixed;
+  position: absolute;
   top: calc(var(--bar-h) + var(--nav-top));
   inset-inline: 0;
   z-index: 50;
@@ -21,15 +21,8 @@
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(18px) saturate(1.6);
   -webkit-backdrop-filter: blur(18px) saturate(1.6);
-  box-shadow: var(--shadow-sm);
-  pointer-events: auto;
-  transition:
-    box-shadow 300ms,
-    background-color 300ms;
-}
-.navbar[data-scrolled] .bar {
-  background: rgba(255, 255, 255, 0.94);
   box-shadow: var(--shadow-lg);
+  pointer-events: auto;
 }
 
 .logo {
@@ -56,12 +49,11 @@
   color: #475467;
   transition: color 200ms;
 }
-.links a:hover,
-.links a[aria-current] {
+.links a:hover {
   color: var(--teal-dark);
 }
 
-/* slides under the link of the section on screen (moved by Navbar.jsx) */
+/* slides under the link the mouse is on (moved by Navbar.jsx) */
 .pill {
   position: absolute;
   top: 0;
@@ -142,7 +134,7 @@
   font-size: 16px;
   font-weight: 600;
 }
-.menu a[aria-current] {
+.menu a:active {
   background: var(--teal-soft);
   color: var(--teal-dark);
 }

@@ -18,16 +18,14 @@ export default function Button({ to, href, variant = 'primary', small, full, arr
 
   const content = (
     <>
-      {children}
+      {/* the text twice: on hover the first rolls up and out, the second rolls in from below */}
+      <span className={styles.roll}>
+        <span>{children}</span>
+        <span aria-hidden="true">{children}</span>
+      </span>
       {arrow && (
-        // A white panel with the same text in the button colour. At rest only its arrow box shows;
-        // on hover it is uncovered across the whole button, so the colours swap exactly with the motion.
-        <span className={styles.fill} aria-hidden="true">
-          {children}
-          <span className={styles.arrow}>
-            <Arrow />
-            <Arrow />
-          </span>
+        <span className={styles.arrow} aria-hidden="true">
+          <Arrow />
         </span>
       )}
     </>

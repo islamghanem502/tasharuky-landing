@@ -16,7 +16,7 @@ const wasClosed = () => {
   }
 }
 
-// A strip fixed above the navbar: tatreez on both ends, the campaign of the season in the middle.
+// A strip at the very top of the page, above the navbar: tatreez on both ends, the campaign of the season in the middle.
 // While it is on the page, tokens.css gives it room (--bar-h).
 export default function TopBar() {
   const [open, setOpen] = useState(() => !wasClosed())

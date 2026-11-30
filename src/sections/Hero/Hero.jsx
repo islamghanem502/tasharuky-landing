@@ -1,5 +1,6 @@
 import Button from '../../components/Button'
 import Highlight from '../../components/Highlight'
+import Underline from '../../components/Underline'
 import { donateHref, stats } from '../../data/site'
 import { number } from '../../lib/format'
 import Orbit from './Orbit'
@@ -33,15 +34,15 @@ export default function Hero() {
         <div className={styles.visual}>
           <Orbit photos={photos} />
 
-          {/* two small cards that sit over the photos */}
-          <p className={`${styles.note} ${styles.noteTop}`}>
-            <b>حملات موثّقة</b>
-            <span>وأثر يصل لمستحقيه</span>
-          </p>
-          <p className={`${styles.note} ${styles.noteBottom}`}>
-            <b>
-              <span dir="ltr">+{number(stats[0].value)}</span>
-            </b>
+          {/* a hand-written note: the number, a brush stroke under it, an arrow to the photos */}
+          <p className={styles.note}>
+            <svg className={styles.pointer} viewBox="0 0 64 52" aria-hidden="true">
+              <path pathLength="1" d="M58 48C52 30 36 15 9 9" />
+              <path pathLength="1" d="M9 9l11-2M9 9l7 8" />
+            </svg>
+            <Underline delay={900}>
+              <b dir="ltr">+{number(stats[0].value)}</b>
+            </Underline>
             <span>{stats[0].label}</span>
           </p>
         </div>
