@@ -1,0 +1,82 @@
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  height: 50px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: border-color 150ms, box-shadow 150ms;
+}
+.box:hover {
+  border-color: #cdd2da;
+}
+/* a soft teal ring around the whole box while typing */
+.box:focus-within {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(47, 149, 151, 0.14);
+}
+
+.box input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 14px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  font: inherit;
+  font-size: 16px; /* 16px stops phones from zooming in */
+  color: var(--ink);
+  outline: none;
+}
+/* emails are typed left to right but line up with the other fields */
+.box input[dir='ltr'] {
+  text-align: right;
+}
+.box input::placeholder {
+  color: #98a2b3;
+}
+/* keep browser autofill from painting the box yellow or blue */
+.box input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 40px var(--surface) inset;
+  -webkit-text-fill-color: var(--ink);
+}
+
+/* show / hide password */
+.box button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--muted);
+}
+.box button:hover {
+  color: var(--ink);
+}
+
+.note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.field[data-error] .box {
+  border-color: var(--error);
+}
+.field[data-error] .box:focus-within {
+  box-shadow: 0 0 0 4px rgba(180, 35, 24, 0.12);
+}
+.field[data-error] .note {
+  color: var(--error);
+}

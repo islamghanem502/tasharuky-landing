@@ -1,0 +1,261 @@
+/* ---- page: form on the right, photo on the left ---- */
+
+.page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100dvh;
+  background: var(--surface);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 48px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.top img {
+  height: 36px;
+  width: auto;
+}
+
+.back {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 150ms;
+}
+.back:hover {
+  color: var(--ink);
+}
+
+/* top-aligned, so nothing jumps when errors show or the tab changes */
+.body {
+  flex: 1;
+  width: min(400px, 100%);
+  margin-inline: auto;
+  padding-block: clamp(40px, 11vh, 120px) 40px;
+}
+
+.foot {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---- tabs ---- */
+
+.tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 36px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg);
+}
+.tabs::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  right: 4px;
+  width: calc(50% - 4px);
+  border-radius: 9px;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(33, 41, 59, 0.12);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tabs[data-mode='register']::before {
+  transform: translateX(-100%);
+}
+.tabs a {
+  position: relative;
+  padding: 9px 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: color 200ms;
+}
+.tabs a[aria-current] {
+  color: var(--ink);
+}
+
+/* ---- form ---- */
+
+/* fades in each time the tab changes */
+.formWrap {
+  animation: enter 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.heading {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.text {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--teal-dark);
+}
+
+.link {
+  font-weight: 700;
+  color: var(--teal-dark);
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+.formError {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fef3f2;
+  font-size: 14px;
+  color: var(--error);
+}
+
+.submit {
+  display: grid;
+  place-items: center;
+  height: 50px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--brick);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  transition: background-color 150ms;
+}
+.submit:hover {
+  background: var(--brick-dark);
+}
+.submit:disabled {
+  cursor: wait;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.terms {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---- photo side ---- */
+
+.panel {
+  position: relative;
+  margin: 12px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--ink);
+}
+.panel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: settle 1600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+.quote {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 120px 44px 44px;
+  background: linear-gradient(to top, rgba(14, 18, 28, 0.85), rgba(14, 18, 28, 0));
+  color: #fff;
+}
+.quote p {
+  max-width: 16em;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+.quote span {
+  display: block;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+}
+.quote b {
+  font-size: 18px;
+  color: #fff;
+}
+
+@media (max-width: 960px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    display: none;
+  }
+  .side {
+    padding: 16px var(--gutter) 24px;
+  }
+  .top img {
+    height: 32px;
+  }
+  .body {
+    padding-block: 40px 32px;
+  }
+  .heading {
+    font-size: 26px;
+  }
+}

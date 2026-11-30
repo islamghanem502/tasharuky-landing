@@ -6,30 +6,29 @@ import { money, number, percent } from '../lib/format'
 import Count from './Count'
 import styles from './CampaignCard.module.css'
 
-// The photo is the progress bar: the share that is funded shows in colour, the rest in grey.
-// When the card comes into view, the colour spreads to that share.
-export default function CampaignCard({ campaign }) {
-  const [ref, inView] = useInView(0.5)
+// When the card comes into view: the photo rises in, then the line under it fills to the funded %.
+// `delay` staggers cards that appear together.
+export default function CampaignCard({ campaign, delay = 0 }) {
+  const [ref, inView] = useInView(0.1)
+  const [loaded, setLoaded] = useState(false)
   const [amount, setAmount] = useState(amounts[1])
   const { name, sector, image, goal, raised, backers } = campaign
   const progress = percent(raised, goal)
   const left = Math.max(0, goal - raised)
   const done = left === 0
+  const show = inView && loaded
 
   return (
-    <article ref={ref} className={styles.card} data-in={inView || undefined} style={{ '--progress': progress }}>
+    <article
+      ref={ref}
+      className={styles.card}
+      data-in={show || undefined}
+      style={{ '--progress': progress / 100, '--delay': `${delay}ms` }}
+    >
       <div className={styles.photo}>
-        <img src={image} alt="" className={styles.gray} loading="lazy" draggable="false" />
-        <img src={image} alt="" className={styles.color} loading="lazy" draggable="false" />
-
-        {!done && (
-          // the % label sits inside the colour, or outside it when the colour is still narrow
-          <span className={`${styles.edge} ${progress < 22 ? styles.edgeOut : ''}`} aria-hidden="true">
-            <b>
-              <Count to={progress} run={inView} duration={1600} decimals={progress % 1 ? 1 : 0} />%
-            </b>
-          </span>
-        )}
+        <div className={styles.media}>
+          <img src={image} alt="" loading="lazy" draggable="false" onLoad={() => setLoaded(true)} />
+        </div>
 
         <span className={styles.sector}>{sector}</span>
 
@@ -37,9 +36,16 @@ export default function CampaignCard({ campaign }) {
           {done && <span className={styles.done}>اكتملت</span>}
           <h3>{name}</h3>
           <p>
-            {money(raised)} من {money(goal)}
+            <span>
+              {money(raised)} من {money(goal)}
+            </span>
+            <b>
+              <Count to={progress} run={show} delay={delay + 800} duration={1400} decimals={progress % 1 ? 1 : 0} />%
+            </b>
           </p>
         </div>
+
+        <span className={styles.bar} aria-hidden="true" />
       </div>
 
       <div className={styles.foot}>
