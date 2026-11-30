@@ -1,67 +1,70 @@
 import { useState } from 'react'
 import { amounts } from '../data/site'
+import { useInView } from '../hooks/useInView'
 import { donate } from '../lib/donate'
 import { money, number, percent } from '../lib/format'
-import Button from './Button'
-import ProgressBar from './ProgressBar'
+import Count from './Count'
 import styles from './CampaignCard.module.css'
 
-// One campaign: photo, progress, and a donation in two taps (pick an amount, donate).
+// The photo is the progress bar: the share that is funded shows in colour, the rest in grey.
+// When the card comes into view, the colour spreads to that share.
 export default function CampaignCard({ campaign }) {
+  const [ref, inView] = useInView(0.5)
   const [amount, setAmount] = useState(amounts[1])
-  const { name, text, sector, image, goal, raised, backers } = campaign
+  const { name, sector, image, goal, raised, backers } = campaign
   const progress = percent(raised, goal)
   const left = Math.max(0, goal - raised)
   const done = left === 0
 
   return (
-    <article className={styles.card}>
-      <div className={styles.media}>
-        <img src={image} alt="" loading="lazy" />
+    <article ref={ref} className={styles.card} data-in={inView || undefined} style={{ '--progress': progress }}>
+      <div className={styles.photo}>
+        <img src={image} alt="" className={styles.gray} loading="lazy" draggable="false" />
+        <img src={image} alt="" className={styles.color} loading="lazy" draggable="false" />
+
+        {!done && (
+          // the % label sits inside the colour, or outside it when the colour is still narrow
+          <span className={`${styles.edge} ${progress < 22 ? styles.edgeOut : ''}`} aria-hidden="true">
+            <b>
+              <Count to={progress} run={inView} duration={1600} decimals={progress % 1 ? 1 : 0} />%
+            </b>
+          </span>
+        )}
+
         <span className={styles.sector}>{sector}</span>
+
+        <div className={styles.caption}>
+          {done && <span className={styles.done}>اكتملت</span>}
+          <h3>{name}</h3>
+          <p>
+            {money(raised)} من {money(goal)}
+          </p>
+        </div>
       </div>
 
-      <div className={styles.body}>
-        <h3 className={styles.name}>{name}</h3>
-        <p className={styles.text}>{text}</p>
-
-        <ProgressBar value={progress} />
-        <div className={styles.figures}>
-          <span>
-            <b>{money(raised)}</b> من {money(goal)}
-          </span>
-          <span className={styles.percent}>{progress}%</span>
-        </div>
-
+      <div className={styles.foot}>
         {done ? (
-          <>
-            <p className={styles.done}>اكتملت الحملة بفضل {number(backers)} داعم</p>
-            <Button href="#" variant="secondary" full>
-              شاهد الأثر
-            </Button>
-          </>
+          <p className={styles.thanks}>وصلت للهدف بفضل {number(backers)} داعم</p>
         ) : (
           <>
             <p className={styles.left}>
-              باقي <b>{money(left)}</b> · {number(backers)} داعم
+              <span>
+                باقي <b>{money(left)}</b>
+              </span>
+              <span>{number(backers)} داعم</span>
             </p>
-            <div className={styles.amounts} role="radiogroup" aria-label="مبلغ التبرع">
-              {amounts.map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  role="radio"
-                  aria-checked={amount === value}
-                  className={styles.amount}
-                  onClick={() => setAmount(value)}
-                >
-                  {money(value)}
-                </button>
-              ))}
+            <div className={styles.give}>
+              <div className={styles.amounts} role="radiogroup" aria-label="مبلغ التبرع">
+                {amounts.map((value) => (
+                  <button key={value} type="button" role="radio" aria-checked={amount === value} onClick={() => setAmount(value)}>
+                    {money(value)}
+                  </button>
+                ))}
+              </div>
+              <button type="button" className={styles.donate} onClick={() => donate({ campaign, amount })}>
+                تبرع
+              </button>
             </div>
-            <Button full onClick={() => donate({ campaign, amount })}>
-              تبرع بـ {money(amount)}
-            </Button>
           </>
         )}
       </div>

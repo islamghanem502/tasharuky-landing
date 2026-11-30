@@ -1,18 +1,24 @@
 .card {
+  --reveal: 1600ms cubic-bezier(0.65, 0, 0.35, 1);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 18px;
   background: var(--surface);
+  box-shadow: 0 1px 2px rgba(33, 41, 59, 0.06), 0 12px 32px -20px rgba(33, 41, 59, 0.35);
 }
 
-.media {
+/* ---- photo ---- */
+
+.photo {
   position: relative;
-  aspect-ratio: 16 / 10;
-  background: var(--line);
+  aspect-ratio: 4 / 4.6;
+  overflow: hidden;
+  background: #2a2f3a;
+  user-select: none;
 }
-.media img {
+
+.photo img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -20,96 +26,165 @@
   object-fit: cover;
 }
 
+.gray {
+  filter: grayscale(1) contrast(1.05) brightness(0.92);
+}
+
+/* colour covers the funded share, from the right (the way Arabic reads) */
+.color {
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path var(--reveal);
+}
+.card[data-in] .color {
+  clip-path: inset(0 0 0 calc(100% - var(--progress) * 1%));
+}
+
+/* the white line where colour meets grey, with the % on it */
+.edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+  opacity: 0;
+  transition: right var(--reveal), opacity 300ms;
+}
+.card[data-in] .edge {
+  right: calc(var(--progress) * 1%);
+  opacity: 1;
+}
+
+.edge b {
+  position: absolute;
+  top: 38%;
+  left: 8px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--teal-dark);
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* narrow colour: put the label on the grey side */
+.edgeOut b {
+  left: auto;
+  right: 8px;
+}
+
 .sector {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 2px 10px;
-  border-radius: 6px;
-  background: #fff;
+  top: 14px;
+  right: 14px;
+  color: #fff;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
 }
 
-.body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 10px;
-  padding: 18px 20px 20px;
+.caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 56px 18px 16px;
+  background: linear-gradient(to top, rgba(14, 18, 28, 0.85), rgba(14, 18, 28, 0));
+  color: #fff;
 }
-
-.name {
-  font-size: 20px;
+.caption h3 {
+  font-size: 21px;
   font-weight: 800;
-  line-height: 1.4;
+  line-height: 1.35;
 }
-
-/* one line, so every card lines up */
-.text {
-  overflow: hidden;
-  margin-top: -6px;
-  margin-bottom: 4px;
-  font-size: 15px;
-  color: var(--muted);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.figures {
-  display: flex;
-  justify-content: space-between;
-  font-size: 15px;
-  color: var(--muted);
+.caption p {
+  margin-top: 2px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
   font-variant-numeric: tabular-nums;
 }
-.figures b {
-  color: var(--ink);
-  font-size: 16px;
-}
-.percent {
+
+.done {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 1px 10px;
+  border-radius: 6px;
+  background: var(--teal);
+  font-size: 13px;
   font-weight: 700;
-  color: var(--teal-dark);
+}
+
+/* ---- donate ---- */
+
+.foot {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
 }
 
 .left {
+  display: flex;
+  justify-content: space-between;
   font-size: 15px;
   color: var(--muted);
 }
 .left b {
   color: var(--brick);
+  font-variant-numeric: tabular-nums;
 }
 
-.done {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--teal-dark);
-}
-
-/* pushed to the bottom so buttons line up across a row */
-.amounts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 6px;
-}
-
-.amount {
-  height: 40px;
-  border: 1.5px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
+.thanks {
+  padding: 13px 0;
+  text-align: center;
   font-size: 15px;
   font-weight: 700;
+  color: var(--teal-dark);
+}
+
+/* amounts and the donate button are one control */
+.give {
+  display: flex;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.amounts {
+  display: flex;
+  flex: 1;
+  padding: 4px;
+  gap: 2px;
+}
+.amounts button {
+  flex: 1;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
-  transition: border-color 150ms, background-color 150ms, color 150ms;
+  transition: background-color 150ms, color 150ms;
 }
-.amount:hover {
-  border-color: var(--teal);
+.amounts button:hover {
+  color: var(--ink);
 }
-.amount[aria-checked='true'] {
-  border-color: var(--teal);
+.amounts button[aria-checked='true'] {
   background: var(--teal-soft);
   color: var(--teal-dark);
+}
+
+.donate {
+  flex: none;
+  padding: 0 20px;
+  border: 0;
+  background: var(--brick);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  transition: background-color 150ms;
+}
+.donate:hover {
+  background: var(--brick-dark);
 }
