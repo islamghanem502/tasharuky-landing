@@ -1,36 +1,26 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import Navbar from './components/Navbar'
-import Hero from './sections/Hero'
-import Give from './sections/Give'
-import Campaigns from './sections/Campaigns'
-import About from './sections/About'
-import Notice from './sections/Notice'
-import Impact from './sections/Impact'
 import Footer from './components/Footer'
+import Navbar from './components/Navbar'
+import About from './sections/About/About'
+import Campaigns from './sections/Campaigns/Campaigns'
+import FinalCta from './sections/FinalCta/FinalCta'
+import Hero from './sections/Hero/Hero'
+import HowItWorks from './sections/HowItWorks/HowItWorks'
+import Stats from './sections/Stats/Stats'
 
-function Home() {
+// The page, top to bottom.
+export default function App() {
   return (
     <>
       <Navbar />
       <main>
         <Hero />
-        <Give />
+        <Stats />
         <Campaigns />
+        <HowItWorks />
         <About />
-        <Notice />
-        <Impact />
+        <FinalCta />
       </main>
       <Footer />
     </>
-  )
-}
-
-export default function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-      </Routes>
-    </BrowserRouter>
   )
 }

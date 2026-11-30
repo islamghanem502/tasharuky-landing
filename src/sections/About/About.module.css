@@ -1,0 +1,77 @@
+.art {
+  overflow: hidden;
+}
+
+.art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.left,
+.right {
+  transition: transform 2200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.left {
+  fill: var(--brick);
+  transform: translateX(-820px);
+}
+.right {
+  fill: var(--teal);
+  transform: translateX(820px);
+}
+
+.photo {
+  opacity: 0;
+  filter: grayscale(1);
+  transition: opacity 1200ms ease 1800ms, filter 1800ms ease 2600ms;
+}
+
+/* the hands meet once the drawing is in view */
+.art[data-in] .left,
+.art[data-in] .right {
+  transform: none;
+}
+.art[data-in] .photo {
+  opacity: 1;
+  filter: none;
+}
+
+/* the two registered non-profits behind the platform */
+.entities {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.entities li {
+  display: grid;
+  gap: 2px;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: center;
+}
+.entities b {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.entities span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* phones: the drawing is wider than the screen, centred on the heart */
+@media (max-width: 768px) {
+  .art svg {
+    width: 220%;
+    margin-inline-start: -60%;
+  }
+  .entities {
+    margin-top: 24px;
+  }
+}

@@ -1,16 +1,38 @@
-# React + Vite
+# Tasharuky landing
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+One-page landing for Tasharuky, built with React + Vite. Arabic, right to left.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev     # http://localhost:5173
+npm run build
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Folders
 
-## React Compiler
+```
+src/
+  App.jsx            the page: sections in order
+  main.jsx           entry point
+  styles/
+    tokens.css       colours, font, spacing (start here to change the look)
+    base.css         reset, .container, .section
+  data/
+    site.js          links, stats, steps, footer
+    campaigns.js     the campaigns list
+  components/        small parts used by more than one section
+  sections/          one folder per section (Hero, Stats, Campaigns, HowItWorks, About, FinalCta)
+  hooks/             useInView
+  lib/               format (money, numbers), donate
+public/              images (hero, campaigns, about, brand)
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Common edits
 
-## Expanding the Oxlint configuration
+- **Text, links, numbers:** `src/data/`
+- **Colours and spacing:** `src/styles/tokens.css`
+- **Add a campaign:** add a line in `src/data/campaigns.js` and its photo in `public/campaigns/`
+- **Connect donations:** `src/lib/donate.js` (every donate button calls it)
+- **Add a section:** create `src/sections/Name/Name.jsx` + `Name.module.css`, then add it to `App.jsx`
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Styles are CSS Modules: each component has its own `.module.css` next to it.

@@ -1,0 +1,37 @@
+/* Design tokens: change the look of the whole page from here. */
+:root {
+  /* Brand colours (from the Tasharuky logo) */
+  --teal: #2f9597;
+  --teal-dark: #0c7776;
+  --teal-soft: #e8f4f4;
+  --brick: #832e24;
+  --brick-dark: #69251d;
+
+  /* Text and surfaces */
+  --ink: #21293b;
+  --muted: #667085;
+  --line: #e4e7ec;
+  --bg: #f6f6f6;
+  --surface: #ffffff;
+
+  /* Marker colour for the highlighted words */
+  --mark: #f3c75a;
+
+  /* Type */
+  --font: 'Cairo Variable', system-ui, sans-serif;
+
+  /* Layout */
+  --container: 1280px;
+  --gutter: 32px;
+  --section-y: 96px;
+  --radius: 14px;
+  --nav-h: 72px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --gutter: 20px;
+    --section-y: 56px;
+    --nav-h: 64px;
+  }
+}
