@@ -1,11 +1,29 @@
+/* Deep teal, with a curved bottom that reaches into the next section */
 .how {
-  background: var(--surface);
+  --step-time: 800ms; /* the line takes this long from one step to the next */
+  --underline: var(--mark);
+  --eyebrow: var(--mark);
+  --header-text: rgba(255, 255, 255, 0.78);
+  background: var(--teal-dark);
+  color: #fff;
+}
+/* the curve: the bottom of a wide ellipse, so it is shallow and never wider than the screen */
+.how::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px); /* 1px overlap, so no hairline shows at the seam */
+  left: 0;
+  right: 0;
+  height: calc(var(--curve) + 1px);
+  background: inherit;
+  clip-path: ellipse(58% 100% at 50% 0);
 }
 
 .steps {
+  --gap: 32px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
+  gap: var(--gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -16,27 +34,54 @@
   text-align: center;
 }
 
-/* line linking each step to the next one */
+/* the line to the next step: dashed under, gold over it once it fills */
+.step:not(:last-child)::before,
 .step:not(:last-child)::after {
   content: '';
   position: absolute;
-  top: 24px;
-  right: calc(50% + 36px);
-  width: calc(100% - 72px + 32px);
-  border-top: 2px dashed var(--line);
+  top: 25px;
+  right: calc(50% + 34px);
+  width: calc(100% + var(--gap) - 68px);
+  height: 2px;
+}
+.step:not(:last-child)::before {
+  background: repeating-linear-gradient(to left, rgba(255, 255, 255, 0.3) 0 6px, transparent 6px 12px);
+}
+.step:not(:last-child)::after {
+  background: var(--mark);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--step-time) linear calc(var(--i) * var(--step-time) + 200ms);
+}
+.steps[data-in] .step::after {
+  transform: none;
 }
 
 .number {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 16px;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
   border-radius: 50%;
-  background: var(--teal-soft);
-  color: var(--teal-dark);
+  background: var(--teal-dark);
   font-size: 20px;
   font-weight: 800;
+  transition:
+    background-color 400ms ease calc(var(--i) * var(--step-time)),
+    border-color 400ms ease calc(var(--i) * var(--step-time)),
+    color 400ms ease calc(var(--i) * var(--step-time)),
+    box-shadow 400ms ease calc(var(--i) * var(--step-time));
+}
+/* lit when the line reaches it */
+.steps[data-in] .number {
+  border-color: var(--mark);
+  background: var(--mark);
+  color: var(--ink);
+  box-shadow: 0 0 0 7px rgba(243, 199, 90, 0.18);
 }
 
 .step h3 {
@@ -48,33 +93,39 @@
   max-width: 18em;
   margin: 6px auto 0;
   font-size: 15px;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.72);
 }
 
-/* phones: a vertical list, number beside the text */
+/* phones: a vertical list, number beside the text, the line runs down */
 @media (max-width: 768px) {
   .steps {
     grid-template-columns: 1fr;
-    gap: 20px;
+    --gap: 22px;
   }
   .step {
     display: grid;
-    grid-template-columns: 40px 1fr;
+    grid-template-columns: 44px 1fr;
     column-gap: 14px;
     text-align: start;
   }
+  .step:not(:last-child)::before,
   .step:not(:last-child)::after {
-    top: 44px;
-    right: 19px;
-    width: 0;
-    height: calc(100% - 28px);
-    border-top: 0;
-    border-right: 2px dashed var(--line);
+    top: 52px;
+    right: 21px;
+    width: 2px;
+    height: calc(100% + var(--gap) - 60px);
+  }
+  .step:not(:last-child)::before {
+    background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.3) 0 6px, transparent 6px 12px);
+  }
+  .step:not(:last-child)::after {
+    transform: scaleY(0);
+    transform-origin: top;
   }
   .number {
     grid-row: span 2;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     margin: 0;
     font-size: 17px;
   }

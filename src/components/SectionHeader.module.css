@@ -19,7 +19,7 @@
   margin-bottom: 8px;
   font-size: 15px;
   font-weight: 700;
-  color: var(--teal);
+  color: var(--eyebrow, var(--teal)); /* a section can set --eyebrow and --header-text */
 }
 
 .below {
@@ -37,7 +37,7 @@
   max-width: 36em;
   margin-top: 10px;
   font-size: 17px;
-  color: var(--muted);
+  color: var(--header-text, var(--muted));
   text-wrap: pretty;
 }
 
