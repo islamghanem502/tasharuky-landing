@@ -20,10 +20,14 @@ export default function Button({ to, href, variant = 'primary', small, full, arr
     <>
       {children}
       {arrow && (
-        // two arrows: on hover the first flies out and the second flies in
-        <span className={styles.arrow} aria-hidden="true">
-          <Arrow />
-          <Arrow />
+        // A white panel with the same text in the button colour. At rest only its arrow box shows;
+        // on hover it is uncovered across the whole button, so the colours swap exactly with the motion.
+        <span className={styles.fill} aria-hidden="true">
+          {children}
+          <span className={styles.arrow}>
+            <Arrow />
+            <Arrow />
+          </span>
         </span>
       )}
     </>

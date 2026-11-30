@@ -34,6 +34,7 @@ public/              images (hero, campaigns, about, auth, brand)
 
 - **Text, links, numbers:** `src/data/`
 - **Colours and spacing:** `src/styles/tokens.css`
+- **Strip above the navbar:** `featured` in `src/data/site.js` (which campaign it points to)
 - **Add a campaign:** add a line in `src/data/campaigns.js` and its photo in `public/campaigns/`
 - **Connect donations:** `src/lib/donate.js` (every donate button calls it)
 - **Connect login / sign up:** `src/lib/auth.js`

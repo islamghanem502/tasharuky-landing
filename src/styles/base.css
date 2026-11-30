@@ -9,7 +9,7 @@ html {
   -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
   /* anchors land below the floating navbar */
-  scroll-padding-top: calc(var(--nav-top) + var(--nav-h) + 16px);
+  scroll-padding-top: calc(var(--bar-h) + var(--nav-top) + var(--nav-h) + 16px);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -49,6 +49,29 @@ button {
 ::selection {
   background: var(--teal-soft);
   color: var(--teal-dark);
+}
+
+/* Scrollbar: a teal thumb on the page grey */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--bg);
+  border-radius: 12px;
+  background: linear-gradient(var(--teal), var(--teal-dark));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--teal-dark);
+}
+/* Firefox has no ::-webkit-scrollbar */
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-color: var(--teal) var(--bg);
+  }
 }
 
 :focus-visible {
