@@ -13,7 +13,8 @@ export default function Home() {
   return (
     <>
       <title>تشاركي — منصة رقمية للعمل الإنساني</title>
-      <a href="#main" className="skip">
+      {/* "skip to content" for keyboard users: hidden above the screen until it gets focus */}
+      <a href="#main" className="fixed top-3 right-3 z-[100] -translate-y-[200%] rounded-[10px] bg-ink px-4 py-2.5 font-bold text-white focus:translate-y-0">
         تخطَّ إلى المحتوى
       </a>
       <TatreezBand />

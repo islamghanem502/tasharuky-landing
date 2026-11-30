@@ -1,6 +1,0 @@
-/* The first thing on the page; it scrolls away while the navbar stays.
-   The pattern is drawn at its real size, so it stays sharp. */
-.band {
-  height: 21px;
-  background: var(--ink) url('/brand/tatreez.svg') center / auto 100% repeat-x;
-}
