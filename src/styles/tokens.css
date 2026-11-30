@@ -29,12 +29,17 @@
   --section-y: 96px;
   --radius: 14px;
   --nav-h: 64px; /* height of the floating navbar */
-  --nav-top: 16px; /* its distance from the band above it */
-  --band-h: 0px; /* the tatreez band at the top (TatreezBand), 0 when it is not on the page */
+  --nav-top: 16px; /* its distance from the top of the screen */
 
   /* Shadows */
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -12px rgba(15, 23, 42, 0.18);
   --shadow-lg: 0 1px 2px rgba(15, 23, 42, 0.05), 0 24px 56px -20px rgba(15, 23, 42, 0.28);
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --section-y: 76px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -44,9 +49,4 @@
     --nav-h: 58px;
     --nav-top: 10px;
   }
-}
-
-/* The tatreez band takes room only while it is on the page */
-:root:has([data-band]) {
-  --band-h: 21px;
 }

@@ -66,11 +66,14 @@
 
 /* ---- the row of cards ---- */
 
+/* Full width so it can scroll to the screen edges; the padding lines its first card up with the page content.
+   Card widths are % of that content width: 3 fill it on laptops, 2 on tablets, 1 and a peek on phones. */
 .rail {
   --edge: max(var(--gutter), (100% - var(--container)) / 2);
+  --gap: 24px;
   display: flex;
-  gap: 20px;
-  padding: 4px var(--edge) 24px;
+  gap: var(--gap);
+  padding: 4px var(--edge) 28px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -84,7 +87,7 @@
 }
 .rail > * {
   flex: none;
-  width: 620px;
+  width: calc((100% - 2 * var(--gap)) / 3);
   scroll-snap-align: start;
 }
 /* free movement while the mouse drags; it settles on a card after */
@@ -108,9 +111,9 @@
   background: var(--ink);
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1024px) {
   .rail > * {
-    width: 540px;
+    width: calc((100% - var(--gap)) / 2);
   }
 }
 
@@ -124,9 +127,12 @@
     padding-inline: var(--gutter);
   }
   .rail {
-    gap: 12px;
+    --gap: 14px;
   }
+}
+
+@media (max-width: 640px) {
   .rail > * {
-    width: 86vw;
+    width: calc(100% - 44px);
   }
 }

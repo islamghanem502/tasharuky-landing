@@ -13,9 +13,12 @@ export default function Home() {
   return (
     <>
       <title>تشاركي — منصة رقمية للعمل الإنساني</title>
+      <a href="#main" className="skip">
+        تخطَّ إلى المحتوى
+      </a>
       <TatreezBand />
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
         <Stats />
         <Campaigns />

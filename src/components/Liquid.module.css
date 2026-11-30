@@ -1,0 +1,58 @@
+/* --level is a real percentage (not text), so the browser can animate it */
+@property --level {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+
+.circle {
+  --level: 0%;
+  position: relative;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--teal-soft);
+  transition: --level 1600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.circle[data-run] {
+  --level: var(--to);
+}
+
+/* the liquid rises to --level */
+.liquid {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--level);
+  background: var(--teal);
+}
+.liquid svg {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 200%;
+  height: 6px;
+  fill: var(--teal);
+  animation: wave 2600ms linear infinite;
+}
+@keyframes wave {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* the % is painted white under the liquid line and dark above it, so it reads at any level */
+.circle b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: transparent;
+  background: linear-gradient(to top, #fff var(--level), var(--teal-dark) var(--level));
+  -webkit-background-clip: text;
+  background-clip: text;
+}

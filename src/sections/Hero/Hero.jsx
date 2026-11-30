@@ -1,7 +1,7 @@
 import Button from '../../components/Button'
 import Highlight from '../../components/Highlight'
 import Underline from '../../components/Underline'
-import { donateHref, stats } from '../../data/site'
+import { donateHref, sponsorHref, stats } from '../../data/site'
 import { number } from '../../lib/format'
 import Orbit from './Orbit'
 import styles from './Hero.module.css'
@@ -25,8 +25,8 @@ export default function Hero() {
           <p className={styles.lead}>نعمل على دعم المجتمعات من خلال مبادرات إنسانية وتنموية تسهم في تحسين جودة الحياة وتعزيز الاستقرار المجتمعي.</p>
           <div className={styles.actions}>
             <Button href={donateHref}>تبرع الآن</Button>
-            <Button href="#how" variant="teal">
-              كيف يصل تبرعك؟
+            <Button href={sponsorHref} variant="teal">
+              اكفل يتيمًا في غزة
             </Button>
           </div>
         </div>

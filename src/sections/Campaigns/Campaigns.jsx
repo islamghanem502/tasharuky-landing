@@ -35,7 +35,7 @@ export default function Campaigns() {
               مشاريع <Highlight>موثوقة</Highlight> تنتظر دعمك
             </>
           }
-          text="كل خط في المؤشر جزء من الهدف، والخط الأحمر مكانك أنت."
+          text="كل حملة هنا موثّقة، والدائرة تمتلئ بقدر ما جُمع لها."
         >
           <div className={styles.arrows}>
             <button type="button" onClick={() => go(-1)} disabled={atStart} aria-label="السابق" className={styles.prev}>
