@@ -1,14 +1,32 @@
-import { useInView } from '../hooks/useInView'
-import styles from './Underline.module.css'
+import { useRef } from 'react'
+import { gsap, onceInView, reduced, useGSAP } from '../lib/gsap'
 
-// A brush stroke under the key words of a heading.
-export default function Underline({ children, delay = 0 }) {
-  const [ref, inView] = useInView(0.8)
+// A brush stroke under the key words of a heading, drawn in from the right (the way Arabic reads).
+// tone: a Tailwind fill class; gold on the dark sections.
+export default function Underline({ children, delay = 0, tone = 'fill-teal' }) {
+  const root = useRef(null)
+
+  useGSAP(
+    () => {
+      if (reduced()) return
+      gsap.fromTo(
+        '.ul-stroke',
+        { clipPath: 'inset(0 0 0 100%)' },
+        { clipPath: 'inset(0 0 0 0%)', duration: 1.1, ease: 'power2.inOut', delay: delay / 1000, scrollTrigger: onceInView(root.current, 0.2) },
+      )
+    },
+    { scope: root },
+  )
 
   return (
-    <span ref={ref} className={styles.underline} data-on={inView || undefined} style={{ '--delay': `${delay}ms` }}>
+    <span ref={root} className="relative inline-block">
       {children}
-      <svg className={styles.stroke} viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true">
+      <svg
+        className={`ul-stroke pointer-events-none absolute -bottom-[0.12em] -left-[0.04em] h-[0.28em] w-[calc(100%+0.08em)] overflow-visible ${tone}`}
+        viewBox="0 0 200 18"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
         <defs>
           <filter id="underline-rough" x="-4%" y="-40%" width="108%" height="180%">
             <feTurbulence type="fractalNoise" baseFrequency="0.7 0.08" numOctaves="2" seed="11" />
