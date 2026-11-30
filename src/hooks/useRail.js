@@ -1,13 +1,46 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-// A horizontal scroll row: mouse drag, next/prev, and a bar showing how far along it is.
-// Touch and trackpads use native scrolling.
-// The bar is moved directly (no re-render on scroll); state changes only at the ends.
+// A horizontal row of cards.
+//   Touch:  the browser's own swipe, with CSS snap.
+//   Mouse:  drag; on release it glides on with the drag's speed and settles on the nearest card.
+//   Arrows: slide one screen of cards forward or back.
+//   barRef: a bar that shows how far along the row is (moved directly, no re-render on scroll).
+// The page is RTL: scrollLeft is 0 at the start and goes negative toward the end.
+
+const easeOut = (t) => 1 - Math.pow(1 - t, 3)
+const nearest = (list, value) => list.reduce((best, i) => (Math.abs(i - value) < Math.abs(best - value) ? i : best))
+
 export function useRail() {
   const ref = useRef(null)
   const barRef = useRef(null)
+  const frame = useRef(0)
   const [ends, setEnds] = useState({ atStart: true, atEnd: false })
 
+  // The scrollLeft at which each card lines up with the start (right edge) of the row.
+  const stops = useCallback(() => {
+    const el = ref.current
+    const line = el.getBoundingClientRect().right - parseFloat(getComputedStyle(el).paddingRight)
+    const max = el.scrollWidth - el.clientWidth
+    return [...el.children].map((card) => Math.max(-max, Math.min(0, el.scrollLeft + card.getBoundingClientRect().right - line)))
+  }, [])
+
+  // Slide to a scrollLeft with an ease-out (CSS snap is off while it moves).
+  const slideTo = useCallback((target, duration = 500) => {
+    const el = ref.current
+    cancelAnimationFrame(frame.current)
+    const from = el.scrollLeft
+    const start = performance.now()
+    el.dataset.moving = ''
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration)
+      el.scrollLeft = from + (target - from) * easeOut(t)
+      if (t < 1) frame.current = requestAnimationFrame(step)
+      else delete el.dataset.moving
+    }
+    frame.current = requestAnimationFrame(step)
+  }, [])
+
+  // Position bar and the ends of the row
   useEffect(() => {
     const el = ref.current
     const update = () => {
@@ -28,33 +61,48 @@ export function useRail() {
     return () => {
       el.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
+      cancelAnimationFrame(frame.current)
     }
   }, [])
 
-  // Mouse drag
+  // Mouse drag with a glide
   useEffect(() => {
     const el = ref.current
     let drag = null
 
     const down = (e) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return
-      drag = { x: e.clientX, scroll: el.scrollLeft, moved: false }
+      cancelAnimationFrame(frame.current) // grabbing stops a slide in progress
+      drag = { x: e.clientX, scroll: el.scrollLeft, lastX: e.clientX, lastT: e.timeStamp, speed: 0, moved: false }
     }
+
     const move = (e) => {
       if (!drag) return
       const dx = e.clientX - drag.x
-      if (!drag.moved && Math.abs(dx) > 5) {
+      if (!drag.moved) {
+        if (Math.abs(dx) < 6) return
         drag.moved = true
         el.dataset.dragging = ''
         el.setPointerCapture(e.pointerId)
       }
-      if (drag.moved) el.scrollLeft = drag.scroll - dx
+      el.scrollLeft = drag.scroll - dx
+      // speed in scrollLeft px per ms, smoothed so one jumpy event does not decide the glide
+      const dt = Math.max(1, e.timeStamp - drag.lastT)
+      drag.speed = 0.7 * ((drag.lastX - e.clientX) / dt) + 0.3 * drag.speed
+      drag.lastX = e.clientX
+      drag.lastT = e.timeStamp
     }
-    const up = () => {
-      if (drag?.moved) {
+
+    const up = (e) => {
+      if (!drag) return
+      if (drag.moved) {
         delete el.dataset.dragging
+        // a mouse that stopped before release has no speed left
+        const speed = e.timeStamp - drag.lastT > 80 ? 0 : drag.speed
+        // glide as far as that speed carries (about 300ms worth), then settle on the nearest card
+        slideTo(nearest(stops(), el.scrollLeft + speed * 300), 550)
         // a drag is not a click on the card under the mouse
-        const stop = (e) => e.stopPropagation()
+        const stop = (ev) => ev.stopPropagation()
         el.addEventListener('click', stop, { capture: true, once: true })
         setTimeout(() => el.removeEventListener('click', stop, { capture: true }), 0)
       }
@@ -71,17 +119,23 @@ export function useRail() {
       el.removeEventListener('pointerup', up)
       el.removeEventListener('pointercancel', up)
     }
-  }, [])
+  }, [slideTo, stops])
 
-  // dir: 1 = next (to the left in Arabic), -1 = previous
-  const go = useCallback((dir) => {
-    const el = ref.current
-    const card = el.firstElementChild
-    const gap = parseFloat(getComputedStyle(el).columnGap) || 0
-    el.scrollBy({ left: -dir * (card.offsetWidth + gap), behavior: 'smooth' })
-  }, [])
+  // dir: 1 = forward (to the left in Arabic), -1 = back. Moves by the number of cards on screen.
+  const go = useCallback(
+    (dir) => {
+      const el = ref.current
+      const list = stops()
+      const style = getComputedStyle(el)
+      const gap = parseFloat(style.columnGap) || 0
+      const inner = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) // the content width
+      const perScreen = Math.max(1, Math.round((inner + gap) / (el.firstElementChild.offsetWidth + gap)))
+      const index = list.indexOf(nearest(list, el.scrollLeft))
+      const next = Math.max(0, Math.min(list.length - 1, index + dir * perScreen))
+      slideTo(list[next], 600)
+    },
+    [slideTo, stops],
+  )
 
-  const reset = useCallback(() => ref.current?.scrollTo({ left: 0 }), [])
-
-  return { ref, barRef, ...ends, go, reset }
+  return { ref, barRef, ...ends, go }
 }

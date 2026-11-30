@@ -2,68 +2,6 @@
   overflow: hidden;
 }
 
-/* ---- arrows ---- */
-
-.arrows {
-  display: flex;
-  gap: 8px;
-}
-.arrows button {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--ink);
-  transition: border-color 150ms, opacity 150ms;
-}
-.arrows button:hover:not(:disabled) {
-  border-color: var(--ink);
-}
-.arrows button:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-/* "previous" points right, the way back in Arabic */
-.prev svg {
-  transform: scaleX(-1);
-}
-
-/* ---- sector filter ---- */
-
-.filters {
-  display: flex;
-  gap: 24px;
-  margin-bottom: 28px;
-  border-bottom: 1px solid var(--line);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.filters::-webkit-scrollbar {
-  display: none;
-}
-.filters button {
-  flex: none;
-  padding: 0 0 12px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  background: none;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--muted);
-  transition: color 150ms, border-color 150ms;
-}
-.filters button:hover {
-  color: var(--ink);
-}
-.filters button[aria-selected='true'] {
-  border-bottom-color: var(--ink);
-  color: var(--ink);
-}
-
 /* ---- the row of cards ---- */
 
 /* Full width so it can scroll to the screen edges; the padding lines its first card up with the page content.
@@ -73,10 +11,10 @@
   --gap: 24px;
   display: flex;
   gap: var(--gap);
-  padding: 4px var(--edge) 28px;
+  padding: 4px var(--edge) 32px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
+  scroll-behavior: auto; /* useRail does the smooth moves */
   scroll-padding-inline: var(--edge);
   scrollbar-width: none;
   cursor: grab;
@@ -90,25 +28,88 @@
   width: calc((100% - 2 * var(--gap)) / 3);
   scroll-snap-align: start;
 }
-/* free movement while the mouse drags; it settles on a card after */
+
+/* Snap only for touch, where the browser swipes; mouse and arrows settle through useRail */
+@media (pointer: coarse) {
+  .rail {
+    scroll-snap-type: x mandatory;
+  }
+}
+.rail[data-dragging],
+.rail[data-moving] {
+  scroll-snap-type: none;
+}
+/* while it drags or glides, cards ignore the mouse: no hover effects to repaint, no clicks */
 .rail[data-dragging] {
   cursor: grabbing;
-  scroll-snap-type: none;
+}
+.rail[data-dragging] > *,
+.rail[data-moving] > * {
+  pointer-events: none;
+}
+
+/* ---- under the row ---- */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 24px;
 }
 
 /* where you are in the row */
 .track {
   position: relative;
-  height: 3px;
-  border-radius: 3px;
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
   background: var(--line);
 }
 .track span {
   position: absolute;
   top: 0;
   bottom: 0;
-  border-radius: 3px;
-  background: var(--ink);
+  border-radius: 4px;
+  background: var(--teal-dark);
+}
+
+/* two arrows in one pill */
+.arrows {
+  display: flex;
+  flex: none;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.arrows button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  transition:
+    background-color 200ms,
+    color 200ms,
+    transform 150ms;
+}
+.arrows button:hover:not(:disabled) {
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+}
+.arrows button:active:not(:disabled) {
+  transform: scale(0.92);
+}
+.arrows button:disabled {
+  color: #c4c9d2;
+  cursor: default;
+}
+/* "back" points right */
+.back svg {
+  transform: scaleX(-1);
 }
 
 @media (max-width: 1024px) {
@@ -118,16 +119,12 @@
 }
 
 @media (max-width: 768px) {
-  .arrows {
-    display: none;
-  }
-  .filters {
-    gap: 20px;
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
-  }
   .rail {
     --gap: 14px;
+  }
+  /* phones swipe; the bar is enough */
+  .arrows {
+    display: none;
   }
 }
 

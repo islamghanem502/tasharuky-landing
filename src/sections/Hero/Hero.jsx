@@ -36,9 +36,9 @@ export default function Hero() {
 
           {/* a hand-written note: the number, a brush stroke under it, an arrow to the photos */}
           <p className={styles.note}>
-            <svg className={styles.pointer} viewBox="0 0 64 52" aria-hidden="true">
-              <path pathLength="1" d="M58 48C52 30 36 15 9 9" />
-              <path pathLength="1" d="M9 9l11-2M9 9l7 8" />
+            <svg className={styles.pointer} viewBox="0 0 56 56" aria-hidden="true">
+              <path pathLength="1" d="M48 54C48 33 35 18 12 12" />
+              <path pathLength="1" d="M12 12l10-1M12 12l6 8" />
             </svg>
             <Underline delay={900}>
               <b dir="ltr">+{number(stats[0].value)}</b>
