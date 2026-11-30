@@ -1,136 +1,128 @@
+/* photo on the right, story and donation on the left; stacked on phones */
 .card {
-  --out: cubic-bezier(0.22, 1, 0.36, 1); /* quick start, soft landing */
-  display: flex;
-  flex-direction: column;
-  padding: 8px;
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  padding: 10px;
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 24px;
   background: var(--surface);
-  transition: box-shadow 300ms, border-color 300ms;
-}
-.card:hover {
-  border-color: transparent;
-  box-shadow: 0 18px 40px -24px rgba(33, 41, 59, 0.35);
 }
 
 /* ---- photo ---- */
 
 .photo {
   position: relative;
-  aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 16px;
   background: #e9edf0;
   user-select: none;
 }
-
-/* Always visible, a bit larger than its frame so it has room to move.
-   In view: it settles from a closer zoom. Hover: it leans in a little.
-   In the row it drifts against the card's movement (--drift comes from useRail). */
 .photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  scale: 1.22;
-  translate: calc(var(--drift, 0) * -4%) 0;
-  transition: scale 1600ms var(--out);
-}
-.card[data-in] .photo img {
-  scale: 1.1;
+  transition: scale 800ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (hover: hover) {
-  .card[data-in]:hover .photo img {
-    scale: 1.16;
-    transition-duration: 900ms;
+  .card:hover .photo img {
+    scale: 1.04;
   }
 }
 
-.sector {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 3px 10px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.92);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-/* ---- text and numbers ---- */
+/* ---- story ---- */
 
 .body {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  padding: 14px 8px 6px;
+  padding: 14px 22px 8px 12px;
+}
+
+.meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+.meta span {
+  font-weight: 700;
+  color: var(--teal-dark);
+}
+.meta span::after {
+  content: '·';
+  margin-inline: 8px;
+  color: var(--line);
 }
 
 .body h3 {
-  font-size: 18px;
+  margin-top: 6px;
+  font-size: 24px;
   font-weight: 800;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
-/* one line, so every card lines up */
+/* two lines at most */
 .text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  margin-top: 2px;
-  font-size: 14px;
+  margin: 4px 0 22px;
+  font-size: 15px;
   color: var(--muted);
-  white-space: nowrap;
-  text-overflow: ellipsis;
+}
+
+/* ---- meter: 40 lines, lit up to the funded share ---- */
+
+.meter {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 30px;
+  margin-top: auto;
+}
+/* Waiting: short and pale. When the card is seen, the lines rise one after another from the right,
+   and the funded ones turn teal as they rise. */
+.meter span {
+  flex: 1;
+  height: 100%;
+  border-radius: 2px;
+  background: #e7eaee;
+  transform: scaleY(0.35);
+  transform-origin: bottom;
+  transition:
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 18ms),
+    background-color 300ms ease calc(var(--i) * 18ms),
+    scale 300ms ease calc(var(--i) * 18ms);
+}
+.card[data-in] .meter span {
+  transform: none;
+}
+.card[data-in] .meter span[data-lit] {
+  background: var(--teal);
+}
+/* the donor's place: right after what is funded, a little taller */
+.card[data-in] .meter span[data-mine] {
+  background: var(--brick);
+  scale: 1 1.3;
 }
 
 .numbers {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-top: 14px;
-  font-size: 13px;
+  margin-top: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.numbers span b {
-  font-size: 16px;
+.numbers span:first-child b {
+  font-size: 20px;
   font-weight: 800;
   color: var(--ink);
 }
-.percent {
-  font-size: 15px;
+.numbers span:last-child b {
   font-weight: 800;
-  color: var(--teal-dark);
-}
-
-.bar {
-  position: relative;
-  height: 6px;
-  margin-top: 6px;
-  overflow: hidden;
-  border-radius: 6px;
-  background: #edf0f3;
-}
-/* fills from the right with the same timing as the counting % */
-.bar::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--teal);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 1400ms cubic-bezier(0.33, 1, 0.68, 1) 200ms;
-}
-.card[data-in] .bar::after {
-  transform: scaleX(var(--progress));
-}
-
-.meta {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 6px;
-  font-size: 13px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+  color: var(--brick);
 }
 
 /* ---- donate ---- */
@@ -141,7 +133,7 @@
   margin-top: 16px;
 }
 
-/* the chosen amount sits on a white pill, like a switch */
+/* the chosen amount sits on a white pill */
 .amounts {
   display: flex;
   flex: 1;
@@ -152,7 +144,7 @@
 }
 .amounts button {
   flex: 1;
-  height: 38px;
+  height: 40px;
   border: 0;
   border-radius: 9px;
   background: transparent;
@@ -173,7 +165,7 @@
 
 .donate {
   flex: none;
-  padding: 0 20px;
+  padding: 0 24px;
   border: 0;
   border-radius: 12px;
   background: var(--brick);
@@ -189,14 +181,57 @@
   transform: scale(0.97);
 }
 
+/* explains the taller red line in the meter */
+.you {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.you i {
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--brick);
+}
+
 .thanks {
   display: grid;
   place-items: center;
-  height: 44px;
+  height: 46px;
   margin-top: 16px;
   border-radius: 12px;
   background: var(--teal-soft);
   font-size: 14px;
   font-weight: 700;
   color: var(--teal-dark);
+}
+
+@media (max-width: 768px) {
+  .card {
+    grid-template-columns: 1fr;
+    padding: 8px;
+    border-radius: 20px;
+  }
+  .photo {
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+  }
+  .body {
+    padding: 14px 8px 6px;
+  }
+  .body h3 {
+    font-size: 21px;
+  }
+  .text {
+    margin-bottom: 18px;
+    font-size: 14px;
+  }
+  .meter {
+    height: 26px;
+    gap: 2px;
+  }
 }

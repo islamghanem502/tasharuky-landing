@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { donateHref, nav } from '../data/site'
-import Button from './Button'
+import { nav } from '../data/site'
 import styles from './Navbar.module.css'
 
 export default function Navbar() {
@@ -37,9 +36,6 @@ export default function Navbar() {
           <Link to="/login" className={styles.login}>
             سجّل
           </Link>
-          <Button href={donateHref} small onClick={close}>
-            تبرع الآن
-          </Button>
           <button type="button" className={styles.toggle} aria-expanded={open} aria-label="القائمة" onClick={() => setOpen(!open)}>
             <span />
             <span />
@@ -54,7 +50,6 @@ export default function Navbar() {
               {item.label}
             </a>
           ))}
-          <Link to="/login">سجّل</Link>
         </nav>
       )}
     </header>

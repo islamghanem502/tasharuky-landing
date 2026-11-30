@@ -35,7 +35,7 @@ export default function Campaigns() {
               مشاريع <Highlight>موثوقة</Highlight> تنتظر دعمك
             </>
           }
-          text="اختر الحملة والمبلغ، وتبرع مباشرة من البطاقة."
+          text="كل خط في المؤشر جزء من الهدف، والخط الأحمر مكانك أنت."
         >
           <div className={styles.arrows}>
             <button type="button" onClick={() => go(-1)} disabled={atStart} aria-label="السابق" className={styles.prev}>
