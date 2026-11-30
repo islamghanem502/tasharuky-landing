@@ -20,10 +20,10 @@ export default function Home() {
       <Navbar />
       <main id="main">
         <Hero />
-        <Stats />
         <Campaigns />
         <HowItWorks />
         <About />
+        <Stats />
         <FinalCta />
       </main>
       <Footer />
