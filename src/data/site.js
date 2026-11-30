@@ -4,7 +4,7 @@
 // The navbar. `to` is where the link goes (a page, or a section of the home page as /#id);
 // `section` is the home page section that marks it as the one you are on.
 export const nav = [
-  { label: 'الحملات', to: '/campaigns', section: 'campaigns' },
+  { label: 'المشاريع', to: '/projects', section: 'campaigns' },
   { label: 'كيف نعمل', to: '/#how', section: 'how' },
   { label: 'عن تشاركي', to: '/#about', section: 'about' },
 ]
@@ -14,8 +14,8 @@ export const sponsorHref = '#campaign-66' // the orphan sponsorship campaign
 
 // label: under the number. text: one line on what it means (the numbers section).
 export const stats = [
-  { value: 11667, label: 'داعم شاركوا في صناعة الأثر', text: 'أفراد ومؤسسات ساهموا معنا في حملات ذات أثر حقيقي.' },
-  { value: 100, label: 'حملة نشطة', text: 'حملات إنسانية وتنموية مصممة لأثر مستدام.' },
+  { value: 11667, label: 'داعم شاركوا في صناعة الأثر', text: 'أفراد ومؤسسات ساهموا معنا في مشاريع ذات أثر حقيقي.' },
+  { value: 100, label: 'مشروع نشط', text: 'مشاريع إنسانية وتنموية مصممة لأثر مستدام.' },
   { value: 18, label: 'مشروعًا مكتملًا', text: 'مشاريع وصلت لهدفها، ونُفّذت ووُثّقت نتائجها.' },
   { value: 18, label: 'دولة نعمل بها', text: 'نوسّع أثر العطاء ليصل لمجتمعات حول العالم.' },
 ]
@@ -44,7 +44,7 @@ export const footerLinks = [
     links: [
       { label: 'عن تشاركي', href: '/#about' },
       { label: 'كيف نعمل', href: '/#how' },
-      { label: 'كل الحملات', href: '/campaigns' },
+      { label: 'كل المشاريع', href: '/projects' },
     ],
   },
   {
