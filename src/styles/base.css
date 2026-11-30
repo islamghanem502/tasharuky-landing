@@ -51,13 +51,13 @@ button {
   color: var(--teal-dark);
 }
 
-/* Scrollbar: a square brick thumb on the page grey */
+/* Scrollbar: a thin square brick thumb on a dark (ink) track */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: var(--ink);
 }
 ::-webkit-scrollbar-thumb {
   background: var(--brick);
@@ -68,7 +68,8 @@ button {
 /* Firefox has no ::-webkit-scrollbar */
 @supports (-moz-appearance: none) {
   html {
-    scrollbar-color: var(--brick) var(--bg);
+    scrollbar-color: var(--brick) var(--ink);
+    scrollbar-width: thin;
   }
 }
 
