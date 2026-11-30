@@ -1,58 +1,39 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { nav } from '../data/site'
-import { useActiveSection } from '../hooks/useActiveSection'
 import Button from './Button'
 import styles from './Navbar.module.css'
 
-// 'top' is the hero: no link is highlighted there
-const sections = ['top', ...nav.map((item) => item.href.slice(1))]
-
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const active = useActiveSection(sections)
-  const linksRef = useRef(null)
   const pillRef = useRef(null)
 
-  // Stronger shadow once the page has moved
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  // The pill slides under the link of the section on screen
-  useLayoutEffect(() => {
-    const links = linksRef.current
-    const place = () => {
-      const link = links.querySelector(`[href="#${active}"]`)
-      const pill = pillRef.current
-      pill.style.opacity = link ? 1 : 0
-      if (link) {
-        pill.style.width = `${link.offsetWidth}px`
-        pill.style.transform = `translateX(${link.offsetLeft}px)`
-      }
-    }
-    place()
-    const watch = new ResizeObserver(place) // fonts and screen size change the widths
-    watch.observe(links)
-    return () => watch.disconnect()
-  }, [active])
+  // The pill slides to the link under the mouse.
+  // When it was hidden it appears in place instead of sliding in from the side.
+  const showPill = (e) => {
+    const link = e.currentTarget
+    const pill = pillRef.current
+    pill.style.transition = pill.style.opacity === '1' ? '' : 'opacity 200ms'
+    pill.style.width = `${link.offsetWidth}px`
+    pill.style.transform = `translateX(${link.offsetLeft}px)`
+    pill.style.opacity = '1'
+  }
+  const hidePill = () => {
+    pillRef.current.style.opacity = '0'
+  }
 
   const close = () => setOpen(false)
 
   return (
-    <header className={styles.navbar} data-scrolled={scrolled || open || undefined}>
+    <header className={styles.navbar}>
       <div className={styles.bar}>
         <a href="#top" className={styles.logo} aria-label="تشاركي" onClick={close}>
           <img src="/brand/logo.png" alt="تشاركي" width="137" height="36" />
         </a>
 
-        <nav ref={linksRef} className={styles.links} aria-label="القائمة">
+        <nav className={styles.links} aria-label="القائمة" onMouseLeave={hidePill}>
           <span ref={pillRef} className={styles.pill} aria-hidden="true" />
           {nav.map((item) => (
-            <a key={item.href} href={item.href} aria-current={item.href === `#${active}` || undefined}>
+            <a key={item.href} href={item.href} onMouseEnter={showPill}>
               {item.label}
             </a>
           ))}
@@ -72,7 +53,7 @@ export default function Navbar() {
       {open && (
         <nav className={styles.menu} aria-label="القائمة">
           {nav.map((item) => (
-            <a key={item.href} href={item.href} onClick={close} aria-current={item.href === `#${active}` || undefined}>
+            <a key={item.href} href={item.href} onClick={close}>
               {item.label}
             </a>
           ))}
