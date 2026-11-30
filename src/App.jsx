@@ -17,7 +17,8 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/campaigns" element={<CampaignsPage />} />
+        <Route path="/projects" element={<CampaignsPage />} />
+        <Route path="/campaigns" element={<Navigate to="/projects" replace />} />
         <Route path="/old/*" element={<OldDesign />} />
         <Route path="/login" element={<Auth mode="login" />} />
         <Route path="/register" element={<Auth mode="register" />} />

@@ -12,7 +12,7 @@ const link = 'relative z-[1] rounded-xl px-[18px] py-[9px] text-[15px] font-semi
 
 // A floating bar that stays at the top while the page scrolls (sticky).
 // It sits in the page flow under the tatreez band; the negative margin lets the hero start under it.
-// The links are router links: "الحملات" opens the campaigns page, the others go to a section of the
+// The links are router links: "المشاريع" opens the projects page, the others go to a section of the
 // home page from anywhere. The link you are on is marked: on the home page by the section on screen,
 // elsewhere by the page.
 export default function Navbar() {

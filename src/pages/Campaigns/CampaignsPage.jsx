@@ -20,14 +20,15 @@ const plain = (s) =>
     .replace(/ة/g, 'ه')
     .replace(/ى/g, 'ي')
 
-// "n campaigns" the way Arabic counts: حملة واحدة، حملتان، 3–10 حملات، 11 and up حملة
+// "n projects" the way Arabic counts: مشروع واحد، مشروعان، 3–10 مشاريع، 11–99 مشروعًا، 100 مشروع
 const howMany = (n) => {
   const b = (t) => <b className="font-extrabold text-ink tabular-nums">{t}</b>
-  if (n === 1) return b('حملة واحدة')
-  if (n === 2) return b('حملتان')
+  if (n === 1) return b('مشروع واحد')
+  if (n === 2) return b('مشروعان')
+  const r = n % 100
   return (
     <>
-      {b(n)} {n % 100 >= 3 && n % 100 <= 10 ? 'حملات' : 'حملة'}
+      {b(n)} {r >= 3 && r <= 10 ? 'مشاريع' : r >= 11 ? 'مشروعًا' : 'مشروع'}
     </>
   )
 }
@@ -155,7 +156,7 @@ export default function CampaignsPage() {
 
   return (
     <div ref={root}>
-      <title>كل الحملات — تشاركي</title>
+      <title>كل المشاريع — تشاركي</title>
       <TatreezBand />
       <Navbar />
 
@@ -169,20 +170,20 @@ export default function CampaignsPage() {
               </Link>
               <span aria-hidden="true">‹</span>
               <span className="font-semibold text-ink" aria-current="page">
-                الحملات
+                المشاريع
               </span>
             </nav>
 
             <h1 className="page-in mt-4 text-[34px] leading-[1.3] font-extrabold md:text-[46px]">
-              كل <Highlight delay={300}>الحملات</Highlight>
+              كل <Highlight delay={300}>المشاريع</Highlight>
             </h1>
             <p className="page-in mt-3 max-w-[36em] text-base text-muted md:text-lg">
-              كل حملة هنا موثّقة. اختر القطاع الأقرب لقلبك، وتابع ما جُمع لها وما تبقّى حتى تكتمل.
+              كل مشروع هنا موثّق. اختر القطاع الأقرب لقلبك، وتابع ما جُمع له وما تبقّى حتى يكتمل.
             </p>
           </div>
         </header>
 
-        <section className="sheet bg-page pt-8 pb-[calc(var(--section-y)+var(--sheet-r))] md:pt-10" aria-label="الحملات">
+        <section className="sheet bg-page pt-8 pb-[calc(var(--section-y)+var(--sheet-r))] md:pt-10" aria-label="المشاريع">
           <div className="wrap-wide">
             {/* ── the choices ── */}
             {/* above the cards, so the sort menu opens over them */}
@@ -192,7 +193,7 @@ export default function CampaignsPage() {
                   <span className="pointer-events-none absolute start-4 text-muted">
                     <Search />
                   </span>
-                  <span className="sr-only">ابحث في الحملات</span>
+                  <span className="sr-only">ابحث في المشاريع</span>
                   <input
                     type="search"
                     value={text}
@@ -200,14 +201,14 @@ export default function CampaignsPage() {
                       setText(e.target.value)
                       choose('q', e.target.value)
                     }}
-                    placeholder="ابحث باسم الحملة أو المكان…"
+                    placeholder="ابحث باسم المشروع أو المكان…"
                     className="h-full w-full min-w-0 rounded-[inherit] bg-transparent pe-4 text-[15px] outline-none placeholder:text-[#98a2b3]"
                   />
                 </label>
 
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:ms-auto">
                   {/* status: three equal parts, and a white pill that slides under the chosen one */}
-                  <div role="radiogroup" aria-label="حالة الحملة" className="relative grid h-12 grid-cols-3 rounded-xl bg-line/60 p-1 sm:flex-1 lg:w-[324px] lg:flex-none">
+                  <div role="radiogroup" aria-label="حالة المشروع" className="relative grid h-12 grid-cols-3 rounded-xl bg-line/60 p-1 sm:flex-1 lg:w-[324px] lg:flex-none">
                     <span
                       className="absolute inset-y-1 start-1 w-[calc((100%-8px)/3)] rounded-[9px] bg-surface shadow-[0_1px_3px_rgb(33_41_59/0.12)] transition-transform duration-400 ease-swing motion-reduce:transition-none"
                       style={{ transform: `translateX(${-100 * Math.max(0, STATUSES.findIndex((s) => s.id === status))}%)` }}
@@ -280,10 +281,10 @@ export default function CampaignsPage() {
             ) : (
               <div className="grid place-items-center rounded-3xl border border-dashed border-line bg-surface px-6 py-16 text-center">
                 <span className="tatreez mb-5 block h-[21px] w-[84px]" aria-hidden="true" />
-                <p className="text-lg font-extrabold">لا توجد حملات تطابق اختيارك</p>
+                <p className="text-lg font-extrabold">لا توجد مشاريع تطابق اختيارك</p>
                 <p className="mt-1 text-muted">جرّب كلمة أخرى، أو قطاعًا آخر.</p>
                 <Button variant="outline" small onClick={clear} className="mt-6">
-                  عرض كل الحملات
+                  عرض كل المشاريع
                 </Button>
               </div>
             )}
