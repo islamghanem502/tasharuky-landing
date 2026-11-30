@@ -1,0 +1,85 @@
+.how {
+  background: var(--surface);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  text-align: center;
+}
+
+/* line linking each step to the next one */
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 24px;
+  right: calc(50% + 36px);
+  width: calc(100% - 72px + 32px);
+  border-top: 2px dashed var(--line);
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.step h3 {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.step p {
+  max-width: 18em;
+  margin: 6px auto 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* phones: a vertical list, number beside the text */
+@media (max-width: 768px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 14px;
+    text-align: start;
+  }
+  .step:not(:last-child)::after {
+    top: 44px;
+    right: 19px;
+    width: 0;
+    height: calc(100% - 28px);
+    border-top: 0;
+    border-right: 2px dashed var(--line);
+  }
+  .number {
+    grid-row: span 2;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    font-size: 17px;
+  }
+  .step p {
+    margin: 2px 0 0;
+    max-width: none;
+  }
+}

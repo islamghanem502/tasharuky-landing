@@ -1,0 +1,50 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 200ms, border-color 200ms, color 200ms;
+}
+
+.primary {
+  background: var(--brick);
+  color: #fff;
+}
+.primary:hover {
+  background: var(--brick-dark);
+}
+
+.secondary {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+.secondary:hover {
+  border-color: var(--ink);
+}
+
+.light {
+  background: #fff;
+  color: var(--ink);
+}
+.light:hover {
+  background: var(--teal-soft);
+}
+
+.small {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
+.full {
+  width: 100%;
+}
