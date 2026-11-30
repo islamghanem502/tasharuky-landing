@@ -26,7 +26,7 @@ export default function FinalCta() {
         <div className="min-w-0 flex-1 pb-7 md:pb-11">
           <p className="cta-in text-[15px] font-bold text-teal-dark">ابدأ أثرك اليوم</p>
           <h2 className="cta-in mt-2 text-2xl leading-[1.4] font-extrabold text-balance md:text-4xl">كل مساهمة منك بذرة، تكبر أثرًا يمكن تتبعه بوضوح</h2>
-          <p className="cta-in mt-2.5 max-w-[34em] text-[15px] text-muted md:text-[17px]">اختر الحملة الأقرب لقلبك، وتابع أثر تبرعك خطوة بخطوة حتى يصل لمستحقيه.</p>
+          <p className="cta-in mt-2.5 max-w-[34em] text-[15px] text-muted md:text-[17px]">اختر المشروع الأقرب لقلبك، وتابع أثر تبرعك خطوة بخطوة حتى يصل لمستحقيه.</p>
           <Button href={donateHref} className="cta-in mt-5 md:mt-[26px]">
             تبرع الآن
           </Button>

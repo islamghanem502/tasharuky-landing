@@ -43,7 +43,7 @@ export default function Campaigns() {
               مشاريع <Highlight>موثوقة</Highlight> تنتظر دعمك
             </>
           }
-          text="كل حملة هنا موثّقة، والدائرة تمتلئ بقدر ما جُمع لها."
+          text="كل مشروع هنا موثّق، والدائرة تمتلئ بقدر ما جُمع له."
         />
 
         <div
@@ -70,10 +70,10 @@ export default function Campaigns() {
             <span ref={barRef} className="absolute inset-y-0 rounded bg-teal-dark" />
           </div>
           <div className="hidden flex-none rounded-full border border-line bg-surface p-1 shadow-soft md:flex">
-            <button type="button" onClick={() => go(-1)} disabled={atStart} aria-label="الحملات السابقة" className={arrowButton}>
+            <button type="button" onClick={() => go(-1)} disabled={atStart} aria-label="المشاريع السابقة" className={arrowButton}>
               <Arrow flip />
             </button>
-            <button type="button" onClick={() => go(1)} disabled={atEnd} aria-label="الحملات التالية" className={arrowButton}>
+            <button type="button" onClick={() => go(1)} disabled={atEnd} aria-label="المشاريع التالية" className={arrowButton}>
               <Arrow />
             </button>
           </div>
@@ -81,8 +81,8 @@ export default function Campaigns() {
 
         {/* and the way to every campaign */}
         <div className="mt-9 flex justify-center md:mt-11">
-          <Button to="/campaigns" variant="outline" className="max-sm:w-full">
-            عرض كل الحملات
+          <Button to="/projects" variant="outline" className="max-sm:w-full">
+            عرض كل المشاريع
           </Button>
         </div>
       </div>
