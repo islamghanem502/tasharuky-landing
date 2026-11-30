@@ -1,0 +1,119 @@
+.map {
+  position: relative;
+}
+.map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden; /* on phones the map is cropped: nothing outside the crop shows */
+}
+
+/* the rest of the land: soft grey dots */
+.land {
+  fill: none;
+  stroke: #cdd5dc;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
+/* ---- our countries: cross stitches, deeper the more campaigns ---- */
+
+.country[data-shade='light'] {
+  --thread: #dc9b8e;
+}
+.country[data-shade='mid'] {
+  --thread: #c0503f;
+}
+.country[data-shade='deep'] {
+  --thread: var(--brick);
+}
+
+.stitches {
+  fill: none;
+  stroke: var(--thread);
+  stroke-width: 0.55;
+  stroke-linecap: round;
+  /* stitched in once the map is seen, one country after another */
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition:
+    stroke-dashoffset 900ms ease calc(var(--i) * 110ms + 300ms),
+    stroke 200ms;
+}
+.map[data-in] .stitches {
+  stroke-dashoffset: 0;
+}
+.country[data-active] .stitches {
+  stroke: var(--teal-dark);
+}
+
+/* invisible squares over each country, to hover or tap */
+.area {
+  fill: transparent;
+  cursor: pointer;
+}
+
+/* ---- Palestine ---- */
+
+.home {
+  opacity: 0;
+  transition: opacity 600ms ease 300ms;
+  pointer-events: none;
+}
+.map[data-in] .home {
+  opacity: 1;
+}
+.ring {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 0.9;
+}
+.pulse {
+  fill: var(--mark);
+  opacity: 0.35;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: breathe 2.6s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    scale: 0.6;
+    opacity: 0.45;
+  }
+  50% {
+    scale: 1.8;
+    opacity: 0;
+  }
+}
+.home text {
+  font-size: 5px;
+  font-weight: 800;
+  fill: var(--ink);
+  /* right-to-left text starts at its right edge: the name sits to the left of the ring */
+  direction: rtl;
+  text-anchor: start;
+}
+
+/* ---- the label of the country under the mouse ---- */
+
+.tip {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  gap: 1px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  text-align: center;
+  white-space: nowrap;
+  translate: -50% calc(-100% - 10px);
+  pointer-events: none;
+  box-shadow: var(--shadow-sm);
+}
+.tip b {
+  font-size: 15px;
+  color: #fff;
+}

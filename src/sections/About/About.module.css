@@ -3,20 +3,74 @@
   background: var(--bg);
 }
 
-/* text on the right, the drawing on the left */
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  align-items: center;
-  gap: 56px;
+/* ---- the map, on a white card ---- */
+
+.card {
+  margin: 0;
+  padding: 28px 28px 20px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
 }
 
-/* ---- trust points: a tatreez diamond as the bullet ---- */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.legend b {
+  font-size: 17px;
+  color: var(--brick);
+}
 
+/* a small cross stitch in each colour */
+.keys {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.keys i {
+  width: 10px;
+  height: 10px;
+  margin-inline-start: 10px;
+  background:
+    linear-gradient(45deg, transparent 42%, var(--thread) 42% 58%, transparent 58%),
+    linear-gradient(-45deg, transparent 42%, var(--thread) 42% 58%, transparent 58%);
+}
+.keys i[data-shade='light'] {
+  --thread: #dc9b8e;
+}
+.keys i[data-shade='mid'] {
+  --thread: #c0503f;
+}
+.keys i[data-shade='deep'] {
+  --thread: var(--brick);
+}
+
+/* ---- trust points and entities ---- */
+
+.below {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 32px 48px;
+  margin-top: 40px;
+}
+
+/* a tatreez diamond as the bullet */
 .points {
   display: grid;
-  gap: 18px;
-  margin: -8px 0 0;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -43,13 +97,10 @@
   color: var(--muted);
 }
 
-/* ---- the two registered non-profits ---- */
-
 .entities {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 10px;
-  margin: 28px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -71,66 +122,21 @@
   color: var(--muted);
 }
 
-/* ---- the drawing, in a white frame ---- */
-
-.art {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-.art svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.left,
-.right {
-  transition: transform 2200ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.left {
-  fill: var(--brick);
-  transform: translateX(-820px);
-}
-.right {
-  fill: var(--teal);
-  transform: translateX(820px);
-}
-
-.photo {
-  opacity: 0;
-  filter: grayscale(1);
-  transition:
-    opacity 1200ms ease 1800ms,
-    filter 1800ms ease 2600ms;
-}
-
-/* the hands meet once the drawing is in view */
-.art[data-in] .left,
-.art[data-in] .right {
-  transform: none;
-}
-.art[data-in] .photo {
-  opacity: 1;
-  filter: none;
-}
-
-/* tablets and phones: the drawing on top, whole, then the text */
 @media (max-width: 900px) {
-  .grid {
+  .below {
     grid-template-columns: 1fr;
-    gap: 32px;
   }
-  .art {
-    order: -1;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 16px 12px 14px;
     border-radius: 20px;
   }
-}
-
-@media (max-width: 560px) {
-  .entities li {
-    flex: 1 1 100%;
+  .legend {
+    font-size: 13px;
+  }
+  .points {
+    grid-template-columns: 1fr;
   }
 }

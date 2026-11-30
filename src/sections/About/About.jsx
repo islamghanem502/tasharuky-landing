@@ -1,33 +1,42 @@
 import SectionHeader from '../../components/SectionHeader'
 import Underline from '../../components/Underline'
-import { aboutPoints, entities } from '../../data/site'
-import { useInView } from '../../hooks/useInView'
-import { LEFT_D, RIGHT_D, WINDOW_BOX, WINDOW_D } from './handsArt'
+import { aboutPoints, countries, entities } from '../../data/site'
+import StitchMap from './StitchMap'
 import styles from './About.module.css'
 
-// The part of the drawing around the heart (the arms run on past it, cut by the frame).
-const VIEW = '476 372 720 400'
-
-// Text and trust points on one side; on the other, two hands slide in, meet in a heart,
-// and the photo inside fades in.
+// Who we are: a short text, a world map stitched like tatreez with the countries our campaigns
+// reached, two reasons to trust us, and the two registered non-profits behind the platform.
 export default function About() {
-  const [ref, inView] = useInView(0.35)
-
   return (
     <section id="about" className={`section ${styles.about}`}>
-      <div className={`container ${styles.grid}`}>
-        <div>
-          <SectionHeader
-            title={
-              <>
-                منصة رقمية <Underline>للعمل الإنساني</Underline>
-              </>
-            }
-            eyebrow="عن تشاركي"
-            eyebrowBelow
-            text="تشاركي توظّف التقنية والشراكات لتحويل العطاء والتكافل إلى مشاريع إنسانية فاعلة وموثوقة، بهدف الوصول إلى المجتمعات المستهدفة وإحداث أثر حقيقي ومستدام."
-          />
+      <div className="container">
+        <SectionHeader
+          center
+          title={
+            <>
+              منصة رقمية <Underline>للعمل الإنساني</Underline>
+            </>
+          }
+          eyebrow="عن تشاركي"
+          eyebrowBelow
+          text="تشاركي توظّف التقنية والشراكات لتحويل العطاء والتكافل إلى مشاريع إنسانية فاعلة وموثوقة، بهدف الوصول إلى المجتمعات المستهدفة وإحداث أثر حقيقي ومستدام."
+        />
 
+        <figure className={styles.card}>
+          <StitchMap />
+          <figcaption className={styles.legend}>
+            <span>
+              حملاتنا وصلت إلى <b>{countries.length}</b> دولة
+            </span>
+            <span className={styles.keys}>
+              <i data-shade="light" /> حملة واحدة
+              <i data-shade="mid" /> 2 إلى 5
+              <i data-shade="deep" /> أكثر من 5
+            </span>
+          </figcaption>
+        </figure>
+
+        <div className={styles.below}>
           <ul className={styles.points}>
             {aboutPoints.map((point) => (
               <li key={point.title}>
@@ -46,28 +55,6 @@ export default function About() {
               </li>
             ))}
           </ul>
-        </div>
-
-        <div ref={ref} className={styles.art} data-in={inView || undefined}>
-          <svg viewBox={VIEW} role="img" aria-label="يدان تلتقيان فتصنعان قلبًا">
-            <defs>
-              <clipPath id="heart-window">
-                <path d={WINDOW_D} />
-              </clipPath>
-            </defs>
-            <image
-              className={styles.photo}
-              href="/about/inside.webp"
-              x={WINDOW_BOX.x}
-              y={WINDOW_BOX.y}
-              width={WINDOW_BOX.w}
-              height={WINDOW_BOX.h}
-              preserveAspectRatio="xMidYMid slice"
-              clipPath="url(#heart-window)"
-            />
-            <path className={styles.left} d={LEFT_D} fillRule="evenodd" />
-            <path className={styles.right} d={RIGHT_D} fillRule="evenodd" />
-          </svg>
         </div>
       </div>
     </section>

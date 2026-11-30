@@ -34,6 +34,7 @@ public/              images (hero, campaigns, about, brand)
 
 - **Text, links, numbers:** `src/data/`
 - **Colours and spacing:** `src/styles/tokens.css`
+- **Countries on the map:** `countries` in `src/data/site.js` (the map grid is in `src/sections/About/worldMap.js`)
 - **Add a campaign:** add a line in `src/data/campaigns.js` and its photo in `public/campaigns/`
 - **Connect donations:** `src/lib/donate.js` (every donate button calls it)
 - **Connect login / sign up:** `src/lib/auth.js`
