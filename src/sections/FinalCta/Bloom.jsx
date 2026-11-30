@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import Butterfly from '../../components/Butterfly'
 import { gsap, reduced, useGSAP } from '../../lib/gsap'
 
 /*
@@ -7,10 +8,10 @@ import { gsap, reduced, useGSAP } from '../../lib/gsap'
  *
  * One SVG (drawn on 200 × 280, the root at the bottom middle) and one GSAP timeline, started by `play`:
  *   the stem draws upwards → each leaf opens from its stalk as the stem passes it → the bud swells
- *   → the petals turn out from the centre one by one → the butterfly comes in on a curved path,
- *   flapping fast, slows, and lands with its wings closed upright, as butterflies rest.
- * Then the plant sways from its root, the leaves a beat behind, and the butterfly now and then
- * opens and closes its wings. A hover or a tap startles it into a few quick beats.
+ *   → the petals turn out from the centre one by one → the butterfly (seen from above) comes in
+ *   on a curved path, beating fast, and settles on the flower, its head towards the words.
+ * Then the plant sways from its root, the leaves a beat behind, and the butterfly rests with its
+ * wings open, slowly breathing them open and closed. A hover or a tap startles it.
  *
  * Every moving part is an inner <g> with no transform of its own; its outer <g> only places it,
  * so GSAP's transforms never fight the drawing's.
@@ -60,73 +61,9 @@ function Petal({ angle, tone, back }) {
   )
 }
 
-/*
- * The butterfly, seen from the side, resting with its wings closed upright, facing right
- * (towards the words). Feet at (0, 0); the wings join the thorax at (3, −11).
- * Its far wings peek out behind the near ones, a shade darker.
- */
-function Butterfly() {
-  return (
-    <g className="bloom-bf-body">
-      {/* the far side's wings, just behind */}
-      <g className="bloom-wings-far" opacity=".9">
-        <path d="M2 -10C-4 -18 -12 -22 -18 -20C-23 -18 -23 -9 -17 -6C-11 -3 -3 -6 2 -10Z" transform="translate(2 -1)" fill="#0b5f5e" />
-        <path d="M5 -11C6 -24 7 -36 10 -45C4 -46 -6 -42 -12 -33C-15 -27 -14 -21 -9 -17C-4 -14 1 -12 5 -11Z" transform="translate(3 -1)" fill="#0b5f5e" />
-      </g>
-
-      {/* legs, holding on to the petal */}
-      <g stroke="#2b3346" strokeWidth="0.9" strokeLinecap="round" fill="none">
-        <path d="M2.5 -7L0.5 0" />
-        <path d="M5 -7L5.5 0" />
-        <path d="M7 -7.5L9.5 -1" />
-      </g>
-
-      {/* abdomen, thorax, head and eye */}
-      <path d="M-17 -3.5C-12 -7.5 -2 -9.5 3 -8C4 -6 2 -4.5 -1 -4C-7 -3 -13 -1.5 -17 -3.5Z" fill="#2b3346" />
-      <g stroke="#f3ede4" strokeOpacity=".35" strokeWidth=".6" fill="none">
-        <path d="M-12 -6.6Q-11.3 -4.9 -12 -3" />
-        <path d="M-8 -7.5Q-7.2 -5.6 -7.8 -3.5" />
-        <path d="M-4 -8Q-3.3 -6.1 -3.8 -4" />
-      </g>
-      <ellipse cx="4.5" cy="-9" rx="4.2" ry="3.3" fill="#2b3346" />
-      <circle cx="9.8" cy="-11" r="2.7" fill="#2b3346" />
-      <circle cx="10.7" cy="-11.4" r="0.9" fill="#f3ede4" />
-
-      {/* antennae, clubbed at the tips */}
-      <g className="bloom-antennae" stroke="#2b3346" strokeWidth="0.9" strokeLinecap="round" fill="none">
-        <path d="M10.6 -13C12.2 -20 15.2 -25 19.5 -28" />
-        <path d="M9.8 -13.3C10.6 -21 12.6 -26 15.2 -30.5" />
-        <circle cx="19.8" cy="-28.2" r="1.15" fill="#2b3346" stroke="none" />
-        <circle cx="15.4" cy="-30.8" r="1.15" fill="#2b3346" stroke="none" />
-      </g>
-
-      {/* the near wings: forewing up and forward, hindwing low and behind */}
-      <g className="bloom-wings">
-        <path d="M2 -10C-4 -18 -12 -22 -18 -20C-23 -18 -23 -9 -17 -6C-11 -3 -3 -6 2 -10Z" fill="#0c7776" />
-        <path d="M-1 -10C-6 -15 -12 -17 -16 -15.5C-19 -14 -19 -9.5 -15.5 -8C-11 -6 -5 -7.5 -1 -10Z" fill="#2f9597" />
-        {/* the hindwing's eyespot */}
-        <circle cx="-14.2" cy="-12.6" r="3.1" fill="#f3c75a" />
-        <circle cx="-14.2" cy="-12.6" r="1.5" fill="#832e24" />
-        <path d="M5 -11C6 -24 7 -36 10 -45C4 -46 -6 -42 -12 -33C-15 -27 -14 -21 -9 -17C-4 -14 1 -12 5 -11Z" fill="#2f9597" />
-        {/* lighter inside, a brick band along the outer edge, and pale spots near the tip */}
-        <path d="M4 -13C4.6 -23 5.4 -31 7 -37C2 -37 -4 -33 -7.5 -27C-9.5 -23 -8 -19 -5 -16.5C-1.6 -14.6 1.4 -13.6 4 -13Z" fill="#5aafac" />
-        <path d="M10 -45C4 -46 -6 -42 -12 -33C-15 -27 -14 -21 -9 -17" fill="none" stroke="#832e24" strokeWidth="2.2" strokeLinecap="round" />
-        <circle cx="2.4" cy="-40.6" r="1.4" fill="#fbf9f4" />
-        <circle cx="-3.6" cy="-38.2" r="1.1" fill="#fbf9f4" />
-        <circle cx="-8" cy="-34.4" r="0.9" fill="#fbf9f4" />
-        {/* veins */}
-        <g stroke="#0c7776" strokeOpacity=".55" strokeWidth=".6" fill="none" strokeLinecap="round">
-          <path d="M4.6 -12.5C4 -22 3 -30 1 -38" />
-          <path d="M3.6 -12.6C0 -20 -4 -26 -8 -31" />
-          <path d="M2.8 -12.2C-1 -16 -5 -19 -9.5 -22" />
-        </g>
-      </g>
-    </g>
-  )
-}
-
 export default function Bloom({ play }) {
   const root = useRef(null)
+  const butterfly = useRef(null)
 
   useGSAP(
     () => {
@@ -134,7 +71,6 @@ export default function Bloom({ play }) {
       const leaves = q('.bloom-leaf')
       const petals = q('.bloom-petal')
       const backs = q('.bloom-petal-back')
-      const wings = q('.bloom-wings, .bloom-wings-far')
 
       // ── the starting state: nothing grown yet, the butterfly far off to the upper left ──
       gsap.set(q('.bloom-stem'), { drawSVG: 0 })
@@ -144,11 +80,6 @@ export default function Bloom({ play }) {
       gsap.set([...petals, ...backs], { rotation: (i, el) => -Number(el.dataset.angle), scale: 0.46, svgOrigin: '0 0' })
       gsap.set(q('.bloom-centre'), { scale: 0, svgOrigin: '0 0' })
       gsap.set(q('.bloom-fly'), { x: -230, y: -170, opacity: 0 })
-      gsap.set(wings, { svgOrigin: '3 -11' })
-
-      // a few wing beats: s = how far they open (1 = closed upright), n = how many, t = one beat
-      const beat = (n = 2, t = 0.16) =>
-        gsap.timeline().to(wings, { scaleY: 0.18, scaleX: 1.08, duration: t / 2, ease: 'sine.in', yoyo: true, repeat: n * 2 - 1 })
 
       if (reduced() || !play) {
         if (reduced() && play) {
@@ -174,8 +105,9 @@ export default function Bloom({ play }) {
       tl.to(backs, { rotation: 0, scale: 1, duration: 1.7, ease: 'power2.out', stagger: { each: 0.08, from: 'center' } }, 3.05)
       tl.to(q('.bloom-centre'), { scale: 1, duration: 0.9, ease: 'back.out(2)' }, 3.5)
 
-      // the butterfly comes in from the upper left on a soft, wavering path, flapping fast,
-      // and lands on the petal tip facing right; the beats slow down as it settles
+      // the butterfly comes in from the upper left on a soft, wavering path, beating fast,
+      // and settles on the flower; there its beats ease into a slow rest
+      tl.call(() => butterfly.current?.mode('flap'), null, 4.2)
       tl.to(q('.bloom-fly'), { opacity: 1, duration: 0.6, ease: 'none' }, 4.2)
       tl.to(
         q('.bloom-fly'),
@@ -196,9 +128,8 @@ export default function Bloom({ play }) {
         },
         4.2,
       )
-      tl.to(q('.bloom-fly'), { rotation: 8, duration: 0.8, yoyo: true, repeat: 3, ease: 'sine.inOut', svgOrigin: '0 -20' }, 4.2)
-      tl.add(beat(16, 0.12), 4.2)
-      tl.add(beat(3, 0.3), 6.2)
+      tl.to(q('.bloom-fly'), { rotation: 9, duration: 0.8, yoyo: true, repeat: 3, ease: 'sine.inOut', svgOrigin: '0 0' }, 4.2)
+      tl.call(() => butterfly.current?.mode('perch'), null, 7.1)
 
       // ── then, for as long as it is on screen ──
 
@@ -222,26 +153,17 @@ export default function Bloom({ play }) {
         )
       }, 3.2)
 
-      // the butterfly, now and then: a couple of slow openings, an antenna twitch, long rests
-      const rest = () => {
-        gsap
-          .timeline({ onComplete: () => (timer = gsap.delayedCall(gsap.utils.random(3, 6.5), rest)) })
-          .add(beat(gsap.utils.random([1, 2, 2, 3]), gsap.utils.random(0.5, 0.8)))
-          .to(q('.bloom-antennae'), { rotation: -6, svgOrigin: '10 -13', duration: 0.25, yoyo: true, repeat: 1, ease: 'sine.inOut' }, '>-0.2')
-      }
-      let timer = gsap.delayedCall(8.4, rest)
-
-      // a hover or a tap startles it: a few quick beats and a little hop
+      // a hover or a tap startles it: quick beats and a little hop
       const startle = () => {
         if (tl.progress() < 1) return
-        gsap.timeline().add(beat(5, 0.1)).to(q('.bloom-fly'), { y: -6, duration: 0.25, yoyo: true, repeat: 1, ease: 'sine.out' }, 0)
+        butterfly.current?.startle()
+        gsap.to(q('.bloom-fly'), { y: -5, duration: 0.25, yoyo: true, repeat: 1, ease: 'sine.out' })
       }
       const bf = q('.bloom-fly')[0]
       const onEnter = (e) => e.pointerType === 'mouse' && startle()
       bf.addEventListener('pointerenter', onEnter)
       bf.addEventListener('pointerdown', startle)
       return () => {
-        timer.kill()
         bf.removeEventListener('pointerenter', onEnter)
         bf.removeEventListener('pointerdown', startle)
       }
@@ -303,10 +225,12 @@ export default function Bloom({ play }) {
           </g>
         </g>
 
-        {/* the butterfly, standing on the tip of the upper right petal */}
-        <g transform="translate(117.5 66.5) rotate(-10) scale(1.02)">
+        {/* the butterfly, resting on the flower with its wings open, its head towards the words */}
+        <g transform="translate(118 61)">
           <g className="bloom-fly cursor-pointer" style={{ pointerEvents: 'auto' }}>
-            <Butterfly />
+            <g transform="rotate(32) scale(0.27) translate(-100 -104)">
+              <Butterfly ref={butterfly} run={play} />
+            </g>
           </g>
         </g>
       </g>
