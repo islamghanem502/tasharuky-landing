@@ -10,7 +10,7 @@
   width: calc(100% + 0.08em);
   height: 0.28em;
   overflow: visible;
-  fill: var(--teal);
+  fill: var(--underline, var(--teal)); /* a section can set --underline */
   pointer-events: none;
   /* drawn in from the right, the way Arabic reads */
   clip-path: inset(0 0 0 100%);

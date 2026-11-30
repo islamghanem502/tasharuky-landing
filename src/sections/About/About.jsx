@@ -13,7 +13,7 @@ export default function About() {
   const [ref, inView] = useInView(0.2)
 
   return (
-    <section id="about" className={`section sheet ${styles.about}`}>
+    <section id="about" className={`section ${styles.about}`}>
       <div className="container">
         <SectionHeader
           center

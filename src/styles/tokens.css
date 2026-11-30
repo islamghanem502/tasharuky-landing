@@ -31,6 +31,7 @@
   --radius: 14px;
   --nav-h: 64px; /* height of the floating navbar */
   --nav-top: 16px; /* its distance from the top of the screen */
+  --curve: 56px; /* how far the curved bottom of "how it works" reaches down */
   --sheet-r: 28px; /* rounded top of a section that rises over the one before it (.sheet) */
 
   /* Shadows */
@@ -51,5 +52,6 @@
     --nav-h: 58px;
     --nav-top: 10px;
     --sheet-r: 20px;
+    --curve: 32px;
   }
 }

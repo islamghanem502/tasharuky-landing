@@ -1,4 +1,5 @@
 .about {
+  padding-top: calc(var(--section-y) + var(--curve)); /* the curve of the section above reaches into it */
   background: var(--bg);
 }
 
