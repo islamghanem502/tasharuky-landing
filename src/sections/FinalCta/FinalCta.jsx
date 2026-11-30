@@ -4,7 +4,7 @@ import styles from './FinalCta.module.css'
 
 export default function FinalCta() {
   return (
-    <section className={styles.cta}>
+    <section className={`sheet ${styles.cta}`}>
       <div className={`container ${styles.inner}`}>
         <div>
           <h2>كل مساهمة منك تصنع أثرًا يمكن تتبعه بوضوح</h2>

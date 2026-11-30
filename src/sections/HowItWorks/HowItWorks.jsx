@@ -5,7 +5,7 @@ import styles from './HowItWorks.module.css'
 
 export default function HowItWorks() {
   return (
-    <section id="how" className={`section ${styles.how}`}>
+    <section id="how" className={`section sheet ${styles.how}`}>
       <div className="container">
         <SectionHeader
           center

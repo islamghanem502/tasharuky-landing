@@ -1,5 +1,5 @@
 .cta {
-  padding-block: 56px;
+  padding-block: 56px calc(56px + var(--sheet-r)); /* the footer rises over its bottom */
   background: var(--teal-dark);
   color: #fff;
 }
@@ -26,7 +26,7 @@
 
 @media (max-width: 768px) {
   .cta {
-    padding-block: 40px;
+    padding-block: 40px calc(40px + var(--sheet-r));
   }
   .inner {
     flex-direction: column;

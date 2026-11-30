@@ -12,12 +12,13 @@ const Arrow = () => (
   </svg>
 )
 
+// The whole section uses the wide container, so the title, the cards and the controls line up.
 export default function Campaigns() {
   const { ref, barRef, atStart, atEnd, go } = useRail()
 
   return (
-    <section id="campaigns" className={`section ${styles.campaigns}`}>
-      <div className="container">
+    <section id="campaigns" className={`section sheet ${styles.campaigns}`}>
+      <div className="container wide">
         <SectionHeader
           title={
             <>
@@ -26,26 +27,26 @@ export default function Campaigns() {
           }
           text="كل حملة هنا موثّقة، والدائرة تمتلئ بقدر ما جُمع لها."
         />
-      </div>
 
-      <div ref={ref} className={styles.rail}>
-        {campaigns.map((c) => (
-          <CampaignCard key={c.id} campaign={c} />
-        ))}
-      </div>
-
-      {/* under the row: where you are, and the arrows */}
-      <div className={`container ${styles.controls}`}>
-        <div className={styles.track} aria-hidden="true">
-          <span ref={barRef} />
+        <div ref={ref} className={styles.rail}>
+          {campaigns.map((c) => (
+            <CampaignCard key={c.id} campaign={c} />
+          ))}
         </div>
-        <div className={styles.arrows}>
-          <button type="button" onClick={() => go(-1)} disabled={atStart} aria-label="الحملات السابقة" className={styles.back}>
-            <Arrow />
-          </button>
-          <button type="button" onClick={() => go(1)} disabled={atEnd} aria-label="الحملات التالية">
-            <Arrow />
-          </button>
+
+        {/* under the row: where you are, and the arrows */}
+        <div className={styles.controls}>
+          <div className={styles.track} aria-hidden="true">
+            <span ref={barRef} />
+          </div>
+          <div className={styles.arrows}>
+            <button type="button" onClick={() => go(-1)} disabled={atStart} aria-label="الحملات السابقة" className={styles.back}>
+              <Arrow />
+            </button>
+            <button type="button" onClick={() => go(1)} disabled={atEnd} aria-label="الحملات التالية">
+              <Arrow />
+            </button>
+          </div>
         </div>
       </div>
     </section>

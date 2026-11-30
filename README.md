@@ -43,3 +43,9 @@ public/              images (hero, campaigns, about, auth, brand)
 `vercel.json` sends every address to `index.html`, so `/login` also works on refresh.
 
 Styles are CSS Modules: each component has its own `.module.css` next to it.
+
+Shared classes in `src/styles/base.css`:
+
+- `.container` page width; `.container.wide` for rows of cards
+- `.section` the same space above and below every section
+- `.sheet` a section that rises over the one before it with rounded top corners (give it a background)

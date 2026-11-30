@@ -51,26 +51,24 @@ button {
   color: var(--teal-dark);
 }
 
-/* Scrollbar: a teal thumb on the page grey */
+/* Scrollbar: a square brick thumb on the page grey */
 ::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  border: 3px solid var(--bg);
-  border-radius: 12px;
-  background: linear-gradient(var(--teal), var(--teal-dark));
+  background: var(--brick);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--teal-dark);
+  background: var(--brick-dark);
 }
 /* Firefox has no ::-webkit-scrollbar */
 @supports (-moz-appearance: none) {
   html {
-    scrollbar-color: var(--teal) var(--bg);
+    scrollbar-color: var(--brick) var(--bg);
   }
 }
 
@@ -102,9 +100,27 @@ button {
   margin-inline: auto;
 }
 
+/* Wider, for rows of cards: 48px from the screen edges at most */
+.container.wide {
+  width: min(var(--container-wide), 100% - 2 * min(48px, var(--gutter)));
+}
+
 /* Same vertical space for every section */
 .section {
   padding-block: var(--section-y);
+}
+
+/* A section that rises over the one before it: rounded top corners and a soft shadow above.
+   It needs its own background. The section before it gets the overlap back at its bottom
+   (automatic for .section; other blocks add var(--sheet-r) to their bottom padding). */
+.sheet {
+  position: relative;
+  margin-top: calc(-1 * var(--sheet-r));
+  border-radius: var(--sheet-r) var(--sheet-r) 0 0;
+  box-shadow: 0 -14px 34px -14px rgba(33, 41, 59, 0.1);
+}
+.section:has(+ .sheet) {
+  padding-bottom: calc(var(--section-y) + var(--sheet-r));
 }
 
 @media (prefers-reduced-motion: reduce) {

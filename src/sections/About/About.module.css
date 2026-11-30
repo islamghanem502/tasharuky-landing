@@ -1,3 +1,7 @@
+.about {
+  background: var(--bg);
+}
+
 .art {
   overflow: hidden;
 }
