@@ -41,20 +41,21 @@
   gap: 8px;
 }
 
-/* outlined, next to the donate button */
+/* the one action in the bar */
 .login {
   display: inline-flex;
   align-items: center;
   height: 40px;
-  padding: 0 18px;
-  border: 1.5px solid var(--line);
+  padding: 0 22px;
   border-radius: 10px;
+  background: var(--brick);
+  color: #fff;
   font-size: 15px;
   font-weight: 700;
-  transition: border-color 200ms, transform 150ms;
+  transition: background-color 200ms, transform 150ms;
 }
 .login:hover {
-  border-color: var(--ink);
+  background: var(--brick-dark);
 }
 .login:active {
   transform: scale(0.97);
@@ -108,8 +109,7 @@
 }
 
 @media (max-width: 768px) {
-  .links,
-  .login {
+  .links {
     display: none;
   }
   .actions {
