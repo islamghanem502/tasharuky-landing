@@ -1,0 +1,101 @@
+.bar {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--bar-h);
+  padding-inline: 56px;
+  overflow: hidden;
+  background: var(--ink);
+  color: #fff;
+}
+
+/* tatreez on both ends, fading out toward the text */
+.bar::before,
+.bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34%;
+  background: url('/brand/tatreez.svg') center / auto 100% repeat-x;
+  pointer-events: none;
+}
+.bar::before {
+  right: 0;
+  -webkit-mask-image: linear-gradient(to left, #000 35%, transparent);
+  mask-image: linear-gradient(to left, #000 35%, transparent);
+}
+.bar::after {
+  left: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 35%, transparent);
+  mask-image: linear-gradient(to right, #000 35%, transparent);
+}
+
+.bar p {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bar b {
+  color: var(--mark);
+  font-variant-numeric: tabular-nums;
+}
+.bar a {
+  margin-inline-start: 12px;
+  font-weight: 800;
+  color: var(--mark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.bar a:hover {
+  text-decoration: none;
+}
+
+.narrow {
+  display: none;
+}
+
+.close {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: 12px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transition: background-color 150ms;
+}
+.close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 768px) {
+  .bar {
+    padding-inline: 64px 48px;
+  }
+  .bar::before {
+    width: 64px;
+  }
+  .bar::after {
+    display: none;
+  }
+  .bar p {
+    font-size: 13px;
+  }
+  .wide {
+    display: none;
+  }
+  .narrow {
+    display: inline;
+  }
+}

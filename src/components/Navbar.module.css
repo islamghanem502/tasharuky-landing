@@ -1,10 +1,11 @@
 /* A floating bar, as wide as the page content, with a soft shadow */
 .navbar {
   position: fixed;
-  top: var(--nav-top);
+  top: calc(var(--bar-h) + var(--nav-top));
   inset-inline: 0;
   z-index: 50;
   pointer-events: none; /* only the bar and the menu take clicks */
+  transition: top 300ms;
 }
 
 .bar {
