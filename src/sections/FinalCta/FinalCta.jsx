@@ -1,10 +1,12 @@
+import Butterfly from '../../components/Butterfly'
 import Button from '../../components/Button'
 import { donateHref } from '../../data/site'
 import { useInView } from '../../hooks/useInView'
 import Sprout from './Sprout'
 import styles from './FinalCta.module.css'
 
-// The last call: a warm card where a sprout grows in the corner, like a donation that grows.
+// The last call: a warm card where a sprout grows in the corner, like a donation that grows,
+// whose bud opens into a flower, and a butterfly comes to rest on it.
 export default function FinalCta() {
   const [ref, inView] = useInView(0.5)
 
@@ -21,7 +23,9 @@ export default function FinalCta() {
         </div>
 
         <div className={styles.plant}>
-          <Sprout grow={inView} />
+          <Sprout grow={inView}>
+            <Butterfly arrive={inView} delay={4000} />
+          </Sprout>
         </div>
       </div>
     </section>
