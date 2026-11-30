@@ -27,7 +27,7 @@ src/
   sections/          one folder per section (Hero, Stats, Campaigns, HowItWorks, About, FinalCta)
   hooks/             useInView, useRail (the campaigns row)
   lib/               format (money, numbers), donate, auth
-public/              images (hero, campaigns, about, brand)
+public/              images (hero, campaigns, about, auth, brand)
 ```
 
 ## Common edits

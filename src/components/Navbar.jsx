@@ -35,7 +35,7 @@ export default function Navbar() {
 
         <div className={styles.actions}>
           <Link to="/login" className={styles.login}>
-            تسجيل الدخول
+            سجّل
           </Link>
           <Button href={donateHref} small onClick={close}>
             تبرع الآن
@@ -54,7 +54,7 @@ export default function Navbar() {
               {item.label}
             </a>
           ))}
-          <Link to="/login">تسجيل الدخول</Link>
+          <Link to="/login">سجّل</Link>
         </nav>
       )}
     </header>
