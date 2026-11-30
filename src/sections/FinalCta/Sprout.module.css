@@ -1,4 +1,7 @@
 .sprout {
+  position: relative;
+}
+.sprout svg {
   display: block;
   width: 100%;
   height: auto;
@@ -22,7 +25,7 @@
   transition-delay: 1900ms;
 }
 
-/* leaves unfold from their stalk once the stem has passed them */
+/* leaves unfold from their stalk once the stem has passed them; the bud grows from its base */
 .leaf,
 .bud {
   transform-origin: 0 0;
@@ -32,9 +35,27 @@
     scale 1100ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d) * 1.5),
     opacity 700ms ease calc(var(--d) * 1.5);
 }
-.bud {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
+
+/* then the bud opens from the top: each petal turns out from its base, the stamens show */
+.petal {
+  transform-origin: 0 0;
+  rotate: var(--from);
+  transition: rotate 1600ms cubic-bezier(0.22, 1, 0.36, 1) 3300ms;
+}
+.stamens {
+  transform-origin: 0 0;
+  scale: 0.4;
+  opacity: 0;
+  transition:
+    scale 1200ms cubic-bezier(0.22, 1, 0.36, 1) 3600ms,
+    opacity 600ms ease 3600ms;
+}
+.sprout[data-grow] .petal {
+  rotate: var(--to);
+}
+.sprout[data-grow] .stamens {
+  scale: 1;
+  opacity: 1;
 }
 
 .sprout[data-grow] .stem {
@@ -54,7 +75,7 @@
 .small {
   transform-origin: 92px 190px;
 }
-.sprout[data-grow] .sway {
+.sprout[data-grow] :is(.sway, .swayer) {
   animation: sway 4.4s cubic-bezier(0.45, 0, 0.55, 1) 3.4s infinite;
 }
 /* the small one is lighter: a little quicker and further */
@@ -67,6 +88,27 @@
 }
 .sprout[data-grow] .small .leaf {
   animation-duration: 3.6s;
+}
+
+/* ---- what rests on the bud ---- */
+
+/* covers the drawing and swings from the same root as the big stem (58, 190 of 120 × 190) */
+.swayer {
+  position: absolute;
+  inset: 0;
+  transform-origin: 48.3% 100%;
+  pointer-events: none;
+}
+/* resting in the open flower (centre near 62, 30), a little tilted, as if holding on:
+   the lower end of its body touches the flower, so the petals still show */
+.onBud {
+  position: absolute;
+  left: 51.7%;
+  top: 13.7%;
+  width: 64%;
+  translate: -50% -76%;
+  rotate: -14deg;
+  pointer-events: auto;
 }
 
 @keyframes sway {
