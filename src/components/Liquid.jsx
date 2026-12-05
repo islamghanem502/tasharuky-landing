@@ -2,10 +2,8 @@ import { useRef } from 'react'
 import { gsap, reduced, useGSAP } from '../lib/gsap'
 import Count from './Count'
 
-// A circle that fills with liquid up to `percent` once `run` is true, with the % in the middle.
-// Colours come from the parent as CSS variables (see CampaignCard): --liquid, --liquid-empty (above it),
-// --liquid-ink (text above the liquid), --liquid-on (text on the liquid). Teal by default.
-// GSAP raises --level; the liquid's height and the line where the % changes colour both read it.
+// Circle that fills to `percent` once `run` is true. Colours come from CSS variables set by the parent
+// (--liquid, --liquid-empty, --liquid-ink, --liquid-on). GSAP animates --level.
 export default function Liquid({ percent, run }) {
   const root = useRef(null)
 
@@ -17,8 +15,7 @@ export default function Liquid({ percent, run }) {
         return
       }
       gsap.to(root.current, { '--level': `${percent}%`, duration: 1.6, ease: 'power3.out' })
-      // the wave on top: two waves wide, sliding by one to loop; it rests while the circle is off screen,
-      // so a page with many campaigns only moves the ones you can see
+      // looping wave on the surface, paused while off screen
       gsap.to('.liquid-wave', {
         xPercent: -50,
         duration: 2.6,
@@ -42,7 +39,7 @@ export default function Liquid({ percent, run }) {
           <path d="M0 4Q15 0 30 4T60 4T90 4T120 4V8H0Z" />
         </svg>
       </span>
-      {/* the % takes one colour under the liquid line and another above it, so it reads at any level */}
+      {/* the % changes colour at the liquid line */}
       <b
         className="absolute inset-0 grid place-items-center bg-[linear-gradient(to_top,var(--liquid-on,#fff)_var(--level),var(--liquid-ink,var(--color-teal-dark))_var(--level))] bg-clip-text text-base font-extrabold text-transparent tabular-nums"
         aria-hidden="true"

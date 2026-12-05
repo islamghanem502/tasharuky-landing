@@ -1,5 +1,4 @@
-// Keeps "$12,345" in left-to-right order inside Arabic text
-// (without it the $ jumps to the other side).
+// Keep "$12,345" left-to-right inside Arabic text.
 const ltr = (text) => `⁦${text}⁩`
 
 // $12,345

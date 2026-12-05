@@ -19,7 +19,7 @@ const modes = {
   },
 }
 
-// One message per field that needs fixing.
+// Returns one error message per invalid field.
 function check(mode, data) {
   const errors = {}
   if (mode === 'register' && data.name.trim().length < 2) errors.name = 'اكتب اسمك'
@@ -36,7 +36,7 @@ export default function AuthForm({ mode }) {
   const navigate = useNavigate()
   const root = useRef(null)
 
-  // fades in each time the tab changes (a new form is mounted for each mode)
+  // fade in on mount (one form per tab)
   useGSAP(() => {
     if (!reduced()) gsap.from(root.current, { y: 8, opacity: 0, duration: 0.4 })
   })
@@ -48,7 +48,7 @@ export default function AuthForm({ mode }) {
     const found = check(mode, data)
     setErrors(found)
 
-    // take the user to the first field to fix
+    // focus the first invalid field
     const first = Object.keys(found)[0]
     if (first) return form.elements[first].focus()
 
@@ -62,7 +62,7 @@ export default function AuthForm({ mode }) {
     }
   }
 
-  // the error of a field goes away as soon as the user edits it
+  // clear a field's error as soon as it is edited
   const onInput = (e) => {
     const name = e.target.name
     if (errors[name]) setErrors({ ...errors, [name]: undefined })

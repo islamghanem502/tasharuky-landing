@@ -12,7 +12,7 @@ const titles = {
 
 const tab = 'relative py-[9px] text-center text-[15px] font-bold text-muted transition-colors duration-200 aria-[current=page]:text-ink'
 
-// Login and sign up share this page: the form in a card, with soft rings around it.
+// Login and sign-up page: the form in a card over soft rings.
 export default function Auth({ mode }) {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -23,8 +23,7 @@ export default function Auth({ mode }) {
       <title>{`${titles[mode]} — تشاركي`}</title>
       <TatreezBand />
 
-      {/* Behind the card: thin teal rings every 90px fading out from the middle, over a soft glow.
-          Centred on the card, and a fixed size, so it is the same on every screen. */}
+      {/* background: fixed-size teal rings centred on the card */}
       <div className="wrap relative isolate flex flex-1 flex-col pt-5 pb-6 before:pointer-events-none before:absolute before:top-[46%] before:left-1/2 before:-z-1 before:size-[1400px] before:-translate-1/2 before:bg-[repeating-radial-gradient(circle,transparent_0_89px,rgb(47_149_151/0.16)_89px_90px),radial-gradient(circle,rgb(47_149_151/0.14),transparent_40%)] before:[mask-image:radial-gradient(circle,#000_20%,transparent_62%)] before:content-['']">
         <header className="flex items-center justify-between">
           <Link to="/" aria-label="تشاركي">
@@ -35,9 +34,9 @@ export default function Auth({ mode }) {
           </Link>
         </header>
 
-        {/* top-aligned, so nothing jumps when errors show or the tab changes */}
+        {/* top-aligned so nothing jumps when errors appear */}
         <main className="mx-auto mt-7 mb-10 w-[min(460px,100%)] rounded-[20px] border border-line/80 bg-surface px-[18px] pt-[22px] pb-6 shadow-lift md:mt-[clamp(32px,8vh,88px)] md:rounded-3xl md:px-8 md:pt-7 md:pb-8">
-          {/* the two tabs; the white pill slides to the open one */}
+          {/* tabs with a sliding pill */}
           <nav
             className={`relative mb-9 grid grid-cols-2 rounded-xl bg-page p-1 before:absolute before:inset-y-1 before:right-1 before:w-[calc(50%-4px)] before:rounded-[9px] before:bg-surface before:shadow-[0_1px_3px_rgb(33_41_59/0.12)] before:transition-transform before:duration-300 before:ease-soft before:content-[''] ${
               mode === 'register' ? 'before:-translate-x-full' : ''
@@ -52,7 +51,7 @@ export default function Auth({ mode }) {
             </Link>
           </nav>
 
-          {/* a new form for each mode, so errors and fields start fresh */}
+          {/* keyed by mode: switching tabs resets the form */}
           <AuthForm key={mode} mode={mode} />
         </main>
 

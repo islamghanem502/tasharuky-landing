@@ -8,8 +8,7 @@ const Eye = ({ off }) => (
   </svg>
 )
 
-// A labelled input with a hint or error under it.
-// Password inputs get a show/hide button.
+// Labelled input with a hint or error. Passwords get a show / hide toggle.
 export default function Field({ label, hint, error, type = 'text', ...input }) {
   const id = useId()
   const [shown, setShown] = useState(false)
@@ -22,7 +21,7 @@ export default function Field({ label, hint, error, type = 'text', ...input }) {
         {label}
       </label>
 
-      {/* a soft ring around the whole box while typing: teal, or red when the field needs fixing */}
+      {/* focus ring: teal, or red on error */}
       <div
         className={`flex h-[50px] items-center rounded-xl border bg-surface transition-[border-color,box-shadow] duration-150 ${
           error

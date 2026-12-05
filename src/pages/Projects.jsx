@@ -1,17 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import Button from '../../components/Button'
-import CampaignCard from '../../components/CampaignCard'
-import Dropdown from '../../components/Dropdown'
-import Footer from '../../components/Footer'
-import Highlight from '../../components/Highlight'
-import Navbar from '../../components/Navbar'
-import TatreezBand from '../../components/TatreezBand'
-import { campaigns, sectors } from '../../data/campaigns'
-import { gsap, reduced, ScrollTrigger, useGSAP } from '../../lib/gsap'
+import Button from '../components/Button'
+import ProjectCard from '../components/ProjectCard'
+import Dropdown from '../components/Dropdown'
+import Footer from '../components/Footer'
+import Highlight from '../components/Highlight'
+import Navbar from '../components/Navbar'
+import TatreezBand from '../components/TatreezBand'
+import { projects, sectors } from '../data/projects'
+import { gsap, reduced, ScrollTrigger, useGSAP } from '../lib/gsap'
 
-// Arabic written more than one way (hamza on alef, taa marbuta, alef maqsura, tashkeel) made the same,
-// so a search finds a campaign however it is typed.
+// Normalise Arabic spelling (hamza, taa marbuta, alef maqsura, tashkeel) for search.
 const plain = (s) =>
   s
     .toLowerCase()
@@ -20,7 +19,7 @@ const plain = (s) =>
     .replace(/ة/g, 'ه')
     .replace(/ى/g, 'ي')
 
-// "n projects" the way Arabic counts: مشروع واحد، مشروعان، 3–10 مشاريع، 11–99 مشروعًا، 100 مشروع
+// Arabic count: مشروع واحد، مشروعان، 3–10 مشاريع، 11–99 مشروعًا، 100 مشروع
 const howMany = (n) => {
   const b = (t) => <b className="font-extrabold text-ink tabular-nums">{t}</b>
   if (n === 1) return b('مشروع واحد')
@@ -58,26 +57,24 @@ const Search = () => (
 const chip =
   'inline-flex h-10 flex-none items-center gap-2 rounded-full border px-4 text-sm font-bold whitespace-nowrap transition-colors duration-200'
 
-// The campaigns in a tidy grid: search, choose a sector, show only those that still need support
-// (or only the completed ones), and sort. The choices live in the address, so a filtered list can be
-// shared. When the list changes, the cards simply fade in where they now are.
-export default function CampaignsPage() {
+// Projects page: search, status, sort and sector filters.
+// Filters live in the URL so a filtered list can be shared.
+export default function ProjectsPage() {
   const [params, setParams] = useSearchParams()
   const q = params.get('q') || ''
   const sector = params.get('sector') || ''
   const status = params.get('status') || 'all'
   const sort = params.get('sort') || 'suggested'
-  const [text, setText] = useState(q) // what is in the search box, kept here so typing never waits for the list
+  const [text, setText] = useState(q) // local copy: typing stays instant
   const root = useRef(null)
   const chips = useRef(null)
 
-  // open at the top (braces: scrollTo returns a promise in newer browsers, and an effect may only return a cleanup)
+  // start at the top (braces: scrollTo may return a promise)
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
 
-  // on phones the sectors are a row you swipe: keep the chosen one in sight (also when the page opens
-  // on a shared link with a sector already chosen)
+  // keep the chosen sector chip in view on phones
   const firstChip = useRef(true)
   useEffect(() => {
     const row = chips.current
@@ -90,9 +87,7 @@ export default function CampaignsPage() {
     firstChip.current = false
   }, [sector])
 
-  // change one choice (the rest stay).
-  // It starts from the address as it is now, not as it was at the last render: the router applies a
-  // change a moment later, and two quick choices must not undo each other.
+  // Set one filter. Reads the live URL, so quick consecutive changes don't overwrite each other.
   const choose = (key, value, fallback = '') => {
     const next = new URLSearchParams(window.location.search)
     if (!value || value === fallback) next.delete(key)
@@ -105,12 +100,12 @@ export default function CampaignsPage() {
   }
 
   const list = useMemo(() => {
-    // every word has to appear somewhere, in any order; "ال" at the start of a word is not required
+    // every word must match, in any order; a leading "ال" is optional
     const words = plain(q)
       .split(/\s+/)
       .filter(Boolean)
       .map((w) => w.replace(/^ال(?=..)/, ''))
-    const found = campaigns.filter(
+    const found = projects.filter(
       (c) =>
         (!sector || c.sector === sector) &&
         (status === 'all' || (status === 'done' ? isDone(c) : !isDone(c))) &&
@@ -122,20 +117,19 @@ export default function CampaignsPage() {
   const shownIds = list.map((c) => c.id).join()
   const filtered = q || sector || status !== 'all' || sort !== 'suggested'
 
-  // the header comes in, and the first cards rise one after another
+  // entrance: header, then the first cards
   useGSAP(
     () => {
       if (reduced()) return
       gsap
         .timeline()
         .from('.page-in', { y: 16, opacity: 0, duration: 0.8, stagger: 0.08, clearProps: 'transform,opacity' })
-        .from(gsap.utils.toArray('.campaign-card').slice(0, 6), { y: 24, opacity: 0, duration: 0.7, stagger: 0.07, clearProps: 'transform,opacity' }, 0.25)
+        .from(gsap.utils.toArray('.project-card').slice(0, 6), { y: 24, opacity: 0, duration: 0.7, stagger: 0.07, clearProps: 'transform,opacity' }, 0.25)
     },
     { scope: root },
   )
 
-  // when the list changes, nothing flies about: the cards fade in where they now are, a moment apart
-  // (only when the cards themselves change, so typing that finds the same ones does nothing)
+  // when the results change, fade the cards in place (skipped if the same cards remain)
   const firstList = useRef(true)
   useGSAP(
     () => {
@@ -143,10 +137,10 @@ export default function CampaignsPage() {
         firstList.current = false
         return
       }
-      ScrollTrigger.refresh() // the cards moved: their "seen" lines move with them
+      ScrollTrigger.refresh() // cards moved: update their scroll triggers
       if (reduced()) return
       gsap.fromTo(
-        gsap.utils.toArray('.campaign-card').slice(0, 9),
+        gsap.utils.toArray('.project-card').slice(0, 9),
         { opacity: 0, y: 8 },
         { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out', stagger: 0.035, overwrite: true, clearProps: 'transform,opacity' },
       )
@@ -161,7 +155,7 @@ export default function CampaignsPage() {
       <Navbar />
 
       <main id="main">
-        {/* the page's head: where you are, and what this is */}
+        {/* page header */}
         <header className="bg-surface pt-[calc(var(--nav-top)+var(--nav-h)+28px)] pb-[calc(40px+var(--sheet-r))] md:pt-[calc(var(--nav-top)+var(--nav-h)+48px)] md:pb-[calc(52px+var(--sheet-r))]">
           <div className="wrap-wide">
             <nav aria-label="مسار الصفحة" className="page-in flex items-center gap-2 text-sm text-muted">
@@ -185,8 +179,7 @@ export default function CampaignsPage() {
 
         <section className="sheet bg-page pt-8 pb-[calc(var(--section-y)+var(--sheet-r))] md:pt-10" aria-label="المشاريع">
           <div className="wrap-wide">
-            {/* ── the choices ── */}
-            {/* above the cards, so the sort menu opens over them */}
+            {/* filters (above the cards so the sort menu overlays them) */}
             <div className="page-in relative z-20 grid gap-4">
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
                 <label className="relative flex h-12 items-center rounded-xl border border-line bg-surface ps-11 transition-[border-color,box-shadow] focus-within:border-teal focus-within:shadow-[0_0_0_4px_rgb(47_149_151/0.14)] lg:w-[340px]">
@@ -207,7 +200,7 @@ export default function CampaignsPage() {
                 </label>
 
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:ms-auto">
-                  {/* status: three equal parts, and a white pill that slides under the chosen one */}
+                  {/* status: three equal parts, a sliding white pill marks the choice */}
                   <div role="radiogroup" aria-label="حالة المشروع" className="relative grid h-12 grid-cols-3 rounded-xl bg-line/60 p-1 sm:flex-1 lg:w-[324px] lg:flex-none">
                     <span
                       className="absolute inset-y-1 start-1 w-[calc((100%-8px)/3)] rounded-[9px] bg-surface shadow-[0_1px_3px_rgb(33_41_59/0.12)] transition-transform duration-400 ease-swing motion-reduce:transition-none"
@@ -232,9 +225,9 @@ export default function CampaignsPage() {
                 </div>
               </div>
 
-              {/* the sectors, with how many campaigns each has; a row you swipe on phones */}
+              {/* sector chips; a swipeable row on phones */}
               <div ref={chips} role="radiogroup" aria-label="القطاع" className="no-scrollbar -mx-(--gutter) flex gap-2 overflow-x-auto px-(--gutter) md:mx-0 md:flex-wrap md:px-0">
-                {[{ name: '', label: 'كل القطاعات', count: campaigns.length }, ...sectors.map((s) => ({ ...s, label: s.name }))].map((s) => {
+                {[{ name: '', label: 'كل القطاعات', count: projects.length }, ...sectors.map((s) => ({ ...s, label: s.name }))].map((s) => {
                   const on = sector === s.name
                   return (
                     <button
@@ -253,7 +246,7 @@ export default function CampaignsPage() {
               </div>
             </div>
 
-            {/* ── how many ── */}
+            {/* result count */}
             <div className="mt-7 mb-5 flex items-center justify-between gap-4 text-sm" aria-live="polite">
               <p className="text-muted">
                 {list.length ? (
@@ -271,11 +264,11 @@ export default function CampaignsPage() {
               )}
             </div>
 
-            {/* ── the campaigns ── */}
+            {/* grid */}
             {list.length ? (
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
                 {list.map((c) => (
-                  <CampaignCard key={c.id} campaign={c} />
+                  <ProjectCard key={c.id} project={c} />
                 ))}
               </div>
             ) : (

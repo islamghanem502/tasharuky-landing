@@ -5,7 +5,7 @@ import Underline from '../../components/Underline'
 import { stats } from '../../data/site'
 import { gsap, reduced, ScrollTrigger, useGSAP } from '../../lib/gsap'
 
-// Our impact in numbers on dark ink, just before the final call: the numbers rise in and count up when seen.
+// Impact figures: rise in and count up when seen.
 export default function Stats() {
   const root = useRef(null)
   const [run, setRun] = useState(false)
@@ -33,10 +33,10 @@ export default function Stats() {
           }
         />
 
-        {/* a short band of tatreez (8 diamonds) between the title and the numbers */}
+        {/* short tatreez band */}
         <span className="tatreez mx-auto -mt-3 mb-9 block h-[21px] w-[168px] md:mb-12" aria-hidden="true" />
 
-        {/* four in a row; two by two on tablets and phones */}
+        {/* 4 columns on desktop, 2 below */}
         <ul className="stats-grid m-0 grid list-none grid-cols-2 gap-y-8 p-0 desk:grid-cols-4 desk:gap-y-0">
           {stats.map((item, i) => (
             <li

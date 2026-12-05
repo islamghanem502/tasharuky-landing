@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className="sheet bg-ink text-[15px] text-white/72">
       <div className="wrap grid grid-cols-2 gap-x-6 gap-y-7 pt-10 pb-7 min-[561px]:grid-cols-3 min-[561px]:gap-8 desk:grid-cols-[1.6fr_repeat(3,1fr)] desk:pt-14 desk:pb-10">
         <div className="col-span-full desk:col-span-1">
-          {/* white logo on the dark footer */}
+          {/* logo turned white */}
           <img src="/brand/logo.png" alt="تشاركي" width="137" height="36" className="h-[34px] w-auto brightness-0 invert" />
           <p className="mt-3.5 max-w-[26em] leading-[1.8]">منصة رقمية للعمل الإنساني، تحوّل العطاء إلى مشاريع موثّقة يصل أثرها لمستحقيه.</p>
         </div>
@@ -37,7 +37,7 @@ export default function Footer() {
         <p>© {year} تشاركي. جميع الحقوق محفوظة.</p>
       </div>
 
-      {/* the page ends with the same tatreez it starts with */}
+      {/* closing tatreez band */}
       <TatreezBand />
     </footer>
   )

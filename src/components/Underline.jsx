@@ -1,8 +1,7 @@
 import { useRef } from 'react'
 import { gsap, onceInView, reduced, useGSAP } from '../lib/gsap'
 
-// A brush stroke under the key words of a heading, drawn in from the right (the way Arabic reads).
-// tone: a Tailwind fill class; gold on the dark sections.
+// Brush-stroke underline drawn in from the right. `tone`: a fill class.
 export default function Underline({ children, delay = 0, tone = 'fill-teal' }) {
   const root = useRef(null)
 

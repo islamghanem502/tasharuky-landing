@@ -1,51 +1,55 @@
 # Tasharuky landing
 
-Landing page and login / sign up for Tasharuky, built with React + Vite. Arabic, right to left.
+Landing page, projects page and login / sign-up for Tasharuky. Arabic, right to left.
+
+**Stack:** React 19 · Vite · Tailwind CSS 4 · GSAP · React Router
 
 ```bash
 npm install
-npm run dev     # http://localhost:5173
-npm run build
+npm run dev      # http://localhost:5173
+npm run build    # output in dist/
+npm run lint
 ```
 
-## Folders
+## Pages
+
+| Route       | File                     |
+| ----------- | ------------------------ |
+| `/`         | `src/pages/Home.jsx`     |
+| `/projects` | `src/pages/Projects.jsx` |
+| `/login`, `/register` | `src/pages/Auth/` |
+| `/old`      | first design, static build in `public/old/` |
+
+## Structure
 
 ```
 src/
-  App.jsx            pages and their addresses (/, /login, /register)
-  main.jsx           entry point
-  pages/
-    Home.jsx         the landing: sections in order
-    Auth/            login and sign up (one page, two tabs)
-  styles/
-    tokens.css       colours, font, spacing (start here to change the look)
-    base.css         reset, .container, .section
+  App.jsx          routes
+  main.jsx         entry point
+  styles/app.css   design tokens (colours, fonts, breakpoints) and shared utilities
   data/
-    site.js          links, stats, steps, footer
-    campaigns.js     the campaigns list
-  components/        small parts used by more than one section
-  sections/          one folder per section (Hero, Stats, Campaigns, HowItWorks, About, FinalCta)
-  hooks/             useInView, useRail (the campaigns row), useActiveSection (navbar)
-  lib/               format (money, numbers), donate, auth
-public/              images (hero, campaigns, about, brand)
+    site.js        nav, stats, steps, footer links
+    projects.js    projects list, landing row (featured) and sectors
+  lib/             gsap setup, formatting, donate, auth
+  hooks/           useRail (card row), useActiveSection (navbar)
+  components/      shared UI: Button, Navbar, Footer, ProjectCard, Dropdown…
+  sections/        landing sections, one folder each, with their own helpers
+  pages/           one file or folder per page
+public/            images (brand, hero, projects) and the old design
 ```
 
 ## Common edits
 
-- **Text, links, numbers:** `src/data/`
-- **Colours and spacing:** `src/styles/tokens.css`
-- **Add a campaign:** add a line in `src/data/campaigns.js` and its photo in `public/campaigns/`
-- **Connect donations:** `src/lib/donate.js` (every donate button calls it)
-- **Connect login / sign up:** `src/lib/auth.js`
-- **Add a section:** create `src/sections/Name/Name.jsx` + `Name.module.css`, then add it to `src/pages/Home.jsx`
-- **Add a page:** create it in `src/pages/`, then add its address in `App.jsx`
+- **Text, links, numbers:** `src/data/site.js`
+- **Projects:** `src/data/projects.js` (covers in `public/projects/all/`)
+- **Colours, fonts, breakpoints:** the `@theme` block in `src/styles/app.css`
+- **Donations:** `src/lib/donate.js` (every donate button calls it)
+- **Login / sign up:** `src/lib/auth.js`
+- **New section:** add `src/sections/Name/Name.jsx`, then place it in `src/pages/Home.jsx`
+- **New page:** add it to `src/pages/`, then its route in `src/App.jsx`
 
-`vercel.json` sends every address to `index.html`, so `/login` also works on refresh.
+## Notes
 
-Styles are CSS Modules: each component has its own `.module.css` next to it.
-
-Shared classes in `src/styles/base.css`:
-
-- `.container` page width; `.container.wide` for rows of cards
-- `.section` the same space above and below every section
-- `.sheet` a section that rises over the one before it with rounded top corners (give it a background)
+- Styling is Tailwind classes only. Shared utilities: `wrap`, `wrap-wide`, `section-y`, `sheet`, `tatreez`, `no-scrollbar`.
+- Animations use GSAP through `src/lib/gsap.js` and respect reduced motion.
+- `vercel.json` sends every route to `index.html`, and `/old` to the old design.

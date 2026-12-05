@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { gsap, onceInView, reduced, useGSAP } from '../lib/gsap'
 
-// A marker stroke behind the key words of a heading, painted in from the right (the way Arabic reads).
+// Marker highlight painted in from the right.
 export default function Highlight({ children, delay = 0 }) {
   const root = useRef(null)
 
