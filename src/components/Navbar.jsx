@@ -5,16 +5,13 @@ import { useActiveSection } from '../hooks/useActiveSection'
 import { gsap, useGSAP } from '../lib/gsap'
 import Button from './Button'
 
-// 'top' is the hero: no link is marked there
+// 'top' (the hero) has no link
 const sections = ['top', ...nav.map((item) => item.section)]
 
 const link = 'relative z-[1] rounded-xl px-[18px] py-[9px] text-[15px] font-semibold text-[#475467] transition-colors duration-200 hover:text-teal-dark aria-[current]:text-teal-dark'
 
-// A floating bar that stays at the top while the page scrolls (sticky).
-// It sits in the page flow under the tatreez band; the negative margin lets the hero start under it.
-// The links are router links: "المشاريع" opens the projects page, the others go to a section of the
-// home page from anywhere. The link you are on is marked: on the home page by the section on screen,
-// elsewhere by the page.
+// Sticky floating navbar. The active link follows the section on screen (home) or the current page.
+// A pill slides under the hovered or active link; phones get a drop-down menu.
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -27,7 +24,7 @@ export default function Navbar() {
   const menuRef = useRef(null)
   const shown = useRef(false)
 
-  // a stronger shadow once the page has moved
+  // stronger shadow after scrolling
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
@@ -35,8 +32,7 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // The pill glides under the hovered link, otherwise under the section on screen.
-  // When it was hidden it appears in place instead of sliding in from the side.
+  // move the pill under the hovered / active link (appears in place when it was hidden)
   const target = hovered || active
   useGSAP(() => {
     const place = (animate) => {
@@ -56,12 +52,12 @@ export default function Navbar() {
       shown.current = true
     }
     place(true)
-    const watch = new ResizeObserver(() => place(false)) // fonts and screen size change the widths
+    const watch = new ResizeObserver(() => place(false)) // widths change with fonts and screen size
     watch.observe(linksRef.current)
     return () => watch.disconnect()
   }, [target])
 
-  // the phone menu drops down under the bar
+  // phone menu entrance
   useGSAP(() => {
     if (open) gsap.from(menuRef.current, { y: -8, scale: 0.98, opacity: 0, duration: 0.3, transformOrigin: 'top' })
   }, [open])

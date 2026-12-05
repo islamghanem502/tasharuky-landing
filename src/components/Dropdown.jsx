@@ -7,10 +7,8 @@ const Check = () => (
   </svg>
 )
 
-// A choice from a short list, in place of the browser's own select: a button that shows the label and
-// the current choice, and a small menu that unfolds under it.
-// Keyboard: Enter, Space or the arrows open it; the arrows, Home and End move; Enter or Space chooses;
-// Escape or Tab closes. A click anywhere else closes it too.
+// Custom select: a button showing the current choice and a menu under it.
+// Keyboard: arrows / Home / End move, Enter / Space pick, Escape / Tab close.
 export default function Dropdown({ label, value, options, onChange, className = '' }) {
   const [open, setOpen] = useState(false)
   const root = useRef(null)
@@ -28,7 +26,7 @@ export default function Dropdown({ label, value, options, onChange, className = 
     if (o.id !== value) onChange(o.id)
   }
 
-  // a click outside closes it
+  // close on outside click
   useEffect(() => {
     if (!open) return
     const away = (e) => {
@@ -38,7 +36,7 @@ export default function Dropdown({ label, value, options, onChange, className = 
     return () => document.removeEventListener('pointerdown', away)
   }, [open])
 
-  // opening: the menu unfolds from the button and the current choice takes the focus
+  // open: animate in and focus the current option
   useGSAP(
     () => {
       if (!open) return
@@ -120,7 +118,7 @@ export default function Dropdown({ label, value, options, onChange, className = 
                 aria-selected={on}
                 tabIndex={-1}
                 onClick={() => pick(o)}
-                onPointerEnter={(e) => e.currentTarget.focus({ preventScroll: true })} // one highlight, whether mouse or keys
+                onPointerEnter={(e) => e.currentTarget.focus({ preventScroll: true })} // hover moves focus: one highlight only
                 className={`flex h-11 cursor-pointer items-center justify-between gap-6 rounded-xl px-3.5 text-sm transition-colors duration-150 outline-none focus:bg-teal-soft/70 ${on ? 'font-bold text-teal-dark' : 'font-semibold text-ink'}`}
               >
                 {o.label}

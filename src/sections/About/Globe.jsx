@@ -3,21 +3,10 @@ import Count from '../../components/Count'
 import { gsap, reduced, ScrollTrigger, useGSAP } from '../../lib/gsap'
 import { LAND } from './landDots'
 
-/*
- * The planet, from its top down to just past its middle: land as dots, a fine mesh of latitude
- * and longitude over it, and a network between the countries we work in, with small pulses
- * travelling along it. "نعمل في 18 دولة" sits above it.
- *
- * The points are the ten countries named in Tasharuky's own campaigns (tasharuky.com/ar/projects),
- * at their real places. The site says 18 countries but does not list them; add the other eight
- * to PLACES when the list is known, and link them in LINKS.
- *
- * Two stacked canvases: the planet, its land (3,000 dots), the mesh and the links are drawn on the
- * lower one only while they change (during the entrance, or on a resize); the upper one carries
- * what moves all the time — the pulses along the links and the rings opening from the points —
- * redrawn on GSAP's ticker, and only while it is on screen. GSAP also runs the entrance: the globe
- * rises, the land fades in, the links draw themselves one after another and the points light up.
- */
+// Half globe: land as dots, a lat/long mesh, and a network linking the countries we work in.
+// PLACES are the 10 countries named in the site's projects (the site says 18; add the rest here).
+// Two canvases: the lower one (globe, land, links) redraws only while it changes;
+// the upper one (pulses, rings) runs on GSAP's ticker while on screen.
 
 const PLACES = [
   { name: 'فلسطين', lon: 34.45, lat: 31.5 },
@@ -57,20 +46,19 @@ export default function Globe({ countries = 18 }) {
       const fx = fxCanvas.current
       const fctx = fx.getContext('2d')
       const still = reduced()
-      // what the entrance has shown so far (0 → 1 each), and the clock for the sway and the pulses
+      // entrance progress (0 → 1) and the animation clock
       const show = { land: still ? 1 : 0, links: still ? 1 : 0, points: still ? 1 : 0 }
       let time = 0
       let W = 0
       let H = 0
       let dpr = 1
 
-      // Everything that does not move is worked out once: the land and the mesh as flat lists of
-      // points on the sphere, the links sampled along their arcs. Each frame only projects them.
+      // Precompute points on the sphere once; each frame only projects them.
       const land = new Float32Array((LAND.length / 2) * 3)
       for (let i = 0, j = 0; i < LAND.length; i += 2, j += 3) land.set(vec(LAND[i], LAND[i + 1]), j)
       const places = PLACES.map((p) => vec(p.lon, p.lat))
 
-      // a point part-way along the great circle between a and b, lifted off the surface in the middle
+      // point along the great circle from a to b, lifted mid-way
       const along = (a, b, t) => {
         const d = Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))
         const s = Math.sin(d) || 1
@@ -81,17 +69,17 @@ export default function Globe({ countries = 18 }) {
       }
       const STEPS = 40
       const arcs = LINKS.map(([a, b]) => Array.from({ length: STEPS + 1 }, (_, s) => along(places[a], places[b], s / STEPS)))
-      // the mesh: parallels and meridians every 15°, sampled every 5°
+      // mesh: every 15°, sampled every 5°
       const mesh = []
       for (let lat = -75; lat <= 75; lat += 15) mesh.push(Array.from({ length: 73 }, (_, i) => vec(-180 + i * 5, lat)))
       for (let lon = -180; lon < 180; lon += 15) mesh.push(Array.from({ length: 37 }, (_, i) => vec(lon, -90 + i * 5)))
 
-      // the land is drawn in five depths, one fill each (not one per dot)
+      // land drawn in five depth buckets (one fill each)
       const DEPTHS = 5
       const buckets = Array.from({ length: DEPTHS }, () => ({ xy: new Float32Array(land.length), n: 0 }))
 
-      const base = document.createElement('canvas') // the halo and the sphere, drawn once per size
-      let drawnAt = null // what the lower canvas shows (the entrance's progress), to skip redrawing it
+      const base = document.createElement('canvas') // halo + sphere, cached per size
+      let drawnAt = null // last progress drawn on the lower canvas
       const fit = () => {
         W = cv.clientWidth
         H = W * ASPECT
@@ -102,10 +90,10 @@ export default function Globe({ countries = 18 }) {
         cv.style.height = `${H}px`
         R = W * 0.42
         cx = W / 2
-        cy = H * 0.33 + R * 0.86 // the top under the words; the frame cuts it just below its middle
+        cy = H * 0.33 + R * 0.86 // frame cuts the globe just below its middle
         const b = base.getContext('2d')
         b.setTransform(dpr, 0, 0, dpr, 0, 0)
-        // a soft halo, then the sphere: light from the upper right, deepening to the rim
+        // halo, then the sphere lit from the upper right
         const halo = b.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.18)
         halo.addColorStop(0, 'rgba(47,149,151,0.14)')
         halo.addColorStop(1, 'rgba(47,149,151,0)')
@@ -129,8 +117,7 @@ export default function Globe({ countries = 18 }) {
       let cx = 0
       let cy = 0
 
-      // The view: spin so (lon0, LAT0) faces us, tip by the latitude, project straight on.
-      // Written into qx / qy / qz rather than returned, so a frame makes no garbage.
+      // Rotate to (lon0, LAT0) and project orthographically into qx / qy / qz (no allocations).
       const cl = Math.cos(LON0 * RAD)
       const sl = Math.sin(LON0 * RAD)
       const cp = Math.cos(LAT0 * RAD)
@@ -139,11 +126,11 @@ export default function Globe({ countries = 18 }) {
       const project = (x, y, z) => {
         const x1 = x * cl + y * sl
         const y1 = -x * sl + y * cl
-        qz = x1 * cp + z * sp // > 0: on the side facing us
+        qz = x1 * cp + z * sp // > 0: front side
         qx = cx + y1 * R
         qy = cy - (-x1 * sp + z * cp) * R
       }
-      // a line through points on the sphere, lifted where it goes round the back
+      // line through sphere points, lifted on the back side
       const trace = (c, pts, upTo = pts.length - 1) => {
         let pen = false
         for (let i = 0; i <= upTo; i++) {
@@ -159,24 +146,24 @@ export default function Globe({ countries = 18 }) {
         }
       }
 
-      // the lower canvas: the sphere, the mesh, the land and the links
+      // lower canvas: sphere, mesh, land, links
       const drawPlanet = () => {
         const l = ctx
-        const k = W / 720 // sizes are set for a 720px frame
+        const k = W / 720 // sizes are for a 720px frame
         l.setTransform(1, 0, 0, 1, 0, 0)
         l.globalAlpha = 1
         l.clearRect(0, 0, cv.width, cv.height)
         l.drawImage(base, 0, 0)
         l.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-        // the mesh, in one stroke
+        // mesh (one stroke)
         l.strokeStyle = 'rgba(47,149,151,0.14)'
         l.lineWidth = 1
         l.beginPath()
         for (const ring of mesh) trace(l, ring)
         l.stroke()
 
-        // the land, as dots: fuller and darker toward the middle of the face
+        // land dots, larger and darker toward the centre
         if (show.land > 0) {
           for (const b of buckets) b.n = 0
           for (let i = 0; i < land.length; i += 3) {
@@ -201,7 +188,7 @@ export default function Globe({ countries = 18 }) {
           l.globalAlpha = 1
         }
 
-        // the network: each link draws itself in turn
+        // links draw in one after another
         l.strokeStyle = 'rgba(131,46,36,0.5)'
         l.lineWidth = 1.3 * k
         l.beginPath()
@@ -212,7 +199,7 @@ export default function Globe({ countries = 18 }) {
         l.stroke()
       }
 
-      // the upper canvas, every frame: a gold pulse along each link, and the points with their rings
+      // upper canvas, every frame: gold pulses and the points with their rings
       const drawMoving = () => {
         const c = fctx
         const k = W / 720
@@ -238,7 +225,7 @@ export default function Globe({ countries = 18 }) {
           c.globalAlpha = 1
         }
 
-        // the places: a brick point with a white rim, and a ring that keeps opening out from it
+        // brick point with a white rim and an opening ring
         places.forEach((v, i) => {
           project(v[0], v[1], v[2])
           const p = Math.min(1, Math.max(0, show.points * PLACES.length - i * 0.6))
@@ -262,7 +249,7 @@ export default function Globe({ countries = 18 }) {
         })
       }
 
-      // the lower canvas is redrawn only when the entrance has moved on (or after a resize)
+      // redraw the lower canvas only when the entrance progressed (or after resize)
       const draw = () => {
         if (!W) return
         if (!drawnAt || drawnAt.land !== show.land || drawnAt.links !== show.links) {
@@ -280,7 +267,7 @@ export default function Globe({ countries = 18 }) {
       })
       resize.observe(cv)
 
-      // the entrance, the first time it comes into view
+      // entrance, once, when first in view
       const enter = () => {
         setCount(true)
         if (still) return
@@ -295,7 +282,7 @@ export default function Globe({ countries = 18 }) {
       if (!still) gsap.set([cv, fx], { opacity: 0 })
       ScrollTrigger.create({ trigger: root.current, start: 'top 70%', once: true, onEnter: enter })
 
-      // the pulses and the rings: only while it is on screen and the tab is open
+      // run pulses only while visible and the tab is active
       const tick = (_t, deltaMs) => {
         time += Math.min(deltaMs, 64) / 1000
         draw()

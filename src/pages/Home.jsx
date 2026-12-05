@@ -4,16 +4,15 @@ import Footer from '../components/Footer'
 import Navbar from '../components/Navbar'
 import TatreezBand from '../components/TatreezBand'
 import About from '../sections/About/About'
-import Campaigns from '../sections/Campaigns/Campaigns'
+import Projects from '../sections/Projects/Projects'
 import FinalCta from '../sections/FinalCta/FinalCta'
 import Hero from '../sections/Hero/Hero'
 import HowItWorks from '../sections/HowItWorks/HowItWorks'
 import Stats from '../sections/Stats/Stats'
 
-// The landing page, top to bottom.
+// Landing page.
 export default function Home() {
-  // a link to /#section (from the navbar, the footer, or another page) scrolls to that section;
-  // `key` changes on every click, so the same link works twice
+  // scroll to /#section links (key changes on every navigation, so repeats work)
   const { hash, key } = useLocation()
   useEffect(() => {
     const el = hash && document.getElementById(hash.slice(1))
@@ -23,7 +22,7 @@ export default function Home() {
   return (
     <>
       <title>تشاركي — منصة رقمية للعمل الإنساني</title>
-      {/* "skip to content" for keyboard users: hidden above the screen until it gets focus */}
+      {/* skip link, visible on focus */}
       <a href="#main" className="fixed top-3 right-3 z-[100] -translate-y-[200%] rounded-[10px] bg-ink px-4 py-2.5 font-bold text-white focus:translate-y-0">
         تخطَّ إلى المحتوى
       </a>
@@ -31,7 +30,7 @@ export default function Home() {
       <Navbar />
       <main id="main">
         <Hero />
-        <Campaigns />
+        <Projects />
         <HowItWorks />
         <About />
         <Stats />

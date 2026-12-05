@@ -7,7 +7,7 @@ import { number } from '../../lib/format'
 import { gsap, reduced, useGSAP } from '../../lib/gsap'
 import Orbit from './Orbit'
 
-// Each photo has a black-and-white and a colour version (in /public/hero).
+// Each photo has a grayscale and a colour version.
 const photos = [
   { before: '/hero/boy-before.webp', after: '/hero/boy-after.webp', label: 'طفل يبتسم من جديد' },
   { before: '/hero/street-before.webp', after: '/hero/street-after.webp', label: 'شارع عادت إليه الحياة' },
@@ -17,7 +17,7 @@ const photos = [
 export default function Hero() {
   const root = useRef(null)
 
-  // The words come in one after another, then the photos; the note rises and its arrow draws itself.
+  // entrance: text, photos, then the note and its arrow
   useGSAP(
     () => {
       if (reduced()) return
@@ -39,7 +39,6 @@ export default function Hero() {
     >
       <div className="wrap grid grid-cols-1 items-center gap-9 desk:grid-cols-[1.1fr_1fr] desk:gap-14">
         <div>
-          {/* a short brick line before it */}
           <p className="hero-in flex items-center gap-3 text-base font-bold text-teal-dark before:h-0.5 before:w-7 before:rounded-sm before:bg-brick">
             كل مساهمة منك تصنع أثرًا يمكن تتبعه بوضوح
           </p>
@@ -62,8 +61,7 @@ export default function Hero() {
             <Orbit photos={photos} />
           </div>
 
-          {/* A hand-written note under the photos: the number, a brush stroke under it, an arrow to the
-              photos. Its arrow stays in the box's corner, which the small photos never reach. */}
+          {/* hand-drawn note: supporters count with an arrow to the photos */}
           <p className="hero-note absolute top-[calc(100%+4px)] right-0 z-[2] grid justify-items-start gap-1.5">
             <svg
               className="hero-arrow absolute right-0 bottom-full size-14 overflow-visible fill-none stroke-ink stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"

@@ -1,13 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { gsap } from '../lib/gsap'
 
-// A horizontal row of cards.
-//   Touch:  the browser's own swipe, with CSS snap.
-//   Mouse:  drag; on release it glides on with the drag's speed and settles on the nearest card.
-//   Arrows: slide one screen of cards forward or back.
-//   barRef: a bar that shows how far along the row is (moved directly, no re-render on scroll).
-// Every slide is a GSAP tween of scrollLeft. The page is RTL: scrollLeft is 0 at the start
-// and goes negative toward the end.
+// Horizontal card row: native swipe on touch, drag-and-glide with the mouse, and arrow buttons.
+// barRef is a progress bar updated without re-renders. RTL: scrollLeft runs from 0 to negative.
 
 const nearest = (list, value) => list.reduce((best, i) => (Math.abs(i - value) < Math.abs(best - value) ? i : best))
 
@@ -16,7 +11,7 @@ export function useRail() {
   const barRef = useRef(null)
   const [ends, setEnds] = useState({ atStart: true, atEnd: false })
 
-  // The scrollLeft at which each card lines up with the start (right edge) of the row.
+  // scrollLeft at which each card aligns with the row's start (right edge)
   const stops = useCallback(() => {
     const el = ref.current
     const line = el.getBoundingClientRect().right - parseFloat(getComputedStyle(el).paddingRight)
@@ -24,7 +19,7 @@ export function useRail() {
     return [...el.children].map((card) => Math.max(-max, Math.min(0, el.scrollLeft + card.getBoundingClientRect().right - line)))
   }, [])
 
-  // Slide to a scrollLeft and settle (CSS snap is off while it moves).
+  // animate to a scrollLeft (snap is off while moving)
   const slideTo = useCallback((target, duration = 0.5) => {
     const el = ref.current
     gsap.killTweensOf(el)
@@ -32,7 +27,7 @@ export function useRail() {
     gsap.to(el, { scrollLeft: target, duration, ease: 'power3.out', onComplete: () => delete el.dataset.moving })
   }, [])
 
-  // position bar, and whether the row is at either end
+  // progress bar and start / end state
   useEffect(() => {
     const el = ref.current
     const update = () => {
@@ -54,14 +49,14 @@ export function useRail() {
     }
   }, [])
 
-  // mouse drag with a glide
+  // mouse drag with momentum
   useEffect(() => {
     const el = ref.current
     let drag = null
 
     const down = (e) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return
-      gsap.killTweensOf(el) // grabbing stops a slide in progress
+      gsap.killTweensOf(el) // grabbing stops any slide
       delete el.dataset.moving
       drag = { x: e.clientX, scroll: el.scrollLeft, lastX: e.clientX, lastT: e.timeStamp, speed: 0, moved: false }
     }
@@ -76,7 +71,7 @@ export function useRail() {
         el.setPointerCapture(e.pointerId)
       }
       el.scrollLeft = drag.scroll - dx
-      // speed in scrollLeft px per ms, smoothed so one jumpy event does not decide the glide
+      // smoothed speed (px / ms)
       const dt = Math.max(1, e.timeStamp - drag.lastT)
       drag.speed = 0.7 * ((drag.lastX - e.clientX) / dt) + 0.3 * drag.speed
       drag.lastX = e.clientX
@@ -87,11 +82,11 @@ export function useRail() {
       if (!drag) return
       if (drag.moved) {
         delete el.dataset.dragging
-        // a mouse that stopped before release has no speed left
+        // no momentum if the mouse paused before release
         const speed = e.timeStamp - drag.lastT > 80 ? 0 : drag.speed
-        // glide as far as that speed carries (about 300ms worth), then settle on the nearest card
+        // glide ~300ms worth, then settle on the nearest card
         slideTo(nearest(stops(), el.scrollLeft + speed * 300), 0.55)
-        // a drag is not a click on the card under the mouse
+        // swallow the click that ends a drag
         const stop = (ev) => ev.stopPropagation()
         el.addEventListener('click', stop, { capture: true, once: true })
         setTimeout(() => el.removeEventListener('click', stop, { capture: true }), 0)
@@ -111,14 +106,14 @@ export function useRail() {
     }
   }, [slideTo, stops])
 
-  // dir: 1 = forward (to the left in Arabic), -1 = back. Moves by the number of cards on screen.
+  // dir: 1 = forward (left in RTL), -1 = back; moves by one screen of cards
   const go = useCallback(
     (dir) => {
       const el = ref.current
       const list = stops()
       const style = getComputedStyle(el)
       const gap = parseFloat(style.columnGap) || 0
-      const inner = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) // the content width
+      const inner = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
       const perScreen = Math.max(1, Math.round((inner + gap) / (el.firstElementChild.offsetWidth + gap)))
       const index = list.indexOf(nearest(list, el.scrollLeft))
       const next = Math.max(0, Math.min(list.length - 1, index + dir * perScreen))

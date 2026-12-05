@@ -4,10 +4,9 @@ import Underline from '../../components/Underline'
 import { steps } from '../../data/site'
 import { gsap, onceInView, reduced, useGSAP } from '../../lib/gsap'
 
-const STEP = 0.8 // s the gold line takes from one step to the next
+const STEP = 0.8 // seconds per step of the gold line
 
-// The donation's journey on deep teal, with a curved bottom that reaches into the next section.
-// When the steps are seen, one GSAP timeline lights each number in turn and fills the line to the next.
+// Steps of a donation. When seen, each number lights up and the line fills to the next.
 export default function HowItWorks() {
   const root = useRef(null)
 
@@ -21,7 +20,7 @@ export default function HowItWorks() {
         gsap.set(fills, { scale: 1 })
         return
       }
-      // the line runs across on wide screens and down on phones
+      // horizontal line on wide screens, vertical on phones
       const mm = gsap.matchMedia()
       mm.add({ wide: '(min-width: 769px)', narrow: '(max-width: 768px)' }, ({ conditions }) => {
         const axis = conditions.wide ? 'scaleX' : 'scaleY'
@@ -61,7 +60,7 @@ export default function HowItWorks() {
               key={step.title}
               className="relative grid grid-cols-[44px_1fr] gap-x-3.5 text-start md:block md:text-center"
             >
-              {/* the line to the next step: dashed under, gold over it once it fills */}
+              {/* connector: dashed track + gold fill */}
               {i < steps.length - 1 && (
                 <>
                   <span

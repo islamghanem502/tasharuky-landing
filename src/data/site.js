@@ -1,18 +1,16 @@
-// Everything here stays inside this page: no links to the live site.
-// Replace '#' with real URLs when the pages exist.
+// Site content: navigation, figures, steps and footer links. '#' marks pages not built yet.
 
-// The navbar. `to` is where the link goes (a page, or a section of the home page as /#id);
-// `section` is the home page section that marks it as the one you are on.
+// `to`: page or home section (/#id). `section`: home section that marks the link active.
 export const nav = [
-  { label: 'المشاريع', to: '/projects', section: 'campaigns' },
+  { label: 'المشاريع', to: '/projects', section: 'projects' },
   { label: 'كيف نعمل', to: '/#how', section: 'how' },
   { label: 'عن تشاركي', to: '/#about', section: 'about' },
 ]
 
-export const donateHref = '#campaigns'
-export const sponsorHref = '#campaign-66' // the orphan sponsorship campaign
+export const donateHref = '#projects'
+export const sponsorHref = '#project-66' // orphan sponsorship project
 
-// label: under the number. text: one line on what it means (the numbers section).
+// Impact figures (stats section and hero).
 export const stats = [
   { value: 11667, label: 'داعم شاركوا في صناعة الأثر', text: 'أفراد ومؤسسات ساهموا معنا في مشاريع ذات أثر حقيقي.' },
   { value: 100, label: 'مشروع نشط', text: 'مشاريع إنسانية وتنموية مصممة لأثر مستدام.' },
@@ -20,6 +18,7 @@ export const stats = [
   { value: 18, label: 'دولة نعمل بها', text: 'نوسّع أثر العطاء ليصل لمجتمعات حول العالم.' },
 ]
 
+// How it works.
 export const steps = [
   { title: 'دراسة الاحتياج', text: 'ندرس احتياجات المجتمعات المستهدفة قبل إطلاق أي مشروع.' },
   { title: 'إطلاق المشروع', text: 'نعرض فكرة المشروع وهدفه والفئات المستفيدة منه بوضوح.' },
@@ -27,17 +26,19 @@ export const steps = [
   { title: 'التوثيق ومشاركة النتائج', text: 'نوثّق مراحل التنفيذ ونتائجها ونشاركها معك أولًا بأول.' },
 ]
 
-// Two reasons to trust us (the about section)
+// About section points.
 export const aboutPoints = [
   { title: 'فرصة للمشاركة وصناعة الأثر', text: 'نعرض فكرة كل مشروع وهدفه والفئات المستفيدة منه، لتشارك في أثر تراه بعينك.' },
   { title: 'ثقة تُبنى بالشفافية والمتابعة', text: 'نتابع كل مرحلة من التنفيذ، ونشاركك النتائج أولًا بأول.' },
 ]
 
+// Registered non-profit entities.
 export const entities = [
   { name: 'TASHARUKY GLOBAL FOUNDATION INC.', place: 'ولاية وايومنغ، الولايات المتحدة الأمريكية' },
   { name: 'TASHARUKY GLOBAL FOUNDATION LTD', place: 'إنجلترا وويلز، المملكة المتحدة' },
 ]
 
+// Footer link groups.
 export const footerLinks = [
   {
     title: 'تشاركي',

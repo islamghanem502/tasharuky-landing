@@ -1,14 +1,13 @@
 import { useRef } from 'react'
 import { gsap, reduced, useGSAP } from '../../lib/gsap'
 
-// A slow circular carousel: one photo large in the middle, the rest small on a ring.
-// Each turn the next photo moves to the middle and fades from black-and-white to colour.
-// Driven by GSAP's ticker (one clock for the whole page), positions written straight to the DOM.
+// Circular carousel: one large photo in the middle, the rest orbiting small.
+// Each swap brings the next photo to the middle, where it fades to colour. Runs on GSAP's ticker.
 
-const HOLD = 7.2 // s a photo stays in the middle
-const TRAVEL = 2.8 // s a swap takes
-const TURN = 150 // s for the ring to turn once
-const SMALL = 0.31 // size of a ring photo, relative to the middle one
+const HOLD = 7.2 // seconds in the middle
+const TRAVEL = 2.8 // seconds per swap
+const TURN = 150 // seconds per full ring turn
+const SMALL = 0.31 // ring photo scale
 const ease = gsap.parseEase('power3.inOut')
 
 export default function Orbit({ photos }) {
@@ -38,7 +37,7 @@ export default function Orbit({ photos }) {
       const tick = (_time, deltaMs) => {
         if (!still) clock += Math.min(deltaMs, 64) / 1000
 
-        // time for the next photo
+        // next swap
         if (!still && clock - swapAt >= HOLD + TRAVEL) {
           leaving = focus
           focus = queue.shift()
@@ -60,7 +59,7 @@ export default function Orbit({ photos }) {
           else place(i, radius, angle + step * (moving ? k + 1 - e : k), SMALL)
         })
 
-        // once it has arrived, the middle photo takes on its colour
+        // colour in the middle photo once it arrives
         if (!moving && !lit) {
           lit = true
           gsap.to(colors[focus], { opacity: 1, duration: 2, ease: 'sine.inOut' })
@@ -80,7 +79,7 @@ export default function Orbit({ photos }) {
 
   return (
     <div ref={stage} className="relative aspect-square w-full" role="img" aria-label={photos.map((p) => p.label).join('، ')}>
-      {/* a soft teal disc inside the ring, its shadow on the floor, and the ring itself */}
+      {/* disc, floor shadow and ring */}
       <span className="absolute inset-[10%] rounded-full bg-[radial-gradient(circle_at_50%_35%,#fff_0%,var(--color-teal-soft)_75%)]" aria-hidden="true" />
       <span className="absolute inset-x-[22%] bottom-[2%] h-[7%] rounded-full bg-[radial-gradient(closest-side,rgb(33_41_59/0.16),transparent)]" aria-hidden="true" />
       <span className="absolute inset-[10%] rounded-full border border-teal/25" aria-hidden="true" />

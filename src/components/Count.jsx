@@ -2,8 +2,7 @@ import { useRef } from 'react'
 import { gsap, reduced, useGSAP } from '../lib/gsap'
 import { number } from '../lib/format'
 
-// Counts up from 0 to `to` once `run` is true (after `delay` ms). The digits are written straight to the
-// page by GSAP, so counting does not re-render React on every frame.
+// Counts from 0 to `to` once `run` is true. Writes to the DOM directly (no re-renders).
 export default function Count({ to, run, delay = 0, duration = 1400 }) {
   const ref = useRef(null)
 

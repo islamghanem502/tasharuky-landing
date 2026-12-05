@@ -1,7 +1,6 @@
 import { Link } from 'react-router'
 
-// Points forward in Arabic (up and to the left). On hover it flies out that way and a second one
-// comes in behind it, from the bottom right.
+// Forward arrow (up-left in RTL). On hover it flies out and a copy slides in.
 const arrowPath = 'M17 17 7 7M7 16V7h9'
 const Arrow = () => (
   <span className="grid size-[18px] overflow-hidden">
@@ -13,8 +12,7 @@ const Arrow = () => (
   </span>
 )
 
-// Each variant sets the button's colours, the colour that sweeps in on hover (--sweep), its arrow box,
-// and the glow under it
+// Colours per variant; --sweep is the hover fill.
 const variants = {
   primary: 'border-transparent bg-brick text-white [--sweep:var(--color-brick-dark)] shadow-[0_10px_24px_-14px_rgb(131_46_36/0.45)] hover:shadow-[0_16px_30px_-14px_rgb(131_46_36/0.5)]',
   teal: 'border-transparent bg-teal text-white [--sweep:var(--color-teal-dark)] shadow-[0_10px_24px_-14px_rgb(12_119_118/0.45)] hover:shadow-[0_16px_30px_-14px_rgb(12_119_118/0.5)]',
@@ -28,15 +26,13 @@ const boxes = {
   outline: 'bg-teal-soft text-teal-dark group-hover:bg-teal-dark group-hover:text-white',
 }
 
-// A page link with `to`, a normal link with `href`, otherwise a button.
-// variant: 'primary' (brick) | 'teal' | 'light' (for dark backgrounds) | 'outline'
-// arrow: the arrow box at the end (on by default, off for small buttons)
-// Hover: a deeper shade sweeps across from the start, the way the words read, toward the arrow.
+// Link (`to`), anchor (`href`) or button.
+// variant: primary | teal | light | outline. Hover: a darker fill sweeps in from the right.
 export default function Button({ to, href, variant = 'primary', small, full, arrow = !small, className = '', children, ...rest }) {
   const classes = [
     'group relative isolate inline-flex items-center justify-center gap-3.5 overflow-hidden border-[1.5px] font-bold leading-none whitespace-nowrap',
     'rounded-xl transition-[border-color,box-shadow,color,scale] duration-300 active:scale-[0.98]',
-    // the sweep: a layer behind the words, stretched from the right edge on hover
+    // hover sweep layer
     'before:absolute before:inset-0 before:-z-10 before:origin-right before:scale-x-0 before:bg-(--sweep) before:transition-transform before:duration-500 before:ease-swing hover:before:scale-x-100 motion-reduce:before:transition-none',
     small ? 'h-11 text-[15px]' : 'h-[52px] text-base',
     arrow ? (small ? 'ps-[18px] pe-[5px]' : 'ps-[22px] pe-1.5') : small ? 'px-5' : 'px-[26px]',

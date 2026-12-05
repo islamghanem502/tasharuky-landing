@@ -4,8 +4,7 @@ import { donateHref } from '../../data/site'
 import { gsap, reduced, ScrollTrigger, useGSAP } from '../../lib/gsap'
 import Bloom from './Bloom'
 
-// The last call: a warm card where a plant grows in the corner, like a donation that grows;
-// its bud opens into a flower, and a butterfly comes to rest on it. The footer rises over the bottom.
+// Final call to action, with the growing plant drawing.
 export default function FinalCta() {
   const root = useRef(null)
   const [play, setPlay] = useState(false)
@@ -21,7 +20,7 @@ export default function FinalCta() {
 
   return (
     <section ref={root} className="sheet bg-page pt-12 pb-[calc(48px+var(--sheet-r))] md:pt-[72px] md:pb-[calc(72px+var(--sheet-r))]">
-      {/* a warm white card; the plant stands on its bottom edge */}
+      {/* card; the plant stands on its bottom edge */}
       <div className="cta-card wrap flex items-end gap-2 overflow-hidden rounded-[22px] border border-line bg-paper px-[22px] pt-7 shadow-lift md:gap-10 md:rounded-[28px] md:px-[52px] md:pt-11">
         <div className="min-w-0 flex-1 pb-7 md:pb-11">
           <p className="cta-in text-[15px] font-bold text-teal-dark">ابدأ أثرك اليوم</p>

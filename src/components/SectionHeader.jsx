@@ -1,6 +1,4 @@
-// Title + short text at the top of a section.
-// eyebrowBelow: show the small label under the title instead of above it.
-// dark: for the teal and ink sections (gold label, light text).
+// Section title with optional eyebrow and text. `dark` for teal / ink backgrounds.
 export default function SectionHeader({ eyebrow, eyebrowBelow, title, text, center, dark, children }) {
   const label = `text-[15px] font-bold ${dark ? 'text-mark' : 'text-teal'}`
   return (
