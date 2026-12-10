@@ -23,8 +23,6 @@ export const home: HomeContent = {
     title: 'شكرًا على ما حققناه معًا',
     note: 'منذ 2023 في شمال غزة',
     stats: [
-      { value: 101507, label: 'مستفيدًا' },
-      { value: 78, label: 'مشروعًا' },
       // mock: the four below are placeholders until the team sends real totals
       { value: 1250, label: 'أسرة وصلها الدعم' },
       { value: 18000, label: 'جالون ماء نقي' },

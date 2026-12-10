@@ -1,39 +1,109 @@
-import type { CSSProperties } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import type { Project, Projects as ProjectsContent } from '@/types/content'
 import Underline from '@/components/brand/Underline'
 import BrandIcon from '@/components/shared/BrandIcon'
 import Button from '@/components/shared/Button'
 import { useInView } from '@/hooks/useInView'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { money } from '@/lib/format'
+import { cn } from '@/lib/utils'
 import { torn } from '@/lib/torn'
 
 type Props = { projects: ProjectsContent }
 
 const strip = torn({ left: true, right: true }, { seed: 7, depth: 5, steps: 10 })
 
-// Projects to give to directly. A side-scrolling row on phones, a grid from tablets up.
+// Projects to give to directly. A side-scrolling row on phones, with flip buttons under it; a grid from tablets up.
 export default function Projects({ projects }: Props) {
+  const list = useRef<HTMLUListElement>(null)
+  const [at, setAt] = useState(0)
+  const reduce = useReducedMotion()
+  const last = projects.items.length - 1
+
+  // one card plus the gap
+  const step = () => {
+    const ul = list.current
+    const li = ul?.firstElementChild as HTMLElement | null
+    return ul && li ? li.offsetWidth + parseFloat(getComputedStyle(ul).columnGap) : 0
+  }
+  // RTL: scrollLeft runs from 0 to negative, so the next card is to the left
+  const go = (by: 1 | -1) => list.current?.scrollBy({ left: -by * step(), behavior: reduce ? 'auto' : 'smooth' })
+  const track = () => {
+    const ul = list.current
+    if (ul) setAt(Math.min(last, Math.round(Math.abs(ul.scrollLeft) / (step() || 1))))
+  }
+
   return (
-    <section id="projects" aria-labelledby="projects-title" className="section-y bg-white max-sm:pb-4">
+    <section id="projects" aria-labelledby="projects-title" className="section-y bg-white max-sm:pb-10">
       <div className="wrap">
         <h2 id="projects-title" className="font-display text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold text-forest">
           {projects.title} <Underline className="fill-soil">{projects.accent}</Underline>
         </h2>
         <p className="mt-4 max-w-[34em] text-[15px] text-muted sm:text-base">{projects.text}</p>
 
-        <ul className="no-scrollbar -mx-(--gutter) mt-6 flex snap-x snap-mandatory scroll-px-(--gutter) gap-3.5 overflow-x-auto px-(--gutter) pt-2 pb-8 sm:mx-0 sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-4">
+        <ul
+          ref={list}
+          id="projects-list"
+          onScroll={track}
+          className="no-scrollbar -mx-(--gutter) mt-6 flex snap-x snap-mandatory scroll-px-(--gutter) gap-3.5 overflow-x-auto px-(--gutter) pt-2 pb-6 sm:mx-0 sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-4"
+        >
           {projects.items.map((p) => (
             <li key={p.id} className="w-[84%] max-w-[340px] shrink-0 snap-start sm:w-auto sm:max-w-none">
               <ProjectCard project={p} />
             </li>
           ))}
         </ul>
+
+        {/* phones only: previous, where we are, next */}
+        <div className="flex items-center justify-center gap-4 sm:hidden">
+          <Flip label="المشروع السابق" disabled={at === 0} onClick={() => go(-1)} />
+          <p className="flex items-center gap-1.5" aria-live="polite">
+            <span className="sr-only">
+              المشروع {at + 1} من {last + 1}
+            </span>
+            {projects.items.map((p, i) => (
+              <span
+                key={p.id}
+                aria-hidden="true"
+                className={cn('h-1.5 rounded-full transition-[width,background-color] duration-300', i === at ? 'w-5 bg-forest' : 'w-1.5 bg-forest/20')}
+              />
+            ))}
+          </p>
+          <Flip label="المشروع التالي" next disabled={at === last} onClick={() => go(1)} />
+        </div>
       </div>
     </section>
   )
 }
 
-// Photo across the top with its own shadow, the project's verse or hadith on a strip of earth paper,
+type FlipProps = { label: string; next?: boolean; disabled: boolean; onClick: () => void }
+
+// Round arrow button. In RTL the previous card is to the right, so its arrow points right.
+function Flip({ label, next, disabled, onClick }: FlipProps) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      aria-controls="projects-list"
+      disabled={disabled}
+      onClick={onClick}
+      className="grid size-10 place-items-center rounded-full bg-white text-forest shadow-soft transition-[opacity,scale] active:scale-95 disabled:opacity-35"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className={cn('size-5 fill-none stroke-current', next || 'rotate-180')}
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M14.5 6 8.5 12l6 6" />
+      </svg>
+    </button>
+  )
+}
+
+// Photo in a white frame, the project's verse or hadith on a small strip of earth paper,
 // then funding and a donate button. The bar's color runs from soil to moss as the project nears its target.
 function ProjectCard({ project: p }: { project: Project }) {
   const { ref, seen } = useInView<HTMLDivElement>(0.5)
@@ -44,10 +114,10 @@ function ProjectCard({ project: p }: { project: Project }) {
   } as CSSProperties
 
   return (
-    <article className="relative flex h-full flex-col rounded-[22px] bg-white shadow-[0_1px_3px_rgb(7_58_47/0.06),0_22px_44px_-28px_rgb(7_58_47/0.5)]">
+    <article className="relative flex h-full flex-col rounded-[20px] bg-white p-2 shadow-[0_1px_3px_rgb(7_58_47/0.06),0_20px_44px_-28px_rgb(7_58_47/0.5)]">
       <div className="relative">
-        <img src={p.image} alt="" loading="lazy" className="aspect-[16/10] w-full rounded-[22px] object-cover shadow-[0_14px_24px_-14px_rgb(7_58_47/0.6)]" />
-        <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-bold text-forest shadow-soft">
+        <img src={p.image} alt="" loading="lazy" className="aspect-[16/10] w-full rounded-[13px] object-cover" />
+        <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-bold text-forest shadow-soft">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-moss" />
           {p.status === 'ongoing' ? 'مستمر' : 'مكتمل'}
         </span>
@@ -60,7 +130,7 @@ function ProjectCard({ project: p }: { project: Project }) {
         </p>
       </div>
 
-      <div className="flex flex-1 flex-col px-4 pt-5 pb-4 sm:px-5">
+      <div className="flex flex-1 flex-col px-2.5 pt-5 pb-2 sm:px-3">
         <h3 className="flex items-center gap-2.5 font-display text-lg font-bold text-forest sm:text-xl">
           <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-forest-soft">
             <BrandIcon name={p.icon} size={20} />
