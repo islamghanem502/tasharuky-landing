@@ -56,10 +56,14 @@ export type Partner = { name: string; logo: string }
 export type FieldPhoto = Image
 
 export type About = {
+  title: string
+  accent: string // last words, underlined
   text: string
   vision: string
   area: string
   since: number
+  image: Image
+  goalsTitle: string
 }
 
 export type Image = { src: string; alt: string }

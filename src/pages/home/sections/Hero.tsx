@@ -27,11 +27,11 @@ export default function Hero({ hero, donateHref }: Props) {
           </h1>
           <p className="mt-5 max-w-[30em] text-[15px] text-cream/80 sm:mt-6 sm:text-[17px] lg:text-lg">{hero.text}</p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2.5 sm:mt-9">
-            <Button href={donateHref} variant="light" className="max-sm:w-full max-sm:justify-between">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2.5 sm:mt-9 sm:gap-x-4">
+            <Button href={donateHref} variant="light">
               {hero.donateLabel}
             </Button>
-            <Button href={hero.secondary.href} variant="ghost" icon={null} className="max-sm:w-full">
+            <Button href={hero.secondary.href} variant="ghost" icon={null}>
               {hero.secondary.label}
             </Button>
           </div>

@@ -1,6 +1,7 @@
 import type { HomeContent, SiteContent } from '@/types/content'
 import EarthBand from '@/components/brand/EarthBand'
 import SiteHeader from '@/components/layout/SiteHeader'
+import About from './sections/About'
 import HadithCard from './sections/HadithCard'
 import Hero from './sections/Hero'
 import Impact from './sections/Impact'
@@ -19,7 +20,8 @@ export default function HomePage({ site, content }: Props) {
         <Impact impact={content.impact} />
         <HadithCard hadith={content.hadith} />
         <Projects projects={content.projects} />
-        {/* next: goals, about, partners, footer */}
+        <About about={content.about} goals={content.goals} />
+        {/* next: field, partners, footer */}
       </main>
     </>
   )

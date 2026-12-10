@@ -35,8 +35,8 @@ export default function Button({ href, variant = 'forest', icon = 'drop', small,
         'group relative isolate inline-flex shrink-0 items-center justify-center gap-3.5 overflow-hidden rounded-xl border-[1.5px] leading-none font-bold whitespace-nowrap',
         'transition-[border-color,box-shadow,color,scale] duration-300 active:scale-[0.98]',
         'before:absolute before:inset-0 before:-z-10 before:origin-right before:scale-x-0 before:bg-(--sweep) before:transition-transform before:duration-500 before:ease-swing hover:before:scale-x-100 motion-reduce:before:transition-none',
-        small ? 'h-10 text-[14px] lg:h-11 lg:text-[15px]' : 'h-12 text-[15px] sm:h-[52px] sm:text-base',
-        icon ? (small ? 'ps-4 pe-1 lg:ps-[18px] lg:pe-[5px]' : 'ps-5 pe-1.5 sm:ps-[22px]') : small ? 'px-5' : 'px-[26px]',
+        small ? 'h-10 text-[14px] lg:h-11 lg:text-[15px]' : 'h-11 text-[14px] sm:h-[52px] sm:text-base',
+        icon ? (small ? 'ps-4 pe-1 lg:ps-[18px] lg:pe-[5px]' : 'ps-4 pe-[5px] sm:ps-[22px] sm:pe-1.5') : small ? 'px-5' : 'px-5 sm:px-[26px]',
         variants[variant],
         className,
       )}
@@ -47,7 +47,7 @@ export default function Button({ href, variant = 'forest', icon = 'drop', small,
           aria-hidden="true"
           className={cn(
             'grid place-items-center transition-colors duration-300',
-            small ? 'size-8 rounded-lg lg:size-[34px]' : 'size-9 rounded-[9px] sm:size-10',
+            small ? 'size-8 rounded-lg lg:size-[34px]' : 'size-[34px] rounded-lg sm:size-10 sm:rounded-[9px]',
             boxes[variant],
           )}
         >
