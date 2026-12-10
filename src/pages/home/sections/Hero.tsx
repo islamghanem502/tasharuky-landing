@@ -5,7 +5,7 @@ import PhotoDeck from '@/components/shared/PhotoDeck'
 type Props = { hero: HeroContent; donateHref: string }
 
 // Poster-style hero: grainy green, words on one side, a deck of field photos on the other
-// over a wheat block with rows of open rings and a small flock.
+// over a soil block with rows of open rings and a small flock.
 export default function Hero({ hero, donateHref }: Props) {
   return (
     <section id="top" className="relative isolate overflow-hidden bg-forest text-cream">
@@ -20,7 +20,7 @@ export default function Hero({ hero, donateHref }: Props) {
           </p>
           <h1 className="mt-6 font-display leading-[1.15] font-bold">
             <span className="block text-[clamp(2.4rem,4.6vw,4rem)]">{hero.lead}</span>
-            <span className="block text-[clamp(3.4rem,7.4vw,6.6rem)] [text-shadow:-5px_6px_0_var(--color-wheat)]">
+            <span className="block text-[clamp(3.4rem,7.4vw,6.6rem)] [text-shadow:-5px_6px_0_var(--color-soil)]">
               {hero.accent}
             </span>
           </h1>
@@ -42,7 +42,7 @@ export default function Hero({ hero, donateHref }: Props) {
 
         {/* collage */}
         <div className="relative h-[470px] self-center sm:h-[560px] lg:h-[min(600px,calc(100svh-230px))]">
-          <div className="absolute top-0 right-0 h-[54%] w-[62%] bg-wheat shadow-[0_24px_48px_-18px_rgb(0_0_0/0.5)]">
+          <div className="absolute top-0 right-0 h-[54%] w-[62%] bg-soil shadow-[0_24px_48px_-18px_rgb(0_0_0/0.5)]">
             <div aria-hidden="true" className="grain absolute inset-0" />
           </div>
           <Rings className="absolute top-[6%] left-[10%] h-[66px] w-[50%] text-forest-deep/50" />

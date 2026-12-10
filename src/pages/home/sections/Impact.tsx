@@ -23,7 +23,7 @@ export default function Impact({ impact }: Props) {
           {impact.stats.map((s, i) => (
             <li key={s.label} className="flex flex-col lg:border-s lg:border-line lg:ps-8 lg:first:border-s-0 lg:first:ps-0">
               <LineArt name={s.art} className="h-11 w-auto self-start text-moss" />
-              <p className="mt-4 font-display text-[clamp(2.1rem,3.4vw,3rem)] leading-none font-bold text-forest tabular-nums [text-shadow:-3px_3px_0_var(--color-wheat)]">
+              <p className="mt-4 font-display text-[clamp(2.1rem,3.4vw,3rem)] leading-none font-bold text-forest tabular-nums [text-shadow:-3px_3px_0_var(--color-soil)]">
                 <span dir="ltr">+{number(values[i])}</span>
               </p>
               <p className="mt-3 text-[15px] font-medium text-muted">{s.label}</p>

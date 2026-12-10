@@ -5,26 +5,22 @@
   /* brand */
   --color-forest: #0a4b3d; /* dark sections, headings, buttons on light */
   --color-forest-deep: #062e25;
-  --color-wheat: #e3b04e; /* harvest accent: buttons, highlights on green. Never text on white */
-  --color-wheat-deep: #a87a26; /* edge under wheat buttons */
+  /* accent: Beit Lahia's red earth. Split complement of forest, mid saturation, easy on the eye.
+     Buttons and highlights on green only; never text on white */
+  --color-soil: #d98a5f;
+  --color-soil-deep: #9c5634; /* edge under soil buttons */
   --color-cream: #f7f0e6; /* warm light, text on green */
   --color-paper: #fbf8f2; /* paper cards on white */
 
   /* earth: the brand band */
   --color-earth: #6b4630;
-  --color-clay: #9a6a44;
-  --color-sand: #e6cfa5;
   --color-rust: #9b4f22; /* highlighted words on paper */
 
   /* text */
   --color-ink: #1e2a22;
-  --color-moss: #2b6b35; /* green text and links on cream */
+  --color-moss: #1d6a56; /* green text, links and line art on white */
   --color-muted: #5b6b60;
   --color-line: #e4dccf;
-
-  /* accents, used sparingly */
-  --color-sun: #e9a23b; /* large numbers on forest */
-  --color-poppy: #b3261e; /* urgent badges */
 
   --font-sans: 'Readex Pro Variable', system-ui, sans-serif;
   --font-display: 'Reem Kufi Variable', 'Readex Pro Variable', sans-serif; /* headlines, echoes the logo */
@@ -83,7 +79,7 @@
     @apply bg-white font-sans text-base/[1.8] text-ink antialiased;
   }
   ::selection {
-    @apply bg-wheat text-forest-deep;
+    @apply bg-soil text-forest-deep;
   }
   :focus-visible {
     @apply outline-2 outline-offset-3 outline-moss;
