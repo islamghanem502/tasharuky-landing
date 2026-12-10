@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+
+/* Design tokens. Each becomes a Tailwind class (--color-forest → bg-forest, text-forest…). */
+@theme {
+  /* brand */
+  --color-forest: #325343; /* dark sections, headings, buttons on light */
+  --color-forest-deep: #243d31;
+  --color-leaf: #7ec16a; /* fills and accents only: never text on cream */
+  --color-cream: #f7f0e6; /* page */
+  --color-paper: #fbf8f2; /* cards on cream */
+
+  /* text */
+  --color-ink: #1e2a22;
+  --color-moss: #2b6b35; /* green text and links on cream */
+  --color-muted: #5b6b60;
+  --color-line: #e4dccf;
+
+  /* accents, used sparingly */
+  --color-sun: #e9a23b; /* large numbers on forest */
+  --color-poppy: #b3261e; /* urgent badges */
+
+  --font-sans: 'Readex Pro Variable', system-ui, sans-serif;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Layout measures */
+@layer base {
+  :root {
+    --gutter: 20px; /* min space at the screen edges */
+    --section-y: 48px; /* regular section */
+    --section-y-lg: 64px; /* statement section */
+  }
+  @media (min-width: 48rem) {
+    :root {
+      --gutter: 32px;
+      --section-y: 72px;
+      --section-y-lg: 96px;
+    }
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-sans text-base/[1.8] text-ink antialiased;
+  }
+  ::selection {
+    @apply bg-leaf text-forest-deep;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-3 outline-moss;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+/* Content width: 1280px max, gutter at the edges */
+@utility wrap {
+  width: min(1280px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* Vertical section padding */
+@utility section-y {
+  padding-block: var(--section-y);
+}
+@utility section-y-lg {
+  padding-block: var(--section-y-lg);
+}
