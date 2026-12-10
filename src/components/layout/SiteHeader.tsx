@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { WhatsappLogo } from '@phosphor-icons/react'
 import type { SiteContent } from '@/types/content'
+import WhatsappIcon from '@/components/brand/WhatsappIcon'
 import Button from '@/components/shared/Button'
 import { useActiveSection } from '@/hooks/useActiveSection'
 import { cn } from '@/lib/utils'
@@ -94,7 +94,7 @@ export default function SiteHeader({ site }: Props) {
             aria-label="تواصل معنا على واتساب"
             className="hidden size-11 place-items-center rounded-xl text-forest ring-1 ring-line transition-colors hover:bg-forest-soft hover:ring-forest/20 lg:grid"
           >
-            <WhatsappLogo aria-hidden="true" size={22} weight="duotone" className="[&_[opacity]]:fill-soil [&_[opacity]]:opacity-90" />
+            <WhatsappIcon className="size-[22px] text-whatsapp" />
           </a>
           <Button href={site.donateHref} variant="forest" small>
             تبرّع
@@ -137,7 +137,7 @@ export default function SiteHeader({ site }: Props) {
             className="mt-2 flex items-center justify-between rounded-xl bg-forest-soft px-3.5 py-3 text-[15px] font-semibold text-forest"
           >
             تواصل معنا على واتساب
-            <WhatsappLogo aria-hidden="true" size={22} weight="duotone" className="[&_[opacity]]:fill-soil [&_[opacity]]:opacity-90" />
+            <WhatsappIcon className="size-[22px] text-whatsapp" />
           </a>
         </nav>
       )}
