@@ -4,13 +4,30 @@ import type { HomeContent } from '@/types/content'
 export const home: HomeContent = {
   hero: {
     tag: 'شمال غزة · بيت لاهيا',
-    lead: 'قطرةٌ منك',
-    accent: 'غيثٌ لهم',
+    lead: 'قطرة منك',
+    accent: 'غيث لهم',
     text: 'جمعية غيث الخير، من بيت لاهيا في شمال غزة. نحوّل تبرعك إلى ماءٍ نقي وسلالِ غذاء ومساعدةٍ نقدية تصل إلى الأسر، ونُريك أين وصلت.',
-    // mock: any field photo works here until the final one is picked
-    image: { src: '/images/field/team-overlook.webp', alt: 'اثنان من فريق غيث الخير يطلّان على شارع مدمّر في بيت لاهيا' },
+    // mock: real field photos for now, captions to be confirmed by the team
+    slides: [
+      { src: '/images/field/team-overlook.webp', alt: 'اثنان من فريق غيث الخير يطلّان على شارع مدمّر في بيت لاهيا', caption: 'جولة الفريق في أحياء بيت لاهيا' },
+      { src: '/images/field/water-truck.webp', alt: 'فريق الجمعية يعبّئ المياه من صهريج بين البيوت المهدّمة', caption: 'سقيا الماء من الصهريج إلى الأسر' },
+      { src: '/images/field/team-walk.webp', alt: 'ثلاثة من فريق غيث الخير يحملون وجبات بين الخيام', caption: 'وجبات تُحمل إلى الخيام' },
+      { src: '/images/field/child-gift.webp', alt: 'متطوع من غيث الخير يجلس مع طفل ويعطيه هدية', caption: 'لحظة مع طفل من الأسر المستفيدة' },
+    ],
     donateLabel: 'تبرّع الآن',
     track: { label: 'تابع أين يصل تبرعك', href: '#track' },
+  },
+
+  // mock: placeholder figures until the team sends the real ones
+  impact: {
+    title: 'ما وصل من خيركم',
+    note: 'منذ 2023 في شمال غزة',
+    stats: [
+      { value: 1250, label: 'أسرة وصلها الدعم', art: 'hand' },
+      { value: 18000, label: 'جالون ماء نقي', art: 'water' },
+      { value: 2400, label: 'سلة غذائية', art: 'wheat' },
+      { value: 950, label: 'سلة خضار طازجة', art: 'sprout' },
+    ],
   },
 
   hadith: {

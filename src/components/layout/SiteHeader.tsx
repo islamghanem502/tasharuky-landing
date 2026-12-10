@@ -47,8 +47,8 @@ export default function SiteHeader({ site }: Props) {
     <header className="pointer-events-none sticky top-(--nav-top) z-50 mt-(--nav-top) -mb-[calc(var(--nav-top)+var(--nav-h))] h-(--nav-h)">
       <div
         className={cn(
-          'wrap pointer-events-auto flex h-(--nav-h) items-center justify-between rounded-2xl border border-white/60 ps-4 pe-2 backdrop-blur-[18px] backdrop-saturate-[1.4] transition-[box-shadow,background-color] duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:rounded-[20px] lg:ps-5 lg:pe-2.5',
-          scrolled || open ? 'bg-paper/95 shadow-lift' : 'bg-paper/88 shadow-soft',
+          'wrap pointer-events-auto flex h-(--nav-h) items-center justify-between rounded-2xl border border-white ps-4 pe-2 backdrop-blur-[18px] backdrop-saturate-[1.4] transition-[box-shadow,background-color] duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:rounded-[20px] lg:ps-5 lg:pe-2.5',
+          scrolled || open ? 'bg-white shadow-lift' : 'bg-white/[.97] shadow-soft',
         )}
       >
         <a href="#top" className="justify-self-start" onClick={close}>
@@ -86,7 +86,7 @@ export default function SiteHeader({ site }: Props) {
           </DonateButton>
           <button
             type="button"
-            className="group relative size-[42px] rounded-xl border border-line bg-paper lg:hidden"
+            className="group relative size-[42px] rounded-xl border border-line bg-white lg:hidden"
             aria-expanded={open}
             aria-label="القائمة"
             onClick={() => setOpen(!open)}
@@ -100,7 +100,7 @@ export default function SiteHeader({ site }: Props) {
       {open && (
         <nav
           aria-label="القائمة"
-          className="wrap pointer-events-auto mt-2 grid origin-top gap-0.5 rounded-[18px] border border-line bg-paper p-2 shadow-lift motion-safe:animate-drop lg:hidden"
+          className="wrap pointer-events-auto mt-2 grid origin-top gap-0.5 rounded-[18px] border border-line bg-white p-2 shadow-lift motion-safe:animate-drop lg:hidden"
         >
           {site.nav.map((l) => (
             <a

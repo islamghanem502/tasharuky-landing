@@ -50,12 +50,14 @@ export type About = {
 
 export type Image = { src: string; alt: string }
 
+export type Slide = Image & { caption: string }
+
 export type Hero = {
   tag: string // small label above the headline
   lead: string // first headline line
   accent: string // second line, with the leaf offset shadow
   text: string
-  image: Image
+  slides: Slide[] // field photos, shown as a deck
   donateLabel: string
   track: NavLink // where a donor follows their gift
 }
@@ -67,8 +69,21 @@ export type Hadith = {
   source: string
 }
 
+export type Stat = {
+  value: number
+  label: string
+  art: 'hand' | 'wheat' | 'sprout' | 'water' | 'olive'
+}
+
+export type Impact = {
+  title: string
+  note: string
+  stats: Stat[]
+}
+
 export type HomeContent = {
   hero: Hero
+  impact: Impact
   hadith: Hadith
   about: About
   projects: Project[]

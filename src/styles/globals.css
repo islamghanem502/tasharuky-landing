@@ -34,26 +34,21 @@
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* one-shot entrances: rain falls, the ground grows */
-  --animate-fall: fall 0.9s var(--ease-soft) both;
-  --animate-grow: grow 1.1s var(--ease-soft) both;
+  /* motion */
   --animate-drop: drop 0.3s var(--ease-soft) both;
-  @keyframes fall {
+  --animate-progress: progress 6s linear both; /* photo deck timer */
+  @keyframes progress {
     from {
-      opacity: 0;
-      transform: translateY(-14px);
+      scale: 0 1;
+    }
+    to {
+      scale: 1 1;
     }
   }
   @keyframes drop {
     from {
       opacity: 0;
       transform: translateY(-8px) scale(0.98);
-    }
-  }
-  @keyframes grow {
-    from {
-      opacity: 0;
-      transform: scaleY(0.6);
     }
   }
 }
@@ -132,4 +127,9 @@
   background-image: url('/images/textures/grain.webp');
   background-size: 512px;
   mix-blend-mode: soft-light;
+}
+
+/* Hold a running animation */
+@utility pause {
+  animation-play-state: paused;
 }
