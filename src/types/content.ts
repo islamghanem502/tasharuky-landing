@@ -49,20 +49,6 @@ export type Projects = {
   items: Project[]
 }
 
-// One stage of a donation, as the donor is told on WhatsApp
-export type TrackStep = { label: string; date: string; note?: string; done: boolean }
-
-// A delivery in the public log
-export type Delivery = { date: string; project: string; amount: string; place: string }
-
-export type Track = {
-  title: string
-  accent: string // last words, underlined
-  text: string
-  sample: { code: string; project: string; amount: number; photo: Image; steps: TrackStep[] } // shown as an example
-  log: Delivery[]
-}
-
 export type Goal = { id: string; title: string; text: string }
 
 export type Partner = { name: string; logo: string }
@@ -87,7 +73,7 @@ export type Hero = {
   text: string
   slides: Slide[] // field photos, shown as a deck
   donateLabel: string
-  track: NavLink // where a donor follows their gift
+  secondary: NavLink // the quieter second button
 }
 
 export type Hadith = {
@@ -114,7 +100,6 @@ export type HomeContent = {
   hadith: Hadith
   about: About
   projects: Projects
-  track: Track
   goals: Goal[]
   field: FieldPhoto[]
   partners: Partner[]

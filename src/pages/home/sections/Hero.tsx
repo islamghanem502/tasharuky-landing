@@ -31,8 +31,8 @@ export default function Hero({ hero, donateHref }: Props) {
             <Button href={donateHref} variant="light" className="max-sm:w-full max-sm:justify-between">
               {hero.donateLabel}
             </Button>
-            <Button href={hero.track.href} variant="ghost" icon="ripple" className="max-sm:w-full max-sm:justify-between">
-              {hero.track.label}
+            <Button href={hero.secondary.href} variant="ghost" icon={null} className="max-sm:w-full">
+              {hero.secondary.label}
             </Button>
           </div>
         </div>

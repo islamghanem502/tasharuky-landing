@@ -37,7 +37,6 @@
   /* motion */
   --animate-drop: drop 0.3s var(--ease-soft) both;
   --animate-progress: progress 6s linear both; /* photo deck timer */
-  --animate-ripple: ripple 1.4s var(--ease-soft) infinite; /* button rings, while hovered */
   --animate-draw: draw 1.1s var(--ease-swing) 0.35s both; /* brush underline, right to left */
   @keyframes draw {
     from {
@@ -45,19 +44,6 @@
     }
     to {
       clip-path: inset(0);
-    }
-  }
-  @keyframes ripple {
-    0% {
-      opacity: 0;
-      scale: 0.3;
-    }
-    30% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-      scale: 1.2;
     }
   }
   @keyframes progress {

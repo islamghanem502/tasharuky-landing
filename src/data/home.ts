@@ -15,16 +15,21 @@ export const home: HomeContent = {
       { src: '/images/field/child-gift.webp', alt: 'متطوع من غيث الخير يجلس مع طفل ويعطيه هدية', caption: 'لحظة مع طفل من الأسر المستفيدة' },
     ],
     donateLabel: 'تبرّع الآن',
-    track: { label: 'تابع أين يصل تبرعك', href: '#track' },
+    secondary: { label: 'تصفّح مشاريعنا', href: '#projects' },
   },
 
-  // from the live site's counters (gaythalkhayre.org, Dec 2026)
+  // the first two are the live site's counters (gaythalkhayre.org, Dec 2026)
   impact: {
     title: 'شكرًا على ما حققناه معًا',
     note: 'منذ 2023 في شمال غزة',
     stats: [
       { value: 101507, label: 'مستفيدًا' },
       { value: 78, label: 'مشروعًا' },
+      // mock: the four below are placeholders until the team sends real totals
+      { value: 1250, label: 'أسرة وصلها الدعم' },
+      { value: 18000, label: 'جالون ماء نقي' },
+      { value: 2400, label: 'سلة غذائية' },
+      { value: 950, label: 'سلة خضار طازجة' },
     ],
   },
 
@@ -99,31 +104,6 @@ export const home: HomeContent = {
         gift: { amount: 50, gives: 'مساعدة عاجلة لأسرة' }, // mock
         donateHref: '#donate', // TODO: project payment link
       },
-    ],
-  },
-
-  // mock: the tracking flow and every entry below need confirming
-  track: {
-    title: 'تابع أين',
-    accent: 'وصل تبرعك',
-    text: 'لكل تبرع رقم متابعة يصلك على واتساب. نخبرك بكل مرحلة يمر بها حتى يصل إلى الأسرة، ومعها صور التوزيع.',
-    sample: {
-      code: 'GK-2481',
-      project: 'سقيا الماء',
-      amount: 25,
-      photo: { src: '/images/field/water-truck.webp', alt: 'توزيع الماء من الصهريج' },
-      steps: [
-        { label: 'استلمنا تبرعك', date: '12 نوفمبر', done: true },
-        { label: 'اشترينا الماء من المحطة', date: '13 نوفمبر', note: '50 جالونًا', done: true },
-        { label: 'وزّعناه على الأسر', date: '14 نوفمبر', note: '12 أسرة في بيت لاهيا', done: true },
-        { label: 'نرسل لك صور التوزيع', date: '14 نوفمبر', done: false },
-      ],
-    },
-    log: [
-      { date: '8 ديسمبر', project: 'سقيا الماء', amount: '600 جالون', place: 'بيت لاهيا' },
-      { date: '6 ديسمبر', project: 'السلة الغذائية', amount: '85 سلة', place: 'جباليا' },
-      { date: '3 ديسمبر', project: 'سلة الخضار', amount: '120 سلة', place: 'بيت لاهيا' },
-      { date: '1 ديسمبر', project: 'المساعدات النقدية', amount: '40 أسرة', place: 'شمال غزة' },
     ],
   },
 

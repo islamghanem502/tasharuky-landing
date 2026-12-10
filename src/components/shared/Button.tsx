@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 type Variant = 'light' | 'forest' | 'ghost'
-type Icon = 'drop' | 'ripple'
+type Icon = 'drop'
 
 type Props = {
   href: string
@@ -26,7 +26,7 @@ const boxes: Record<Variant, string> = {
 }
 
 // Shape of the Tasharuky button: label and an icon box, a darker fill sweeping in on hover.
-// Gayth icons: a drop that falls and drips again (give), a drop whose ripples spread (follow).
+// Gayth icon: a drop that falls out and drips in again.
 export default function Button({ href, variant = 'forest', icon = 'drop', small, children, className }: Props) {
   return (
     <a
@@ -51,7 +51,7 @@ export default function Button({ href, variant = 'forest', icon = 'drop', small,
             boxes[variant],
           )}
         >
-          {icon === 'drop' ? <Drip /> : <Ripple />}
+          <Drip />
         </span>
       )}
     </a>
@@ -73,16 +73,5 @@ function Drip() {
         </svg>
       ))}
     </span>
-  )
-}
-
-// A drop over still water; on hover its rings spread out.
-function Ripple() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-5 overflow-visible" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-      <path d="M12 2.5C12 2.5 8.6 7 8.6 9.4A3.4 3.4 0 0 0 15.4 9.4C15.4 7 12 2.5 12 2.5Z" fill="currentColor" stroke="none" />
-      <ellipse cx="12" cy="18" rx="4" ry="1.6" className="origin-[12px_18px] group-hover:animate-ripple" />
-      <ellipse cx="12" cy="18" rx="9" ry="3.4" opacity=".55" className="origin-[12px_18px] group-hover:animate-ripple [animation-delay:.35s]" />
-    </svg>
   )
 }

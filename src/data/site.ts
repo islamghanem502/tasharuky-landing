@@ -6,7 +6,6 @@ export const site: SiteContent = {
   nav: [
     { label: 'مشاريعنا', href: '#projects' },
     { label: 'من الميدان', href: '#field' },
-    { label: 'تابع تبرعك', href: '#track' },
     { label: 'من نحن', href: '#about' },
     { label: 'تواصل معنا', href: '#contact' },
   ],
