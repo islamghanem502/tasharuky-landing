@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-// Counts from 0 to each target once the element scrolls into view. Jumps straight there for reduced motion.
+// Counts up to each value when in view
 export function useCountUp<T extends HTMLElement>(targets: number[], duration = 1400) {
   const ref = useRef<T>(null)
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches

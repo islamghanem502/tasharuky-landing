@@ -5,8 +5,7 @@ import { number } from '@/lib/format'
 
 type Props = { impact: ImpactContent }
 
-// The four figures on one white card, half over the hero's green and half on the white below (--card-lift).
-// The edge comes from the shadow alone.
+// Figures card, half over the hero
 export default function Impact({ impact }: Props) {
   const { ref, values } = useCountUp<HTMLUListElement>(impact.stats.map((s) => s.value))
 
@@ -20,7 +19,7 @@ export default function Impact({ impact }: Props) {
           <p className="text-[13px] text-muted sm:text-sm">{impact.note}</p>
         </div>
 
-        {/* 2 columns on phones, one row of 4 from tablets; a line starts each column after the first */}
+        {/* 2 columns on phones, 4 from tablets */}
         <ul ref={ref} className="mt-5 grid grid-cols-2 gap-y-6 border-t border-line pt-5 sm:mt-6 sm:grid-cols-4 sm:pt-6 lg:mt-7 lg:pt-7">
           {impact.stats.map((s, i) => (
             <li key={s.label} className="border-line max-sm:even:border-s max-sm:even:ps-4 sm:not-first:border-s sm:not-first:ps-6">

@@ -3,7 +3,7 @@ import { home } from '@/data/home'
 import { site } from '@/data/site'
 import HomePage from '@/pages/home/HomePage'
 
-// Routes. The only place that reads data; pages get it as props.
+// Routes. Pages get data as props.
 export default function App() {
   return (
     <BrowserRouter>

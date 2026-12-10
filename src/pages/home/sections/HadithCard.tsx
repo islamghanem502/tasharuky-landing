@@ -3,11 +3,11 @@ import { torn } from '@/lib/torn'
 
 type Props = { hadith: Hadith }
 
-// Torn-paper sheets, made once at load
+// Torn paper shapes
 const sheet = torn({ top: true, bottom: true }, { seed: 11, depth: 9, steps: 64 })
 const label = torn({ left: true, right: true, bottom: true }, { seed: 5, depth: 6, steps: 14 })
 
-// A hadith on a torn sheet of paper, the narrator on a strip of earth-brown paper above it.
+// Hadith on torn paper
 export default function HadithCard({ hadith }: Props) {
   const [before, after] = hadith.text.split(hadith.highlight)
 
@@ -22,7 +22,7 @@ export default function HadithCard({ hadith }: Props) {
         </figcaption>
 
         <div className="relative bg-paper px-6 pt-14 pb-10 text-center sm:px-16 sm:pt-20 sm:pb-14" style={{ clipPath: sheet }}>
-          {/* hand-ruled margin marks */}
+          {/* margin marks */}
           <span aria-hidden="true" className="absolute top-14 right-6 h-16 w-0.5 rounded bg-ink/70 sm:right-10" />
           <span aria-hidden="true" className="absolute bottom-16 left-6 h-10 w-0.5 rounded bg-ink/70 sm:left-10" />
 

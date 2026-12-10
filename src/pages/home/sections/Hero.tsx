@@ -5,9 +5,7 @@ import PhotoDeck from '@/components/shared/PhotoDeck'
 
 type Props = { hero: HeroContent; donateHref: string }
 
-// Poster-style hero: grainy green, words on one side, a deck of field photos on the other
-// over a soil block with rows of open rings and a small flock. The bottom ends in low hills of white ground,
-// with room for the impact card that rises over it (--card-lift).
+// Hero: text, photo deck and a wavy bottom
 export default function Hero({ hero, donateHref }: Props) {
   return (
     <section id="top" className="relative isolate overflow-hidden bg-forest text-cream">
@@ -48,7 +46,7 @@ export default function Hero({ hero, donateHref }: Props) {
           <PhotoDeck slides={hero.slides} className="absolute top-[14%] right-0 bottom-0 left-[9%] sm:right-[6%] sm:left-[10%] lg:right-[10%] lg:left-[6%]" />
         </div>
       </div>
-      {/* white ground: low hills instead of a straight edge */}
+      {/* wavy bottom */}
       <svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-(--hills) w-full fill-white">
         <path d="M0 52C120 30 210 26 330 40S560 72 720 56 960 18 1110 26 1340 58 1440 44V80H0Z" />
       </svg>
@@ -56,7 +54,7 @@ export default function Hero({ hero, donateHref }: Props) {
   )
 }
 
-// Three rows of open rings, like a printed halftone strip
+// Rows of rings
 function Rings({ className }: { className?: string }) {
   return (
     <svg aria-hidden="true" className={className}>
@@ -70,7 +68,7 @@ function Rings({ className }: { className?: string }) {
   )
 }
 
-// A small flock, drawn as simple wing strokes
+// Small flock of birds
 function Birds({ className }: { className?: string }) {
   const flock: [number, number, number][] = [
     [24, 46, 1.3],

@@ -13,7 +13,7 @@ type Props = {
   className?: string
 }
 
-// Colors per variant, as in Tasharuky: a solid button with a contrasting icon box; --sweep is the hover fill.
+// Colors per variant; --sweep is the hover fill
 const variants: Record<Variant, string> = {
   light: 'border-transparent bg-white text-forest-deep [--sweep:var(--color-forest-soft)] shadow-[0_12px_26px_-14px_rgb(0_0_0/0.5)]',
   forest: 'border-transparent bg-forest text-white [--sweep:var(--color-forest-deep)] shadow-[0_10px_24px_-14px_rgb(6_46_37/0.6)]',
@@ -25,8 +25,7 @@ const boxes: Record<Variant, string> = {
   ghost: 'bg-white text-forest',
 }
 
-// Shape of the Tasharuky button: label and an icon box, a darker fill sweeping in on hover.
-// Gayth icon: a drop that falls out and drips in again.
+// Button with a label and a drop icon box
 export default function Button({ href, variant = 'forest', icon = 'drop', small, children, className }: Props) {
   return (
     <a
@@ -60,7 +59,7 @@ export default function Button({ href, variant = 'forest', icon = 'drop', small,
 
 const dropPath = 'M12 2.5C12 2.5 5 11.5 5 16.5A7 7 0 0 0 19 16.5C19 11.5 12 2.5 12 2.5Z'
 
-// The drop falls out of the box and a new one drips in from the top.
+// Drop falls out on hover, a new one drips in
 function Drip() {
   return (
     <span className="grid size-[18px] overflow-hidden">

@@ -13,20 +13,20 @@ type Props = { projects: ProjectsContent }
 
 const strip = torn({ left: true, right: true }, { seed: 7, depth: 5, steps: 10 })
 
-// Projects to give to directly. A side-scrolling row on phones, with flip buttons under it; a grid from tablets up.
+// Projects: a scroll row with arrows on phones, a grid from tablets
 export default function Projects({ projects }: Props) {
   const list = useRef<HTMLUListElement>(null)
   const [at, setAt] = useState(0)
   const reduce = useReducedMotion()
   const last = projects.items.length - 1
 
-  // one card plus the gap
+  // card width plus gap
   const step = () => {
     const ul = list.current
     const li = ul?.firstElementChild as HTMLElement | null
     return ul && li ? li.offsetWidth + parseFloat(getComputedStyle(ul).columnGap) : 0
   }
-  // RTL: scrollLeft runs from 0 to negative, so the next card is to the left
+  // RTL: scrollLeft goes negative
   const go = (by: 1 | -1) => list.current?.scrollBy({ left: -by * step(), behavior: reduce ? 'auto' : 'smooth' })
   const track = () => {
     const ul = list.current
@@ -54,7 +54,7 @@ export default function Projects({ projects }: Props) {
           ))}
         </ul>
 
-        {/* phones only: previous, where we are, next */}
+        {/* phone arrows and dots */}
         <div className="flex items-center justify-center gap-4 sm:hidden">
           <Flip label="المشروع السابق" disabled={at === 0} onClick={() => go(-1)} />
           <p className="flex items-center gap-1.5" aria-live="polite">
@@ -78,7 +78,7 @@ export default function Projects({ projects }: Props) {
 
 type FlipProps = { label: string; next?: boolean; disabled: boolean; onClick: () => void }
 
-// Round arrow button. In RTL the previous card is to the right, so its arrow points right.
+// Round arrow button
 function Flip({ label, next, disabled, onClick }: FlipProps) {
   return (
     <button
@@ -103,8 +103,7 @@ function Flip({ label, next, disabled, onClick }: FlipProps) {
   )
 }
 
-// Photo in a white frame, the project's verse or hadith on a small strip of earth paper,
-// then funding and a donate button. The bar's color runs from soil to moss as the project nears its target.
+// Project card. Bar color goes from soil to moss as funding grows.
 function ProjectCard({ project: p }: { project: Project }) {
   const { ref, seen } = useInView<HTMLDivElement>(0.5)
   const pct = Math.min(100, Math.round((p.funding.raised / p.funding.target) * 100))
@@ -139,7 +138,7 @@ function ProjectCard({ project: p }: { project: Project }) {
         </h3>
         <p className="mt-2 line-clamp-2 text-sm text-muted">{p.summary}</p>
 
-        {/* funding: the bar fills once the card is in view, a drop rides its end */}
+        {/* funding bar, fills when in view */}
         <div ref={ref} style={tone} className="mt-auto pt-5">
           <div className="flex items-baseline justify-between gap-3 text-[13px]">
             <p className="text-muted">

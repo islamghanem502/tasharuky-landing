@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-// Id of the section crossing the upper third of the screen, or null.
+// Id of the section in view, or null
 export function useActiveSection(ids: string[]) {
   const [active, setActive] = useState<string | null>(null)
   const key = ids.join(',')
@@ -12,7 +12,7 @@ export function useActiveSection(ids: string[]) {
       .filter((el): el is HTMLElement => el !== null)
     if (!els.length) return
 
-    // the active one clears when it leaves the band, so the top of the page shows no link as current
+    // clear when the section leaves
     const watch = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {

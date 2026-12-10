@@ -1,32 +1,32 @@
 @import 'tailwindcss';
 
-/* Design tokens. Each becomes a Tailwind class (--color-forest → bg-forest, text-forest…). */
+/* Design tokens */
 @theme {
   /* brand */
-  --color-forest: #0a4b3d; /* dark sections, headings, buttons on light */
+  --color-forest: #0a4b3d; /* headings, buttons */
   --color-forest-deep: #062e25;
-  --color-forest-soft: #e8f1ed; /* hover fill of light buttons */
+  --color-forest-soft: #e8f1ed; /* light hover fill */
   /* accent: Beit Lahia's red earth. Split complement of forest, mid saturation, easy on the eye.
      Underlines, icon fills, small highlights; never body text on white */
   --color-soil: #d98a5f;
-  --color-cream: #f7f0e6; /* warm light, text on green */
+  --color-cream: #f7f0e6; /* text on green */
   --color-paper: #fbf8f2; /* paper cards on white */
 
   /* earth: the brand band */
   --color-earth: #6b4630;
   --color-rust: #9b4f22; /* highlighted words on paper */
 
-  --color-whatsapp: #25d366; /* WhatsApp's own green, for its icon only */
+  --color-whatsapp: #25d366; /* WhatsApp icon only */
 
   /* text */
   --color-ink: #1e2a22;
-  --color-moss: #1d6a56; /* green text, links and line art on white */
+  --color-moss: #1d6a56; /* green text on white */
   --color-muted: #5b6b60;
   --color-line: #e4dccf;
 
   --font-sans: 'Readex Pro Variable', system-ui, sans-serif;
-  --font-display: 'Reem Kufi Variable', 'Readex Pro Variable', sans-serif; /* headlines, echoes the logo */
-  --font-naskh: 'Amiri', serif; /* hadith and verses, full tashkeel */
+  --font-display: 'Reem Kufi Variable', 'Readex Pro Variable', sans-serif; /* headlines */
+  --font-naskh: 'Amiri', serif; /* hadith and verses */
 
   --shadow-soft: 0 1px 2px rgb(7 58 47 / 0.06), 0 10px 28px -14px rgb(7 58 47 / 0.3);
   --shadow-lift: 0 1px 2px rgb(7 58 47 / 0.06), 0 24px 56px -22px rgb(7 58 47 / 0.4);
@@ -37,7 +37,7 @@
   /* motion */
   --animate-drop: drop 0.3s var(--ease-soft) both;
   --animate-progress: progress 6s linear both; /* photo deck timer */
-  --animate-draw: draw 1.1s var(--ease-swing) 0.35s both; /* brush underline, right to left */
+  --animate-draw: draw 1.1s var(--ease-swing) 0.35s both; /* brush underline */
   @keyframes draw {
     from {
       clip-path: inset(0 0 0 100%);
@@ -65,13 +65,13 @@
 /* Layout measures */
 @layer base {
   :root {
-    --gutter: 20px; /* min space at the screen edges */
+    --gutter: 20px; /* screen edge space */
     --section-y: 48px; /* regular section */
     --section-y-lg: 64px; /* statement section */
     --nav-h: 56px; /* floating navbar */
     --nav-top: 10px;
-    --card-lift: 72px; /* how far the impact card rises into the hero */
-    --hills: 28px; /* height of the hero's wavy bottom */
+    --card-lift: 72px; /* impact card overlap */
+    --hills: 28px; /* hero wave height */
   }
   @media (min-width: 48rem) {
     :root {
@@ -86,7 +86,7 @@
   }
 
   html {
-    scroll-padding-top: calc(var(--nav-top) + var(--nav-h) + 12px); /* anchors land below the navbar */
+    scroll-padding-top: calc(var(--nav-top) + var(--nav-h) + 12px); /* clear the navbar */
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
@@ -115,7 +115,7 @@
   }
 }
 
-/* Content width: 1280px max, gutter at the edges */
+/* Content width */
 @utility wrap {
   width: min(1280px, 100% - 2 * var(--gutter));
   margin-inline: auto;
@@ -148,7 +148,7 @@
   animation-play-state: paused;
 }
 
-/* Paper grain over flat color, like a printed poster */
+/* Paper grain texture */
 @utility grain {
   background-image: url('/images/textures/grain.webp');
   background-size: 512px;

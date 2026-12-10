@@ -8,7 +8,7 @@ const subscribe = (onChange: () => void) => {
   return () => mq.removeEventListener('change', onChange)
 }
 
-// True when the visitor asked the system for less motion.
+// True if the user prefers reduced motion
 export function useReducedMotion() {
   return useSyncExternalStore(
     subscribe,

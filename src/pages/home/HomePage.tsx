@@ -9,7 +9,7 @@ import Projects from './sections/Projects'
 
 type Props = { site: SiteContent; content: HomeContent }
 
-// Landing page. Sections are added here one by one.
+// Home page
 export default function HomePage({ site, content }: Props) {
   return (
     <>
@@ -21,7 +21,6 @@ export default function HomePage({ site, content }: Props) {
         <HadithCard hadith={content.hadith} />
         <Projects projects={content.projects} />
         <About about={content.about} goals={content.goals} />
-        {/* next: field, partners, footer */}
       </main>
     </>
   )

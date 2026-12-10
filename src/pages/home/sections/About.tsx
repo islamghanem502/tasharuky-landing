@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 
 type Props = { about: AboutContent; goals: Goal[] }
 
-// Who we are: a short text and the vision beside the olive-tree collage, then the four goals.
+// About text, vision, collage and goals
 export default function About({ about, goals }: Props) {
   return (
     <section id="about" aria-labelledby="about-title" className="bg-white pt-[calc(var(--section-y)/2)] pb-(--section-y)">
@@ -50,8 +50,7 @@ export default function About({ about, goals }: Props) {
   )
 }
 
-// The cut-out rises out of a green box: the box covers the lower part of the image (top at 43.7%, where the
-// image's house starts), and the image is clipped to the box's bottom corners so it emerges from inside it.
+// Image rising out of a green box (box starts at 43.7%)
 function Collage({ about }: { about: AboutContent }) {
   const { ref, seen } = useInView<HTMLDivElement>(0.35)
 

@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 
 type Props = { slides: Slide[]; className?: string }
 
-// Place of each card by its distance from the top of the deck. The last one is on its way to the back.
+// Card position by its place in the deck
 const depth = [
   'z-30 translate-0 rotate-0 scale-100 opacity-100',
   'z-20 -translate-x-4 -translate-y-3.5 -rotate-3 scale-[.97] opacity-100',
@@ -13,8 +13,7 @@ const depth = [
   'z-0 -translate-x-12 -translate-y-10 -rotate-[8deg] scale-[.9] opacity-0',
 ]
 
-// A stack of printed photos. The top one moves to the back every few seconds; the ones behind are grey.
-// A thin bar per photo shows time left; hover, focus or the pause button stop it.
+// Photo stack that rotates every few seconds. Hover, focus or pause stop it.
 export default function PhotoDeck({ slides, className }: Props) {
   const reduced = useReducedMotion()
   const [active, setActive] = useState(0)
@@ -45,7 +44,7 @@ export default function PhotoDeck({ slides, className }: Props) {
                 width={1600}
                 height={1200}
                 fetchPriority={i === 0 ? 'high' : 'auto'}
-                // only the photo in front is in color
+                // only the front photo in color
                 className={cn('size-full rounded-[14px] object-cover transition-[filter] duration-700 ease-soft', !top && 'grayscale-[.9]')}
               />
             </figure>
@@ -78,7 +77,7 @@ export default function PhotoDeck({ slides, className }: Props) {
                 className={cn(
                   'absolute inset-x-0 top-1/2 h-[3px] origin-right -translate-y-1/2 rounded-full bg-soil',
                   i < active || (i === active && !auto) ? 'scale-x-100' : 'scale-x-0',
-                  // the timer holds while the pointer or focus is on the deck
+                  // pause on hover or focus
                   i === active && auto && 'animate-progress group-focus-within/deck:pause group-hover/deck:pause',
                 )}
                 onAnimationEnd={i === active && auto ? next : undefined}

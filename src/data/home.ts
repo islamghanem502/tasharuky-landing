@@ -1,13 +1,13 @@
 import type { HomeContent } from '@/types/content'
 
-// Home page content. Texts are from gaythalkhayre.org; swap for the API later.
+// Home page content (mock until the API is ready)
 export const home: HomeContent = {
   hero: {
     tag: 'شمال غزة · بيت لاهيا',
     lead: 'قطرة منك',
     accent: 'غيث لهم',
     text: 'جمعية غيث الخير، من بيت لاهيا في شمال غزة. نحوّل تبرعك إلى ماءٍ نقي وسلالِ غذاء ومساعدةٍ نقدية تصل إلى الأسر، ونُريك أين وصلت.',
-    // mock: real field photos for now, captions to be confirmed by the team
+    // captions to confirm with the team
     slides: [
       { src: '/images/field/team-overlook.webp', alt: 'اثنان من فريق غيث الخير يطلّان على شارع مدمّر في بيت لاهيا', caption: 'جولة الفريق في أحياء بيت لاهيا' },
       { src: '/images/field/water-truck.webp', alt: 'فريق الجمعية يعبّئ المياه من صهريج بين البيوت المهدّمة', caption: 'سقيا الماء من الصهريج إلى الأسر' },
@@ -18,12 +18,11 @@ export const home: HomeContent = {
     secondary: { label: 'تصفّح مشاريعنا', href: '#projects' },
   },
 
-  // the first two are the live site's counters (gaythalkhayre.org, Dec 2026)
   impact: {
     title: 'شكرًا على ما حققناه معًا',
     note: 'منذ 2023 في شمال غزة',
     stats: [
-      // mock: the four below are placeholders until the team sends real totals
+      // mock totals
       { value: 1250, label: 'أسرة وصلها الدعم' },
       { value: 18000, label: 'جالون ماء نقي' },
       { value: 2400, label: 'سلة غذائية' },
@@ -38,7 +37,7 @@ export const home: HomeContent = {
     source: 'أخرجه مسلم (2588)',
   },
 
-  // condensed from the live about page
+  // from the live about page, shortened
   about: {
     title: 'عن',
     accent: 'غيث الخير',
@@ -46,7 +45,7 @@ export const home: HomeContent = {
     vision: 'أن نكون جمعية خيرية رائدة في فلسطين، نعمل بمعايير الجودة الشاملة ونُحدث فرقًا حقيقيًا في حياة المحتاجين.',
     area: 'شمال غزة، بيت لاهيا',
     since: 2023,
-    // AI collage made for the site, background cut away so it rises out of the green box
+    // collage, background removed
     image: { src: '/images/about/olive-rubble.webp', alt: 'شجرة زيتون تنمو فوق بيت مهدّم، ومتطوع يحمل جالون ماء نحوه' },
     goalsTitle: 'أهدافنا',
   },

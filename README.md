@@ -15,20 +15,21 @@ npm run lint
 
 ```
 src/
-  App.tsx            routes; the only file that imports data
+  App.tsx            routes; passes data to pages
   main.tsx           entry point
-  types/content.ts   content shapes
-  data/              mock content (site.ts, home.ts), replaced by the API later
-  pages/<page>/      one folder per page; its sections in <page>/sections/
-  components/        layout/ (navbar, footer), shared/ (used by several sections), ui/ (shadcn)
-  lib/               cn(), formatting
-  styles/globals.css design tokens (@theme) and shared utilities
-public/images/       brand, field, projects, partners
+  types/content.ts   content types
+  data/              mock content (site.ts, home.ts)
+  pages/<page>/      one folder per page, sections in <page>/sections/
+  components/        layout/, brand/, shared/
+  hooks/             in-view, count-up, active section, reduced motion
+  lib/               cn(), formatting, torn paper edges
+  styles/globals.css design tokens and utilities
+public/images/       brand, about, field, projects, partners, textures
 ```
 
 ## Rules
 
 - Pages and sections get their data as props. No fetching inside pages.
 - Styling is Tailwind only; tokens live in `@theme` in `src/styles/globals.css`.
-- Motion is CSS first; `motion` only where CSS can't do it. Respect reduced motion.
+- Motion is CSS first. Respect reduced motion.
 - Comments in English, short.

@@ -1,4 +1,4 @@
-// Content shapes. Pages and sections receive these as props; they never fetch.
+// Content types. Pages get these as props.
 
 export type NavLink = { label: string; href: string }
 
@@ -25,7 +25,7 @@ export type Quote = { text: string; source: string }
 
 export type ProjectStatus = 'ongoing' | 'completed'
 
-// Keys of the duotone brand icons
+// Brand icon keys
 export type IconName = 'family' | 'water' | 'food' | 'veg' | 'cash'
 
 export type Project = {
@@ -83,7 +83,7 @@ export type Hero = {
 export type Hadith = {
   narrator: string
   text: string
-  highlight: string // part of text shown in color; must appear in text
+  highlight: string // colored part of text
   source: string
 }
 

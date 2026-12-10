@@ -1,6 +1,6 @@
 import type { SiteContent } from '@/types/content'
 
-// Site-wide content: navigation, contact and social links.
+// Site content: nav, contact, socials
 export const site: SiteContent = {
   name: 'غيث الخير',
   nav: [

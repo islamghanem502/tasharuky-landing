@@ -1,4 +1,4 @@
-// The official WhatsApp glyph (simple-icons), filled with the current color.
+// WhatsApp icon, current color
 export default function WhatsappIcon({ className }: { className?: string }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="currentColor">

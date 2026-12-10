@@ -4,11 +4,10 @@ import { cn } from '@/lib/utils'
 
 type Props = { children: ReactNode; className?: string }
 
-// Brush-stroke underline (after Tasharuky), drawn in from the right once it scrolls into view.
-// Sits low enough to clear the dots under ي. Color via fill-* in className.
+// Brush underline, drawn in when in view. Color via fill-*.
 export default function Underline({ children, className }: Props) {
   const { ref, seen } = useInView<HTMLSpanElement>(0.6)
-  const rough = `ul${useId().replace(/[^\w-]/g, '')}` // safe inside url(#…)
+  const rough = `ul${useId().replace(/[^\w-]/g, '')}`
 
   return (
     <span ref={ref} className="relative isolate inline-block">

@@ -1,4 +1,4 @@
-// clip-path polygon with torn paper edges. Same seed, same tear on every render.
+// Torn paper clip-path; same seed, same edge
 
 type Edges = { top?: boolean; bottom?: boolean; left?: boolean; right?: boolean }
 

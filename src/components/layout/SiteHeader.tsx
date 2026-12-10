@@ -10,8 +10,7 @@ type Props = { site: SiteContent }
 const link =
   'relative z-[1] block rounded-[10px] px-3.5 py-2 text-[15px] font-medium text-ink/75 transition-colors duration-200 hover:text-forest aria-[current]:font-semibold aria-[current]:text-forest xl:px-4'
 
-// Floating sticky navbar: logo, links, then WhatsApp and donate.
-// A soft green pill slides under the hovered or active link; phones get a drop-down.
+// Sticky navbar. Phones get a drop-down menu.
 export default function SiteHeader({ site }: Props) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -28,7 +27,7 @@ export default function SiteHeader({ site }: Props) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // place the pill under the target link; re-measure when fonts or the screen change widths
+  // move the pill under the link; re-measure on resize
   const target = hovered ?? (active ? `#${active}` : null)
   useLayoutEffect(() => {
     const list = linksRef.current
@@ -58,7 +57,7 @@ export default function SiteHeader({ site }: Props) {
         </a>
 
         <nav aria-label="القائمة" className="hidden lg:block">
-          {/* pointer leaving the row returns the pill to the active link */}
+          {/* pill returns to the active link */}
           <ul ref={linksRef} className="relative flex" onPointerLeave={() => setHovered(null)}>
             <span
               aria-hidden="true"

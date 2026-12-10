@@ -1,4 +1,4 @@
-// Keep "$1,250" left-to-right inside Arabic text.
+// Keep numbers LTR inside Arabic text
 const ltr = (text: string) => `⁦${text}⁩`
 
 // $1,250
