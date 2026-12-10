@@ -18,15 +18,13 @@ export const home: HomeContent = {
     track: { label: 'تابع أين يصل تبرعك', href: '#track' },
   },
 
-  // mock: placeholder figures until the team sends the real ones
+  // from the live site's counters (gaythalkhayre.org, Dec 2026)
   impact: {
-    title: 'ما وصل من خيركم',
+    title: 'شكرًا على ما حققناه معًا',
     note: 'منذ 2023 في شمال غزة',
     stats: [
-      { value: 1250, label: 'أسرة وصلها الدعم' },
-      { value: 18000, label: 'جالون ماء نقي' },
-      { value: 2400, label: 'سلة غذائية' },
-      { value: 950, label: 'سلة خضار طازجة' },
+      { value: 101507, label: 'مستفيدًا' },
+      { value: 78, label: 'مشروعًا' },
     ],
   },
 
