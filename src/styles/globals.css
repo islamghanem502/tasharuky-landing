@@ -6,8 +6,8 @@
   --color-forest: #0a4b3d; /* dark sections, headings, buttons on light */
   --color-forest-deep: #073a2f;
   --color-leaf: #7ec16a; /* fills and accents only: never text on cream */
-  --color-cream: #f7f0e6; /* page */
-  --color-paper: #fbf8f2; /* cards on cream */
+  --color-cream: #f7f0e6; /* warm light, text on green */
+  --color-paper: #fbf8f2; /* paper cards on white */
 
   /* earth: the brand band */
   --color-earth: #6b4630;
@@ -84,7 +84,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-cream font-sans text-base/[1.8] text-ink antialiased;
+    @apply bg-white font-sans text-base/[1.8] text-ink antialiased;
   }
   ::selection {
     @apply bg-leaf text-forest-deep;
@@ -121,7 +121,7 @@
   padding-block: var(--section-y-lg);
 }
 
-/* Brand band: ploughed earth, seed then sprout */
+/* Brand band: a row of small earth mounds */
 @utility earth-band {
   height: 21px;
   background: var(--color-earth) url('/images/brand/earth-band.svg') repeat-x;

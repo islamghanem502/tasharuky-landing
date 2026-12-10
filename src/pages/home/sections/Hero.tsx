@@ -14,7 +14,7 @@ export default function Hero({ hero, donateHref }: Props) {
       <div className="wrap grid gap-y-12 pt-[calc(var(--nav-top)+var(--nav-h)+2.5rem)] lg:min-h-[max(680px,calc(100svh-21px))] lg:grid-cols-2 lg:gap-x-12 lg:pt-[calc(var(--nav-top)+var(--nav-h)+3rem)]">
         {/* words */}
         <div className="relative self-center lg:pb-40">
-          <p className="w-fit rounded-[10px] bg-cream px-3.5 py-1 text-sm font-bold text-forest">{hero.tag}</p>
+          <p className="w-fit rounded-[10px] bg-cream px-3.5 py-1 text-sm font-bold text-forest shadow-[0_6px_16px_-6px_rgb(0_0_0/0.45)]">{hero.tag}</p>
           <h1 className="mt-6 font-display leading-[1.2] font-bold">
             <span className="block text-[clamp(2.4rem,4.6vw,4rem)]">{hero.lead}</span>
             <span className="block text-[clamp(3.2rem,7vw,6.2rem)] [text-shadow:-5px_6px_0_var(--color-leaf)]">
@@ -36,7 +36,7 @@ export default function Hero({ hero, donateHref }: Props) {
 
         {/* collage */}
         <div className="relative h-[420px] self-end sm:h-[520px] lg:h-[min(600px,calc(100svh-170px))]">
-          <div className="absolute top-[6%] right-0 h-[52%] w-[64%] bg-leaf">
+          <div className="absolute top-[6%] right-0 h-[52%] w-[64%] bg-leaf shadow-[0_24px_48px_-18px_rgb(0_0_0/0.5)]">
             <div aria-hidden="true" className="grain absolute inset-0" />
           </div>
 
@@ -46,7 +46,7 @@ export default function Hero({ hero, donateHref }: Props) {
             width={1600}
             height={1200}
             fetchPriority="high"
-            className="absolute bottom-0 left-0 h-[78%] w-[86%] rounded-t-[28px] object-cover object-[60%_50%] contrast-[1.08] grayscale"
+            className="absolute bottom-0 left-0 h-[78%] w-[86%] rounded-t-[28px] object-cover shadow-[0_-10px_50px_-12px_rgb(0_0_0/0.55)] object-[60%_50%] contrast-[1.08] grayscale"
           />
 
           <Rings className="absolute top-[11%] left-[8%] h-[66px] w-[52%] text-forest-deep/50" />

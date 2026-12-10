@@ -9,7 +9,7 @@ export default function DonateButton({ href, size = 'md', children, className }:
     <a
       href={href}
       className={cn(
-        'inline-flex shrink-0 items-center gap-2.5 rounded-[14px] bg-leaf font-semibold text-forest-deep transition-colors hover:bg-[#93cf80]',
+        'inline-flex shrink-0 items-center gap-2.5 rounded-[14px] bg-leaf font-semibold text-forest-deep shadow-[0_8px_20px_-8px_rgb(7_58_47/0.55)] transition-colors hover:bg-[#93cf80]',
         size === 'md' ? 'h-14 px-7 text-base' : 'h-11 px-5 text-[15px]',
         className,
       )}
