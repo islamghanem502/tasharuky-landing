@@ -59,7 +59,7 @@ export default function PhotoDeck({ slides, className }: Props) {
       {/* caption and controls */}
       <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 text-cream">
         <p aria-live={auto ? 'off' : 'polite'} className="min-w-0 basis-full text-[15px] font-medium sm:flex-1 sm:basis-auto sm:truncate">
-          <span className="me-2 font-display text-leaf tabular-nums">
+          <span className="me-2 font-display text-wheat tabular-nums">
             {String(active + 1).padStart(2, '0')}/{String(n).padStart(2, '0')}
           </span>
           {slides[active].caption}
@@ -79,7 +79,7 @@ export default function PhotoDeck({ slides, className }: Props) {
                 key={i === active ? `on-${active}` : 'off'}
                 aria-hidden="true"
                 className={cn(
-                  'absolute inset-x-0 top-1/2 h-[3px] origin-right -translate-y-1/2 rounded-full bg-leaf',
+                  'absolute inset-x-0 top-1/2 h-[3px] origin-right -translate-y-1/2 rounded-full bg-wheat',
                   i < active || (i === active && !auto) ? 'scale-x-100' : 'scale-x-0',
                   // the timer holds while the pointer or focus is on the deck
                   i === active && auto && 'animate-progress group-focus-within/deck:pause group-hover/deck:pause',

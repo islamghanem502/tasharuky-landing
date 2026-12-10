@@ -9,7 +9,7 @@ type Props = { site: SiteContent }
 const link =
   'relative z-[1] rounded-xl px-4 py-2 text-[15px] font-semibold text-ink/70 transition-colors duration-200 hover:text-forest aria-[current]:text-forest'
 
-// Floating sticky navbar. A soft leaf pill slides under the hovered or active link; phones get a drop-down.
+// Floating sticky navbar. A soft green pill slides under the hovered or active link; phones get a drop-down.
 export default function SiteHeader({ site }: Props) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -60,7 +60,7 @@ export default function SiteHeader({ site }: Props) {
           <ul ref={linksRef} className="relative flex gap-1" onPointerLeave={() => setHovered(null)}>
             <span
               aria-hidden="true"
-              className="absolute inset-y-0 left-0 rounded-xl bg-leaf/25 transition-[translate,width,opacity] duration-400 ease-soft"
+              className="absolute inset-y-0 left-0 rounded-xl bg-forest/[.07] transition-[translate,width,opacity] duration-400 ease-soft"
               style={{ translate: `${pill?.x ?? 0}px 0`, width: pill?.w ?? 0, opacity: pill ? 1 : 0 }}
             />
             {site.nav.map((l) => (
@@ -81,7 +81,7 @@ export default function SiteHeader({ site }: Props) {
         </nav>
 
         <div className="flex items-center gap-2 justify-self-end">
-          <DonateButton href={site.donateHref} size="sm">
+          <DonateButton href={site.donateHref} tone="forest" size="sm">
             تبرّع
           </DonateButton>
           <button
@@ -108,7 +108,7 @@ export default function SiteHeader({ site }: Props) {
               href={l.href}
               onClick={close}
               aria-current={l.href === `#${active}` ? 'location' : undefined}
-              className="rounded-xl px-3.5 py-3 text-base font-semibold text-ink active:bg-leaf/20 aria-[current]:bg-leaf/20 aria-[current]:text-forest"
+              className="rounded-xl px-3.5 py-3 text-base font-semibold text-ink active:bg-forest/[.07] aria-[current]:bg-forest/[.07] aria-[current]:text-forest"
             >
               {l.label}
             </a>

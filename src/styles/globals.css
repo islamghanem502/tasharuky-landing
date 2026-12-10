@@ -4,8 +4,9 @@
 @theme {
   /* brand */
   --color-forest: #0a4b3d; /* dark sections, headings, buttons on light */
-  --color-forest-deep: #073a2f;
-  --color-leaf: #7ec16a; /* fills and accents only: never text on cream */
+  --color-forest-deep: #062e25;
+  --color-wheat: #e3b04e; /* harvest accent: buttons, highlights on green. Never text on white */
+  --color-wheat-deep: #a87a26; /* edge under wheat buttons */
   --color-cream: #f7f0e6; /* warm light, text on green */
   --color-paper: #fbf8f2; /* paper cards on white */
 
@@ -82,7 +83,7 @@
     @apply bg-white font-sans text-base/[1.8] text-ink antialiased;
   }
   ::selection {
-    @apply bg-leaf text-forest-deep;
+    @apply bg-wheat text-forest-deep;
   }
   :focus-visible {
     @apply outline-2 outline-offset-3 outline-moss;

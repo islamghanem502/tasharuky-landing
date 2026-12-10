@@ -55,7 +55,7 @@ export type Slide = Image & { caption: string }
 export type Hero = {
   tag: string // small label above the headline
   lead: string // first headline line
-  accent: string // second line, with the leaf offset shadow
+  accent: string // second line, with the wheat offset shadow
   text: string
   slides: Slide[] // field photos, shown as a deck
   donateLabel: string

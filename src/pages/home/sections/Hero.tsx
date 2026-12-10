@@ -5,7 +5,7 @@ import PhotoDeck from '@/components/shared/PhotoDeck'
 type Props = { hero: HeroContent; donateHref: string }
 
 // Poster-style hero: grainy green, words on one side, a deck of field photos on the other
-// over a leaf block with rows of open rings and a small flock.
+// over a wheat block with rows of open rings and a small flock.
 export default function Hero({ hero, donateHref }: Props) {
   return (
     <section id="top" className="relative isolate overflow-hidden bg-forest text-cream">
@@ -20,26 +20,29 @@ export default function Hero({ hero, donateHref }: Props) {
           </p>
           <h1 className="mt-6 font-display leading-[1.15] font-bold">
             <span className="block text-[clamp(2.4rem,4.6vw,4rem)]">{hero.lead}</span>
-            <span className="block text-[clamp(3.4rem,7.4vw,6.6rem)] [text-shadow:-5px_6px_0_var(--color-leaf)]">
+            <span className="block text-[clamp(3.4rem,7.4vw,6.6rem)] [text-shadow:-5px_6px_0_var(--color-wheat)]">
               {hero.accent}
             </span>
           </h1>
           <p className="mt-6 max-w-[30em] text-[17px] text-cream/80 lg:text-lg">{hero.text}</p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <div className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-4">
             <DonateButton href={donateHref}>{hero.donateLabel}</DonateButton>
             <a
               href={hero.track.href}
-              className="border-b-[1.5px] border-cream/45 pb-0.5 font-medium transition-colors hover:border-cream"
+              className="group inline-flex h-14 items-center gap-2.5 rounded-[10px] border-[1.5px] border-cream/40 px-6 font-semibold transition-colors hover:border-cream hover:bg-cream/[.06]"
             >
               {hero.track.label}
+              <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 transition-transform duration-200 group-hover:-translate-x-1">
+                <path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </a>
           </div>
         </div>
 
         {/* collage */}
         <div className="relative h-[470px] self-center sm:h-[560px] lg:h-[min(600px,calc(100svh-230px))]">
-          <div className="absolute top-0 right-0 h-[54%] w-[62%] bg-leaf shadow-[0_24px_48px_-18px_rgb(0_0_0/0.5)]">
+          <div className="absolute top-0 right-0 h-[54%] w-[62%] bg-wheat shadow-[0_24px_48px_-18px_rgb(0_0_0/0.5)]">
             <div aria-hidden="true" className="grain absolute inset-0" />
           </div>
           <Rings className="absolute top-[6%] left-[10%] h-[66px] w-[50%] text-forest-deep/50" />
