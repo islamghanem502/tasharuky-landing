@@ -5,6 +5,7 @@ import HadithCard from './sections/HadithCard'
 import Hero from './sections/Hero'
 import Impact from './sections/Impact'
 import Projects from './sections/Projects'
+import Track from './sections/Track'
 
 type Props = { site: SiteContent; content: HomeContent }
 
@@ -15,11 +16,14 @@ export default function HomePage({ site, content }: Props) {
       <EarthBand />
       <SiteHeader site={site} />
       <main>
-        <Hero hero={content.hero} donateHref={site.donateHref} />
-        <Impact impact={content.impact} />
+        <Hero hero={content.hero} donateHref={site.donateHref}>
+          <Impact impact={content.impact} />
+        </Hero>
         <HadithCard hadith={content.hadith} />
         <Projects projects={content.projects} />
-        {/* next: donation tracking (#track) */}
+        {/* follows a white section, so it only pads its bottom */}
+        <Track track={content.track} whatsappHref={site.contact.whatsapp} />
+        {/* next: goals, about, partners, footer */}
       </main>
     </>
   )

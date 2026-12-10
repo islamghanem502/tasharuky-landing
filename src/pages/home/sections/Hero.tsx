@@ -1,18 +1,19 @@
+import type { ReactNode } from 'react'
 import type { Hero as HeroContent } from '@/types/content'
 import Underline from '@/components/brand/Underline'
 import Button from '@/components/shared/Button'
 import PhotoDeck from '@/components/shared/PhotoDeck'
 
-type Props = { hero: HeroContent; donateHref: string }
+type Props = { hero: HeroContent; donateHref: string; children?: ReactNode }
 
 // Poster-style hero: grainy green, words on one side, a deck of field photos on the other
-// over a soil block with rows of open rings and a small flock. Its bottom leaves room for the impact card.
-export default function Hero({ hero, donateHref }: Props) {
+// over a soil block with rows of open rings and a small flock. children sit at its bottom, on the same green (the figures).
+export default function Hero({ hero, donateHref, children }: Props) {
   return (
     <section id="top" className="relative isolate overflow-hidden bg-forest text-cream">
       <div aria-hidden="true" className="grain absolute inset-0 -z-10 opacity-60" />
 
-      <div className="wrap grid gap-y-10 pt-[calc(var(--nav-top)+var(--nav-h)+1.5rem)] sm:gap-y-12 sm:pt-[calc(var(--nav-top)+var(--nav-h)+2rem)] pb-[calc(var(--card-lift)+2.5rem)] lg:grid-cols-2 lg:gap-x-16 lg:pt-[calc(var(--nav-top)+var(--nav-h)+2.5rem)] lg:pb-[calc(var(--card-lift)+3rem)]">
+      <div className="wrap grid gap-y-10 pt-[calc(var(--nav-top)+var(--nav-h)+1.5rem)] sm:gap-y-12 sm:pt-[calc(var(--nav-top)+var(--nav-h)+2rem)] pb-10 lg:grid-cols-2 lg:gap-x-16 lg:pt-[calc(var(--nav-top)+var(--nav-h)+2.5rem)] lg:pb-14">
         {/* words */}
         <div className="self-center">
           <p className="w-fit rounded-[10px] bg-cream px-3 py-1 text-[13px] font-bold sm:px-3.5 sm:text-sm text-forest shadow-[0_6px_16px_-6px_rgb(0_0_0/0.45)]">
@@ -47,6 +48,7 @@ export default function Hero({ hero, donateHref }: Props) {
           <PhotoDeck slides={hero.slides} className="absolute top-[14%] right-0 bottom-0 left-[9%] sm:right-[6%] sm:left-[10%] lg:right-[10%] lg:left-[6%]" />
         </div>
       </div>
+      {children}
     </section>
   )
 }
