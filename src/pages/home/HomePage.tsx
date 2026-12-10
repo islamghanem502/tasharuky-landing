@@ -16,9 +16,8 @@ export default function HomePage({ site, content }: Props) {
       <EarthBand />
       <SiteHeader site={site} />
       <main>
-        <Hero hero={content.hero} donateHref={site.donateHref}>
-          <Impact impact={content.impact} />
-        </Hero>
+        <Hero hero={content.hero} donateHref={site.donateHref} />
+        <Impact impact={content.impact} />
         <HadithCard hadith={content.hadith} />
         <Projects projects={content.projects} />
         {/* follows a white section, so it only pads its bottom */}

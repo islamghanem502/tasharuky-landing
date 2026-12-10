@@ -84,6 +84,8 @@
     --section-y-lg: 64px; /* statement section */
     --nav-h: 56px; /* floating navbar */
     --nav-top: 10px;
+    --card-lift: 72px; /* how far the impact card rises into the hero */
+    --hills: 28px; /* height of the hero's wavy bottom */
   }
   @media (min-width: 48rem) {
     :root {
@@ -92,6 +94,8 @@
       --section-y-lg: 96px;
       --nav-h: 64px;
       --nav-top: 16px;
+      --card-lift: 76px;
+      --hills: 64px;
     }
   }
 
