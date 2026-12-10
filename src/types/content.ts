@@ -39,7 +39,7 @@ export type Goal = { id: string; title: string; text: string }
 
 export type Partner = { name: string; logo: string }
 
-export type FieldPhoto = { src: string; alt: string }
+export type FieldPhoto = Image
 
 export type About = {
   text: string
@@ -48,7 +48,19 @@ export type About = {
   since: number
 }
 
+export type Image = { src: string; alt: string }
+
+export type Hero = {
+  lead: string // first headline line
+  accent: string // second line, drawn with rain marks
+  text: string
+  image: Image
+  donateLabel: string
+  track: NavLink // where a donor follows their gift
+}
+
 export type HomeContent = {
+  hero: Hero
   about: About
   projects: Project[]
   goals: Goal[]

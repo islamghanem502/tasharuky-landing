@@ -2,6 +2,16 @@ import type { HomeContent } from '@/types/content'
 
 // Home page content. Texts are from gaythalkhayre.org; swap for the API later.
 export const home: HomeContent = {
+  hero: {
+    lead: 'قطرةٌ منك',
+    accent: 'غيثٌ لهم',
+    text: 'جمعية غيث الخير، من بيت لاهيا في شمال غزة. نحوّل تبرعك إلى ماءٍ نقي وسلالِ غذاء ومساعدةٍ نقدية تصل إلى الأسر، ونُريك أين وصلت.',
+    // mock: any field photo works here until the final one is picked
+    image: { src: '/images/field/team-walk.webp', alt: 'ثلاثة من فريق غيث الخير يحملون وجبات بين الخيام والبيوت المهدّمة' },
+    donateLabel: 'تبرّع الآن',
+    track: { label: 'تابع أين يصل تبرعك', href: '#track' },
+  },
+
   about: {
     text: 'تقدم غيث الخير خدمات الإغاثة والتنمية لجميع شرائح المجتمع في قطاع غزة، مع التركيز على تلبية احتياجات الفئات المهمشة والمستضعفة، في المجالات الإغاثية والتنموية والصحية والنفسية والاجتماعية والتعليمية والثقافية. هدفنا النهائي مجتمع فلسطيني قادر ومتمكن.',
     vision: 'أن نصبح جمعية خيرية رائدة ومتميزة في فلسطين، باستخدام معايير الجودة الشاملة لتحقيق أهدافنا بفاعلية.',
