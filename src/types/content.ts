@@ -25,6 +25,9 @@ export type Quote = { text: string; source: string }
 
 export type ProjectStatus = 'ongoing' | 'completed'
 
+// Keys of the duotone brand icons
+export type IconName = 'family' | 'water' | 'food' | 'veg' | 'cash'
+
 export type Project = {
   id: string
   title: string
@@ -33,6 +36,17 @@ export type Project = {
   goals: string[]
   virtue: Quote // hadith or verse shown with the project
   status: ProjectStatus
+  icon: IconName
+  funding: { raised: number; target: number } // USD, this round
+  gift: { amount: number; gives: string } // what a small gift buys, in USD
+  donateHref: string
+}
+
+export type Projects = {
+  title: string
+  accent: string // last words, underlined
+  text: string
+  items: Project[]
 }
 
 export type Goal = { id: string; title: string; text: string }
@@ -55,7 +69,7 @@ export type Slide = Image & { caption: string }
 export type Hero = {
   tag: string // small label above the headline
   lead: string // first headline line
-  accent: string // second line, with the soil offset shadow
+  accent: string // second line, with the brush underline
   text: string
   slides: Slide[] // field photos, shown as a deck
   donateLabel: string
@@ -72,7 +86,7 @@ export type Hadith = {
 export type Stat = {
   value: number
   label: string
-  icon: 'family' | 'water' | 'food' | 'veg'
+  icon: IconName
 }
 
 export type Impact = {
@@ -86,7 +100,7 @@ export type HomeContent = {
   impact: Impact
   hadith: Hadith
   about: About
-  projects: Project[]
+  projects: Projects
   goals: Goal[]
   field: FieldPhoto[]
   partners: Partner[]

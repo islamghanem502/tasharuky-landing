@@ -80,7 +80,7 @@
     --gutter: 20px; /* min space at the screen edges */
     --section-y: 48px; /* regular section */
     --section-y-lg: 64px; /* statement section */
-    --nav-h: 58px; /* floating navbar */
+    --nav-h: 56px; /* floating navbar */
     --nav-top: 10px;
     --card-lift: 64px; /* how far the impact card rises into the hero */
   }
@@ -143,6 +143,14 @@
 @utility earth-band {
   height: 21px;
   background: var(--color-earth) url('/images/brand/earth-band.svg') repeat-x;
+}
+
+/* Hide the scrollbar, keep scrolling */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* Hold a running animation */

@@ -12,21 +12,21 @@ export default function Hero({ hero, donateHref }: Props) {
     <section id="top" className="relative isolate overflow-hidden bg-forest text-cream">
       <div aria-hidden="true" className="grain absolute inset-0 -z-10 opacity-60" />
 
-      <div className="wrap grid gap-y-12 pt-[calc(var(--nav-top)+var(--nav-h)+2rem)] pb-[calc(var(--card-lift)+2.5rem)] lg:grid-cols-2 lg:gap-x-16 lg:pt-[calc(var(--nav-top)+var(--nav-h)+2.5rem)] lg:pb-[calc(var(--card-lift)+3rem)]">
+      <div className="wrap grid gap-y-10 pt-[calc(var(--nav-top)+var(--nav-h)+1.5rem)] sm:gap-y-12 sm:pt-[calc(var(--nav-top)+var(--nav-h)+2rem)] pb-[calc(var(--card-lift)+2.5rem)] lg:grid-cols-2 lg:gap-x-16 lg:pt-[calc(var(--nav-top)+var(--nav-h)+2.5rem)] lg:pb-[calc(var(--card-lift)+3rem)]">
         {/* words */}
         <div className="self-center">
-          <p className="w-fit rounded-[10px] bg-cream px-3.5 py-1 text-sm font-bold text-forest shadow-[0_6px_16px_-6px_rgb(0_0_0/0.45)]">
+          <p className="w-fit rounded-[10px] bg-cream px-3 py-1 text-[13px] font-bold sm:px-3.5 sm:text-sm text-forest shadow-[0_6px_16px_-6px_rgb(0_0_0/0.45)]">
             {hero.tag}
           </p>
-          <h1 className="mt-6 font-display leading-[1.15] font-bold">
-            <span className="block text-[clamp(2.4rem,4.6vw,4rem)]">{hero.lead}</span>
-            <span className="block text-[clamp(3.4rem,7.4vw,6.6rem)]">
+          <h1 className="mt-4 font-display sm:mt-6 leading-[1.15] font-bold">
+            <span className="block text-[clamp(1.9rem,4.6vw,4rem)]">{hero.lead}</span>
+            <span className="block text-[clamp(2.6rem,7.4vw,6.6rem)]">
               <Underline className="fill-soil">{hero.accent}</Underline>
             </span>
           </h1>
-          <p className="mt-6 max-w-[30em] text-[17px] text-cream/80 lg:text-lg">{hero.text}</p>
+          <p className="mt-5 max-w-[30em] text-[15px] text-cream/80 sm:mt-6 sm:text-[17px] lg:text-lg">{hero.text}</p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2.5 sm:mt-9">
             <Button href={donateHref} variant="light" className="max-sm:w-full max-sm:justify-between">
               {hero.donateLabel}
             </Button>
@@ -37,7 +37,7 @@ export default function Hero({ hero, donateHref }: Props) {
         </div>
 
         {/* collage */}
-        <div className="relative h-[440px] self-center sm:h-[540px] lg:h-[clamp(460px,calc(100svh-240px),580px)]">
+        <div className="relative h-[340px] self-center sm:h-[520px] lg:h-[clamp(460px,calc(100svh-240px),580px)]">
           <div className="absolute top-0 right-0 h-[54%] w-[62%] bg-soil shadow-[0_24px_48px_-18px_rgb(0_0_0/0.5)]">
             <div aria-hidden="true" className="grain absolute inset-0" />
           </div>

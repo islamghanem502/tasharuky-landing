@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { WhatsappLogo } from '@phosphor-icons/react'
 import type { SiteContent } from '@/types/content'
 import Button from '@/components/shared/Button'
 import { useActiveSection } from '@/hooks/useActiveSection'
@@ -7,9 +8,10 @@ import { cn } from '@/lib/utils'
 type Props = { site: SiteContent }
 
 const link =
-  'relative z-[1] rounded-xl px-4 py-2 text-[15px] font-semibold text-ink/70 transition-colors duration-200 hover:text-forest aria-[current]:text-forest'
+  'relative z-[1] block rounded-[10px] px-3.5 py-2 text-[15px] font-medium text-ink/75 transition-colors duration-200 hover:text-forest aria-[current]:font-semibold aria-[current]:text-forest xl:px-4'
 
-// Floating sticky navbar. A soft green pill slides under the hovered or active link; phones get a drop-down.
+// Floating sticky navbar: logo, links, then WhatsApp and donate.
+// A soft green pill slides under the hovered or active link; phones get a drop-down.
 export default function SiteHeader({ site }: Props) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -47,21 +49,25 @@ export default function SiteHeader({ site }: Props) {
     <header className="pointer-events-none sticky top-(--nav-top) z-50 mt-(--nav-top) -mb-[calc(var(--nav-top)+var(--nav-h))] h-(--nav-h)">
       <div
         className={cn(
-          'wrap pointer-events-auto flex h-(--nav-h) items-center justify-between rounded-2xl border border-white ps-4 pe-2 backdrop-blur-[18px] backdrop-saturate-[1.4] transition-[box-shadow,background-color] duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:rounded-[20px] lg:ps-5 lg:pe-2.5',
-          scrolled || open ? 'bg-white shadow-lift' : 'bg-white/[.97] shadow-soft',
+          'wrap pointer-events-auto flex h-(--nav-h) items-center justify-between rounded-2xl bg-white ps-3.5 pe-2 ring-1 ring-forest/[.07] transition-shadow duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:rounded-[18px] lg:ps-5 lg:pe-2.5',
+          scrolled || open ? 'shadow-lift' : 'shadow-soft',
         )}
       >
-        <a href="#top" className="justify-self-start" onClick={close}>
-          <img src="/images/brand/mark.webp" alt={site.name} width={461} height={378} className="h-10 w-auto lg:h-11" />
+        <a href="#top" className="justify-self-start py-1" onClick={close}>
+          <img src="/images/brand/mark.webp" alt={site.name} width={470} height={402} className="h-9 w-auto lg:h-12" />
         </a>
 
         <nav aria-label="القائمة" className="hidden lg:block">
           {/* pointer leaving the row returns the pill to the active link */}
-          <ul ref={linksRef} className="relative flex gap-1" onPointerLeave={() => setHovered(null)}>
+          <ul ref={linksRef} className="relative flex" onPointerLeave={() => setHovered(null)}>
             <span
               aria-hidden="true"
-              className="absolute inset-y-0 left-0 rounded-xl bg-forest/[.07] transition-[translate,width,opacity] duration-400 ease-soft"
-              style={{ translate: `${pill?.x ?? 0}px 0`, width: pill?.w ?? 0, opacity: pill ? 1 : 0 }}
+              className="absolute inset-y-0 left-0 rounded-[10px] bg-forest/[.07] transition-[translate,width,opacity] duration-400 ease-soft"
+              style={{
+                translate: `${pill?.x ?? 0}px 0`,
+                width: pill?.w ?? 0,
+                opacity: pill ? 1 : 0,
+              }}
             />
             {site.nav.map((l) => (
               <li key={l.href}>
@@ -81,18 +87,27 @@ export default function SiteHeader({ site }: Props) {
         </nav>
 
         <div className="flex items-center gap-2 justify-self-end">
+          <a
+            href={site.contact.whatsapp}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="تواصل معنا على واتساب"
+            className="hidden size-11 place-items-center rounded-xl text-forest ring-1 ring-line transition-colors hover:bg-forest-soft hover:ring-forest/20 lg:grid"
+          >
+            <WhatsappLogo aria-hidden="true" size={22} weight="duotone" className="[&_[opacity]]:fill-soil [&_[opacity]]:opacity-90" />
+          </a>
           <Button href={site.donateHref} variant="forest" small>
             تبرّع
           </Button>
           <button
             type="button"
-            className="group relative size-[42px] rounded-xl border border-line bg-white lg:hidden"
+            className="group relative size-10 rounded-xl bg-white ring-1 ring-line lg:hidden"
             aria-expanded={open}
             aria-label="القائمة"
             onClick={() => setOpen(!open)}
           >
-            <span className="absolute inset-x-3 top-4 h-0.5 rounded-sm bg-ink transition-transform duration-250 group-aria-expanded:translate-y-[3.5px] group-aria-expanded:rotate-45" />
-            <span className="absolute inset-x-3 top-[23px] h-0.5 rounded-sm bg-ink transition-transform duration-250 group-aria-expanded:-translate-y-[3.5px] group-aria-expanded:-rotate-45" />
+            <span className="absolute inset-x-[11px] top-[15px] h-0.5 rounded-sm bg-ink transition-transform duration-250 group-aria-expanded:translate-y-[3.5px] group-aria-expanded:rotate-45" />
+            <span className="absolute inset-x-[11px] top-[22px] h-0.5 rounded-sm bg-ink transition-transform duration-250 group-aria-expanded:-translate-y-[3.5px] group-aria-expanded:-rotate-45" />
           </button>
         </div>
       </div>
@@ -100,19 +115,30 @@ export default function SiteHeader({ site }: Props) {
       {open && (
         <nav
           aria-label="القائمة"
-          className="wrap pointer-events-auto mt-2 grid origin-top gap-0.5 rounded-[18px] border border-line bg-white p-2 shadow-lift motion-safe:animate-drop lg:hidden"
+          className="wrap pointer-events-auto mt-2 origin-top rounded-[18px] bg-white p-2 shadow-lift ring-1 ring-forest/[.07] motion-safe:animate-drop lg:hidden"
         >
-          {site.nav.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={close}
-              aria-current={l.href === `#${active}` ? 'location' : undefined}
-              className="rounded-xl px-3.5 py-3 text-base font-semibold text-ink active:bg-forest/[.07] aria-[current]:bg-forest/[.07] aria-[current]:text-forest"
-            >
-              {l.label}
-            </a>
-          ))}
+          <div className="grid gap-0.5">
+            {site.nav.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={close}
+                aria-current={l.href === `#${active}` ? 'location' : undefined}
+                className="rounded-xl px-3.5 py-2.5 text-[15px] font-medium text-ink active:bg-forest/[.07] aria-[current]:bg-forest/[.07] aria-[current]:font-semibold aria-[current]:text-forest"
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
+          <a
+            href={site.contact.whatsapp}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-2 flex items-center justify-between rounded-xl bg-forest-soft px-3.5 py-3 text-[15px] font-semibold text-forest"
+          >
+            تواصل معنا على واتساب
+            <WhatsappLogo aria-hidden="true" size={22} weight="duotone" className="[&_[opacity]]:fill-soil [&_[opacity]]:opacity-90" />
+          </a>
         </nav>
       )}
     </header>

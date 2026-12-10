@@ -4,6 +4,7 @@ import SiteHeader from '@/components/layout/SiteHeader'
 import HadithCard from './sections/HadithCard'
 import Hero from './sections/Hero'
 import Impact from './sections/Impact'
+import Projects from './sections/Projects'
 
 type Props = { site: SiteContent; content: HomeContent }
 
@@ -17,7 +18,8 @@ export default function HomePage({ site, content }: Props) {
         <Hero hero={content.hero} donateHref={site.donateHref} />
         <Impact impact={content.impact} />
         <HadithCard hadith={content.hadith} />
-        {/* next: projects */}
+        <Projects projects={content.projects} />
+        {/* next: donation tracking (#track) */}
       </main>
     </>
   )

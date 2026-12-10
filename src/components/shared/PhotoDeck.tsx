@@ -13,7 +13,7 @@ const depth = [
   'z-0 -translate-x-12 -translate-y-10 -rotate-[8deg] scale-[.9] opacity-0',
 ]
 
-// A stack of printed photos. The top one moves to the back every few seconds.
+// A stack of printed photos. The top one moves to the back every few seconds; the ones behind are grey.
 // A thin bar per photo shows time left; hover, focus or the pause button stop it.
 export default function PhotoDeck({ slides, className }: Props) {
   const reduced = useReducedMotion()
@@ -45,11 +45,8 @@ export default function PhotoDeck({ slides, className }: Props) {
                 width={1600}
                 height={1200}
                 fetchPriority={i === 0 ? 'high' : 'auto'}
-                className={cn(
-                  'size-full rounded-[16px] object-cover',
-                  // slow push-in on the photo in front
-                  top && auto ? 'scale-[1.06] transition-[scale] duration-[7s] ease-linear' : 'scale-100 transition-[scale] duration-700',
-                )}
+                // only the photo in front is in color
+                className={cn('size-full rounded-[14px] object-cover transition-[filter] duration-700 ease-soft', !top && 'grayscale-[.9]')}
               />
             </figure>
           )
@@ -57,8 +54,8 @@ export default function PhotoDeck({ slides, className }: Props) {
       </div>
 
       {/* caption and controls */}
-      <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 text-cream">
-        <p aria-live={auto ? 'off' : 'polite'} className="min-w-0 basis-full text-[15px] font-medium sm:flex-1 sm:basis-auto sm:truncate">
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-cream sm:mt-5">
+        <p aria-live={auto ? 'off' : 'polite'} className="min-w-0 basis-full text-[14px] font-medium sm:text-[15px] sm:flex-1 sm:basis-auto sm:truncate">
           <span className="me-2 font-display text-soil tabular-nums">
             {String(active + 1).padStart(2, '0')}/{String(n).padStart(2, '0')}
           </span>
@@ -94,7 +91,7 @@ export default function PhotoDeck({ slides, className }: Props) {
           type="button"
           aria-label={paused ? 'تشغيل' : 'إيقاف'}
           onClick={() => setPaused(!paused)}
-          className={cn('grid size-9 shrink-0 place-items-center rounded-full border border-cream/30 hover:border-cream', reduced && 'hidden')}
+          className={cn('grid size-8 shrink-0 place-items-center rounded-full sm:size-9 border border-cream/30 hover:border-cream', reduced && 'hidden')}
         >
           <svg aria-hidden="true" viewBox="0 0 12 12" className="size-3 fill-current">
             {paused ? <path d="M3 1.5v9l7.5-4.5z" /> : <path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" />}
