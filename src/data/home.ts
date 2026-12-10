@@ -3,13 +3,21 @@ import type { HomeContent } from '@/types/content'
 // Home page content. Texts are from gaythalkhayre.org; swap for the API later.
 export const home: HomeContent = {
   hero: {
+    tag: 'شمال غزة · بيت لاهيا',
     lead: 'قطرةٌ منك',
     accent: 'غيثٌ لهم',
     text: 'جمعية غيث الخير، من بيت لاهيا في شمال غزة. نحوّل تبرعك إلى ماءٍ نقي وسلالِ غذاء ومساعدةٍ نقدية تصل إلى الأسر، ونُريك أين وصلت.',
     // mock: any field photo works here until the final one is picked
-    image: { src: '/images/field/team-walk.webp', alt: 'ثلاثة من فريق غيث الخير يحملون وجبات بين الخيام والبيوت المهدّمة' },
+    image: { src: '/images/field/team-overlook.webp', alt: 'اثنان من فريق غيث الخير يطلّان على شارع مدمّر في بيت لاهيا' },
     donateLabel: 'تبرّع الآن',
     track: { label: 'تابع أين يصل تبرعك', href: '#track' },
+  },
+
+  hadith: {
+    narrator: 'عن أبي هريرة رضي الله عنه',
+    text: 'قال رسول الله ﷺ: مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ، وَمَا زَادَ اللَّهُ عَبْدًا بِعَفْوٍ إِلَّا عِزًّا، وَمَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلَّا رَفَعَهُ اللَّهُ',
+    highlight: 'مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ',
+    source: 'أخرجه مسلم (2588)',
   },
 
   about: {

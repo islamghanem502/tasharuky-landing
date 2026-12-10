@@ -51,16 +51,25 @@ export type About = {
 export type Image = { src: string; alt: string }
 
 export type Hero = {
+  tag: string // small label above the headline
   lead: string // first headline line
-  accent: string // second line, drawn with rain marks
+  accent: string // second line, with the leaf offset shadow
   text: string
   image: Image
   donateLabel: string
   track: NavLink // where a donor follows their gift
 }
 
+export type Hadith = {
+  narrator: string
+  text: string
+  highlight: string // part of text shown in color; must appear in text
+  source: string
+}
+
 export type HomeContent = {
   hero: Hero
+  hadith: Hadith
   about: About
   projects: Project[]
   goals: Goal[]
