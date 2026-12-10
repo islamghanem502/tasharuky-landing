@@ -12,7 +12,7 @@ export default function HadithCard({ hadith }: Props) {
   const [before, after] = hadith.text.split(hadith.highlight)
 
   return (
-    <section aria-label="من فضل الصدقة" className="section-y-lg bg-white">
+    <section aria-label="من فضل الصدقة" className="section-y bg-white">
       <figure className="wrap relative max-w-[880px] pt-6 drop-shadow-[0_22px_36px_rgb(40_30_20/0.16)]">
         <figcaption
           className="absolute inset-x-0 top-0 z-10 mx-auto w-fit -rotate-[1.5deg] bg-earth px-8 pt-3 pb-4 font-naskh text-lg font-bold text-cream sm:text-xl"

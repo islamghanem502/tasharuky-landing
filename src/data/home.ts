@@ -23,10 +23,10 @@ export const home: HomeContent = {
     title: 'ما وصل من خيركم',
     note: 'منذ 2023 في شمال غزة',
     stats: [
-      { value: 1250, label: 'أسرة وصلها الدعم', art: 'hand' },
-      { value: 18000, label: 'جالون ماء نقي', art: 'water' },
-      { value: 2400, label: 'سلة غذائية', art: 'wheat' },
-      { value: 950, label: 'سلة خضار طازجة', art: 'sprout' },
+      { value: 1250, label: 'أسرة وصلها الدعم', icon: 'family' },
+      { value: 18000, label: 'جالون ماء نقي', icon: 'water' },
+      { value: 2400, label: 'سلة غذائية', icon: 'food' },
+      { value: 950, label: 'سلة خضار طازجة', icon: 'veg' },
     ],
   },
 

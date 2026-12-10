@@ -5,10 +5,10 @@
   /* brand */
   --color-forest: #0a4b3d; /* dark sections, headings, buttons on light */
   --color-forest-deep: #062e25;
+  --color-forest-soft: #e8f1ed; /* hover fill of light buttons */
   /* accent: Beit Lahia's red earth. Split complement of forest, mid saturation, easy on the eye.
-     Buttons and highlights on green only; never text on white */
+     Underlines, icon fills, small highlights; never body text on white */
   --color-soil: #d98a5f;
-  --color-soil-deep: #9c5634; /* edge under soil buttons */
   --color-cream: #f7f0e6; /* warm light, text on green */
   --color-paper: #fbf8f2; /* paper cards on white */
 
@@ -36,6 +36,15 @@
   --animate-drop: drop 0.3s var(--ease-soft) both;
   --animate-progress: progress 6s linear both; /* photo deck timer */
   --animate-ripple: ripple 1.4s var(--ease-soft) infinite; /* button rings, while hovered */
+  --animate-draw: draw 1.1s var(--ease-swing) 0.35s both; /* brush underline, right to left */
+  @keyframes draw {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
   @keyframes ripple {
     0% {
       opacity: 0;
@@ -73,6 +82,7 @@
     --section-y-lg: 64px; /* statement section */
     --nav-h: 58px; /* floating navbar */
     --nav-top: 10px;
+    --card-lift: 64px; /* how far the impact card rises into the hero */
   }
   @media (min-width: 48rem) {
     :root {
@@ -81,6 +91,7 @@
       --section-y-lg: 96px;
       --nav-h: 64px;
       --nav-top: 16px;
+      --card-lift: 80px;
     }
   }
 
@@ -134,8 +145,14 @@
   background: var(--color-earth) url('/images/brand/earth-band.svg') repeat-x;
 }
 
-
 /* Hold a running animation */
 @utility pause {
   animation-play-state: paused;
+}
+
+/* Paper grain over flat color, like a printed poster */
+@utility grain {
+  background-image: url('/images/textures/grain.webp');
+  background-size: 512px;
+  mix-blend-mode: soft-light;
 }

@@ -72,7 +72,7 @@ export type Hadith = {
 export type Stat = {
   value: number
   label: string
-  art: 'hand' | 'wheat' | 'sprout' | 'water' | 'olive'
+  icon: 'family' | 'water' | 'food' | 'veg'
 }
 
 export type Impact = {

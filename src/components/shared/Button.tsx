@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-type Variant = 'soil' | 'forest' | 'ghost'
+type Variant = 'light' | 'forest' | 'ghost'
 type Icon = 'drop' | 'ripple'
 
 type Props = {
@@ -13,21 +13,21 @@ type Props = {
   className?: string
 }
 
-// Colors per variant; --sweep is the hover fill.
+// Colors per variant, as in Tasharuky: a solid button with a contrasting icon box; --sweep is the hover fill.
 const variants: Record<Variant, string> = {
-  soil: 'border-transparent bg-soil text-forest-deep [--sweep:#e9a682] shadow-[0_12px_26px_-14px_rgb(0_0_0/0.55)]',
-  forest: 'border-transparent bg-forest text-cream [--sweep:var(--color-forest-deep)] shadow-[0_10px_24px_-14px_rgb(6_46_37/0.6)]',
-  ghost: 'border-cream/35 bg-transparent text-cream [--sweep:rgb(247_240_230/0.08)] hover:border-cream/70',
+  light: 'border-transparent bg-white text-forest-deep [--sweep:var(--color-forest-soft)] shadow-[0_12px_26px_-14px_rgb(0_0_0/0.5)]',
+  forest: 'border-transparent bg-forest text-white [--sweep:var(--color-forest-deep)] shadow-[0_10px_24px_-14px_rgb(6_46_37/0.6)]',
+  ghost: 'border-white/30 bg-transparent text-white [--sweep:rgb(255_255_255/0.08)] hover:border-white/60',
 }
 const boxes: Record<Variant, string> = {
-  soil: 'bg-forest-deep text-soil',
-  forest: 'bg-cream text-forest',
-  ghost: 'bg-cream/12 text-cream group-hover:bg-cream group-hover:text-forest',
+  light: 'bg-forest text-white',
+  forest: 'bg-white text-forest',
+  ghost: 'bg-white text-forest',
 }
 
 // Shape of the Tasharuky button: label and an icon box, a darker fill sweeping in on hover.
 // Gayth icons: a drop that falls and drips again (give), a drop whose ripples spread (follow).
-export default function Button({ href, variant = 'soil', icon = 'drop', small, children, className }: Props) {
+export default function Button({ href, variant = 'forest', icon = 'drop', small, children, className }: Props) {
   return (
     <a
       href={href}

@@ -1,34 +1,46 @@
-import type { Impact as ImpactContent } from '@/types/content'
-import LineArt from '@/components/brand/LineArt'
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
+import { Basket, Carrot, Drop, HandHeart } from '@phosphor-icons/react'
+import type { Impact as ImpactContent, Stat } from '@/types/content'
 import { useCountUp } from '@/hooks/useCountUp'
 import { number } from '@/lib/format'
 
 type Props = { impact: ImpactContent }
 
-// Figures on a white card with a soft shadow. Each one has its own line drawing.
+const icons: Record<Stat['icon'], PhosphorIcon> = { family: HandHeart, water: Drop, food: Basket, veg: Carrot }
+
+// Figures on a white card that rises into the bottom of the hero (--card-lift).
+// Duotone icons: green line, soil fill.
 export default function Impact({ impact }: Props) {
   const { ref, values } = useCountUp<HTMLUListElement>(impact.stats.map((s) => s.value))
 
   return (
-    <section aria-labelledby="impact-title" className="relative z-10 bg-white pt-(--section-y)">
-      <div className="wrap rounded-[24px] bg-white px-6 py-8 shadow-[0_30px_70px_-30px_rgb(7_58_47/0.45)] ring-1 ring-line/70 sm:px-10 lg:px-12 lg:py-11">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-          <h2 id="impact-title" className="font-display text-2xl font-bold text-forest lg:text-[28px]">
+    <section aria-labelledby="impact-title" className="relative z-10 -mt-(--card-lift)">
+      <div className="wrap grid gap-y-7 rounded-[24px] bg-white px-6 py-7 shadow-[0_30px_70px_-30px_rgb(7_58_47/0.45)] ring-1 ring-line/70 sm:px-9 lg:py-8 xl:grid-cols-[12.5rem_1fr] xl:items-center xl:px-10">
+        <div>
+          <h2 id="impact-title" className="font-display text-2xl font-bold text-forest lg:text-[26px]">
             {impact.title}
           </h2>
-          <p className="text-sm font-medium text-muted">{impact.note}</p>
+          <p className="mt-1 text-sm font-medium text-muted">{impact.note}</p>
         </div>
 
-        <ul ref={ref} className="mt-8 grid grid-cols-2 gap-x-6 gap-y-9 lg:mt-10 lg:grid-cols-4 lg:gap-0">
-          {impact.stats.map((s, i) => (
-            <li key={s.label} className="flex flex-col lg:border-s lg:border-line lg:ps-8 lg:first:border-s-0 lg:first:ps-0">
-              <LineArt name={s.art} className="h-11 w-auto self-start text-moss" />
-              <p className="mt-4 font-display text-[clamp(2.1rem,3.4vw,3rem)] leading-none font-bold text-forest tabular-nums [text-shadow:-3px_3px_0_var(--color-soil)]">
-                <span dir="ltr">+{number(values[i])}</span>
-              </p>
-              <p className="mt-3 text-[15px] font-medium text-muted">{s.label}</p>
-            </li>
-          ))}
+        <ul ref={ref} className="grid grid-cols-2 gap-x-5 gap-y-7 lg:grid-cols-4 lg:gap-0">
+          {impact.stats.map((s, i) => {
+            const Icon = icons[s.icon]
+            return (
+              <li key={s.label} className="lg:border-s lg:border-line lg:ps-7 lg:first:border-s-0 lg:first:ps-0 xl:first:border-s xl:first:ps-7">
+                <span className="grid size-12 place-items-center rounded-[14px] bg-forest-soft text-forest">
+                  <Icon aria-hidden="true" size={28} weight="duotone" className="[&_[opacity]]:fill-soil [&_[opacity]]:opacity-90" />
+                </span>
+                <p className="mt-4 font-display text-[clamp(1.9rem,2.6vw,2.4rem)] leading-none font-bold text-forest tabular-nums">
+                  <span dir="ltr">
+                    <span className="text-rust">+</span>
+                    {number(values[i])}
+                  </span>
+                </p>
+                <p className="mt-2 text-[15px] font-medium text-muted">{s.label}</p>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>
