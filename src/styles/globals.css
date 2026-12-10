@@ -30,10 +30,25 @@
   --shadow-lift: 0 1px 2px rgb(7 58 47 / 0.06), 0 24px 56px -22px rgb(7 58 47 / 0.4);
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swing: cubic-bezier(0.65, 0, 0.35, 1);
 
   /* motion */
   --animate-drop: drop 0.3s var(--ease-soft) both;
   --animate-progress: progress 6s linear both; /* photo deck timer */
+  --animate-ripple: ripple 1.4s var(--ease-soft) infinite; /* button rings, while hovered */
+  @keyframes ripple {
+    0% {
+      opacity: 0;
+      scale: 0.3;
+    }
+    30% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      scale: 1.2;
+    }
+  }
   @keyframes progress {
     from {
       scale: 0 1;
@@ -119,12 +134,6 @@
   background: var(--color-earth) url('/images/brand/earth-band.svg') repeat-x;
 }
 
-/* Paper grain over flat color, like a printed poster */
-@utility grain {
-  background-image: url('/images/textures/grain.webp');
-  background-size: 512px;
-  mix-blend-mode: soft-light;
-}
 
 /* Hold a running animation */
 @utility pause {

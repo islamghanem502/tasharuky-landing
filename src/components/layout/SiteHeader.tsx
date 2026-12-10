@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { SiteContent } from '@/types/content'
-import DonateButton from '@/components/shared/DonateButton'
+import Button from '@/components/shared/Button'
 import { useActiveSection } from '@/hooks/useActiveSection'
 import { cn } from '@/lib/utils'
 
@@ -81,9 +81,9 @@ export default function SiteHeader({ site }: Props) {
         </nav>
 
         <div className="flex items-center gap-2 justify-self-end">
-          <DonateButton href={site.donateHref} tone="forest" size="sm">
+          <Button href={site.donateHref} variant="forest" small>
             تبرّع
-          </DonateButton>
+          </Button>
           <button
             type="button"
             className="group relative size-[42px] rounded-xl border border-line bg-white lg:hidden"

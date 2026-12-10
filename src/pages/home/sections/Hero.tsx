@@ -1,18 +1,15 @@
 import type { Hero as HeroContent } from '@/types/content'
-import DonateButton from '@/components/shared/DonateButton'
+import Button from '@/components/shared/Button'
 import PhotoDeck from '@/components/shared/PhotoDeck'
 
 type Props = { hero: HeroContent; donateHref: string }
 
-// Poster-style hero: grainy green, words on one side, a deck of field photos on the other
+// Poster-style hero: flat green, words on one side, a deck of field photos on the other
 // over a soil block with rows of open rings and a small flock.
 export default function Hero({ hero, donateHref }: Props) {
   return (
     <section id="top" className="relative isolate overflow-hidden bg-forest text-cream">
-      <div aria-hidden="true" className="grain absolute inset-0 -z-10 opacity-60" />
-
-      {/* bottom padding leaves room for the impact card that overlaps the hero */}
-      <div className="wrap grid gap-y-14 pt-[calc(var(--nav-top)+var(--nav-h)+2rem)] pb-28 lg:min-h-[max(700px,calc(100svh-21px))] lg:grid-cols-2 lg:gap-x-16 lg:pt-[calc(var(--nav-top)+var(--nav-h)+2.5rem)] lg:pb-32">
+      <div className="wrap grid gap-y-14 pt-[calc(var(--nav-top)+var(--nav-h)+2rem)] pb-16 lg:min-h-[max(680px,calc(100svh-21px))] lg:grid-cols-2 lg:gap-x-16 lg:pt-[calc(var(--nav-top)+var(--nav-h)+2.5rem)] lg:pb-20">
         {/* words */}
         <div className="self-center">
           <p className="w-fit rounded-[10px] bg-cream px-3.5 py-1 text-sm font-bold text-forest shadow-[0_6px_16px_-6px_rgb(0_0_0/0.45)]">
@@ -27,24 +24,16 @@ export default function Hero({ hero, donateHref }: Props) {
           <p className="mt-6 max-w-[30em] text-[17px] text-cream/80 lg:text-lg">{hero.text}</p>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-4">
-            <DonateButton href={donateHref}>{hero.donateLabel}</DonateButton>
-            <a
-              href={hero.track.href}
-              className="group inline-flex h-14 items-center gap-2.5 rounded-[10px] border-[1.5px] border-cream/40 px-6 font-semibold transition-colors hover:border-cream hover:bg-cream/[.06]"
-            >
+            <Button href={donateHref}>{hero.donateLabel}</Button>
+            <Button href={hero.track.href} variant="ghost" icon="ripple">
               {hero.track.label}
-              <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 transition-transform duration-200 group-hover:-translate-x-1">
-                <path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
+            </Button>
           </div>
         </div>
 
         {/* collage */}
         <div className="relative h-[470px] self-center sm:h-[560px] lg:h-[min(600px,calc(100svh-230px))]">
-          <div className="absolute top-0 right-0 h-[54%] w-[62%] bg-soil shadow-[0_24px_48px_-18px_rgb(0_0_0/0.5)]">
-            <div aria-hidden="true" className="grain absolute inset-0" />
-          </div>
+          <div className="absolute top-0 right-0 h-[54%] w-[62%] bg-soil shadow-[0_24px_48px_-18px_rgb(0_0_0/0.5)]" />
           <Rings className="absolute top-[6%] left-[10%] h-[66px] w-[50%] text-forest-deep/50" />
           <Birds className="absolute -top-[7%] left-0 w-[46%] text-cream/60" />
 

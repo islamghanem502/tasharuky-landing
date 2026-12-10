@@ -5,12 +5,12 @@ import { number } from '@/lib/format'
 
 type Props = { impact: ImpactContent }
 
-// Figures on a white card that overlaps the bottom of the hero. Each one has its own line drawing.
+// Figures on a white card with a soft shadow. Each one has its own line drawing.
 export default function Impact({ impact }: Props) {
   const { ref, values } = useCountUp<HTMLUListElement>(impact.stats.map((s) => s.value))
 
   return (
-    <section aria-labelledby="impact-title" className="relative z-10 -mt-20 lg:-mt-24">
+    <section aria-labelledby="impact-title" className="relative z-10 bg-white pt-(--section-y)">
       <div className="wrap rounded-[24px] bg-white px-6 py-8 shadow-[0_30px_70px_-30px_rgb(7_58_47/0.45)] ring-1 ring-line/70 sm:px-10 lg:px-12 lg:py-11">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <h2 id="impact-title" className="font-display text-2xl font-bold text-forest lg:text-[28px]">
