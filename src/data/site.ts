@@ -22,7 +22,7 @@ export const site: SiteContent = {
     { id: 'instagram', label: 'إنستغرام', href: 'https://www.instagram.com/gaythalkhayre' },
     { id: 'x', label: 'إكس', href: 'https://x.com/gaythalkhayre' },
     { id: 'tiktok', label: 'تيك توك', href: 'https://www.tiktok.com/@ghayth.alkhayre' },
-    { id: 'facebook', label: 'فيسبوك', href: '#' }, // TODO: page link
+    { id: 'facebook', label: 'فيسبوك', href: 'https://www.facebook.com/p/Gayth-Alkhayre-%D8%BA%D9%8A%D8%AB-%D8%A7%D9%84%D8%AE%D9%8A%D8%B1-61575846037510/' },
     { id: 'telegram', label: 'تيليجرام', href: 'https://t.me/+axn7CbpqXDA4OWQy' },
   ],
 }
