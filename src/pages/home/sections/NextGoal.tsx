@@ -11,7 +11,7 @@ type Props = { goal: NextGoalContent }
 const drop = 'M100 0C100 0 0 128.6 0 200A100 100 0 0 0 200 200C200 128.6 100 0 100 0Z'
 const dropMask = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" preserveAspectRatio="none"><path d="${drop}"/></svg>`)}")`
 
-// Last call: the next goal, with a water drop as its meter
+// Last call: the next goal beside a field photo in the brand drop
 export default function NextGoal({ goal }: Props) {
   const { ref, seen } = useInView<HTMLDivElement>(0.35)
   const { raised, target } = goal.funding
@@ -40,7 +40,9 @@ export default function NextGoal({ goal }: Props) {
           <div>
             <dt className="text-[13px] text-white/65 sm:text-sm">جُمع حتى الآن</dt>
             <dd className="mt-1 text-[clamp(1.9rem,4.2vw,2.8rem)] leading-none font-bold">{money(raised)}</dd>
-            <dd className="mt-1.5 text-[13px] text-white/65 sm:text-sm">من هدف {money(target)}</dd>
+            <dd className="mt-1.5 text-[13px] text-white/65 sm:text-sm">
+              من هدف {money(target)} · <span dir="ltr">{pct}%</span>
+            </dd>
           </div>
           <div className="mt-5 border-t border-white/15 pt-4 sm:mt-0 sm:border-t-0 sm:border-s sm:ps-10 sm:pt-0">
             <dt className="text-[13px] text-white/65 sm:text-sm">أسر ضمنّا سلّتها</dt>
@@ -59,59 +61,53 @@ export default function NextGoal({ goal }: Props) {
           </Button>
         </div>
 
-        <Meter
-          pct={pct}
+        <Drop
+          image={goal.image}
           seen={seen}
-          className="col-start-2 row-start-2 w-[132px] sm:w-[180px] lg:row-span-6 lg:row-start-1 lg:w-[290px] lg:self-center xl:w-[310px]"
+          className="col-start-2 row-start-2 w-[140px] sm:w-[180px] lg:row-span-6 lg:row-start-1 lg:w-[290px] lg:self-center xl:w-[310px]"
         />
       </div>
     </section>
   )
 }
 
-type MeterProps = { pct: number; seen: boolean; className?: string }
+type DropProps = { image: NextGoalContent['image']; seen: boolean; className?: string }
 
-// Water drop meter: cream water rises to the funded share, the number flips color at the waterline
-function Meter({ pct, seen, className }: MeterProps) {
-  const fill = seen ? pct : 0
-  const move = 'transition-[clip-path,bottom] duration-[1.8s] delay-200 ease-soft motion-reduce:transition-none'
-  const num = 'absolute inset-x-0 top-[62%] -translate-y-1/2 text-center text-[22cqw] leading-none font-bold'
-
+// Field photo in the brand drop, an offset outline and rings at its base
+function Drop({ image, seen, className }: DropProps) {
   return (
-    <figure className={cn('@container relative aspect-[2/3] shrink-0', className)}>
-      <progress className="sr-only" value={pct} max={100} aria-label="ما جُمع من الهدف" />
-
-      <div aria-hidden="true">
-        {/* offset outline */}
-        <svg viewBox="0 0 200 300" className="absolute inset-0 size-full translate-x-2 -translate-y-2 overflow-visible lg:translate-x-3 lg:-translate-y-3">
-          <path d={drop} fill="none" strokeWidth={1.5} vectorEffect="non-scaling-stroke" className="stroke-soil" />
-        </svg>
-
-        <div
-          className="absolute inset-0 overflow-hidden bg-white/[.07]"
-          style={{ maskImage: dropMask, WebkitMaskImage: dropMask, maskSize: '100% 100%', WebkitMaskSize: '100% 100%' }}
-        >
-          <p dir="ltr" className={cn(num, 'text-cream')}>
-            {pct}%
-          </p>
-          {/* water, with the number in green on top */}
-          <div style={{ clipPath: `inset(${100 - fill}% 0 0 0)` }} className={cn('absolute inset-0 bg-linear-to-b from-cream to-[#eadfca]', move)}>
-            <p dir="ltr" className={cn(num, 'text-forest')}>
-              {pct}%
-            </p>
-          </div>
-          {/* water surface */}
-          <div style={{ bottom: `${fill}%` }} className={cn('absolute inset-x-0 h-3 translate-y-1/2 lg:h-4', move)}>
-            <svg viewBox="0 0 400 20" preserveAspectRatio="none" className="h-full w-[200%] motion-safe:animate-wave">
-              <path d="M0 10Q25 3 50 10T100 10T150 10T200 10T250 10T300 10T350 10T400 10V20H0Z" className="fill-cream" />
-            </svg>
-          </div>
-        </div>
-
-        <svg viewBox="0 0 200 300" className="absolute inset-0 size-full overflow-visible">
-          <path d={drop} fill="none" strokeWidth={1.5} vectorEffect="non-scaling-stroke" className="stroke-cream/50" />
-        </svg>
+    <div
+      className={cn(
+        'relative shrink-0 transition-[translate,opacity] duration-[1.2s] ease-soft',
+        !seen && 'motion-safe:translate-y-8 motion-safe:opacity-0',
+        className,
+      )}
+    >
+      <div aria-hidden="true" className="absolute inset-x-[4%] bottom-0 h-[16%] translate-y-1/2">
+        {[0, 1.2, 2.4].map((d) => (
+          <span
+            key={d}
+            style={{ animationDelay: `${d}s` }}
+            className="absolute inset-0 rounded-[50%] border border-white/35 opacity-0 motion-safe:animate-ripple motion-reduce:opacity-40"
+          />
+        ))}
       </div>
-    </figure>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 200 300"
+        className="absolute inset-0 size-full translate-x-2 -translate-y-2 overflow-visible lg:translate-x-3 lg:-translate-y-3"
+      >
+        <path d={drop} fill="none" strokeWidth={1.5} vectorEffect="non-scaling-stroke" className="stroke-soil" />
+      </svg>
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={640}
+        height={960}
+        loading="lazy"
+        style={{ maskImage: dropMask, WebkitMaskImage: dropMask, maskSize: '100% 100%', WebkitMaskSize: '100% 100%' }}
+        className="relative aspect-[2/3] w-full object-cover"
+      />
+    </div>
   )
 }
