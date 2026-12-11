@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* English page only: en:... */
+@custom-variant en (&:lang(en));
+
 /* Design tokens */
 @theme {
   /* brand */
@@ -38,11 +41,20 @@
   /* motion */
   --animate-drop: drop 0.3s var(--ease-soft) both;
   --animate-progress: progress 6s linear both; /* photo deck timer */
-  --animate-draw: draw 1.1s var(--ease-swing) 0.35s both; /* brush underline */
+  --animate-draw: draw 1.1s var(--ease-swing) 0.35s both; /* brush underline, from the start side */
+  --animate-draw-ltr: draw-ltr 1.1s var(--ease-swing) 0.35s both;
   --animate-ripple: ripple 3.6s var(--ease-soft) infinite; /* rings under the goal drop */
   @keyframes draw {
     from {
       clip-path: inset(0 0 0 100%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes draw-ltr {
+    from {
+      clip-path: inset(0 100% 0 0);
     }
     to {
       clip-path: inset(0);
@@ -104,7 +116,11 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white font-sans text-base/[1.8] text-ink antialiased;
+    @apply bg-white font-sans text-base/[1.8] text-ink antialiased en:leading-[1.65];
+  }
+  /* Reem Kufi's Latin spaces run narrow */
+  .font-display:lang(en) {
+    word-spacing: 0.08em;
   }
   ::selection {
     @apply bg-soil text-forest-deep;

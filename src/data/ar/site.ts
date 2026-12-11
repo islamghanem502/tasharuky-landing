@@ -1,6 +1,6 @@
 import type { SiteContent } from '@/types/content'
 
-// Site content: nav, contact, socials
+// Site content, Arabic: nav, contact, socials
 export const site: SiteContent = {
   name: 'غيث الخير',
   tagline: 'جمعية خيرية من بيت لاهيا في شمال غزة، تقدّم الإغاثة والتنمية للأسر الأشد حاجة منذ 2023.',

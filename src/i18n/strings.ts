@@ -1,0 +1,84 @@
+// UI labels per language. Page content lives in src/data.
+
+export type Locale = 'ar' | 'en'
+
+const ar = {
+  // header
+  menu: 'القائمة',
+  chatWhatsapp: 'تواصل معنا على واتساب',
+  donate: 'تبرّع',
+  // footer
+  siteLinks: 'روابط الموقع',
+  links: 'روابط',
+  donateNow: 'تبرّع الآن',
+  contactUs: 'تواصل معنا',
+  messageWhatsapp: 'راسلنا على واتساب',
+  rights: (name: string) => `جمعية ${name}. جميع الحقوق محفوظة.`,
+  backToTop: 'العودة للأعلى',
+  // about
+  since: 'منذ',
+  vision: 'رؤيتنا',
+  // photo deck
+  gallery: 'معرض صور',
+  fromField: 'من الميدان',
+  photo: (n: number, caption: string) => `الصورة ${n}: ${caption}`,
+  play: 'تشغيل',
+  pause: 'إيقاف',
+  // hadith
+  charityVirtue: 'من فضل الصدقة',
+  // projects
+  prevProject: 'المشروع السابق',
+  nextProject: 'المشروع التالي',
+  projectOf: (n: number, total: number) => `المشروع ${n} من ${total}`,
+  ongoing: 'مستمر',
+  completed: 'مكتمل',
+  of: 'من',
+  raisedFor: (title: string) => `ما جُمع لمشروع ${title}`,
+  donateProject: 'تبرّع لهذا المشروع',
+  quote: (text: string) => `«${text}»`,
+  // next goal
+  raisedSoFar: 'جُمع حتى الآن',
+  ofGoal: (target: string, pct: number) => `من هدف ${target} · ${pct}%`,
+}
+
+export type Strings = typeof ar
+
+const en: Strings = {
+  menu: 'Menu',
+  chatWhatsapp: 'Chat with us on WhatsApp',
+  donate: 'Donate',
+  siteLinks: 'Site links',
+  links: 'Explore',
+  donateNow: 'Donate now',
+  contactUs: 'Contact us',
+  messageWhatsapp: 'Message us on WhatsApp',
+  rights: (name: string) => `${name}. All rights reserved.`,
+  backToTop: 'Back to top',
+  since: 'Since',
+  vision: 'Our vision',
+  gallery: 'Photo gallery',
+  fromField: 'From the field',
+  photo: (n: number, caption: string) => `Photo ${n}: ${caption}`,
+  play: 'Play',
+  pause: 'Pause',
+  charityVirtue: 'On the virtue of charity',
+  prevProject: 'Previous project',
+  nextProject: 'Next project',
+  projectOf: (n: number, total: number) => `Project ${n} of ${total}`,
+  ongoing: 'Ongoing',
+  completed: 'Completed',
+  of: 'of',
+  raisedFor: (title: string) => `Raised for ${title}`,
+  donateProject: 'Donate to this project',
+  quote: (text: string) => `“${text}”`,
+  raisedSoFar: 'Raised so far',
+  ofGoal: (target: string, pct: number) => `of ${target} goal · ${pct}%`,
+}
+
+export const strings: Record<Locale, Strings> = { ar, en }
+
+// Each language and where it lives
+export const locales: Record<Locale, { name: string; short: string; dir: 'rtl' | 'ltr'; base: string }> = {
+  ar: { name: 'العربية', short: 'عربي', dir: 'rtl', base: '/' },
+  en: { name: 'English', short: 'EN', dir: 'ltr', base: '/en/' },
+}

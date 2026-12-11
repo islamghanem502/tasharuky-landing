@@ -1,30 +1,51 @@
 import type { About as AboutContent, Goal } from '@/types/content'
 import Underline from '@/components/brand/Underline'
+import { useCountUp } from '@/hooks/useCountUp'
 import { useInView } from '@/hooks/useInView'
+import { useLocale } from '@/i18n/locale'
+import { number, plus } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 type Props = { about: AboutContent; goals: Goal[] }
 
 // About: text and vision, goals beside the image on wide screens
 export default function About({ about, goals }: Props) {
+  const { t } = useLocale()
+  const { ref, values } = useCountUp<HTMLDListElement>(about.figures.map((f) => f.value))
+
   return (
     <section id="about" aria-labelledby="about-title" className="bg-white pt-[calc(var(--section-y)/2)] pb-(--section-y)">
       <div className="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_400px] lg:grid-rows-[auto_1fr] xl:grid-cols-[1fr_440px] xl:gap-x-20">
         <div className="lg:col-start-1">
           <p className="text-[13px] font-bold text-rust sm:text-sm">
-            {about.area} · منذ {about.since}
+            {about.area} · {t.since} {about.since}
           </p>
           <h2 id="about-title" className="mt-2 font-display text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold text-forest">
             {about.title} <Underline className="fill-soil">{about.accent}</Underline>
           </h2>
           <p className="mt-4 max-w-[36em] text-[15px] text-ink/80 sm:text-base">{about.text}</p>
+
+          {/* real totals, then who they are */}
+          <dl ref={ref} className="mt-6 flex max-w-[36em] gap-x-7 border-t border-line pt-5 sm:gap-x-10">
+            {about.figures.map((f, i) => (
+              <div key={f.label} className="flex flex-col-reverse gap-1.5 not-first:border-s not-first:border-line not-first:ps-7 sm:not-first:ps-10">
+                <dt className="text-[13px] font-medium text-muted sm:text-sm">{f.label}</dt>
+                <dd className="font-display text-[clamp(1.75rem,3vw,2.4rem)] leading-none font-bold text-forest tabular-nums">
+                  {f.plus ? plus(values[i]) : number(values[i])}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 max-w-[36em] text-[13.5px] leading-relaxed text-muted sm:text-[14.5px]">
+            <b className="font-semibold text-rust">{about.serves.title}</b> {about.serves.text}
+          </p>
         </div>
 
         <Collage about={about} />
 
         <div className="lg:col-start-1">
           <figure className="border-s-2 border-soil ps-4">
-            <figcaption className="font-display text-[15px] font-bold text-forest">رؤيتنا</figcaption>
+            <figcaption className="font-display text-[15px] font-bold text-forest">{t.vision}</figcaption>
             <blockquote className="mt-1 text-[14.5px] text-ink/80 sm:text-[15px]">{about.vision}</blockquote>
           </figure>
 

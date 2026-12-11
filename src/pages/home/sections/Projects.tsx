@@ -5,6 +5,7 @@ import BrandIcon from '@/components/shared/BrandIcon'
 import Button from '@/components/shared/Button'
 import { useInView } from '@/hooks/useInView'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { useLocale } from '@/i18n/locale'
 import { money } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { torn } from '@/lib/torn'
@@ -18,6 +19,7 @@ export default function Projects({ projects }: Props) {
   const list = useRef<HTMLUListElement>(null)
   const [at, setAt] = useState(0)
   const reduce = useReducedMotion()
+  const { dir, t } = useLocale()
   const last = projects.items.length - 1
 
   // card width plus gap
@@ -27,7 +29,7 @@ export default function Projects({ projects }: Props) {
     return ul && li ? li.offsetWidth + parseFloat(getComputedStyle(ul).columnGap) : 0
   }
   // RTL: scrollLeft goes negative
-  const go = (by: 1 | -1) => list.current?.scrollBy({ left: -by * step(), behavior: reduce ? 'auto' : 'smooth' })
+  const go = (by: 1 | -1) => list.current?.scrollBy({ left: (dir === 'rtl' ? -by : by) * step(), behavior: reduce ? 'auto' : 'smooth' })
   const track = () => {
     const ul = list.current
     if (ul) setAt(Math.min(last, Math.round(Math.abs(ul.scrollLeft) / (step() || 1))))
@@ -56,11 +58,9 @@ export default function Projects({ projects }: Props) {
 
         {/* phone arrows and dots */}
         <div className="flex items-center justify-center gap-4 sm:hidden">
-          <Flip label="المشروع السابق" disabled={at === 0} onClick={() => go(-1)} />
+          <Flip label={t.prevProject} disabled={at === 0} onClick={() => go(-1)} />
           <p className="flex items-center gap-1.5" aria-live="polite">
-            <span className="sr-only">
-              المشروع {at + 1} من {last + 1}
-            </span>
+            <span className="sr-only">{t.projectOf(at + 1, last + 1)}</span>
             {projects.items.map((p, i) => (
               <span
                 key={p.id}
@@ -69,7 +69,7 @@ export default function Projects({ projects }: Props) {
               />
             ))}
           </p>
-          <Flip label="المشروع التالي" next disabled={at === last} onClick={() => go(1)} />
+          <Flip label={t.nextProject} next disabled={at === last} onClick={() => go(1)} />
         </div>
       </div>
     </section>
@@ -78,7 +78,7 @@ export default function Projects({ projects }: Props) {
 
 type FlipProps = { label: string; next?: boolean; disabled: boolean; onClick: () => void }
 
-// Round arrow button
+// Round arrow button; the chevron points to the start side, so mirror it as needed
 function Flip({ label, next, disabled, onClick }: FlipProps) {
   return (
     <button
@@ -92,7 +92,7 @@ function Flip({ label, next, disabled, onClick }: FlipProps) {
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
-        className={cn('size-5 fill-none stroke-current', next || 'rotate-180')}
+        className={cn('size-5 fill-none stroke-current', next ? 'ltr:rotate-180' : 'rtl:rotate-180')}
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -106,6 +106,7 @@ function Flip({ label, next, disabled, onClick }: FlipProps) {
 // Project card. Bar color goes from soil to moss as funding grows.
 function ProjectCard({ project: p }: { project: Project }) {
   const { ref, seen } = useInView<HTMLDivElement>(0.5)
+  const { t } = useLocale()
   const pct = Math.min(100, Math.round((p.funding.raised / p.funding.target) * 100))
   const tone = {
     '--bar': `color-mix(in oklch, var(--color-moss) ${pct}%, var(--color-soil))`,
@@ -116,16 +117,16 @@ function ProjectCard({ project: p }: { project: Project }) {
     <article className="relative flex h-full flex-col rounded-[20px] bg-white p-2 shadow-[0_1px_3px_rgb(7_58_47/0.06),0_20px_44px_-28px_rgb(7_58_47/0.5)]">
       <div className="relative">
         <img src={p.image} alt="" loading="lazy" className="aspect-[16/10] w-full rounded-[13px] object-cover" />
-        <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-bold text-forest shadow-soft">
+        <span className="absolute start-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-bold text-forest shadow-soft">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-moss" />
-          {p.status === 'ongoing' ? 'مستمر' : 'مكتمل'}
+          {p.status === 'ongoing' ? t.ongoing : t.completed}
         </span>
         <p
-          className="absolute -bottom-3 left-3 max-w-[calc(100%-1.5rem)] -rotate-[1.5deg] bg-earth px-2.5 pt-0.5 pb-1 font-naskh text-[13px] font-bold text-cream"
+          className="absolute end-3 -bottom-3 max-w-[calc(100%-1.5rem)] -rotate-[1.5deg] ltr:rotate-[1.5deg] bg-earth px-2.5 pt-0.5 pb-1 font-naskh text-[13px] font-bold text-cream"
           style={{ clipPath: strip }}
           title={p.virtue.source}
         >
-          «{p.virtue.text}»
+          {t.quote(p.virtue.text)}
         </p>
       </div>
 
@@ -142,19 +143,19 @@ function ProjectCard({ project: p }: { project: Project }) {
         <div ref={ref} style={tone} className="mt-auto pt-5">
           <div className="flex items-baseline justify-between gap-3 text-[13px]">
             <p className="text-muted">
-              <b className="text-[15px] text-forest">{money(p.funding.raised)}</b> من {money(p.funding.target)}
+              <b className="text-[15px] text-forest">{money(p.funding.raised)}</b> {t.of} {money(p.funding.target)}
             </p>
             <p className="font-bold text-(--bar-text)" dir="ltr">
               {pct}%
             </p>
           </div>
-          <progress className="sr-only" value={pct} max={100} aria-label={`ما جُمع لمشروع ${p.title}`} />
+          <progress className="sr-only" value={pct} max={100} aria-label={t.raisedFor(p.title)} />
           <div aria-hidden="true" className="relative mt-3 h-2 rounded-full bg-forest/[.07] shadow-[inset_0_1px_2px_rgb(7_58_47/0.14)]">
             <div
-              className="relative h-full rounded-full bg-linear-to-l from-[color-mix(in_oklab,var(--bar)_65%,white)] to-(--bar) shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] transition-[width] duration-[1.2s] ease-soft motion-reduce:transition-none"
+              className="relative h-full rounded-full bg-linear-to-l from-[color-mix(in_oklab,var(--bar)_65%,white)] ltr:bg-linear-to-r to-(--bar) shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] transition-[width] duration-[1.2s] ease-soft motion-reduce:transition-none"
               style={{ width: seen ? `${pct}%` : 0 }}
             >
-              <svg viewBox="0 0 24 24" className="absolute -top-[8px] -left-[10px] size-[21px] drop-shadow-[0_2px_3px_rgb(7_58_47/0.3)]">
+              <svg viewBox="0 0 24 24" className="absolute -end-[10px] -top-[8px] size-[21px] drop-shadow-[0_2px_3px_rgb(7_58_47/0.3)]">
                 <path d="M12 2.5C12 2.5 5 11.5 5 16.5A7 7 0 0 0 19 16.5C19 11.5 12 2.5 12 2.5Z" className="fill-(--bar) stroke-white" strokeWidth="2.4" />
               </svg>
             </div>
@@ -166,7 +167,7 @@ function ProjectCard({ project: p }: { project: Project }) {
         </p>
 
         <Button href={p.donateHref} small className="mt-3 w-full justify-between">
-          تبرّع لهذا المشروع
+          {t.donateProject}
         </Button>
       </div>
     </article>

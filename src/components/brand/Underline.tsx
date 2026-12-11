@@ -18,7 +18,9 @@ export default function Underline({ children, className }: Props) {
         preserveAspectRatio="none"
         className={cn(
           'pointer-events-none absolute -bottom-[0.3em] -left-[0.04em] -z-10 h-[0.2em] w-[calc(100%+0.08em)] overflow-visible',
-          seen ? 'motion-safe:animate-draw' : 'motion-safe:[clip-path:inset(0_0_0_100%)]',
+          seen
+            ? 'motion-safe:animate-draw ltr:motion-safe:animate-draw-ltr'
+            : 'motion-safe:[clip-path:inset(0_0_0_100%)] ltr:motion-safe:[clip-path:inset(0_100%_0_0)]',
           className,
         )}
       >

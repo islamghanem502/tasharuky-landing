@@ -1,6 +1,6 @@
 # Gayth Alkhayre UI
 
-Front end of the Gayth Alkhayre (غيث الخير) website. Arabic, right to left.
+Front end of the Gayth Alkhayre (غيث الخير) website, in Arabic (right to left) and English.
 
 **Stack:** React 19 · TypeScript · Vite · Tailwind CSS 4
 
@@ -16,9 +16,10 @@ npm run lint
 ```
 src/
   App.tsx            routes; passes data to pages
-  main.tsx           entry point
+  main.tsx           entry point; reads the language from <html lang>
   types/content.ts   content types
-  data/              mock content (site.ts, home.ts)
+  data/              mock content per language: ar/, en/ (site.ts, home.ts)
+  i18n/              UI labels per language, useLocale()
   pages/<page>/      one folder per page, sections in <page>/sections/
   components/        layout/, brand/, shared/
   hooks/             in-view, count-up, active section, reduced motion
@@ -26,6 +27,20 @@ src/
   styles/globals.css design tokens and utilities
 public/images/       brand, about, field, projects, partners, textures
 ```
+
+## Languages
+
+Each language is its own HTML page, so search engines and link previews get the right language:
+
+| URL    | Page            | Content    |
+| ------ | --------------- | ---------- |
+| `/`    | `index.html`    | `data/ar/` |
+| `/en/` | `en/index.html` | `data/en/` |
+
+- Page text lives in `src/data/<lang>/`; keep numbers, images and links the same in both.
+- Short UI labels (buttons, aria labels) live in `src/i18n/strings.ts`.
+- Use logical classes (`ms-`, `ps-`, `start-`, `end-`) so the layout flips by itself. Where it can't, add an `ltr:` class.
+- `en:` styles the English page only (line height, hadith type).
 
 ## Rules
 

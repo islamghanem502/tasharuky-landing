@@ -1,21 +1,23 @@
 import { useState } from 'react'
 import type { Slide } from '@/types/content'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 
 type Props = { slides: Slide[]; className?: string }
 
-// Card position by its place in the deck
+// Card position by its place in the deck; back cards lean toward the end side
 const depth = [
   'z-30 translate-0 rotate-0 scale-100 opacity-100',
-  'z-20 -translate-x-4 -translate-y-3.5 -rotate-3 scale-[.97] opacity-100',
-  'z-10 -translate-x-8 -translate-y-7 -rotate-6 scale-[.94] opacity-100',
-  'z-0 -translate-x-12 -translate-y-10 -rotate-[8deg] scale-[.9] opacity-0',
+  'z-20 -translate-x-4 -translate-y-3.5 -rotate-3 scale-[.97] opacity-100 ltr:translate-x-4 ltr:rotate-3',
+  'z-10 -translate-x-8 -translate-y-7 -rotate-6 scale-[.94] opacity-100 ltr:translate-x-8 ltr:rotate-6',
+  'z-0 -translate-x-12 -translate-y-10 -rotate-[8deg] scale-[.9] opacity-0 ltr:translate-x-12 ltr:rotate-[8deg]',
 ]
 
 // Photo stack that rotates every few seconds. Hover, focus or pause stop it.
 export default function PhotoDeck({ slides, className }: Props) {
   const reduced = useReducedMotion()
+  const { t } = useLocale()
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const auto = !reduced && !paused
@@ -23,7 +25,7 @@ export default function PhotoDeck({ slides, className }: Props) {
   const next = () => setActive((a) => (a + 1) % n)
 
   return (
-    <section aria-roledescription="معرض صور" aria-label="من الميدان" className={cn('group/deck flex flex-col', className)}>
+    <section aria-roledescription={t.gallery} aria-label={t.fromField} className={cn('group/deck flex flex-col', className)}>
       {/* deck */}
       <div className="relative flex-1">
         {slides.map((s, i) => {
@@ -66,7 +68,7 @@ export default function PhotoDeck({ slides, className }: Props) {
             <button
               key={s.src}
               type="button"
-              aria-label={`الصورة ${i + 1}: ${s.caption}`}
+              aria-label={t.photo(i + 1, s.caption)}
               aria-current={i === active}
               onClick={() => setActive(i)}
               className="relative h-6 w-8 before:absolute before:inset-x-0 before:top-1/2 before:h-[3px] before:-translate-y-1/2 before:rounded-full before:bg-cream/25"
@@ -75,7 +77,7 @@ export default function PhotoDeck({ slides, className }: Props) {
                 key={i === active ? `on-${active}` : 'off'}
                 aria-hidden="true"
                 className={cn(
-                  'absolute inset-x-0 top-1/2 h-[3px] origin-right -translate-y-1/2 rounded-full bg-soil',
+                  'absolute inset-x-0 top-1/2 h-[3px] origin-right -translate-y-1/2 ltr:origin-left rounded-full bg-soil',
                   i < active || (i === active && !auto) ? 'scale-x-100' : 'scale-x-0',
                   // pause on hover or focus
                   i === active && auto && 'animate-progress group-focus-within/deck:pause group-hover/deck:pause',
@@ -88,7 +90,7 @@ export default function PhotoDeck({ slides, className }: Props) {
 
         <button
           type="button"
-          aria-label={paused ? 'تشغيل' : 'إيقاف'}
+          aria-label={paused ? t.play : t.pause}
           onClick={() => setPaused(!paused)}
           className={cn('grid size-8 shrink-0 place-items-center rounded-full sm:size-9 border border-cream/30 hover:border-cream', reduced && 'hidden')}
         >

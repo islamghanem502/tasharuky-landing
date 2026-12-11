@@ -37,13 +37,13 @@ export default function Hero({ hero, donateHref }: Props) {
 
         {/* collage */}
         <div className="relative h-[340px] self-center sm:h-[520px] lg:h-[clamp(460px,calc(100svh-240px),580px)]">
-          <div className="absolute top-0 right-0 h-[54%] w-[62%] bg-soil shadow-[0_24px_48px_-18px_rgb(0_0_0/0.5)]">
+          <div className="absolute start-0 top-0 h-[54%] w-[62%] bg-soil shadow-[0_24px_48px_-18px_rgb(0_0_0/0.5)]">
             <div aria-hidden="true" className="grain absolute inset-0" />
           </div>
-          <Rings className="absolute top-[6%] left-[10%] h-[66px] w-[50%] text-forest-deep/50" />
-          <Birds className="absolute -top-[7%] left-0 w-[46%] text-cream/60" />
+          <Rings className="absolute end-[10%] top-[6%] h-[66px] w-[50%] text-forest-deep/50" />
+          <Birds className="absolute end-0 -top-[7%] w-[46%] text-cream/60" />
 
-          <PhotoDeck slides={hero.slides} className="absolute top-[14%] right-0 bottom-0 left-[9%] sm:right-[6%] sm:left-[10%] lg:right-[10%] lg:left-[6%]" />
+          <PhotoDeck slides={hero.slides} className="absolute start-0 end-[9%] top-[14%] bottom-0 sm:start-[6%] sm:end-[10%] lg:start-[10%] lg:end-[6%]" />
         </div>
       </div>
       {/* wavy bottom */}

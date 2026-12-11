@@ -33,7 +33,7 @@ export default function Button({ href, variant = 'forest', icon = 'drop', small,
       className={cn(
         'group relative isolate inline-flex shrink-0 items-center justify-center gap-3.5 overflow-hidden rounded-xl border-[1.5px] leading-none font-bold whitespace-nowrap',
         'transition-[border-color,box-shadow,color,scale] duration-300 active:scale-[0.98]',
-        'before:absolute before:inset-0 before:-z-10 before:origin-right before:scale-x-0 before:bg-(--sweep) before:transition-transform before:duration-500 before:ease-swing hover:before:scale-x-100 motion-reduce:before:transition-none',
+        'before:absolute before:inset-0 before:-z-10 before:origin-right before:scale-x-0 ltr:before:origin-left before:bg-(--sweep) before:transition-transform before:duration-500 before:ease-swing hover:before:scale-x-100 motion-reduce:before:transition-none',
         small ? 'h-10 text-[14px] lg:h-11 lg:text-[15px]' : 'h-11 text-[14px] sm:h-[52px] sm:text-base',
         icon ? (small ? 'ps-4 pe-1 lg:ps-[18px] lg:pe-[5px]' : 'ps-4 pe-[5px] sm:ps-[22px] sm:pe-1.5') : small ? 'px-5' : 'px-5 sm:px-[26px]',
         variants[variant],

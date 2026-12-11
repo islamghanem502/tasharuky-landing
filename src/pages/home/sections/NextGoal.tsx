@@ -2,6 +2,7 @@ import type { NextGoal as NextGoalContent } from '@/types/content'
 import Underline from '@/components/brand/Underline'
 import Button from '@/components/shared/Button'
 import { useInView } from '@/hooks/useInView'
+import { useLocale } from '@/i18n/locale'
 import { money, number } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
@@ -14,6 +15,7 @@ const dropMask = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http
 // Last call: the next goal beside a field photo in the brand drop
 export default function NextGoal({ goal }: Props) {
   const { ref, seen } = useInView<HTMLDivElement>(0.35)
+  const { t } = useLocale()
   const { raised, target } = goal.funding
   const pct = Math.min(100, Math.round((raised / target) * 100))
   const families = { reached: Math.floor(raised / goal.perFamily), total: Math.round(target / goal.perFamily) }
@@ -38,16 +40,17 @@ export default function NextGoal({ goal }: Props) {
         {/* numbers, beside the drop on phones */}
         <dl className="row-start-2 self-center lg:row-start-4 lg:mt-7 sm:flex sm:items-end sm:gap-10">
           <div>
-            <dt className="text-[13px] text-white/65 sm:text-sm">جُمع حتى الآن</dt>
+            <dt className="text-[13px] text-white/65 sm:text-sm">{t.raisedSoFar}</dt>
             <dd className="mt-1 text-[clamp(1.9rem,4.2vw,2.8rem)] leading-none font-bold">{money(raised)}</dd>
-            <dd className="mt-1.5 text-[13px] text-white/65 sm:text-sm">
-              من هدف {money(target)} · <span dir="ltr">{pct}%</span>
-            </dd>
+            <dd className="mt-1.5 text-[13px] text-white/65 sm:text-sm">{t.ofGoal(money(target), pct)}</dd>
           </div>
           <div className="mt-5 border-t border-white/15 pt-4 sm:mt-0 sm:border-t-0 sm:border-s sm:ps-10 sm:pt-0">
-            <dt className="text-[13px] text-white/65 sm:text-sm">أسر ضمنّا سلّتها</dt>
+            <dt className="text-[13px] text-white/65 sm:text-sm">{goal.familiesLabel}</dt>
             <dd className="mt-1 text-[clamp(1.3rem,2.6vw,1.8rem)] leading-none font-bold">
-              {number(families.reached)} <span className="text-[0.6em] font-medium text-white/65">من {number(families.total)}</span>
+              {number(families.reached)}{' '}
+              <span className="text-[0.6em] font-medium text-white/65">
+                {t.of} {number(families.total)}
+              </span>
             </dd>
           </div>
         </dl>
@@ -95,7 +98,7 @@ function Drop({ image, seen, className }: DropProps) {
       <svg
         aria-hidden="true"
         viewBox="0 0 200 300"
-        className="absolute inset-0 size-full translate-x-2 -translate-y-2 overflow-visible lg:translate-x-3 lg:-translate-y-3"
+        className="absolute inset-0 size-full translate-x-2 -translate-y-2 overflow-visible ltr:-translate-x-2 lg:translate-x-3 lg:-translate-y-3 lg:ltr:-translate-x-3"
       >
         <path d={drop} fill="none" strokeWidth={1.5} vectorEffect="non-scaling-stroke" className="stroke-soil" />
       </svg>

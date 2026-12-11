@@ -1,6 +1,6 @@
 import type { HomeContent } from '@/types/content'
 
-// Home page content (mock until the API is ready)
+// Home page content, Arabic (mock until the API is ready)
 export const home: HomeContent = {
   hero: {
     tag: 'شمال غزة · بيت لاهيا',
@@ -45,6 +45,14 @@ export const home: HomeContent = {
     vision: 'أن نكون جمعية خيرية رائدة في فلسطين، نعمل بمعايير الجودة الشاملة ونُحدث فرقًا حقيقيًا في حياة المحتاجين.',
     area: 'شمال غزة، بيت لاهيا',
     since: 2023,
+    figures: [
+      { value: 101507, label: 'مستفيد من خدماتنا', plus: true },
+      { value: 78, label: 'مشروعًا خيريًا' },
+    ],
+    serves: {
+      title: 'من نخدم؟',
+      text: 'الأفراد والأسر في شمال قطاع غزة ممن يواجهون ضيقًا اقتصاديًا أو نزوحًا أو ظروفًا أخرى تتطلب العون، نسعى لتحسين حياتهم وتخفيف معاناتهم.',
+    },
     // collage, background removed
     image: { src: '/images/about/olive-rubble.webp', alt: 'شجرة زيتون تنمو فوق بيت مهدّم، ومتطوع يحمل جالون ماء نحوه' },
     goalsTitle: 'أهدافنا',
@@ -170,6 +178,7 @@ export const home: HomeContent = {
     image: { src: '/images/goal/child-gift.webp', alt: 'متطوع من غيث الخير يجلس مع طفل ويعطيه هدية' },
     funding: { raised: 6400, target: 20000 },
     perFamily: 40, // one basket
+    familiesLabel: 'أسر ضمنّا سلّتها',
     donateLabel: 'تبرّع للهدف',
     donateHref: '#donate', // TODO: goal payment link
     secondary: { label: 'تصفّح مشاريعنا', href: '#projects' },

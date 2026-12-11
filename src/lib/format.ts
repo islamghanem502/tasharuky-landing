@@ -6,3 +6,6 @@ export const money = (n: number) => ltr(`$${n.toLocaleString('en-US')}`)
 
 // 1,250
 export const number = (n: number) => n.toLocaleString('en-US')
+
+// +1,250
+export const plus = (n: number) => ltr(`+${number(n)}`)

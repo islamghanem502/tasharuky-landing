@@ -2,7 +2,7 @@ import type { Impact as ImpactContent } from '@/types/content'
 import DrawnHeart from '@/components/brand/DrawnHeart'
 import BrandIcon from '@/components/shared/BrandIcon'
 import { useCountUp } from '@/hooks/useCountUp'
-import { number } from '@/lib/format'
+import { plus } from '@/lib/format'
 
 type Props = { impact: ImpactContent }
 
@@ -31,9 +31,7 @@ export default function Impact({ impact }: Props) {
                 <BrandIcon name={s.icon} className="size-5 text-forest sm:size-[22px] lg:size-[26px]" />
               </span>
               <div>
-                <p dir="ltr" className="text-end font-display text-[clamp(1.3rem,2.6vw,2.3rem)] leading-none font-bold text-forest tabular-nums">
-                  +{number(values[i])}
-                </p>
+                <p className="font-display text-[clamp(1.3rem,2.6vw,2.3rem)] leading-none font-bold text-forest tabular-nums">{plus(values[i])}</p>
                 <p className="mt-1 text-xs/snug font-medium sm:mt-1.5 text-muted sm:text-[15px]">{s.label}</p>
               </div>
             </li>

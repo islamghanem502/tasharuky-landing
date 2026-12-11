@@ -67,9 +67,13 @@ export type About = {
   vision: string
   area: string
   since: number
+  figures: Figure[] // totals from the live site counters
+  serves: { title: string; text: string } // who we serve
   image: Image
   goalsTitle: string
 }
+
+export type Figure = { value: number; label: string; plus?: boolean }
 
 export type Image = { src: string; alt: string }
 
@@ -123,6 +127,7 @@ export type NextGoal = {
   image: Image // shown inside a drop
   funding: { raised: number; target: number } // USD
   perFamily: number // USD that covers one family
+  familiesLabel: string // label for families covered so far
   donateLabel: string
   donateHref: string
   secondary: NavLink

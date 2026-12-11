@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
-import { ArrowUp, Clock, EnvelopeSimple, MapPin, Phone } from '@phosphor-icons/react'
+import { ArrowUp, Clock, EnvelopeSimple, Globe, MapPin, Phone } from '@phosphor-icons/react'
 import type { SiteContent } from '@/types/content'
 import SocialLogo from '@/components/brand/SocialLogo'
+import LanguageLink from '@/components/layout/LanguageLink'
+import { useLocale } from '@/i18n/locale'
 
 type Props = { site: SiteContent }
 
@@ -12,6 +14,7 @@ const year = new Date().getFullYear()
 // Footer on cream; grass and cream hills rise out of the green goal section above
 export default function SiteFooter({ site }: Props) {
   const { contact } = site
+  const { t } = useLocale()
 
   return (
     <footer id="contact" aria-labelledby="contact-title" className="relative isolate bg-cream text-[14.5px] text-ink">
@@ -42,8 +45,8 @@ export default function SiteFooter({ site }: Props) {
         </div>
 
         {/* links */}
-        <nav aria-label="روابط الموقع">
-          <h2 className={heading}>روابط</h2>
+        <nav aria-label={t.siteLinks}>
+          <h2 className={heading}>{t.links}</h2>
           <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 sm:grid-cols-1">
             {site.nav
               .filter((l) => l.href !== '#contact')
@@ -56,7 +59,7 @@ export default function SiteFooter({ site }: Props) {
               ))}
             <li>
               <a href={site.donateHref} className={link}>
-                تبرّع الآن
+                {t.donateNow}
               </a>
             </li>
           </ul>
@@ -65,7 +68,7 @@ export default function SiteFooter({ site }: Props) {
         {/* contact */}
         <div>
           <h2 id="contact-title" className={heading}>
-            تواصل معنا
+            {t.contactUs}
           </h2>
           <ul className="mt-4 grid gap-3">
             <Row icon={<Phone />}>
@@ -75,7 +78,7 @@ export default function SiteFooter({ site }: Props) {
             </Row>
             <Row icon={<SocialLogo id="whatsapp" mono />}>
               <a href={contact.whatsapp} target="_blank" rel="noreferrer" className={link}>
-                راسلنا على واتساب
+                {t.messageWhatsapp}
               </a>
             </Row>
             <Row icon={<EnvelopeSimple />}>
@@ -92,12 +95,18 @@ export default function SiteFooter({ site }: Props) {
       <div className="wrap">
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line py-5 text-[13px] text-muted">
           <p>
-            © <span dir="ltr">{year}</span> جمعية {site.name}. جميع الحقوق محفوظة.
+            © <span dir="ltr">{year}</span> {t.rights(site.name)}
           </p>
-          <a href="#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-forest">
-            العودة للأعلى
-            <ArrowUp aria-hidden="true" weight="bold" className="size-3.5" />
-          </a>
+          <div className="flex items-center gap-5">
+            <LanguageLink
+              icon={<Globe aria-hidden="true" weight="bold" className="size-3.5" />}
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-forest"
+            />
+            <a href="#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-forest">
+              {t.backToTop}
+              <ArrowUp aria-hidden="true" weight="bold" className="size-3.5" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

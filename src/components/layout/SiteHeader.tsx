@@ -1,8 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { SiteContent } from '@/types/content'
 import WhatsappIcon from '@/components/brand/WhatsappIcon'
+import LanguageLink from '@/components/layout/LanguageLink'
 import Button from '@/components/shared/Button'
 import { useActiveSection } from '@/hooks/useActiveSection'
+import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 
 type Props = { site: SiteContent }
@@ -13,6 +15,7 @@ const link =
 // Sticky navbar. Phones get a drop-down menu.
 export default function SiteHeader({ site }: Props) {
   const [open, setOpen] = useState(false)
+  const { t } = useLocale()
   const [scrolled, setScrolled] = useState(false)
   const [hovered, setHovered] = useState<string | null>(null)
   const active = useActiveSection(site.nav.map((l) => l.href.slice(1)))
@@ -56,7 +59,7 @@ export default function SiteHeader({ site }: Props) {
           <img src="/images/brand/mark.webp" alt={site.name} width={470} height={402} className="h-9 w-auto lg:h-12" />
         </a>
 
-        <nav aria-label="القائمة" className="hidden lg:block">
+        <nav aria-label={t.menu} className="hidden lg:block">
           {/* pill returns to the active link */}
           <ul ref={linksRef} className="relative flex" onPointerLeave={() => setHovered(null)}>
             <span
@@ -90,19 +93,23 @@ export default function SiteHeader({ site }: Props) {
             href={site.contact.whatsapp}
             target="_blank"
             rel="noreferrer"
-            aria-label="تواصل معنا على واتساب"
+            aria-label={t.chatWhatsapp}
             className="hidden size-11 place-items-center rounded-xl text-forest ring-1 ring-line transition-colors hover:bg-forest-soft hover:ring-forest/20 lg:grid"
           >
             <WhatsappIcon className="size-[22px] text-whatsapp" />
           </a>
+          <LanguageLink
+            short
+            className="grid h-10 min-w-10 place-items-center rounded-xl px-2.5 text-[14px] font-semibold text-forest ring-1 ring-line transition-colors hover:bg-forest-soft hover:ring-forest/20 lg:h-11 lg:min-w-11"
+          />
           <Button href={site.donateHref} variant="forest" small>
-            تبرّع
+            {t.donate}
           </Button>
           <button
             type="button"
             className="group relative size-10 rounded-xl bg-white ring-1 ring-line lg:hidden"
             aria-expanded={open}
-            aria-label="القائمة"
+            aria-label={t.menu}
             onClick={() => setOpen(!open)}
           >
             <span className="absolute inset-x-[11px] top-[15px] h-0.5 rounded-sm bg-ink transition-transform duration-250 group-aria-expanded:translate-y-[3.5px] group-aria-expanded:rotate-45" />
@@ -113,7 +120,7 @@ export default function SiteHeader({ site }: Props) {
 
       {open && (
         <nav
-          aria-label="القائمة"
+          aria-label={t.menu}
           className="wrap pointer-events-auto mt-2 origin-top rounded-[18px] bg-white p-2 shadow-lift ring-1 ring-forest/[.07] motion-safe:animate-drop lg:hidden"
         >
           <div className="grid gap-0.5">
@@ -135,7 +142,7 @@ export default function SiteHeader({ site }: Props) {
             rel="noreferrer"
             className="mt-2 flex items-center justify-between rounded-xl bg-forest-soft px-3.5 py-3 text-[15px] font-semibold text-forest"
           >
-            تواصل معنا على واتساب
+            {t.chatWhatsapp}
             <WhatsappIcon className="size-[22px] text-whatsapp" />
           </a>
         </nav>
