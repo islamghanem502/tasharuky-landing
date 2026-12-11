@@ -97,6 +97,33 @@
   ::selection {
     @apply bg-soil text-forest-deep;
   }
+
+  /* Scrollbar: slim green pill on a paper track */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-paper);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--color-forest) 70%, white);
+    border: 3px solid var(--color-paper);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-forest);
+  }
+  ::-webkit-scrollbar-thumb:active {
+    background: var(--color-forest-deep);
+  }
+  /* Firefox */
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in oklab, var(--color-forest) 70%, white) var(--color-paper);
+    }
+  }
   :focus-visible {
     @apply outline-2 outline-offset-3 outline-moss;
   }

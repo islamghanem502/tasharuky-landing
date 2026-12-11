@@ -50,7 +50,7 @@ export default function About({ about, goals }: Props) {
   )
 }
 
-// Image rising out of a green box (box starts at 43.7%)
+// Image rising out of a green box; the box starts at the house's top floor
 function Collage({ about }: { about: AboutContent }) {
   const { ref, seen } = useInView<HTMLDivElement>(0.35)
 
@@ -58,16 +58,16 @@ function Collage({ about }: { about: AboutContent }) {
     <div ref={ref} className="relative mx-auto w-full max-w-[380px] [--r:22px] sm:max-w-[420px] sm:[--r:28px] lg:max-w-none">
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-[43.7%] bottom-0 overflow-hidden rounded-(--r) bg-forest shadow-[0_28px_50px_-28px_rgb(7_58_47/0.7)]"
+        className="absolute inset-x-0 top-[41%] bottom-0 overflow-hidden rounded-(--r) bg-forest shadow-[0_28px_50px_-28px_rgb(7_58_47/0.7)]"
       >
         <div className="grain absolute inset-0" />
       </div>
-      <div className="relative [clip-path:inset(0_round_0_0_var(--r)_var(--r))]">
+      <div className="relative px-[4%] pb-[5%] [clip-path:inset(0_round_0_0_var(--r)_var(--r))]">
         <img
           src={about.image.src}
           alt={about.image.alt}
-          width={880}
-          height={1028}
+          width={900}
+          height={1125}
           loading="lazy"
           className={cn('w-full transition-[translate] duration-[1.4s] ease-soft', !seen && 'motion-safe:translate-y-[9%]')}
         />
