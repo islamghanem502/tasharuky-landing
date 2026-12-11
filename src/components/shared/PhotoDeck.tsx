@@ -56,7 +56,7 @@ export default function PhotoDeck({ slides, className }: Props) {
 
       {/* caption and controls */}
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-cream sm:mt-5">
-        <p aria-live={auto ? 'off' : 'polite'} className="min-w-0 basis-full text-[14px] font-medium sm:text-[15px] sm:flex-1 sm:basis-auto sm:truncate">
+        <p aria-live={auto ? 'off' : 'polite'} className="min-w-0 basis-full text-[14px] font-medium sm:text-[15px] sm:flex-1 sm:basis-0 sm:truncate">
           <span className="me-2 font-display text-soil tabular-nums">
             {String(active + 1).padStart(2, '0')}/{String(n).padStart(2, '0')}
           </span>

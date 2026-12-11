@@ -11,7 +11,7 @@ export const home: HomeContent = {
       {
         src: '/images/field/team-overlook.webp',
         alt: 'Two Gayth Alkhayre team members look over a destroyed street in Beit Lahia',
-        caption: 'Our team on its rounds in Beit Lahia',
+        caption: 'On our rounds in Beit Lahia',
       },
       { src: '/images/field/water-truck.webp', alt: 'Our team fills water from a tanker among destroyed homes', caption: 'Water from the tanker to families' },
       { src: '/images/field/team-walk.webp', alt: 'Three Gayth Alkhayre team members carry meals between tents', caption: 'Meals carried to the tents' },

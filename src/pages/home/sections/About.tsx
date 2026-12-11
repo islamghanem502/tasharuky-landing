@@ -10,7 +10,7 @@ type Props = { about: AboutContent; goals: Goal[] }
 
 // About: text and vision, goals beside the image on wide screens
 export default function About({ about, goals }: Props) {
-  const { t } = useLocale()
+  const { dir, t } = useLocale()
   const { ref, values } = useCountUp<HTMLDListElement>(about.figures.map((f) => f.value))
 
   return (
@@ -31,7 +31,7 @@ export default function About({ about, goals }: Props) {
               <div key={f.label} className="flex flex-col-reverse gap-1.5 not-first:border-s not-first:border-line not-first:ps-7 sm:not-first:ps-10">
                 <dt className="text-[13px] font-medium text-muted sm:text-sm">{f.label}</dt>
                 <dd className="font-display text-[clamp(1.75rem,3vw,2.4rem)] leading-none font-bold text-forest tabular-nums">
-                  {f.plus ? plus(values[i]) : number(values[i])}
+                  {f.plus ? plus(values[i], dir) : number(values[i])}
                 </dd>
               </div>
             ))}
