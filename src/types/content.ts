@@ -120,7 +120,6 @@ export type NextGoal = {
   title: string
   accent: string // underlined
   text: string
-  image: Image // shown inside a drop
   funding: { raised: number; target: number } // USD
   perFamily: number // USD that covers one family
   donateLabel: string
