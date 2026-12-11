@@ -53,8 +53,6 @@ export type Goal = { id: string; title: string; text: string }
 
 export type Partner = { name: string; logo: string }
 
-export type FieldPhoto = Image
-
 export type About = {
   title: string
   accent: string // last words, underlined
@@ -69,6 +67,17 @@ export type About = {
 export type Image = { src: string; alt: string }
 
 export type Slide = Image & { caption: string }
+
+export type FieldStop = Image & { title: string; text: string }
+
+export type Field = {
+  tag: string
+  title: string
+  accent: string // last words, underlined
+  text: string
+  stops: FieldStop[] // in the order a donation travels
+  more: NavLink
+}
 
 export type Hero = {
   tag: string // small label above the headline
@@ -106,6 +115,6 @@ export type HomeContent = {
   about: About
   projects: Projects
   goals: Goal[]
-  field: FieldPhoto[]
+  field: Field
   partners: Partner[]
 }

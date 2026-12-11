@@ -117,16 +117,40 @@ export const home: HomeContent = {
     { id: 'education', title: 'التعليم', text: 'نعزّز التعليم والوعي الثقافي، لنُطلق طاقات الأجيال.' },
   ],
 
-  field: [
-    { src: '/images/field/team-walk.webp', alt: 'فريق الجمعية يحمل المساعدات بين الخيام' },
-    { src: '/images/field/water-truck.webp', alt: 'توزيع مياه الشرب من صهريج بين الركام' },
-    { src: '/images/field/child-gift.webp', alt: 'متطوع يقدّم هدية لطفل' },
-    { src: '/images/field/team-ruins.webp', alt: 'فريق الجمعية بين البيوت المهدمة' },
-    { src: '/images/field/aid-ruins.webp', alt: 'متطوعان يحملان المساعدات بين الأنقاض' },
-    { src: '/images/field/team-rubble.webp', alt: 'متطوع يتفقد حيًا مهدمًا' },
-    { src: '/images/field/parcels-shelf.webp', alt: 'تجهيز الطرود الغذائية' },
-    { src: '/images/field/water-fill.webp', alt: 'تعبئة المياه للأسر' },
-  ],
+  // steps to confirm with the team
+  field: {
+    tag: 'جولات الفريق · بيت لاهيا',
+    title: 'من الميدان،',
+    accent: 'هكذا يصل تبرعك',
+    text: 'صور حقيقية من جولات فريقنا، من حصر الاحتياج حتى باب الأسرة.',
+    stops: [
+      {
+        src: '/images/field/team-rubble.webp',
+        alt: 'متطوع من غيث الخير يتفقد حيًا مهدّمًا',
+        title: 'نحصر الاحتياج',
+        text: 'نزور الأحياء ونسجّل ما تحتاجه كل أسرة.',
+      },
+      {
+        src: '/images/field/parcels-shelf.webp',
+        alt: 'متطوعان يرتّبان الطرود الغذائية على الرفوف',
+        title: 'نجهّز الطرود',
+        text: 'نشتري من السوق المحلي ونرتّب السلال.',
+      },
+      {
+        src: '/images/field/water-truck.webp',
+        alt: 'فريق الجمعية يعبّئ المياه من صهريج بين البيوت المهدّمة',
+        title: 'نعبّئ الماء',
+        text: 'ماء نقي من الصهريج إلى جالونات الأسر.',
+      },
+      {
+        src: '/images/field/aid-ruins.webp',
+        alt: 'متطوعان يحملان المساعدات بين الأنقاض',
+        title: 'نصل إليهم',
+        text: 'نحملها بين الركام إلى البيت، ونوثّق التسليم.',
+      },
+    ],
+    more: { label: 'جولاتنا اليومية على إنستغرام', href: 'https://www.instagram.com/gaythalkhayre' },
+  },
 
   partners: [
     { name: 'الرباط الوطني لنصرة الشعب الفلسطيني', logo: '/images/partners/ribat.webp' },
