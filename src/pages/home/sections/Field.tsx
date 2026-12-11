@@ -7,8 +7,6 @@ import { cn } from '@/lib/utils'
 
 type Props = { field: FieldContent; socials: Social[] }
 
-const drop = 'M12 2.5C12 2.5 5 11.5 5 16.5A7 7 0 0 0 19 16.5C19 11.5 12 2.5 12 2.5Z'
-
 // From the field: the path of a donation, photo stops on a dotted trail
 export default function Field({ field, socials }: Props) {
   const { ref, seen } = useInView<HTMLOListElement>(0.25)
@@ -75,29 +73,18 @@ export default function Field({ field, socials }: Props) {
             const delay = { '--d': `${i * 0.5}s` } as CSSProperties
             return (
               <li key={s.src} className={cn('relative flex items-center gap-3.5 ps-12 sm:gap-5 sm:ps-16 md:block md:ps-0', i % 2 === 1 && 'md:mt-12')}>
-                {/* stop mark: a drop, the trail runs through its bulb */}
+                {/* stop number, the trail runs through it */}
                 <span
+                  data-pin
                   aria-hidden="true"
                   style={delay}
                   className={cn(
-                    'absolute start-0 top-1/2 z-10 -mt-[34px] h-[51px] w-[34px] origin-[50%_66.7%] md:relative md:inset-auto md:mx-auto md:mt-0 md:mb-3 md:block md:h-[60px] md:w-10',
-                    'transition-[scale] delay-(--d) duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]',
+                    'absolute start-0 top-1/2 z-10 -mt-[17px] grid size-[34px] place-items-center rounded-full bg-soil font-display text-[15px] font-bold text-white ring-4 ring-paper',
+                    'transition-[scale] delay-(--d) duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] md:relative md:inset-auto md:mx-auto md:mt-0 md:mb-4 md:size-10 md:text-base',
                     !seen && 'motion-safe:scale-0',
                   )}
                 >
-                  <svg
-                    viewBox="5 2.5 14 21"
-                    strokeWidth={2.4}
-                    className="absolute inset-0 size-full overflow-visible fill-soil stroke-paper [paint-order:stroke]"
-                  >
-                    <path d={drop} />
-                  </svg>
-                  <span
-                    data-pin
-                    className="absolute inset-x-0 bottom-0 grid aspect-square place-items-center font-display text-[15px] font-bold text-white md:text-base"
-                  >
-                    {i + 1}
-                  </span>
+                  {i + 1}
                 </span>
 
                 <div
