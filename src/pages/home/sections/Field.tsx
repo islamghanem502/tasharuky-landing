@@ -118,7 +118,7 @@ export default function Field({ field, socials }: Props) {
   )
 }
 
-// SVG path through the centers of the [data-pin] marks, redrawn on resize
+// Trail through the [data-pin] centers, redrawn on resize
 function useTrail(ref: RefObject<HTMLOListElement | null>) {
   const [d, setD] = useState('')
 

@@ -69,9 +69,8 @@ export default function About({ about, goals }: Props) {
   )
 }
 
-// The house sits inside a green box whose bottom edge is the ground of the image (cut at the rubble base);
-// only the tree rises out of the top (box starts at the roof, 41.7%). Its shadow falls on the green on both
-// sides, dark at the ground and fading upward.
+// House in a green box cut at its base; only the tree rises above it.
+// Its shadow falls on the green, dark at the ground.
 function Collage({ about }: { about: AboutContent }) {
   const { ref, seen } = useInView<HTMLDivElement>(0.35)
   const rise = cn('w-full transition-[translate] duration-[1.4s] ease-soft', !seen && 'motion-safe:translate-y-[9%]')

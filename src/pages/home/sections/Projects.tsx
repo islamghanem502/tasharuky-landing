@@ -78,7 +78,7 @@ export default function Projects({ projects }: Props) {
 
 type FlipProps = { label: string; next?: boolean; disabled: boolean; onClick: () => void }
 
-// Round arrow button; the chevron points to the start side, so mirror it as needed
+// Round arrow button, mirrored by direction
 function Flip({ label, next, disabled, onClick }: FlipProps) {
   return (
     <button

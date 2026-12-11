@@ -9,8 +9,7 @@
   --color-forest: #0a4b3d; /* headings, buttons */
   --color-forest-deep: #062e25;
   --color-forest-soft: #e8f1ed; /* light hover fill */
-  /* accent: Beit Lahia's red earth. Split complement of forest, mid saturation, easy on the eye.
-     Underlines, icon fills, small highlights; never body text on white */
+  /* accent: Beit Lahia's red earth. Underlines, icons, highlights; never body text */
   --color-soil: #d98a5f;
   --color-cream: #f7f0e6; /* text on green, footer */
   --color-grass: #7ec16a; /* footer hill */

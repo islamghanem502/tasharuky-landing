@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 
 type Props = { slides: Slide[]; className?: string }
 
-// Card position by its place in the deck; back cards lean toward the end side
+// Card position by depth; back cards lean to the end side
 const depth = [
   'z-30 translate-0 rotate-0 scale-100 opacity-100',
   'z-20 -translate-x-4 -translate-y-3.5 -rotate-3 scale-[.97] opacity-100 ltr:translate-x-4 ltr:rotate-3',

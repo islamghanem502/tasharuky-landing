@@ -11,7 +11,7 @@ const heading = 'font-display text-[15px] font-bold text-forest sm:text-base'
 const link = 'text-ink/70 transition-colors hover:text-forest'
 const year = new Date().getFullYear()
 
-// Footer on cream; grass and cream hills rise out of the green goal section above
+// Footer on cream, under grass hills
 export default function SiteFooter({ site }: Props) {
   const { contact } = site
   const { t } = useLocale()

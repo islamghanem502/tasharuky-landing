@@ -10,5 +10,5 @@ export const percent = (n: number) => ltr(`${n}%`)
 // 1,250
 export const number = (n: number) => n.toLocaleString('en-US')
 
-// Plus on the end side: 1,250+ in English, +1,250 (read right to left) in Arabic
+// Plus at the end side: 1,250+ (en), +1,250 (ar)
 export const plus = (n: number, dir: 'rtl' | 'ltr') => (dir === 'ltr' ? `${number(n)}+` : ltr(`+${number(n)}`))
