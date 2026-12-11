@@ -152,8 +152,12 @@ export const home: HomeContent = {
     follow: { label: 'تابع جولاتنا اليومية', on: ['facebook', 'instagram', 'telegram'] },
   },
 
-  partners: [
-    { name: 'الرباط الوطني لنصرة الشعب الفلسطيني', logo: '/images/partners/ribat.webp' },
-    { name: 'كاف الإنسانية', logo: '/images/partners/kaf.webp' }, // TODO: larger logo
-  ],
+  partners: {
+    title: 'شركاؤنا في الخير',
+    items: [
+      { name: 'الرباط الوطني لنصرة الشعب الفلسطيني', logo: '/images/partners/ribat.webp', place: 'موريتانيا' },
+      { name: 'كاف الإنسانية', logo: '/images/partners/kaf.webp', place: 'جمعية الإصلاح · البحرين', href: 'https://kaaf.bh' }, // TODO: larger logo
+    ],
+    invite: { text: 'تمثّل جهة وتودّ أن تشاركنا الخير؟', link: { label: 'تواصل معنا', href: '#contact' } },
+  },
 }

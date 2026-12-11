@@ -6,6 +6,7 @@ import Field from './sections/Field'
 import HadithCard from './sections/HadithCard'
 import Hero from './sections/Hero'
 import Impact from './sections/Impact'
+import Partners from './sections/Partners'
 import Projects from './sections/Projects'
 
 type Props = { site: SiteContent; content: HomeContent }
@@ -23,6 +24,7 @@ export default function HomePage({ site, content }: Props) {
         <Projects projects={content.projects} />
         <Field field={content.field} socials={site.socials} />
         <About about={content.about} goals={content.goals} />
+        <Partners partners={content.partners} />
       </main>
     </>
   )

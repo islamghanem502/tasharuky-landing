@@ -52,7 +52,13 @@ export type Projects = {
 
 export type Goal = { id: string; title: string; text: string }
 
-export type Partner = { name: string; logo: string }
+export type Partner = { name: string; logo: string; place: string; href?: string }
+
+export type Partners = {
+  title: string
+  items: Partner[]
+  invite: { text: string; link: NavLink } // for groups that want to join
+}
 
 export type About = {
   title: string
@@ -117,5 +123,5 @@ export type HomeContent = {
   projects: Projects
   goals: Goal[]
   field: Field
-  partners: Partner[]
+  partners: Partners
 }
