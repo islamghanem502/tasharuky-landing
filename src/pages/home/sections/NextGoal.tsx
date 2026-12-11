@@ -3,7 +3,7 @@ import Underline from '@/components/brand/Underline'
 import Button from '@/components/shared/Button'
 import { useInView } from '@/hooks/useInView'
 import { useLocale } from '@/i18n/locale'
-import { money, number } from '@/lib/format'
+import { money, number, percent } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 type Props = { goal: NextGoalContent }
@@ -42,7 +42,7 @@ export default function NextGoal({ goal }: Props) {
           <div>
             <dt className="text-[13px] text-white/65 sm:text-sm">{t.raisedSoFar}</dt>
             <dd className="mt-1 text-[clamp(1.9rem,4.2vw,2.8rem)] leading-none font-bold">{money(raised)}</dd>
-            <dd className="mt-1.5 text-[13px] text-white/65 sm:text-sm">{t.ofGoal(money(target), pct)}</dd>
+            <dd className="mt-1.5 text-[13px] text-white/65 sm:text-sm">{t.ofGoal(money(target), percent(pct))}</dd>
           </div>
           <div className="mt-5 border-t border-white/15 pt-4 sm:mt-0 sm:border-t-0 sm:border-s sm:ps-10 sm:pt-0">
             <dt className="text-[13px] text-white/65 sm:text-sm">{goal.familiesLabel}</dt>
@@ -56,10 +56,10 @@ export default function NextGoal({ goal }: Props) {
         </dl>
 
         <div className="col-span-2 row-start-4 flex flex-wrap gap-3 lg:col-span-1 lg:row-start-5 lg:mt-8">
-          <Button href={goal.donateHref} variant="light" className="max-sm:flex-1">
+          <Button href={goal.donateHref} variant="light" className="max-sm:grow">
             {goal.donateLabel}
           </Button>
-          <Button href={goal.secondary.href} variant="ghost" icon={null} className="max-sm:flex-1">
+          <Button href={goal.secondary.href} variant="ghost" icon={null} className="max-sm:grow">
             {goal.secondary.label}
           </Button>
         </div>

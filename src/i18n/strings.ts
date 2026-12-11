@@ -38,7 +38,7 @@ const ar = {
   quote: (text: string) => `«${text}»`,
   // next goal
   raisedSoFar: 'جُمع حتى الآن',
-  ofGoal: (target: string, pct: number) => `من هدف ${target} · ${pct}%`,
+  ofGoal: (target: string, pct: string) => `من هدف ${target} · ${pct}`,
 }
 
 export type Strings = typeof ar
@@ -72,7 +72,7 @@ const en: Strings = {
   donateProject: 'Donate to this project',
   quote: (text: string) => `“${text}”`,
   raisedSoFar: 'Raised so far',
-  ofGoal: (target: string, pct: number) => `of ${target} goal · ${pct}%`,
+  ofGoal: (target: string, pct: string) => `of ${target} goal · ${pct}`,
 }
 
 export const strings: Record<Locale, Strings> = { ar, en }
