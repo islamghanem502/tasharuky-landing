@@ -48,8 +48,9 @@ export default function About({ about, goals }: Props) {
   )
 }
 
-// Image rising out of a green box: the box starts at the house's top floor (45.4%) and clips the image at its
-// bottom corners. A blurred copy of the image, clipped to the box, is its shadow on the green.
+// The house sits inside a green box whose bottom edge is the ground of the image (cut at the rubble base);
+// only the tree rises out of the top (box starts at the roof, 41.7%). Its shadow falls on the green on both
+// sides, dark at the ground and fading upward.
 function Collage({ about }: { about: AboutContent }) {
   const { ref, seen } = useInView<HTMLDivElement>(0.35)
   const rise = cn('w-full transition-[translate] duration-[1.4s] ease-soft', !seen && 'motion-safe:translate-y-[9%]')
@@ -61,20 +62,20 @@ function Collage({ about }: { about: AboutContent }) {
     >
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-[45.4%] bottom-0 overflow-hidden rounded-(--r) bg-forest shadow-[inset_0_20px_28px_-20px_rgb(0_0_0/0.5),0_28px_50px_-28px_rgb(7_58_47/0.7)]"
+        className="absolute inset-x-0 top-[41.7%] bottom-0 overflow-hidden rounded-(--r) bg-forest shadow-[inset_0_16px_24px_-18px_rgb(0_0_0/0.35),0_28px_50px_-28px_rgb(7_58_47/0.7)]"
       >
         <div className="grain absolute inset-0" />
       </div>
 
       {/* shadow on the green only */}
-      <div aria-hidden="true" className="absolute inset-0 px-[3%] [clip-path:inset(45.4%_0_0_0_round_var(--r))]">
-        <div className="translate-x-[-5%] translate-y-[1.5%] opacity-70 blur-[7px] brightness-0">
-          <img src={about.image.src} alt="" width={900} height={1043} loading="lazy" className={rise} />
+      <div aria-hidden="true" className="absolute inset-0 px-[7%] [clip-path:inset(41.7%_0_0_0_round_var(--r))]">
+        <div className="origin-bottom scale-x-[1.07] opacity-85 blur-[9px] brightness-0 [mask-image:linear-gradient(to_top,black_10%,transparent_80%)]">
+          <img src={about.image.src} alt="" width={900} height={972} loading="lazy" className={rise} />
         </div>
       </div>
 
-      <div className="relative px-[3%] [clip-path:inset(-20%_0_0_0_round_0_0_var(--r)_var(--r))]">
-        <img src={about.image.src} alt={about.image.alt} width={900} height={1043} loading="lazy" className={rise} />
+      <div className="relative px-[7%] [clip-path:inset(-20%_0_0_0_round_0_0_var(--r)_var(--r))]">
+        <img src={about.image.src} alt={about.image.alt} width={900} height={972} loading="lazy" className={rise} />
       </div>
     </div>
   )
