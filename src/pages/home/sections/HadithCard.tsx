@@ -13,25 +13,39 @@ export default function HadithCard({ hadith }: Props) {
 
   return (
     <section aria-label="من فضل الصدقة" className="bg-white pt-(--section-y)">
-      <figure className="wrap relative max-w-[880px] pt-6 drop-shadow-[0_22px_36px_rgb(40_30_20/0.16)]">
+      <figure className="wrap relative max-w-[880px] pt-5">
+        {/* contact shadow under the sheet */}
+        <span aria-hidden="true" className="absolute inset-x-[8%] -bottom-2 h-8 rounded-[50%] bg-[rgb(60_40_20/0.22)] blur-xl" />
+
         <figcaption
-          className="absolute inset-x-0 top-0 z-10 mx-auto w-fit -rotate-[1.5deg] bg-earth px-6 pt-2.5 pb-3.5 font-naskh text-base sm:px-8 sm:pt-3 sm:pb-4 font-bold text-cream sm:text-xl"
+          className="absolute inset-x-0 top-0 z-10 mx-auto w-fit -rotate-[1.5deg] bg-earth px-5 pt-2 pb-3 font-naskh text-[15px] font-bold text-cream drop-shadow-[0_3px_3px_rgb(40_25_15/0.25)] sm:px-7 sm:pt-2.5 sm:pb-3.5 sm:text-lg"
           style={{ clipPath: label }}
         >
           {hadith.narrator}
         </figcaption>
 
-        <div className="relative bg-paper px-6 pt-14 pb-10 text-center sm:px-16 sm:pt-20 sm:pb-14" style={{ clipPath: sheet }}>
-          {/* margin marks */}
-          <span aria-hidden="true" className="absolute top-14 right-6 h-16 w-0.5 rounded bg-ink/70 sm:right-10" />
-          <span aria-hidden="true" className="absolute bottom-16 left-6 h-10 w-0.5 rounded bg-ink/70 sm:left-10" />
+        <div className="relative -rotate-[0.4deg] [filter:drop-shadow(0_1px_1px_rgb(60_40_20/0.18))_drop-shadow(0_10px_14px_rgb(60_40_20/0.12))]">
+          <div
+            className="relative bg-[radial-gradient(ellipse_at_center,#fbf6ea_45%,#f3e8d3_85%,#eadbbf)] px-6 pt-11 pb-7 text-center sm:px-16 sm:pt-14 sm:pb-9"
+            style={{ clipPath: sheet }}
+          >
+            {/* aged paper: grain and soft stains */}
+            <span aria-hidden="true" className="grain absolute inset-0 opacity-40" />
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 bg-[radial-gradient(circle_at_12%_20%,rgb(160_120_70/0.08),transparent_30%),radial-gradient(circle_at_88%_78%,rgb(160_120_70/0.07),transparent_28%)]"
+            />
+            {/* margin marks */}
+            <span aria-hidden="true" className="absolute top-11 right-6 h-12 w-0.5 rounded bg-ink/45 sm:top-14 sm:right-10" />
+            <span aria-hidden="true" className="absolute bottom-10 left-6 h-8 w-0.5 rounded bg-ink/45 sm:left-10" />
 
-          <blockquote className="font-naskh text-[19px] leading-[2] sm:text-[30px] sm:leading-[2.1] font-bold text-ink sm:text-[30px]">
-            {before}
-            <span className="text-rust">{hadith.highlight}</span>
-            {after}
-          </blockquote>
-          <p className="mt-5 text-[13px] sm:mt-6 sm:text-sm font-medium text-muted">{hadith.source}</p>
+            <blockquote className="relative font-naskh text-[18px] leading-[1.95] font-bold text-ink sm:text-[26px] sm:leading-[2]">
+              {before}
+              <span className="text-rust">{hadith.highlight}</span>
+              {after}
+            </blockquote>
+            <p className="relative mt-3 text-[13px] font-medium text-muted sm:mt-4 sm:text-sm">{hadith.source}</p>
+          </div>
         </div>
       </figure>
     </section>

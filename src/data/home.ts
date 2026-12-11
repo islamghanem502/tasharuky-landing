@@ -23,10 +23,10 @@ export const home: HomeContent = {
     note: 'منذ 2023 في شمال غزة',
     stats: [
       // mock totals
-      { value: 1250, label: 'أسرة وصلها الدعم' },
-      { value: 18000, label: 'جالون ماء نقي' },
-      { value: 2400, label: 'سلة غذائية' },
-      { value: 950, label: 'سلة خضار طازجة' },
+      { value: 1250, label: 'أسرة وصلها الدعم', icon: 'family' },
+      { value: 18000, label: 'جالون ماء نقي', icon: 'water' },
+      { value: 2400, label: 'سلة غذائية', icon: 'food' },
+      { value: 950, label: 'سلة خضار طازجة', icon: 'veg' },
     ],
   },
 

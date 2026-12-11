@@ -90,6 +90,7 @@ export type Hadith = {
 export type Stat = {
   value: number
   label: string
+  icon: IconName
 }
 
 export type Impact = {
