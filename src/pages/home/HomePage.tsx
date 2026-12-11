@@ -1,5 +1,6 @@
 import type { HomeContent, SiteContent } from '@/types/content'
 import EarthBand from '@/components/brand/EarthBand'
+import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import About from './sections/About'
 import Field from './sections/Field'
@@ -28,6 +29,7 @@ export default function HomePage({ site, content }: Props) {
         <Partners partners={content.partners} />
         <NextGoal goal={content.nextGoal} />
       </main>
+      <SiteFooter site={site} />
     </>
   )
 }

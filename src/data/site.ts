@@ -3,6 +3,7 @@ import type { SiteContent } from '@/types/content'
 // Site content: nav, contact, socials
 export const site: SiteContent = {
   name: 'غيث الخير',
+  tagline: 'جمعية خيرية من بيت لاهيا في شمال غزة، تقدّم الإغاثة والتنمية للأسر الأشد حاجة منذ 2023.',
   nav: [
     { label: 'مشاريعنا', href: '#projects' },
     { label: 'من الميدان', href: '#field' },
@@ -15,7 +16,7 @@ export const site: SiteContent = {
     whatsapp: 'https://wa.me/970594401316',
     email: 'contact@gaythalkhayre.org',
     address: 'فلسطين، قطاع غزة، شمال غزة، بيت لاهيا',
-    hours: '08:00–16:00 (GMT+2)',
+    hours: 'من 8 صباحًا حتى 4 مساءً بتوقيت غزة',
   },
   socials: [
     { id: 'whatsapp', label: 'واتساب', href: 'https://wa.me/970594401316' },
