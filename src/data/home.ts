@@ -160,4 +160,17 @@ export const home: HomeContent = {
     ],
     invite: { text: 'تمثّل جهة وتودّ أن تشاركنا الخير؟', link: { label: 'تواصل معنا', href: '#contact' } },
   },
+
+  // mock goal and totals, to confirm with the team
+  nextGoal: {
+    lead: 'ساعدنا في الهدف القادم',
+    title: 'سلال رمضان',
+    accent: 'لـ 500 أسرة',
+    text: 'نجهّز قبل رمضان سلة غذائية لكل أسرة من الأسر الأشد حاجة في بيت لاهيا. ساهم بما تستطيع، فقطرة منك غيثٌ لهم.',
+    image: { src: '/images/goal/child-gift.webp', alt: 'متطوع من غيث الخير يجلس مع طفل ويعطيه هدية' },
+    funding: { raised: 6400, target: 20000 },
+    donateLabel: 'تبرّع للهدف',
+    donateHref: '#donate', // TODO: goal payment link
+    secondary: { label: 'تصفّح مشاريعنا', href: '#projects' },
+  },
 }

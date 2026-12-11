@@ -38,6 +38,7 @@
   --animate-drop: drop 0.3s var(--ease-soft) both;
   --animate-progress: progress 6s linear both; /* photo deck timer */
   --animate-draw: draw 1.1s var(--ease-swing) 0.35s both; /* brush underline */
+  --animate-ripple: ripple 3.6s var(--ease-soft) infinite; /* rings under the goal drop */
   @keyframes draw {
     from {
       clip-path: inset(0 0 0 100%);
@@ -58,6 +59,16 @@
     from {
       opacity: 0;
       transform: translateY(-8px) scale(0.98);
+    }
+  }
+  @keyframes ripple {
+    from {
+      scale: 0.5;
+      opacity: 0.9;
+    }
+    to {
+      scale: 1.3;
+      opacity: 0;
     }
   }
 }

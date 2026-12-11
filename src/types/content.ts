@@ -115,6 +115,18 @@ export type Impact = {
   stats: Stat[]
 }
 
+export type NextGoal = {
+  lead: string // small line above the title
+  title: string
+  accent: string // underlined
+  text: string
+  image: Image // shown inside a drop
+  funding: { raised: number; target: number } // USD
+  donateLabel: string
+  donateHref: string
+  secondary: NavLink
+}
+
 export type HomeContent = {
   hero: Hero
   impact: Impact
@@ -124,4 +136,5 @@ export type HomeContent = {
   goals: Goal[]
   field: Field
   partners: Partners
+  nextGoal: NextGoal
 }
