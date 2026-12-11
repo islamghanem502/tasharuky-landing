@@ -21,7 +21,7 @@ export default function HomePage({ site, content }: Props) {
         <Impact impact={content.impact} />
         <HadithCard hadith={content.hadith} />
         <Projects projects={content.projects} />
-        <Field field={content.field} />
+        <Field field={content.field} socials={site.socials} />
         <About about={content.about} goals={content.goals} />
       </main>
     </>

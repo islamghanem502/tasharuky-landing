@@ -2,7 +2,8 @@
 
 export type NavLink = { label: string; href: string }
 
-export type SocialId = 'x' | 'tiktok' | 'instagram' | 'whatsapp' | 'telegram'
+export type SocialId = 'facebook' | 'instagram' | 'telegram' | 'whatsapp' | 'x' | 'tiktok'
+export type LogoId = Extract<SocialId, 'facebook' | 'instagram' | 'telegram'> // has a brand logo
 export type Social = { id: SocialId; label: string; href: string }
 
 export type Contact = {
@@ -76,7 +77,7 @@ export type Field = {
   accent: string // last words, underlined
   text: string
   stops: FieldStop[] // in the order a donation travels
-  more: NavLink
+  follow: { label: string; on: LogoId[] }
 }
 
 export type Hero = {

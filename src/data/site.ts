@@ -22,6 +22,7 @@ export const site: SiteContent = {
     { id: 'instagram', label: 'إنستغرام', href: 'https://www.instagram.com/gaythalkhayre' },
     { id: 'x', label: 'إكس', href: 'https://x.com/gaythalkhayre' },
     { id: 'tiktok', label: 'تيك توك', href: 'https://www.tiktok.com/@ghayth.alkhayre' },
+    { id: 'facebook', label: 'فيسبوك', href: '#' }, // TODO: page link
     { id: 'telegram', label: 'تيليجرام', href: 'https://t.me/+axn7CbpqXDA4OWQy' },
   ],
 }

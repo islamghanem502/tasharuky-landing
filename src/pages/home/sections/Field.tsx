@@ -1,16 +1,16 @@
 import { useEffect, useId, useState, type CSSProperties, type RefObject } from 'react'
-import { ArrowUpLeft, InstagramLogo } from '@phosphor-icons/react'
-import type { Field as FieldContent } from '@/types/content'
+import type { Field as FieldContent, Social } from '@/types/content'
+import SocialLogo from '@/components/brand/SocialLogo'
 import Underline from '@/components/brand/Underline'
 import { useInView } from '@/hooks/useInView'
 import { cn } from '@/lib/utils'
 
-type Props = { field: FieldContent }
+type Props = { field: FieldContent; socials: Social[] }
 
 const drop = 'M12 2.5C12 2.5 5 11.5 5 16.5A7 7 0 0 0 19 16.5C19 11.5 12 2.5 12 2.5Z'
 
 // From the field: the path of a donation, photo stops on a dotted trail
-export default function Field({ field }: Props) {
+export default function Field({ field, socials }: Props) {
   const { ref, seen } = useInView<HTMLOListElement>(0.25)
   const trail = useTrail(ref)
   const mask = `trail${useId().replace(/[^\w-]/g, '')}`
@@ -26,20 +26,30 @@ export default function Field({ field }: Props) {
             </h2>
             <p className="mt-4 max-w-[34em] text-[15px] text-muted sm:text-base">{field.text}</p>
           </div>
-          <a
-            href={field.more.href}
-            target="_blank"
-            rel="noreferrer"
-            className="group inline-flex items-center gap-2 border-b-[1.5px] border-forest/25 pb-1 text-[14px] font-bold text-forest transition-colors hover:border-forest sm:text-[15px]"
-          >
-            <InstagramLogo aria-hidden="true" weight="bold" className="size-[18px]" />
-            {field.more.label}
-            <ArrowUpLeft
-              aria-hidden="true"
-              weight="bold"
-              className="size-3.5 transition-transform duration-300 ease-soft group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </a>
+          <div className="flex items-center gap-3.5">
+            <p className="text-[14px] font-bold text-forest sm:text-[15px]">{field.follow.label}</p>
+            <ul className="flex gap-2">
+              {field.follow.on.map((id) => {
+                const social = socials.find((s) => s.id === id)
+                return (
+                  social && (
+                    <li key={id}>
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={social.label}
+                        title={social.label}
+                        className="grid size-10 place-items-center rounded-xl bg-white shadow-[0_1px_2px_rgb(7_58_47/0.08),0_8px_18px_-10px_rgb(7_58_47/0.4)] transition-[translate,box-shadow] duration-300 ease-soft hover:-translate-y-0.5 hover:shadow-[0_1px_2px_rgb(7_58_47/0.08),0_14px_22px_-12px_rgb(7_58_47/0.5)] sm:size-11"
+                      >
+                        <SocialLogo id={id} className="size-[22px] sm:size-6" />
+                      </a>
+                    </li>
+                  )
+                )
+              })}
+            </ul>
+          </div>
         </div>
 
         <ol ref={ref} className="relative mt-8 grid gap-4 sm:gap-5 md:mt-12 md:grid-cols-4 md:gap-6">

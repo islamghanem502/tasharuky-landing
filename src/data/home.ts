@@ -149,7 +149,7 @@ export const home: HomeContent = {
         text: 'نحملها بين الركام إلى البيت، ونوثّق التسليم.',
       },
     ],
-    more: { label: 'جولاتنا اليومية على إنستغرام', href: 'https://www.instagram.com/gaythalkhayre' },
+    follow: { label: 'تابع جولاتنا اليومية', on: ['facebook', 'instagram', 'telegram'] },
   },
 
   partners: [
