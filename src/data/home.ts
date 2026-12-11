@@ -166,9 +166,10 @@ export const home: HomeContent = {
     lead: 'ساعدنا في الهدف القادم',
     title: 'سلال رمضان',
     accent: 'لـ 500 أسرة',
-    text: 'نجهّز قبل رمضان سلة غذائية لكل أسرة من الأسر الأشد حاجة في بيت لاهيا. ساهم بما تستطيع، فقطرة منك غيثٌ لهم.',
+    text: 'نجهّز قبل رمضان سلة غذائية لكل أسرة من الأسر الأشد حاجة في بيت لاهيا. كل تبرع يملأ القطرة، ويُعيد للصورة ألوانها.',
     image: { src: '/images/goal/child-gift.webp', alt: 'متطوع من غيث الخير يجلس مع طفل ويعطيه هدية' },
     funding: { raised: 6400, target: 20000 },
+    perFamily: 40, // one basket
     donateLabel: 'تبرّع للهدف',
     donateHref: '#donate', // TODO: goal payment link
     secondary: { label: 'تصفّح مشاريعنا', href: '#projects' },

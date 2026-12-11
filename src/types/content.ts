@@ -122,6 +122,7 @@ export type NextGoal = {
   text: string
   image: Image // shown inside a drop
   funding: { raised: number; target: number } // USD
+  perFamily: number // USD that covers one family
   donateLabel: string
   donateHref: string
   secondary: NavLink
