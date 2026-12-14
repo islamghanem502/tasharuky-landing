@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gaythalkhayre.org/sitemap.xml
+Sitemap: https://tasharuky-landing.vercel.app/sitemap.xml
