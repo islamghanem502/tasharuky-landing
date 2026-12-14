@@ -5,12 +5,13 @@ export const site: SiteContent = {
   name: 'Gayth Alkhayre',
   tagline: 'A charity from Beit Lahia, North Gaza, bringing relief and development to the families most in need since 2023.',
   nav: [
-    { label: 'Projects', href: '#projects' },
+    { label: 'Campaigns', href: '#campaigns' },
     { label: 'From the field', href: '#field' },
     { label: 'About us', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ],
-  donateHref: '#donate', // TODO: payment page
+  donateHref: '#campaigns', // pick a campaign, then pay on the giving platform
+  giving: 'https://ghaithalkhair.ensany.com', // giving platform: campaigns and payment
   contact: {
     phone: '+970594401316',
     whatsapp: 'https://wa.me/970594401316',

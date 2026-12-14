@@ -35,17 +35,17 @@ export const home: HomeContent = {
     ],
     backdrop: '/images/field/aid-ruins-backdrop.webp',
     donateLabel: 'Contribute now',
-    secondary: { label: 'See our projects', href: '#projects' },
+    secondary: { label: 'Browse campaigns', href: '#campaigns' },
   },
 
-  // real totals from the live site counters
+  // real totals: the site's counters and the giving platform
   impact: {
     title: 'Thank you for all we’ve achieved together',
     note: 'Behind every number, a family',
     stats: [
       { value: 101507, label: 'Beneficiaries of our services', icon: 'people', plus: true },
       { value: 78, label: 'Charity projects', icon: 'parcel' },
-      { value: 2023, label: 'The year we began in Beit Lahia', icon: 'place', year: true },
+      { value: 222942, label: 'Given by you so far', icon: 'cash', money: true },
     ],
   },
 
@@ -69,72 +69,108 @@ export const home: HomeContent = {
     image: { src: '/images/about/olive-rubble.webp', alt: 'An olive tree growing from a destroyed house, as a volunteer carries a water jug toward it' },
   },
 
-  projects: {
-    title: 'Choose where',
-    accent: 'your giving goes',
-    text: 'Four ongoing projects in North Gaza. Contribute to the one you choose, and we’ll show you what it delivered.',
-    items: [
+  // snapshot of the giving platform, 14 Dec 2026: update amounts and dates by hand
+  campaigns: {
+    lead: 'Campaigns that need you now',
+    title: 'Choose where your',
+    accent: 'kindness goes',
+    text: 'Campaigns open now in Gaza. Contribute to the one you choose; payment is secure on the Ensany platform, with an instant receipt.',
+    open: [
       {
-        id: 'water',
-        title: 'Water Distribution',
-        summary: 'We distribute gallons of clean drinking water, install water tanks and support families who cannot secure the water they need.',
-        image: '/images/field/water-fill.webp',
-        goals: ['Provide clean, safe water to families in need', 'Reduce health risks from contaminated water', 'Raise awareness of water-related hygiene'],
-        virtue: { text: 'The best charity is giving water', source: 'Ahmad and Abu Dawud' },
-        status: 'ongoing',
-        icon: 'water',
-        funding: { raised: 8600, target: 10000, donors: 214 }, // mock
-        gift: { amount: 10, gives: 'fills 20 gallons with clean water' }, // mock
-        donateHref: '#donate', // TODO: project payment link
-        href: '/en/projects/water', // TODO: details page
-      },
-      {
-        id: 'food',
-        title: 'Food Baskets',
-        summary: 'Complete food baskets with rice, oil, sugar, grains and canned goods, enough to sustain a family for several days.',
-        image: '/images/projects/food.webp',
-        goals: ['Give families in need the food to live with dignity', 'Ease the hardship families face', 'Strengthen solidarity and compassion'],
-        virtue: { text: 'Or feeding on a day of severe hunger', source: 'Al-Balad 90:14' },
-        status: 'ongoing',
+        id: 8658,
+        title: 'Basket of goodness for families in need in Gaza',
+        category: 'food',
         icon: 'food',
-        funding: { raised: 8400, target: 15000, donors: 168 }, // mock
-        gift: { amount: 40, gives: 'feeds a family for a week' }, // mock
-        donateHref: '#donate', // TODO: project payment link
-        href: '/en/projects/food', // TODO: details page
+        image: '/images/projects/food.webp',
+        raised: 9263.12,
+        target: 15000,
+        donors: 78,
+        ends: '2026-12-24',
+        virtue: { text: 'Or feeding on a day of severe hunger', source: 'Al-Balad 90:14' },
       },
       {
-        id: 'vegetables',
-        title: 'Vegetable Baskets',
-        summary: 'Fresh, seasonal vegetables delivered to families on a regular basis, bought from local farmers.',
-        image: '/images/projects/vegetables.webp',
-        goals: [
-          'Provide fresh, healthy vegetables to families in need',
-          'Support local farmers by buying from them',
-          'Improve food security and nutrition in Gaza',
-        ],
-        virtue: { text: 'Spend, and it will be spent on you', source: 'Sahih Muslim' },
-        status: 'ongoing',
-        icon: 'veg',
-        funding: { raised: 2100, target: 6000, donors: 57 }, // mock
-        gift: { amount: 15, gives: 'brings a family fresh vegetables' }, // mock
-        donateHref: '#donate', // TODO: project payment link
-        href: '/en/projects/vegetables', // TODO: details page
+        id: 8911,
+        title: 'Clean water for displaced families in shelters and tents',
+        category: 'health',
+        icon: 'water',
+        image: '/images/field/water-fill.webp',
+        raised: 1730,
+        target: 10000,
+        donors: 14,
+        ends: '2026-12-31',
       },
       {
-        id: 'cash',
-        title: 'Cash Assistance',
-        summary: 'Direct cash support for the families in greatest need, spent on their own priorities: food, medicine and rent.',
-        image: '/images/projects/cash.webp',
-        goals: ['Ease the financial burden on families in need', 'Let families spend the support where it matters most', 'Respond quickly to emergencies'],
-        virtue: { text: 'Charity never decreases wealth', source: 'Sahih Muslim' },
-        status: 'ongoing',
-        icon: 'cash',
-        funding: { raised: 2300, target: 12000, donors: 43 }, // mock
-        gift: { amount: 50, gives: 'gives a family urgent support' }, // mock
-        donateHref: '#donate', // TODO: project payment link
-        href: '/en/projects/cash', // TODO: details page
+        id: 8926,
+        title: 'Winter aid, second round',
+        category: 'health',
+        icon: 'support',
+        image: '/images/field/team-walk-800.webp',
+        raised: 14306.05,
+        target: 60000,
+        donors: 103,
+        ends: '2027-01-11',
       },
     ],
+    done: {
+      lead: 'Real success stories',
+      title: 'Campaigns your kindness completed',
+      items: [
+        {
+          id: 8912,
+          title: 'Winter clothes for 1,000 children in the camps',
+          category: 'health',
+          icon: 'support',
+          image: '/images/field/child-gift-800.webp',
+          raised: 50088.36,
+          target: 50000,
+        },
+        {
+          id: 8898,
+          title: '1,000 food parcels for Gaza',
+          category: 'food',
+          icon: 'food',
+          image: '/images/field/parcels-shelf.webp',
+          raised: 40012.98,
+          target: 40000,
+        },
+        {
+          id: 8894,
+          title: 'Winter aid (2) for displaced families in shelters',
+          category: 'health',
+          icon: 'support',
+          image: '/images/field/team-overlook-800.webp',
+          raised: 10000.49,
+          target: 10000,
+        },
+        {
+          id: 8887,
+          title: 'Winter aid for displaced families in Gaza',
+          category: 'health',
+          icon: 'support',
+          image: '/images/field/aid-ruins-800.webp',
+          raised: 30002.68,
+          target: 30000,
+        },
+        {
+          id: 8657,
+          title: 'Water for displaced families in Gaza',
+          category: 'food',
+          icon: 'water',
+          image: '/images/field/water-truck-800.webp',
+          raised: 10149.97,
+          target: 10000,
+        },
+        {
+          id: 8656,
+          title: 'Shelter tents for displaced families in Gaza',
+          category: 'health',
+          icon: 'support',
+          image: '/images/field/team-rubble-800.webp',
+          raised: 20019.37,
+          target: 20000,
+        },
+      ],
+    },
   },
 
   vision: {
@@ -207,6 +243,6 @@ export const home: HomeContent = {
     familiesLabel: 'Families covered',
     donateLabel: 'Contribute to this goal',
     donateHref: '#donate', // TODO: goal payment link
-    secondary: { label: 'Explore our projects', href: '#projects' },
+    secondary: { label: 'Browse campaigns', href: '#campaigns' },
   },
 }

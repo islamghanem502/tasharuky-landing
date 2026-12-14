@@ -23,7 +23,7 @@ src/
   pages/<page>/      one folder per page, sections in <page>/sections/
   components/        layout/, brand/, shared/
   hooks/             in-view, count-up, active section, reduced motion
-  lib/               cn(), formatting, torn paper edges
+  lib/               cn(), formatting
   styles/globals.css design tokens and utilities
 public/images/       brand, about, field, projects, partners, goal
 ```

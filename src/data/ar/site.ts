@@ -5,12 +5,13 @@ export const site: SiteContent = {
   name: 'غيث الخير',
   tagline: 'جمعية خيرية من بيت لاهيا في شمال غزة، تقدّم الإغاثة والتنمية للأسر الأشد حاجة منذ 2023.',
   nav: [
-    { label: 'مشاريعنا', href: '#projects' },
+    { label: 'الحملات', href: '#campaigns' },
     { label: 'من الميدان', href: '#field' },
     { label: 'من نحن', href: '#about' },
     { label: 'تواصل معنا', href: '#contact' },
   ],
-  donateHref: '#donate', // TODO: payment page
+  donateHref: '#campaigns', // pick a campaign, then pay on the giving platform
+  giving: 'https://ghaithalkhair.ensany.com', // giving platform: campaigns and payment
   contact: {
     phone: '+970594401316',
     whatsapp: 'https://wa.me/970594401316',

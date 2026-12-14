@@ -26,17 +26,17 @@ export const home: HomeContent = {
     ],
     backdrop: '/images/field/aid-ruins-backdrop.webp',
     donateLabel: 'ساهم الآن',
-    secondary: { label: 'شاهد مشاريعنا', href: '#projects' },
+    secondary: { label: 'تصفح الحملات', href: '#campaigns' },
   },
 
-  // real totals from the live site counters
+  // real totals: the site's counters and the giving platform
   impact: {
     title: 'شكرًا على ما حققناه معًا',
     note: 'وراء كل رقم أسرة',
     stats: [
       { value: 101507, label: 'مستفيد من خدماتنا', icon: 'people', plus: true },
       { value: 78, label: 'مشروعًا خيريًا', icon: 'parcel' },
-      { value: 2023, label: 'بدأنا العمل في بيت لاهيا', icon: 'place', year: true },
+      { value: 222942, label: 'تبرعات قدّمتموها لنا', icon: 'cash', money: true },
     ],
   },
 
@@ -62,68 +62,108 @@ export const home: HomeContent = {
     image: { src: '/images/about/olive-rubble.webp', alt: 'شجرة زيتون تنمو فوق بيت مهدّم، ومتطوع يحمل جالون ماء نحوه' },
   },
 
-  projects: {
+  // snapshot of the giving platform, 14 Dec 2026: update amounts and dates by hand
+  campaigns: {
+    lead: 'حملات تحتاج دعمك الآن',
     title: 'اختر أين يصل',
     accent: 'خيرك',
-    text: 'أربعة مشاريع مستمرة في شمال غزة. ساهم في المشروع الذي تختاره، ونُريك ما وصل منه.',
-    items: [
+    text: 'حملات مفتوحة الآن في قطاع غزة. ساهم في التي تختارها؛ الدفع آمن عبر منصة إنساني، ويصلك إيصال فوري.',
+    open: [
       {
-        id: 'water',
-        title: 'سقيا الماء',
-        summary: 'نوزّع جالونات المياه النقية، ونركّب خزانات المياه، وندعم الأسر التي لا تستطيع تأمين حاجتها من الماء.',
-        image: '/images/field/water-fill.webp',
-        goals: ['توفير مياه نظيفة وآمنة للأسر الفقيرة', 'تقليل المخاطر الصحية الناتجة عن المياه الملوثة', 'رفع الوعي بالنظافة الصحية المرتبطة بالمياه'],
-        virtue: { text: 'أفضل الصدقة سقي الماء', source: 'رواه أحمد وأبو داود' },
-        status: 'ongoing',
-        icon: 'water',
-        funding: { raised: 8600, target: 10000, donors: 214 }, // mock
-        gift: { amount: 10, gives: 'تملأ 20 جالون ماء نقي' }, // mock
-        donateHref: '#donate', // TODO: project payment link
-        href: '/projects/water', // TODO: details page
-      },
-      {
-        id: 'food',
-        title: 'السلة الغذائية',
-        summary: 'سلال غذائية متكاملة فيها الأرز والزيت والسكر والحبوب والمعلبات، تكفي الأسرة لعدة أيام.',
-        image: '/images/projects/food.webp',
-        goals: ['دعم الأسر الفقيرة بالغذاء اللازم لحياة كريمة', 'التخفيف من معاناة العائلات', 'تعزيز روح التكافل والتراحم'],
-        virtue: { text: 'أَوْ إِطْعَامٌ فِي يَوْمٍ ذِي مَسْغَبَةٍ', source: 'سورة البلد، 14' },
-        status: 'ongoing',
+        id: 8658,
+        title: 'مشروع سلة الخير للأسر المحتاجة في قطاع غزة',
+        category: 'food',
         icon: 'food',
-        funding: { raised: 8400, target: 15000, donors: 168 }, // mock
-        gift: { amount: 40, gives: 'سلة غذائية تكفي أسرة أسبوعًا' }, // mock
-        donateHref: '#donate', // TODO: project payment link
-        href: '/projects/food', // TODO: details page
+        image: '/images/projects/food.webp',
+        raised: 9263.12,
+        target: 15000,
+        donors: 78,
+        ends: '2026-12-24',
+        virtue: { text: 'أَوْ إِطْعَامٌ فِي يَوْمٍ ذِي مَسْغَبَةٍ', source: 'سورة البلد، 14' },
       },
       {
-        id: 'vegetables',
-        title: 'سلة الخضار',
-        summary: 'طرود خضار طازجة وموسمية توزَّع على الأسر بانتظام، نشتريها من المزارعين المحليين.',
-        image: '/images/projects/vegetables.webp',
-        goals: ['توفير خضروات طازجة وصحية للأسر المحتاجة', 'دعم المزارعين المحليين بالشراء منهم', 'تعزيز الأمن الغذائي والتغذية في القطاع'],
-        virtue: { text: 'يا ابن آدم، أَنفِق يُنفَق عليك', source: 'رواه مسلم' },
-        status: 'ongoing',
-        icon: 'veg',
-        funding: { raised: 2100, target: 6000, donors: 57 }, // mock
-        gift: { amount: 15, gives: 'سلة خضار طازجة لأسرة' }, // mock
-        donateHref: '#donate', // TODO: project payment link
-        href: '/projects/vegetables', // TODO: details page
+        id: 8911,
+        title: 'سقيا الخير للعائلات النازحة في مراكز الإيواء والخيام',
+        category: 'health',
+        icon: 'water',
+        image: '/images/field/water-fill.webp',
+        raised: 1730,
+        target: 10000,
+        donors: 14,
+        ends: '2026-12-31',
       },
       {
-        id: 'cash',
-        title: 'المساعدات النقدية',
-        summary: 'مبالغ نقدية مباشرة للأسر الأشد احتياجًا، تصرفها على أولوياتها من طعام ودواء وإيجار.',
-        image: '/images/projects/cash.webp',
-        goals: ['تخفيف الأعباء المالية عن الأسر المحتاجة', 'تمكين العائلات من استخدام المساعدة حسب حاجتها', 'الاستجابة السريعة للحالات الطارئة'],
-        virtue: { text: 'ما نقص مالٌ من صدقة', source: 'رواه مسلم' },
-        status: 'ongoing',
-        icon: 'cash',
-        funding: { raised: 2300, target: 12000, donors: 43 }, // mock
-        gift: { amount: 50, gives: 'مساعدة عاجلة لأسرة' }, // mock
-        donateHref: '#donate', // TODO: project payment link
-        href: '/projects/cash', // TODO: details page
+        id: 8926,
+        title: 'الدفعة الثانية من مشروع معونة الشتاء',
+        category: 'health',
+        icon: 'support',
+        image: '/images/field/team-walk-800.webp',
+        raised: 14306.05,
+        target: 60000,
+        donors: 103,
+        ends: '2027-01-11',
       },
     ],
+    done: {
+      lead: 'قصص نجاح حقيقية',
+      title: 'حملات اكتملت بخيركم',
+      items: [
+        {
+          id: 8912,
+          title: 'كسوة الشتاء لـ 1000 طفل من أطفال الخيام',
+          category: 'health',
+          icon: 'support',
+          image: '/images/field/child-gift-800.webp',
+          raised: 50088.36,
+          target: 50000,
+        },
+        {
+          id: 8898,
+          title: 'مشروع توفير 1000 طرد لأهل غزة',
+          category: 'food',
+          icon: 'food',
+          image: '/images/field/parcels-shelf.webp',
+          raised: 40012.98,
+          target: 40000,
+        },
+        {
+          id: 8894,
+          title: 'مشروع معونة الشتاء (2) للعائلات النازحة في مراكز الإيواء',
+          category: 'health',
+          icon: 'support',
+          image: '/images/field/team-overlook-800.webp',
+          raised: 10000.49,
+          target: 10000,
+        },
+        {
+          id: 8887,
+          title: 'مشروع معونة الشتاء للعائلات النازحة في قطاع غزة',
+          category: 'health',
+          icon: 'support',
+          image: '/images/field/aid-ruins-800.webp',
+          raised: 30002.68,
+          target: 30000,
+        },
+        {
+          id: 8657,
+          title: 'مشروع سقيا الماء للعائلات النازحة في قطاع غزة',
+          category: 'food',
+          icon: 'water',
+          image: '/images/field/water-truck-800.webp',
+          raised: 10149.97,
+          target: 10000,
+        },
+        {
+          id: 8656,
+          title: 'مشروع خيام الإيواء للعائلات النازحة في قطاع غزة',
+          category: 'health',
+          icon: 'support',
+          image: '/images/field/team-rubble-800.webp',
+          raised: 20019.37,
+          target: 20000,
+        },
+      ],
+    },
   },
 
   vision: {
@@ -193,6 +233,6 @@ export const home: HomeContent = {
     familiesLabel: 'أسر ضمنّا سلّتها',
     donateLabel: 'ساهم في الهدف',
     donateHref: '#donate', // TODO: goal payment link
-    secondary: { label: 'تصفّح مشاريعنا', href: '#projects' },
+    secondary: { label: 'تصفّح الحملات', href: '#campaigns' },
   },
 }

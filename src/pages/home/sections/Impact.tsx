@@ -3,7 +3,7 @@ import DrawnHeart from '@/components/brand/DrawnHeart'
 import BrandIcon from '@/components/shared/BrandIcon'
 import { useCountUp } from '@/hooks/useCountUp'
 import { useLocale } from '@/i18n/locale'
-import { number, plus } from '@/lib/format'
+import { money, number, plus } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 type Props = { impact: ImpactContent }
@@ -14,8 +14,8 @@ const tones = ['bg-mint', 'bg-coral', 'bg-mustard']
 // Cards hang like arches from md up; on phones they are rows with a round end.
 export default function Impact({ impact }: Props) {
   const { dir } = useLocale()
-  const { ref, values } = useCountUp<HTMLUListElement>(impact.stats.map((s) => (s.year ? 0 : s.value)))
-  const shown = (s: Stat, i: number) => (s.year ? String(s.value) : s.plus ? plus(values[i], dir) : number(values[i]))
+  const { ref, values } = useCountUp<HTMLUListElement>(impact.stats.map((s) => s.value))
+  const shown = (s: Stat, i: number) => (s.money ? money(values[i]) : s.plus ? plus(values[i], dir) : number(values[i]))
 
   return (
     <section aria-labelledby="impact-title" className="relative isolate bg-paper pt-12 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">

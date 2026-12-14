@@ -18,37 +18,37 @@ export type SiteContent = {
   tagline: string // footer line under the logo
   nav: NavLink[]
   donateHref: string
+  giving: string // giving platform base URL
   contact: Contact
   socials: Social[]
 }
 
 export type Quote = { text: string; source: string }
 
-export type ProjectStatus = 'ongoing' | 'completed'
-
 // Brand icon keys
 export type IconName = 'family' | 'water' | 'food' | 'veg' | 'cash' | 'support' | 'health' | 'empower' | 'education' | 'people' | 'parcel' | 'place'
 
-export type Project = {
-  id: string
+// A campaign on the giving platform, where the payment happens
+export type Campaign = {
+  id: number // platform id: links are built from it
   title: string
-  summary: string
-  image: string
-  goals: string[]
-  virtue: Quote // hadith or verse shown with the project
-  status: ProjectStatus
+  category: 'food' | 'health' // as the platform files it
   icon: IconName
-  funding: { raised: number; target: number; donors: number } // USD, this round
-  gift: { amount: number; gives: string } // what a small gift buys, in USD
-  donateHref: string
-  href: string // details page
+  image: string // TODO: the campaign's own field photo
+  raised: number // USD
+  target: number // USD
+  donors?: number
+  ends?: string // last day, yyyy-mm-dd
+  virtue?: Quote // verse or hadith, featured card only
 }
 
-export type Projects = {
+export type Campaigns = {
+  lead: string // small line above the title
   title: string
   accent: string // last words, underlined
   text: string
-  items: Project[]
+  open: Campaign[] // the one nearest its goal is shown large
+  done: { lead: string; title: string; items: Campaign[] }
 }
 
 export type Goal = { id: string; title: string; text: string; icon: IconName }
@@ -115,7 +115,7 @@ export type Stat = {
   label: string
   icon: IconName
   plus?: boolean // shown as 1,250+
-  year?: boolean // shown as is, not counted
+  money?: boolean // shown as $1,250
 }
 
 export type Impact = {
@@ -144,7 +144,7 @@ export type HomeContent = {
   dua: Dua
   about: About
   vision: Vision
-  projects: Projects
+  campaigns: Campaigns
   field: Field
   partners: Partners
   nextGoal: NextGoal

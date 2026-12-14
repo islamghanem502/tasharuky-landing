@@ -2,13 +2,13 @@ import type { HomeContent, SiteContent } from '@/types/content'
 import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import About from './sections/About'
+import Campaigns from './sections/Campaigns'
 import Dua from './sections/Dua'
 import Field from './sections/Field'
 import Hero from './sections/Hero'
 import Impact from './sections/Impact'
 import NextGoal from './sections/NextGoal'
 import Partners from './sections/Partners'
-import Projects from './sections/Projects'
 import Vision from './sections/Vision'
 
 type Props = { site: SiteContent; content: HomeContent }
@@ -22,7 +22,7 @@ export default function HomePage({ site, content }: Props) {
         <Hero hero={content.hero} donateHref={site.donateHref} />
         <Impact impact={content.impact} />
         <Dua dua={content.dua} />
-        <Projects projects={content.projects} />
+        <Campaigns campaigns={content.campaigns} giving={site.giving} />
         <Field field={content.field} socials={site.socials} />
         <About about={content.about} />
         <Vision vision={content.vision} />
