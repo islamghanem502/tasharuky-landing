@@ -29,7 +29,7 @@ export default function Impact({ impact }: Props) {
               key={s.label}
               className="flex items-center gap-2.5 border-line max-sm:even:border-s max-sm:even:ps-3 sm:not-first:border-s sm:not-first:ps-5 sm:gap-3 lg:gap-4 lg:not-first:ps-6"
             >
-              <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-teal-pale sm:size-10 sm:rounded-xl lg:size-12 lg:rounded-[14px]">
+              <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-green-pale sm:size-10 sm:rounded-xl lg:size-12 lg:rounded-[14px]">
                 <BrandIcon name={s.icon} className="size-5 text-forest sm:size-[22px] lg:size-[26px]" />
               </span>
               <div>

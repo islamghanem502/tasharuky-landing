@@ -15,8 +15,8 @@ type Props = {
 // Colors per variant; --sweep is the hover fill
 const variants: Record<Variant, string> = {
   accent:
-    'border-orange bg-orange text-forest-deep [--sweep:var(--color-forest)] hover:border-forest hover:text-white shadow-[0_10px_24px_-14px_rgb(150_84_20/0.7)]',
-  outline: 'border-forest/20 bg-white text-forest [--sweep:var(--color-teal-pale)] hover:border-forest/40',
+    'border-orange bg-orange text-forest-deep [--sweep:var(--color-forest)] hover:border-forest hover:text-white shadow-[0_10px_24px_-14px_color-mix(in_oklab,var(--color-clay)_70%,transparent)]',
+  outline: 'border-forest/20 bg-white text-forest [--sweep:var(--color-green-pale)] hover:border-forest/40',
 }
 const boxes: Record<Variant, string> = {
   accent: 'bg-forest-deep text-white group-hover:bg-orange group-hover:text-forest-deep',

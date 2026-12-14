@@ -115,11 +115,11 @@ function ProjectCard({ project: p }: { project: Project }) {
       <div className="relative">
         <img src={p.image} alt="" loading="lazy" className="aspect-[16/10] w-full rounded-[13px] object-cover" />
         <span className="absolute start-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-bold text-forest shadow-soft">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-teal-ink" />
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-green-ink" />
           {p.status === 'ongoing' ? t.ongoing : t.completed}
         </span>
         <p
-          className="absolute end-3 -bottom-3 max-w-[calc(100%-1.5rem)] -rotate-[1.5deg] ltr:rotate-[1.5deg] bg-forest px-2.5 pt-0.5 pb-1 text-[13px] font-bold text-white en:text-[12px] en:font-semibold"
+          className="absolute end-3 -bottom-3 max-w-[calc(100%-1.5rem)] -rotate-[1.5deg] ltr:rotate-[1.5deg] bg-forest px-2.5 pt-0.5 pb-1 font-naskh text-[13px] font-bold text-white"
           style={{ clipPath: strip }}
           title={p.virtue.source}
         >
@@ -129,10 +129,10 @@ function ProjectCard({ project: p }: { project: Project }) {
 
       <div className="flex flex-1 flex-col px-2.5 pt-5 pb-2 sm:px-3">
         <h3 className="flex items-center gap-2.5 text-lg font-bold text-forest sm:text-xl">
-          <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-teal-pale">
+          <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-green-pale">
             <BrandIcon name={p.icon} size={20} />
           </span>
-          <a href={p.href} className="transition-colors hover:text-teal-ink">
+          <a href={p.href} className="transition-colors hover:text-green-ink">
             {p.title}
           </a>
         </h3>
@@ -144,18 +144,18 @@ function ProjectCard({ project: p }: { project: Project }) {
             <p className="text-muted">
               <b className="text-[15px] text-forest">{money(p.funding.raised)}</b> {t.of} {money(p.funding.target)}
             </p>
-            <p className="font-bold text-teal-ink" dir="ltr">
+            <p className="font-bold text-green-ink" dir="ltr">
               {pct}%
             </p>
           </div>
           <progress className="sr-only" value={pct} max={100} aria-label={t.raisedFor(p.title)} />
           <div aria-hidden="true" className="mt-3 h-2 rounded-full bg-forest/[.07] shadow-[inset_0_1px_2px_rgb(7_58_47/0.14)]">
             <div
-              className="relative h-full rounded-full bg-linear-to-l from-teal-light to-teal ltr:bg-linear-to-r transition-[width] duration-[1.2s] ease-soft motion-reduce:transition-none"
+              className="relative h-full rounded-full bg-linear-to-l from-green-light to-green ltr:bg-linear-to-r transition-[width] duration-[1.2s] ease-soft motion-reduce:transition-none"
               style={{ width: seen ? `${pct}%` : 0 }}
             >
               {/* knob at the reached point */}
-              <span className="absolute -end-1.5 top-1/2 size-3.5 -translate-y-1/2 rounded-full border-[3px] border-teal bg-white shadow-[0_1px_3px_rgb(7_58_47/0.35)]" />
+              <span className="absolute -end-1.5 top-1/2 size-3.5 -translate-y-1/2 rounded-full border-[3px] border-green bg-white shadow-[0_1px_3px_rgb(7_58_47/0.35)]" />
             </div>
           </div>
           <p className="mt-2.5 flex items-center gap-1.5 text-[12.5px] text-muted">
@@ -164,7 +164,7 @@ function ProjectCard({ project: p }: { project: Project }) {
           </p>
         </div>
 
-        <p className="mt-4 rounded-[10px] bg-teal-pale px-3 py-2 text-[13px] text-ink/80">
+        <p className="mt-4 rounded-[10px] bg-green-pale px-3 py-2 text-[13px] text-ink/80">
           <b className="text-forest">{money(p.gift.amount)}</b> {p.gift.gives}
         </p>
 

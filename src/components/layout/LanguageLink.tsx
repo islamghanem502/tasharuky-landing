@@ -11,9 +11,17 @@ export default function LanguageLink({ short, icon, className }: Props) {
   const { name, short: abbr, base } = locales[to]
 
   return (
-    <a href={base} hrefLang={to} lang={to} aria-label={short ? name : undefined} className={className}>
+    <a href={base} hrefLang={to} lang={to} className={className}>
       {icon}
-      {short ? abbr : name}
+      {short ? (
+        <>
+          {abbr}
+          {/* full name for screen readers, after the visible label */}
+          <span className="sr-only"> {name}</span>
+        </>
+      ) : (
+        name
+      )}
     </a>
   )
 }

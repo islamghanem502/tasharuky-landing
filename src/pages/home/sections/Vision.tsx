@@ -14,11 +14,11 @@ export default function Vision({ vision }: Props) {
   const { t } = useLocale()
 
   return (
-    <section id="vision" aria-labelledby="vision-title" className="section-y bg-teal-pale">
+    <section id="vision" aria-labelledby="vision-title" className="section-y bg-green-pale">
       <div className="wrap">
         <div className="mx-auto max-w-[44rem] text-center">
           <Quotes aria-hidden="true" weight="fill" className="mx-auto size-9 text-orange ltr:rotate-180 sm:size-11" />
-          <h2 id="vision-title" className="mt-2 text-[13px] font-bold text-orange-ink sm:text-sm">
+          <h2 id="vision-title" className="mt-2 text-[13px] font-bold text-clay sm:text-sm">
             {t.vision}
           </h2>
           <p className="mt-2 text-[clamp(1.3rem,2.5vw,2rem)] leading-[1.6] font-bold text-balance text-forest">{vision.text}</p>
@@ -38,12 +38,12 @@ export default function Vision({ vision }: Props) {
                 !seen && 'motion-safe:translate-y-4 motion-safe:opacity-0',
               )}
             >
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-teal-pale sm:size-12">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-green-pale sm:size-12">
                 <BrandIcon name={g.icon} className="size-6 text-forest sm:size-[26px]" />
               </span>
               <span
                 aria-hidden="true"
-                className="absolute end-5 top-5 text-[22px] leading-none font-bold text-transparent [-webkit-text-stroke:1.2px_var(--color-teal)] sm:end-6 sm:top-6 sm:text-[26px]"
+                className="absolute end-5 top-5 text-[22px] leading-none font-bold text-transparent [-webkit-text-stroke:1.2px_var(--color-green)] sm:end-6 sm:top-6 sm:text-[26px]"
               >
                 {String(i + 1).padStart(2, '0')}
               </span>

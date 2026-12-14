@@ -56,7 +56,7 @@ export default function SiteHeader({ site }: Props) {
         )}
       >
         <a href="#top" className="justify-self-start py-1" onClick={close}>
-          <img src="/images/brand/mark.webp" alt={site.name} width={470} height={402} className="h-9 w-auto lg:h-12" />
+          <img src="/images/brand/mark-sm.webp" alt={site.name} width={200} height={171} className="h-9 w-auto lg:h-12" />
         </a>
 
         <nav aria-label={t.menu} className="hidden lg:block">
@@ -94,13 +94,13 @@ export default function SiteHeader({ site }: Props) {
             target="_blank"
             rel="noreferrer"
             aria-label={t.chatWhatsapp}
-            className="hidden size-11 place-items-center rounded-xl text-forest ring-1 ring-line transition-colors hover:bg-teal-pale hover:ring-forest/20 lg:grid"
+            className="hidden size-11 place-items-center rounded-xl text-forest ring-1 ring-line transition-colors hover:bg-green-pale hover:ring-forest/20 lg:grid"
           >
             <WhatsappIcon className="size-[22px] text-whatsapp" />
           </a>
           <LanguageLink
             short
-            className="grid h-10 min-w-10 place-items-center rounded-xl px-2.5 text-[14px] font-semibold text-forest ring-1 ring-line transition-colors hover:bg-teal-pale hover:ring-forest/20 lg:h-11 lg:min-w-11"
+            className="grid h-10 min-w-10 place-items-center rounded-xl px-2.5 text-[14px] font-semibold text-forest ring-1 ring-line transition-colors hover:bg-green-pale hover:ring-forest/20 lg:h-11 lg:min-w-11"
           />
           <Button href={site.donateHref} small>
             {t.contribute}
@@ -140,7 +140,7 @@ export default function SiteHeader({ site }: Props) {
             href={site.contact.whatsapp}
             target="_blank"
             rel="noreferrer"
-            className="mt-2 flex items-center justify-between rounded-xl bg-teal-pale px-3.5 py-3 text-[15px] font-semibold text-forest"
+            className="mt-2 flex items-center justify-between rounded-xl bg-green-pale px-3.5 py-3 text-[15px] font-semibold text-forest"
           >
             {t.chatWhatsapp}
             <WhatsappIcon className="size-[22px] text-whatsapp" />

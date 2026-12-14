@@ -14,11 +14,11 @@ export default function Field({ field, socials }: Props) {
   const mask = `trail${useId().replace(/[^\w-]/g, '')}`
 
   return (
-    <section id="field" aria-labelledby="field-title" className="section-y bg-teal-pale">
+    <section id="field" aria-labelledby="field-title" className="section-y bg-green-pale">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
           <div>
-            <p className="text-[13px] font-bold text-orange-ink sm:text-sm">{field.tag}</p>
+            <p className="text-[13px] font-bold text-clay sm:text-sm">{field.tag}</p>
             <h2 id="field-title" className="mt-2 text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold text-forest">
               {field.title} <Underline className="fill-orange">{field.accent}</Underline>
             </h2>
@@ -79,7 +79,7 @@ export default function Field({ field, socials }: Props) {
                   aria-hidden="true"
                   style={delay}
                   className={cn(
-                    'absolute start-0 top-1/2 z-10 -mt-[17px] grid size-[34px] place-items-center rounded-full bg-orange text-[15px] font-bold text-white ring-4 ring-teal-pale',
+                    'absolute start-0 top-1/2 z-10 -mt-[17px] grid size-[34px] place-items-center rounded-full bg-orange text-[15px] font-bold text-white ring-4 ring-green-pale',
                     'transition-[scale] delay-(--d) duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] md:relative md:inset-auto md:mx-auto md:mt-0 md:mb-4 md:size-10 md:text-base',
                     !seen && 'motion-safe:scale-0',
                   )}

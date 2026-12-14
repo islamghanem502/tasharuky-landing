@@ -63,7 +63,7 @@ function PartnerCard({ partner }: { partner: Partner }) {
   const box = 'flex items-center gap-4 rounded-2xl p-2'
 
   return partner.href ? (
-    <a href={partner.href} target="_blank" rel="noreferrer" className={cn(box, 'transition-colors hover:bg-teal-pale')}>
+    <a href={partner.href} target="_blank" rel="noreferrer" className={cn(box, 'transition-colors hover:bg-green-pale')}>
       {body}
     </a>
   ) : (

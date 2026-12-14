@@ -42,18 +42,20 @@ Each language is its own HTML page, so search engines and link previews get the 
 - Use logical classes (`ms-`, `ps-`, `start-`, `end-`) so the layout flips by itself. Where it can't, add an `ltr:` class.
 - `en:` styles the English page only (line height, a few type sizes).
 
-## Colors
+## Colors and type
 
-Four colors from the logo green by the golden ratio (tokens in `globals.css`):
+Four colors by the golden ratio from a green of hue 157 (tokens in `globals.css`):
 
-| Role   | Token        | Value     | Rule                                |
-| ------ | ------------ | --------- | ----------------------------------- |
-| main   | `teal`       | `#1ac4a0` | logo hue, brightness 77%            |
-| accent | `orange`     | `#f28820` | hue − 137.5°, brightness 95%        |
-| light  | `teal-light` | `#8acfc0` | saturation × 0.382, brightness 81%  |
-| dark   | `forest`     | `#0a4b3d` | brightness × 0.382 (the logo green) |
+| Role   | Token         | Value     | Rule                                |
+| ------ | ------------- | --------- | ----------------------------------- |
+| main   | `green`       | `#1ac483` | brightness 77%                      |
+| accent | `orange`      | `#f26420` | hue − 137.5°, brightness 95%        |
+| light  | `green-light` | `#8acfb4` | saturation × 0.382, brightness 81%  |
+| dark   | `forest`      | `#0a4b3d` | brightness × 0.382 (the logo green) |
 
-Orange is for calls to action. The footer uses `clay`, a deep accent, so it stands apart from the pages.
+Orange is for calls to action. The footer uses `clay`, the accent at brightness × 0.618, so it stands apart from the pages.
+
+Type: Readex Pro for everything, Amiri (`font-naskh`) for hadith and verses only.
 
 ## Rules
 

@@ -12,7 +12,7 @@ type Props = { goal: NextGoalContent }
 const drop = 'M100 0C100 0 0 128.6 0 200A100 100 0 0 0 200 200C200 128.6 100 0 100 0Z'
 const dropMask = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" preserveAspectRatio="none"><path d="${drop}"/></svg>`)}")`
 
-// Last call: the next goal beside a field photo in the brand drop
+// Last call: a card with the next goal beside a field photo in a drop, clear of the footer
 export default function NextGoal({ goal }: Props) {
   const { ref, seen } = useInView<HTMLDivElement>(0.35)
   const { t } = useLocale()
@@ -21,32 +21,32 @@ export default function NextGoal({ goal }: Props) {
   const families = { reached: Math.floor(raised / goal.perFamily), total: Math.round(target / goal.perFamily) }
 
   return (
-    <section id="next-goal" aria-labelledby="goal-title" className="bg-teal-light text-ink">
+    <section id="next-goal" aria-labelledby="goal-title" className="bg-white pb-(--section-y)">
       <div
         ref={ref}
-        className="wrap grid grid-cols-[1fr_auto] gap-x-5 gap-y-6 py-12 sm:gap-x-8 sm:py-16 lg:grid-cols-[minmax(0,38rem)_auto] lg:grid-rows-[1fr_auto_auto_auto_auto_1fr] lg:justify-center lg:gap-x-24 lg:gap-y-0 lg:py-20 xl:gap-x-28"
+        className="wrap grid grid-cols-[1fr_auto] gap-x-5 gap-y-6 overflow-hidden rounded-[22px] border border-line bg-green-pale px-5 py-8 shadow-lift sm:gap-x-8 sm:rounded-[28px] sm:px-10 sm:py-12 lg:grid-cols-[minmax(0,38rem)_auto] lg:grid-rows-[1fr_auto_auto_auto_auto_1fr] lg:justify-center lg:gap-x-20 lg:gap-y-0 lg:px-14 lg:py-14 xl:gap-x-28"
       >
         <div className="col-span-2 lg:col-span-1 lg:row-start-2">
-          <p className="text-[13px] font-bold text-forest sm:text-sm">{goal.lead}</p>
+          <p className="text-[13px] font-bold text-green-ink sm:text-sm">{goal.lead}</p>
           <h2 id="goal-title" className="mt-2 text-[clamp(1.8rem,3.8vw,3.1rem)] leading-tight font-bold text-forest">
             {goal.title} <Underline className="fill-orange">{goal.accent}</Underline>
           </h2>
         </div>
 
-        <p className="col-span-2 row-start-3 max-w-[34em] text-[15px] text-ink/85 sm:text-base lg:col-span-1 lg:row-start-3 lg:mt-4">{goal.text}</p>
+        <p className="col-span-2 row-start-3 max-w-[34em] text-[15px] text-ink/80 sm:text-base lg:col-span-1 lg:row-start-3 lg:mt-4">{goal.text}</p>
 
         {/* numbers, beside the drop on phones */}
         <dl className="row-start-2 self-center lg:row-start-4 lg:mt-7 sm:flex sm:items-end sm:gap-10">
           <div>
-            <dt className="text-[13px] text-ink/75 sm:text-sm">{t.raisedSoFar}</dt>
+            <dt className="text-[13px] text-muted sm:text-sm">{t.raisedSoFar}</dt>
             <dd className="mt-1 text-[clamp(1.9rem,4.2vw,2.8rem)] leading-none font-bold text-forest">{money(raised)}</dd>
-            <dd className="mt-1.5 text-[13px] text-ink/75 sm:text-sm">{t.ofGoal(money(target), percent(pct))}</dd>
+            <dd className="mt-1.5 text-[13px] text-muted sm:text-sm">{t.ofGoal(money(target), percent(pct))}</dd>
           </div>
-          <div className="mt-5 border-t border-forest/15 pt-4 sm:mt-0 sm:border-t-0 sm:border-s sm:border-forest/15 sm:ps-10 sm:pt-0">
-            <dt className="text-[13px] text-ink/75 sm:text-sm">{goal.familiesLabel}</dt>
+          <div className="mt-5 border-t border-line pt-4 sm:mt-0 sm:border-t-0 sm:border-s sm:border-line sm:ps-10 sm:pt-0">
+            <dt className="text-[13px] text-muted sm:text-sm">{goal.familiesLabel}</dt>
             <dd className="mt-1 text-[clamp(1.3rem,2.6vw,1.8rem)] leading-none font-bold text-forest">
               {number(families.reached)}{' '}
-              <span className="text-[0.6em] font-medium text-ink/75">
+              <span className="text-[0.6em] font-medium text-muted">
                 {t.of} {number(families.total)}
               </span>
             </dd>
@@ -89,7 +89,7 @@ function Drop({ image, seen, className }: DropProps) {
           <span
             key={d}
             style={{ animationDelay: `${d}s` }}
-            className="absolute inset-0 rounded-[50%] border border-forest/30 opacity-0 motion-safe:animate-ripple motion-reduce:opacity-40"
+            className="absolute inset-0 rounded-[50%] border border-forest/25 opacity-0 motion-safe:animate-ripple motion-reduce:opacity-40"
           />
         ))}
       </div>

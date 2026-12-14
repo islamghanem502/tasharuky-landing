@@ -5,32 +5,31 @@
 
 /* Design tokens */
 @theme {
-  /* Palette: golden ratio from the logo green (HSB 167, 87%).
+  /* Palette: golden ratio from a green of hue 157, saturation 87%.
      main: brightness 77%. accent: hue -137.5, brightness 95%.
-     light: saturation x0.382, brightness 81%. dark: brightness x0.382, the logo. */
-  --color-teal: #1ac4a0; /* main */
-  --color-orange: #f28820; /* accent: calls to action, underlines */
-  --color-teal-light: #8acfc0; /* light shade: hero, goal */
-  --color-forest: #0a4b3d; /* dark shade: headings, logo */
+     light: saturation x0.382, brightness 81%. dark: brightness x0.382, the logo green. */
+  --color-green: #1ac483; /* main */
+  --color-orange: #f26420; /* accent: calls to action, underlines */
+  --color-green-light: #8acfb4; /* light shade */
+  --color-forest: #0a4b3d; /* dark shade: hero, headings, logo */
 
   /* tints of the four */
   --color-forest-deep: #062e25; /* text on orange */
-  --color-teal-pale: #e8f5f2; /* quiet section background */
-  --color-teal-ink: #107963; /* teal text on white */
-  --color-orange-ink: #965414; /* orange text on white */
-
-  /* footer: deep accent toward Beit Lahia's red earth, apart from the teal pages */
-  --color-clay: #9c3f14;
-  --color-clay-deep: #5e2109;
+  --color-green-pale: #e8f5f0; /* quiet section background */
+  --color-green-ink: #107951; /* green text on white */
+  /* accent at brightness x0.618 and x0.382: footer, orange text on white */
+  --color-clay: #963e14;
+  --color-clay-deep: #5d260c;
 
   --color-whatsapp: #25d366; /* WhatsApp icon only */
 
   /* text */
   --color-ink: #1b2b27;
-  --color-muted: #566b65;
-  --color-line: #dde9e5;
+  --color-muted: #566b62;
+  --color-line: #e1eae7;
 
-  --font-sans: 'Readex Pro Variable', system-ui, sans-serif; /* the only font */
+  --font-sans: 'Readex Pro Variable', system-ui, sans-serif;
+  --font-naskh: 'Amiri', serif; /* hadith and verses */
 
   --shadow-soft: 0 1px 2px rgb(7 58 47 / 0.06), 0 10px 28px -14px rgb(7 58 47 / 0.3);
   --shadow-lift: 0 1px 2px rgb(7 58 47 / 0.06), 0 24px 56px -22px rgb(7 58 47 / 0.4);
@@ -126,11 +125,11 @@
     height: 12px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--color-teal-pale);
+    background: var(--color-green-pale);
   }
   ::-webkit-scrollbar-thumb {
     background: color-mix(in oklab, var(--color-forest) 70%, white);
-    border: 3px solid var(--color-teal-pale);
+    border: 3px solid var(--color-green-pale);
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
@@ -143,7 +142,7 @@
   @supports not selector(::-webkit-scrollbar) {
     html {
       scrollbar-width: thin;
-      scrollbar-color: color-mix(in oklab, var(--color-forest) 70%, white) var(--color-teal-pale);
+      scrollbar-color: color-mix(in oklab, var(--color-forest) 70%, white) var(--color-green-pale);
     }
   }
   :focus-visible {
