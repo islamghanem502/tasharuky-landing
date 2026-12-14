@@ -1,4 +1,5 @@
 import { useRef, useState, type CSSProperties } from 'react'
+import { Users } from '@phosphor-icons/react'
 import type { Project, Projects as ProjectsContent } from '@/types/content'
 import Underline from '@/components/brand/Underline'
 import BrandIcon from '@/components/shared/BrandIcon'
@@ -6,7 +7,7 @@ import Button from '@/components/shared/Button'
 import { useInView } from '@/hooks/useInView'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useLocale } from '@/i18n/locale'
-import { money } from '@/lib/format'
+import { money, number } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { torn } from '@/lib/torn'
 
@@ -38,7 +39,7 @@ export default function Projects({ projects }: Props) {
   return (
     <section id="projects" aria-labelledby="projects-title" className="section-y bg-white max-sm:pb-10">
       <div className="wrap">
-        <h2 id="projects-title" className="font-display text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold text-forest">
+        <h2 id="projects-title" className="text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold text-forest">
           {projects.title} <Underline className="fill-soil">{projects.accent}</Underline>
         </h2>
         <p className="mt-4 max-w-[34em] text-[15px] text-muted sm:text-base">{projects.text}</p>
@@ -122,7 +123,7 @@ function ProjectCard({ project: p }: { project: Project }) {
           {p.status === 'ongoing' ? t.ongoing : t.completed}
         </span>
         <p
-          className="absolute end-3 -bottom-3 max-w-[calc(100%-1.5rem)] -rotate-[1.5deg] ltr:rotate-[1.5deg] bg-earth px-2.5 pt-0.5 pb-1 font-naskh text-[13px] font-bold text-cream"
+          className="absolute end-3 -bottom-3 max-w-[calc(100%-1.5rem)] -rotate-[1.5deg] ltr:rotate-[1.5deg] bg-earth px-2.5 pt-0.5 pb-1 text-[13px] font-bold text-cream en:text-[12px] en:font-semibold"
           style={{ clipPath: strip }}
           title={p.virtue.source}
         >
@@ -131,11 +132,13 @@ function ProjectCard({ project: p }: { project: Project }) {
       </div>
 
       <div className="flex flex-1 flex-col px-2.5 pt-5 pb-2 sm:px-3">
-        <h3 className="flex items-center gap-2.5 font-display text-lg font-bold text-forest sm:text-xl">
+        <h3 className="flex items-center gap-2.5 text-lg font-bold text-forest sm:text-xl">
           <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-forest-soft">
             <BrandIcon name={p.icon} size={20} />
           </span>
-          {p.title}
+          <a href={p.href} className="transition-colors hover:text-moss">
+            {p.title}
+          </a>
         </h3>
         <p className="mt-2 line-clamp-2 text-sm text-muted">{p.summary}</p>
 
@@ -160,15 +163,24 @@ function ProjectCard({ project: p }: { project: Project }) {
               </svg>
             </div>
           </div>
+          <p className="mt-2.5 flex items-center gap-1.5 text-[12.5px] text-muted">
+            <Users aria-hidden="true" className="size-4" />
+            {t.contributors(number(p.funding.donors))}
+          </p>
         </div>
 
-        <p className="mt-4 rounded-[10px] bg-paper px-3 py-2 text-[13px] text-ink/80">
+        <p className="mt-4 rounded-[10px] bg-mist px-3 py-2 text-[13px] text-ink/80">
           <b className="text-forest">{money(p.gift.amount)}</b> {p.gift.gives}
         </p>
 
-        <Button href={p.donateHref} small className="mt-3 w-full justify-between">
-          {t.donateProject}
-        </Button>
+        <div className="mt-3 flex gap-2">
+          <Button href={p.donateHref} small className="flex-1 justify-between">
+            {t.contribute}
+          </Button>
+          <Button href={p.href} variant="outline" small icon={null}>
+            {t.details}
+          </Button>
+        </div>
       </div>
     </article>
   )

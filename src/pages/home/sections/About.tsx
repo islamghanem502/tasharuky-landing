@@ -20,7 +20,7 @@ export default function About({ about, goals }: Props) {
           <p className="text-[13px] font-bold text-rust sm:text-sm">
             {about.area} · {t.since} {about.since}
           </p>
-          <h2 id="about-title" className="mt-2 font-display text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold text-forest">
+          <h2 id="about-title" className="mt-2 text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold text-forest">
             {about.title} <Underline className="fill-soil">{about.accent}</Underline>
           </h2>
           <p className="mt-4 max-w-[36em] text-[15px] text-ink/80 sm:text-base">{about.text}</p>
@@ -30,7 +30,7 @@ export default function About({ about, goals }: Props) {
             {about.figures.map((f, i) => (
               <div key={f.label} className="flex flex-col-reverse gap-1.5 not-first:border-s not-first:border-line not-first:ps-7 sm:not-first:ps-10">
                 <dt className="text-[13px] font-medium text-muted sm:text-sm">{f.label}</dt>
-                <dd className="font-display text-[clamp(1.75rem,3vw,2.4rem)] leading-none font-bold text-forest tabular-nums">
+                <dd className="text-[clamp(1.75rem,3vw,2.4rem)] leading-none font-bold text-forest tabular-nums">
                   {f.plus ? plus(values[i], dir) : number(values[i])}
                 </dd>
               </div>
@@ -45,15 +45,15 @@ export default function About({ about, goals }: Props) {
 
         <div className="lg:col-start-1">
           <figure className="border-s-2 border-soil ps-4">
-            <figcaption className="font-display text-[15px] font-bold text-forest">{t.vision}</figcaption>
+            <figcaption className="text-[15px] font-bold text-forest">{t.vision}</figcaption>
             <blockquote className="mt-1 text-[14.5px] text-ink/80 sm:text-[15px]">{about.vision}</blockquote>
           </figure>
 
-          <h3 className="mt-7 font-display text-lg font-bold text-forest sm:text-xl">{about.goalsTitle}</h3>
+          <h3 className="mt-7 text-lg font-bold text-forest sm:text-xl">{about.goalsTitle}</h3>
           <ol className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3">
             {goals.map((g, i) => (
-              <li key={g.id} className="rounded-2xl bg-paper px-3.5 py-3 sm:px-4 sm:py-3.5">
-                <h4 className="flex items-baseline gap-2 font-display text-[15px] font-bold sm:gap-2.5 text-forest sm:text-[17px]">
+              <li key={g.id} className="rounded-2xl bg-mist px-3.5 py-3 sm:px-4 sm:py-3.5">
+                <h4 className="flex items-baseline gap-2 text-[15px] font-bold sm:gap-2.5 text-forest sm:text-[17px]">
                   <span aria-hidden="true" className="text-[20px] leading-none text-transparent sm:text-[22px] [-webkit-text-stroke:1.2px_var(--color-soil)]">
                     {String(i + 1).padStart(2, '0')}
                   </span>
@@ -83,9 +83,7 @@ function Collage({ about }: { about: AboutContent }) {
       <div
         aria-hidden="true"
         className="absolute inset-x-0 top-[41.7%] bottom-0 overflow-hidden rounded-(--r) bg-forest shadow-[inset_0_16px_24px_-18px_rgb(0_0_0/0.35),0_28px_50px_-28px_rgb(7_58_47/0.7)]"
-      >
-        <div className="grain absolute inset-0" />
-      </div>
+      />
 
       {/* shadow on the green only */}
       <div aria-hidden="true" className="absolute inset-0 px-[7%] [clip-path:inset(41.7%_0_0_0_round_var(--r))]">

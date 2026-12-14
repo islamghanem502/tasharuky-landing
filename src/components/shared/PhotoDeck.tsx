@@ -36,7 +36,7 @@ export default function PhotoDeck({ slides, className }: Props) {
               key={s.src}
               aria-hidden={!top}
               className={cn(
-                'absolute inset-0 overflow-hidden rounded-[22px] bg-paper p-2 shadow-[0_28px_60px_-24px_rgb(0_0_0/0.6)] transition-[translate,rotate,scale,opacity] duration-700 ease-soft',
+                'absolute inset-0 overflow-hidden rounded-[22px] bg-white p-2 shadow-[0_28px_60px_-24px_rgb(0_0_0/0.6)] transition-[translate,rotate,scale,opacity] duration-700 ease-soft',
                 depth[d],
               )}
             >
@@ -55,9 +55,9 @@ export default function PhotoDeck({ slides, className }: Props) {
       </div>
 
       {/* caption and controls */}
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-cream sm:mt-5">
-        <p aria-live={auto ? 'off' : 'polite'} className="min-w-0 basis-full text-[14px] font-medium sm:text-[15px] sm:flex-1 sm:basis-0 sm:truncate">
-          <span className="me-2 font-display text-soil tabular-nums">
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-ink sm:mt-5">
+        <p aria-live={auto ? 'off' : 'polite'} className="min-w-0 basis-full text-[14px] font-medium sm:text-[15px] sm:line-clamp-2 sm:flex-1 sm:basis-0">
+          <span className="me-2 font-semibold text-rust tabular-nums">
             {String(active + 1).padStart(2, '0')}/{String(n).padStart(2, '0')}
           </span>
           {slides[active].caption}
@@ -71,13 +71,13 @@ export default function PhotoDeck({ slides, className }: Props) {
               aria-label={t.photo(i + 1, s.caption)}
               aria-current={i === active}
               onClick={() => setActive(i)}
-              className="relative h-6 w-8 before:absolute before:inset-x-0 before:top-1/2 before:h-[3px] before:-translate-y-1/2 before:rounded-full before:bg-cream/25"
+              className="relative h-6 w-8 before:absolute before:inset-x-0 before:top-1/2 before:h-[3px] before:-translate-y-1/2 before:rounded-full before:bg-forest/15"
             >
               <span
                 key={i === active ? `on-${active}` : 'off'}
                 aria-hidden="true"
                 className={cn(
-                  'absolute inset-x-0 top-1/2 h-[3px] origin-right -translate-y-1/2 ltr:origin-left rounded-full bg-soil',
+                  'absolute inset-x-0 top-1/2 h-[3px] origin-right -translate-y-1/2 ltr:origin-left rounded-full bg-forest',
                   i < active || (i === active && !auto) ? 'scale-x-100' : 'scale-x-0',
                   // pause on hover or focus
                   i === active && auto && 'animate-progress group-focus-within/deck:pause group-hover/deck:pause',
@@ -92,7 +92,10 @@ export default function PhotoDeck({ slides, className }: Props) {
           type="button"
           aria-label={paused ? t.play : t.pause}
           onClick={() => setPaused(!paused)}
-          className={cn('grid size-8 shrink-0 place-items-center rounded-full sm:size-9 border border-cream/30 hover:border-cream', reduced && 'hidden')}
+          className={cn(
+            'grid size-8 shrink-0 place-items-center rounded-full sm:size-9 border border-forest/20 text-forest hover:border-forest/50',
+            reduced && 'hidden',
+          )}
         >
           <svg aria-hidden="true" viewBox="0 0 12 12" className="size-3 fill-current">
             {paused ? <path d="M3 1.5v9l7.5-4.5z" /> : <path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" />}

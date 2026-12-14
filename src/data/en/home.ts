@@ -21,7 +21,7 @@ export const home: HomeContent = {
         caption: 'A moment with a child from one of our families',
       },
     ],
-    donateLabel: 'Donate now',
+    donateLabel: 'Contribute now',
     secondary: { label: 'Explore our projects', href: '#projects' },
   },
 
@@ -66,7 +66,7 @@ export const home: HomeContent = {
   projects: {
     title: 'Choose where',
     accent: 'your giving goes',
-    text: 'Four ongoing projects in North Gaza. Give to the one you choose, and we’ll show you what it delivered.',
+    text: 'Four ongoing projects in North Gaza. Contribute to the one you choose, and we’ll show you what it delivered.',
     items: [
       {
         id: 'water',
@@ -77,9 +77,10 @@ export const home: HomeContent = {
         virtue: { text: 'The best charity is giving water', source: 'Ahmad and Abu Dawud' },
         status: 'ongoing',
         icon: 'water',
-        funding: { raised: 8600, target: 10000 }, // mock
+        funding: { raised: 8600, target: 10000, donors: 214 }, // mock
         gift: { amount: 10, gives: 'fills 20 gallons with clean water' }, // mock
         donateHref: '#donate', // TODO: project payment link
+        href: '/en/projects/water', // TODO: details page
       },
       {
         id: 'food',
@@ -90,9 +91,10 @@ export const home: HomeContent = {
         virtue: { text: 'Or feeding on a day of severe hunger', source: 'Al-Balad 90:14' },
         status: 'ongoing',
         icon: 'food',
-        funding: { raised: 8400, target: 15000 }, // mock
+        funding: { raised: 8400, target: 15000, donors: 168 }, // mock
         gift: { amount: 40, gives: 'feeds a family for a week' }, // mock
         donateHref: '#donate', // TODO: project payment link
+        href: '/en/projects/food', // TODO: details page
       },
       {
         id: 'vegetables',
@@ -107,9 +109,10 @@ export const home: HomeContent = {
         virtue: { text: 'Spend, and it will be spent on you', source: 'Sahih Muslim' },
         status: 'ongoing',
         icon: 'veg',
-        funding: { raised: 2100, target: 6000 }, // mock
+        funding: { raised: 2100, target: 6000, donors: 57 }, // mock
         gift: { amount: 15, gives: 'brings a family fresh vegetables' }, // mock
         donateHref: '#donate', // TODO: project payment link
+        href: '/en/projects/vegetables', // TODO: details page
       },
       {
         id: 'cash',
@@ -120,9 +123,10 @@ export const home: HomeContent = {
         virtue: { text: 'Charity never decreases wealth', source: 'Sahih Muslim' },
         status: 'ongoing',
         icon: 'cash',
-        funding: { raised: 2300, target: 12000 }, // mock
+        funding: { raised: 2300, target: 12000, donors: 43 }, // mock
         gift: { amount: 50, gives: 'gives a family urgent support' }, // mock
         donateHref: '#donate', // TODO: project payment link
+        href: '/en/projects/cash', // TODO: details page
       },
     ],
   },
@@ -186,7 +190,7 @@ export const home: HomeContent = {
     funding: { raised: 6400, target: 20000 },
     perFamily: 40, // one basket
     familiesLabel: 'Families covered',
-    donateLabel: 'Give to this goal',
+    donateLabel: 'Contribute to this goal',
     donateHref: '#donate', // TODO: goal payment link
     secondary: { label: 'Explore our projects', href: '#projects' },
   },

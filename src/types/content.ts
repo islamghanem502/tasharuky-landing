@@ -38,9 +38,10 @@ export type Project = {
   virtue: Quote // hadith or verse shown with the project
   status: ProjectStatus
   icon: IconName
-  funding: { raised: number; target: number } // USD, this round
+  funding: { raised: number; target: number; donors: number } // USD, this round
   gift: { amount: number; gives: string } // what a small gift buys, in USD
   donateHref: string
+  href: string // details page
 }
 
 export type Projects = {

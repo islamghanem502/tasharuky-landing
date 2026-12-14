@@ -20,7 +20,7 @@ export default function HadithCard({ hadith }: Props) {
         <span aria-hidden="true" className="absolute inset-x-[8%] -bottom-2 h-8 rounded-[50%] bg-[rgb(60_40_20/0.22)] blur-xl" />
 
         <figcaption
-          className="absolute inset-x-0 top-0 z-10 mx-auto w-fit max-w-[calc(100%-2rem)] -rotate-[1.5deg] bg-earth px-5 text-center text-balance pt-2 pb-3 font-naskh text-[15px] font-bold text-cream drop-shadow-[0_3px_3px_rgb(40_25_15/0.25)] sm:px-7 sm:pt-2.5 sm:pb-3.5 sm:text-lg"
+          className="absolute inset-x-0 top-0 z-10 mx-auto w-fit max-w-[calc(100%-2rem)] -rotate-[1.5deg] bg-earth px-5 text-center text-balance pt-2 pb-3 text-[15px] font-bold text-cream drop-shadow-[0_3px_3px_rgb(40_25_15/0.25)] sm:px-7 sm:pt-2.5 sm:pb-3.5 sm:text-lg"
           style={{ clipPath: label }}
         >
           {hadith.narrator}
@@ -31,17 +31,16 @@ export default function HadithCard({ hadith }: Props) {
             className="relative bg-[radial-gradient(ellipse_at_center,#fbf6ea_45%,#f3e8d3_85%,#eadbbf)] px-6 pt-11 pb-7 text-center sm:px-16 sm:pt-14 sm:pb-9 max-sm:en:pt-16"
             style={{ clipPath: sheet }}
           >
-            {/* aged paper: grain and soft stains */}
-            <span aria-hidden="true" className="grain absolute inset-0 opacity-40" />
+            {/* aged paper: soft stains */}
             <span
               aria-hidden="true"
               className="absolute inset-0 bg-[radial-gradient(circle_at_12%_20%,rgb(160_120_70/0.08),transparent_30%),radial-gradient(circle_at_88%_78%,rgb(160_120_70/0.07),transparent_28%)]"
             />
             {/* margin marks */}
-            <span aria-hidden="true" className="absolute start-6 top-11 h-12 w-0.5 rounded bg-ink/45 sm:start-10 sm:top-14" />
-            <span aria-hidden="true" className="absolute end-6 bottom-10 h-8 w-0.5 rounded bg-ink/45 sm:end-10" />
+            <span aria-hidden="true" className="absolute start-3 top-11 h-12 w-0.5 rounded bg-ink/45 sm:start-10 sm:top-14" />
+            <span aria-hidden="true" className="absolute end-3 bottom-10 h-8 w-0.5 rounded bg-ink/45 sm:end-10" />
 
-            <blockquote className="relative font-naskh text-[18px] leading-[1.95] font-bold text-ink sm:text-[26px] sm:leading-[2] en:text-[17px] en:leading-[1.65] en:font-normal sm:en:text-[23px] sm:en:leading-[1.6]">
+            <blockquote className="relative text-[17px] leading-[1.9] font-medium text-ink sm:text-[23px] sm:leading-[1.9] en:text-[16px] en:leading-[1.65] sm:en:text-[21px] sm:en:leading-[1.6]">
               {before}
               <span className="font-bold text-rust">{hadith.highlight}</span>
               {after}

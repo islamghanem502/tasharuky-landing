@@ -25,7 +25,7 @@ src/
   hooks/             in-view, count-up, active section, reduced motion
   lib/               cn(), formatting, torn paper edges
   styles/globals.css design tokens and utilities
-public/images/       brand, about, field, projects, partners, textures
+public/images/       brand, about, field, projects, partners, goal
 ```
 
 ## Languages
@@ -40,7 +40,7 @@ Each language is its own HTML page, so search engines and link previews get the 
 - Page text lives in `src/data/<lang>/`; keep numbers, images and links the same in both.
 - Short UI labels (buttons, aria labels) live in `src/i18n/strings.ts`.
 - Use logical classes (`ms-`, `ps-`, `start-`, `end-`) so the layout flips by itself. Where it can't, add an `ltr:` class.
-- `en:` styles the English page only (line height, hadith type).
+- `en:` styles the English page only (line height, a few type sizes).
 
 ## Rules
 

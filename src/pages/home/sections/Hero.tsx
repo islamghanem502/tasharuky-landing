@@ -5,88 +5,36 @@ import PhotoDeck from '@/components/shared/PhotoDeck'
 
 type Props = { hero: HeroContent; donateHref: string }
 
-// Hero: text, photo deck and a wavy bottom
+// Hero on a light tint: text beside the field photo deck
 export default function Hero({ hero, donateHref }: Props) {
   return (
-    <section id="top" className="relative isolate overflow-hidden bg-forest text-cream">
-      <div aria-hidden="true" className="grain absolute inset-0 -z-10 opacity-60" />
-
-      <div className="wrap grid gap-y-10 pt-[calc(var(--nav-top)+var(--nav-h)+1.5rem)] sm:gap-y-12 sm:pt-[calc(var(--nav-top)+var(--nav-h)+2rem)] pb-[calc(var(--card-lift)+var(--hills)+1.5rem)] lg:grid-cols-2 lg:gap-x-16 lg:pt-[calc(var(--nav-top)+var(--nav-h)+2.5rem)] lg:pb-[calc(var(--card-lift)+var(--hills)+2rem)]">
+    <section id="top" className="overflow-hidden bg-mist">
+      <div className="wrap grid gap-y-10 pt-[calc(var(--nav-top)+var(--nav-h)+1.5rem)] pb-[calc(var(--card-lift)+2.5rem)] sm:gap-y-12 sm:pt-[calc(var(--nav-top)+var(--nav-h)+2.5rem)] lg:grid-cols-2 lg:gap-x-16 lg:pt-[calc(var(--nav-top)+var(--nav-h)+3rem)] lg:pb-[calc(var(--card-lift)+3rem)]">
         {/* words */}
         <div className="self-center">
-          <p className="w-fit rounded-[10px] bg-cream px-3 py-1 text-[13px] font-bold sm:px-3.5 sm:text-sm text-forest shadow-[0_6px_16px_-6px_rgb(0_0_0/0.45)]">
-            {hero.tag}
-          </p>
-          <h1 className="mt-4 font-display sm:mt-6 leading-[1.15] font-bold">
-            <span className="block text-[clamp(1.9rem,4.6vw,4rem)]">{hero.lead}</span>
-            <span className="block text-[clamp(2.6rem,7.4vw,6.6rem)]">
+          <p className="w-fit rounded-full bg-white px-3.5 py-1 text-[13px] font-semibold text-moss ring-1 ring-forest/10 sm:text-sm">{hero.tag}</p>
+          <h1 className="mt-4 leading-[1.2] font-bold text-forest sm:mt-6">
+            <span className="block text-[clamp(1.8rem,4.2vw,3.4rem)]">{hero.lead}</span>
+            <span className="block text-[clamp(2.4rem,6.4vw,5.4rem)] en:text-[clamp(2.3rem,5.2vw,4.4rem)]">
               <Underline className="fill-soil">{hero.accent}</Underline>
             </span>
           </h1>
-          <p className="mt-5 max-w-[30em] text-[15px] text-cream/80 sm:mt-6 sm:text-[17px] lg:text-lg">{hero.text}</p>
+          <p className="mt-5 max-w-[30em] text-[15px] text-ink/75 sm:mt-6 sm:text-[17px] lg:text-lg">{hero.text}</p>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2.5 sm:mt-9 sm:gap-x-4">
-            <Button href={donateHref} variant="light">
-              {hero.donateLabel}
-            </Button>
-            <Button href={hero.secondary.href} variant="ghost" icon={null}>
+            <Button href={donateHref}>{hero.donateLabel}</Button>
+            <Button href={hero.secondary.href} variant="outline" icon={null}>
               {hero.secondary.label}
             </Button>
           </div>
         </div>
 
-        {/* collage */}
-        <div className="relative h-[340px] self-center sm:h-[520px] lg:h-[clamp(460px,calc(100svh-240px),580px)]">
-          <div className="absolute start-0 top-0 h-[54%] w-[62%] bg-soil shadow-[0_24px_48px_-18px_rgb(0_0_0/0.5)]">
-            <div aria-hidden="true" className="grain absolute inset-0" />
-          </div>
-          <Rings className="absolute end-[10%] top-[6%] h-[66px] w-[50%] text-forest-deep/50" />
-          <Birds className="absolute end-0 -top-[7%] w-[46%] text-cream/60" />
-
-          <PhotoDeck slides={hero.slides} className="absolute start-0 end-[9%] top-[14%] bottom-0 sm:start-[6%] sm:end-[10%] lg:start-[10%] lg:end-[6%]" />
+        {/* photo deck on a brand block */}
+        <div className="relative h-[340px] self-center sm:h-[500px] lg:h-[clamp(440px,calc(100svh-260px),560px)]">
+          <div aria-hidden="true" className="absolute start-0 top-0 h-[58%] w-[64%] rounded-[28px] bg-forest" />
+          <PhotoDeck slides={hero.slides} className="absolute start-[5%] end-[9%] top-[9%] bottom-0 sm:start-[8%] sm:end-[12%] lg:start-[10%] lg:end-[8%]" />
         </div>
       </div>
-      {/* wavy bottom */}
-      <svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-(--hills) w-full fill-white">
-        <path d="M0 52C120 30 210 26 330 40S560 72 720 56 960 18 1110 26 1340 58 1440 44V80H0Z" />
-      </svg>
     </section>
-  )
-}
-
-// Rows of rings
-function Rings({ className }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" className={className}>
-      <defs>
-        <pattern id="rings" width="22" height="22" patternUnits="userSpaceOnUse">
-          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="1.6" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#rings)" />
-    </svg>
-  )
-}
-
-// Small flock of birds
-function Birds({ className }: { className?: string }) {
-  const flock: [number, number, number][] = [
-    [24, 46, 1.3],
-    [82, 20, 1],
-    [140, 58, 1.15],
-    [190, 28, 0.85],
-    [228, 70, 0.75],
-    [108, 92, 0.8],
-  ]
-  return (
-    <svg aria-hidden="true" viewBox="0 0 260 110" className={className} fill="currentColor">
-      {flock.map(([x, y, s], i) => (
-        <path
-          key={i}
-          transform={`translate(${x} ${y}) scale(${s})`}
-          d="M-16 -2C-10 -7 -4 -6 0 1C4 -6 10 -7 16 -2C10 -3.5 4.5 -1 0 5C-4.5 -1 -10 -3.5 -16 -2Z"
-        />
-      ))}
-    </svg>
   )
 }

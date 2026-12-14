@@ -16,7 +16,7 @@ export default function Impact({ impact }: Props) {
     <section aria-labelledby="impact-title" className="relative z-10 -mt-(--card-lift)">
       <div className="wrap rounded-[20px] bg-white px-5 py-6 shadow-[0_1px_3px_rgb(7_58_47/0.06),0_30px_70px_-30px_rgb(7_58_47/0.5)] sm:rounded-[24px] sm:px-9 sm:py-8 lg:px-11">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-          <h2 id="impact-title" className="font-display text-xl font-bold text-forest sm:text-2xl lg:text-[28px]">
+          <h2 id="impact-title" className="text-xl font-bold text-forest sm:text-2xl lg:text-[28px]">
             {impact.title} <DrawnHeart className="ms-0.5" />
           </h2>
           <p className="text-[13px] text-muted sm:text-sm">{impact.note}</p>
@@ -33,7 +33,7 @@ export default function Impact({ impact }: Props) {
                 <BrandIcon name={s.icon} className="size-5 text-forest sm:size-[22px] lg:size-[26px]" />
               </span>
               <div>
-                <p className="font-display text-[clamp(1.3rem,2.6vw,2.3rem)] leading-none font-bold text-forest tabular-nums">{plus(values[i], dir)}</p>
+                <p className="text-[clamp(1.3rem,2.6vw,2.3rem)] leading-none font-bold text-forest tabular-nums">{plus(values[i], dir)}</p>
                 <p className="mt-1 text-xs/snug font-medium sm:mt-1.5 text-muted sm:text-[15px]">{s.label}</p>
               </div>
             </li>

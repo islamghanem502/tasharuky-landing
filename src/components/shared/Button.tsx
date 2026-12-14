@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-type Variant = 'light' | 'forest' | 'ghost'
+type Variant = 'light' | 'forest' | 'ghost' | 'outline'
 type Icon = 'drop'
 
 type Props = {
@@ -18,11 +18,13 @@ const variants: Record<Variant, string> = {
   light: 'border-transparent bg-white text-forest-deep [--sweep:var(--color-forest-soft)] shadow-[0_12px_26px_-14px_rgb(0_0_0/0.5)]',
   forest: 'border-transparent bg-forest text-white [--sweep:var(--color-forest-deep)] shadow-[0_10px_24px_-14px_rgb(6_46_37/0.6)]',
   ghost: 'border-white/30 bg-transparent text-white [--sweep:rgb(255_255_255/0.08)] hover:border-white/60',
+  outline: 'border-forest/20 bg-white text-forest [--sweep:var(--color-forest-soft)] hover:border-forest/40',
 }
 const boxes: Record<Variant, string> = {
   light: 'bg-forest text-white',
   forest: 'bg-white text-forest',
   ghost: 'bg-white text-forest',
+  outline: 'bg-forest text-white',
 }
 
 // Button with a label and a drop icon box

@@ -6,7 +6,7 @@ export const home: HomeContent = {
     tag: 'شمال غزة · بيت لاهيا',
     lead: 'قطرة منك',
     accent: 'غيث لهم',
-    text: 'جمعية غيث الخير، من بيت لاهيا في شمال غزة. نحوّل تبرعك إلى ماءٍ نقي وسلالِ غذاء ومساعدةٍ نقدية تصل إلى الأسر، ونُريك أين وصلت.',
+    text: 'جمعية غيث الخير، من بيت لاهيا في شمال غزة. نحوّل مساهمتك إلى ماءٍ نقي وسلالِ غذاء ومساعدةٍ نقدية تصل إلى الأسر، ونُريك أين وصلت.',
     // captions to confirm with the team
     slides: [
       { src: '/images/field/team-overlook.webp', alt: 'اثنان من فريق غيث الخير يطلّان على شارع مدمّر في بيت لاهيا', caption: 'جولة الفريق في أحياء بيت لاهيا' },
@@ -14,7 +14,7 @@ export const home: HomeContent = {
       { src: '/images/field/team-walk.webp', alt: 'ثلاثة من فريق غيث الخير يحملون وجبات بين الخيام', caption: 'وجبات تُحمل إلى الخيام' },
       { src: '/images/field/child-gift.webp', alt: 'متطوع من غيث الخير يجلس مع طفل ويعطيه هدية', caption: 'لحظة مع طفل من الأسر المستفيدة' },
     ],
-    donateLabel: 'تبرّع الآن',
+    donateLabel: 'ساهم الآن',
     secondary: { label: 'تصفّح مشاريعنا', href: '#projects' },
   },
 
@@ -61,7 +61,7 @@ export const home: HomeContent = {
   projects: {
     title: 'اختر أين يصل',
     accent: 'خيرك',
-    text: 'أربعة مشاريع مستمرة في شمال غزة. تبرّع لمشروع بعينه، ونُريك ما وصل منه.',
+    text: 'أربعة مشاريع مستمرة في شمال غزة. ساهم في المشروع الذي تختاره، ونُريك ما وصل منه.',
     items: [
       {
         id: 'water',
@@ -72,9 +72,10 @@ export const home: HomeContent = {
         virtue: { text: 'أفضل الصدقة سقي الماء', source: 'رواه أحمد وأبو داود' },
         status: 'ongoing',
         icon: 'water',
-        funding: { raised: 8600, target: 10000 }, // mock
+        funding: { raised: 8600, target: 10000, donors: 214 }, // mock
         gift: { amount: 10, gives: 'تملأ 20 جالون ماء نقي' }, // mock
         donateHref: '#donate', // TODO: project payment link
+        href: '/projects/water', // TODO: details page
       },
       {
         id: 'food',
@@ -85,9 +86,10 @@ export const home: HomeContent = {
         virtue: { text: 'أَوْ إِطْعَامٌ فِي يَوْمٍ ذِي مَسْغَبَةٍ', source: 'سورة البلد، 14' },
         status: 'ongoing',
         icon: 'food',
-        funding: { raised: 8400, target: 15000 }, // mock
+        funding: { raised: 8400, target: 15000, donors: 168 }, // mock
         gift: { amount: 40, gives: 'سلة غذائية تكفي أسرة أسبوعًا' }, // mock
         donateHref: '#donate', // TODO: project payment link
+        href: '/projects/food', // TODO: details page
       },
       {
         id: 'vegetables',
@@ -98,9 +100,10 @@ export const home: HomeContent = {
         virtue: { text: 'يا ابن آدم، أَنفِق يُنفَق عليك', source: 'رواه مسلم' },
         status: 'ongoing',
         icon: 'veg',
-        funding: { raised: 2100, target: 6000 }, // mock
+        funding: { raised: 2100, target: 6000, donors: 57 }, // mock
         gift: { amount: 15, gives: 'سلة خضار طازجة لأسرة' }, // mock
         donateHref: '#donate', // TODO: project payment link
+        href: '/projects/vegetables', // TODO: details page
       },
       {
         id: 'cash',
@@ -111,9 +114,10 @@ export const home: HomeContent = {
         virtue: { text: 'ما نقص مالٌ من صدقة', source: 'رواه مسلم' },
         status: 'ongoing',
         icon: 'cash',
-        funding: { raised: 2300, target: 12000 }, // mock
+        funding: { raised: 2300, target: 12000, donors: 43 }, // mock
         gift: { amount: 50, gives: 'مساعدة عاجلة لأسرة' }, // mock
         donateHref: '#donate', // TODO: project payment link
+        href: '/projects/cash', // TODO: details page
       },
     ],
   },
@@ -129,7 +133,7 @@ export const home: HomeContent = {
   field: {
     tag: 'جولات الفريق · بيت لاهيا',
     title: 'من الميدان،',
-    accent: 'هكذا يصل تبرعك',
+    accent: 'هكذا تصل مساهمتك',
     text: 'صور حقيقية من جولات فريقنا، من حصر الاحتياج حتى باب الأسرة.',
     stops: [
       {
@@ -179,7 +183,7 @@ export const home: HomeContent = {
     funding: { raised: 6400, target: 20000 },
     perFamily: 40, // one basket
     familiesLabel: 'أسر ضمنّا سلّتها',
-    donateLabel: 'تبرّع للهدف',
+    donateLabel: 'ساهم في الهدف',
     donateHref: '#donate', // TODO: goal payment link
     secondary: { label: 'تصفّح مشاريعنا', href: '#projects' },
   },

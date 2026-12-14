@@ -103,7 +103,7 @@ export default function SiteHeader({ site }: Props) {
             className="grid h-10 min-w-10 place-items-center rounded-xl px-2.5 text-[14px] font-semibold text-forest ring-1 ring-line transition-colors hover:bg-forest-soft hover:ring-forest/20 lg:h-11 lg:min-w-11"
           />
           <Button href={site.donateHref} variant="forest" small>
-            {t.donate}
+            {t.contribute}
           </Button>
           <button
             type="button"

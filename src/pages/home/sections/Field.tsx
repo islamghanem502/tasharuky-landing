@@ -14,12 +14,12 @@ export default function Field({ field, socials }: Props) {
   const mask = `trail${useId().replace(/[^\w-]/g, '')}`
 
   return (
-    <section id="field" aria-labelledby="field-title" className="section-y bg-paper">
+    <section id="field" aria-labelledby="field-title" className="section-y bg-mist">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
           <div>
             <p className="text-[13px] font-bold text-rust sm:text-sm">{field.tag}</p>
-            <h2 id="field-title" className="mt-2 font-display text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold text-forest">
+            <h2 id="field-title" className="mt-2 text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold text-forest">
               {field.title} <Underline className="fill-soil">{field.accent}</Underline>
             </h2>
             <p className="mt-4 max-w-[34em] text-[15px] text-muted sm:text-base">{field.text}</p>
@@ -79,7 +79,7 @@ export default function Field({ field, socials }: Props) {
                   aria-hidden="true"
                   style={delay}
                   className={cn(
-                    'absolute start-0 top-1/2 z-10 -mt-[17px] grid size-[34px] place-items-center rounded-full bg-soil font-display text-[15px] font-bold text-white ring-4 ring-paper',
+                    'absolute start-0 top-1/2 z-10 -mt-[17px] grid size-[34px] place-items-center rounded-full bg-soil text-[15px] font-bold text-white ring-4 ring-mist',
                     'transition-[scale] delay-(--d) duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] md:relative md:inset-auto md:mx-auto md:mt-0 md:mb-4 md:size-10 md:text-base',
                     !seen && 'motion-safe:scale-0',
                   )}
@@ -106,7 +106,7 @@ export default function Field({ field, socials }: Props) {
                 </div>
 
                 <div style={delay} className={cn('transition-opacity delay-(--d) duration-700 md:mt-4 md:text-center', !seen && 'motion-safe:opacity-0')}>
-                  <h3 className="font-display text-[16px] font-bold text-forest sm:text-lg">{s.title}</h3>
+                  <h3 className="text-[16px] font-bold text-forest sm:text-lg">{s.title}</h3>
                   <p className="mt-1 text-[13px] leading-relaxed text-muted sm:text-sm md:mx-auto md:max-w-[22em]">{s.text}</p>
                 </div>
               </li>

@@ -14,7 +14,7 @@ export default function Partners({ partners }: Props) {
       <div className="wrap">
         <h2
           id="partners-title"
-          className="flex items-center gap-4 font-display text-[15px] font-bold text-forest before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line sm:gap-6 sm:text-lg"
+          className="flex items-center gap-4 text-[15px] font-bold text-forest before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line sm:gap-6 sm:text-lg"
         >
           {partners.title}
         </h2>
@@ -55,7 +55,7 @@ function PartnerCard({ partner }: { partner: Partner }) {
         <img src={partner.logo} alt="" loading="lazy" className="max-h-full max-w-full object-contain" />
       </span>
       <span>
-        <span className="block font-display text-[15px] leading-snug font-bold text-forest sm:text-base">{partner.name}</span>
+        <span className="block text-[15px] leading-snug font-bold text-forest sm:text-base">{partner.name}</span>
         <span className="mt-1 block text-[13px] text-muted">{partner.place}</span>
       </span>
     </>
@@ -63,7 +63,7 @@ function PartnerCard({ partner }: { partner: Partner }) {
   const box = 'flex items-center gap-4 rounded-2xl p-2'
 
   return partner.href ? (
-    <a href={partner.href} target="_blank" rel="noreferrer" className={cn(box, 'transition-colors hover:bg-paper')}>
+    <a href={partner.href} target="_blank" rel="noreferrer" className={cn(box, 'transition-colors hover:bg-mist')}>
       {body}
     </a>
   ) : (

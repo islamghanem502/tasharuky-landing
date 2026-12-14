@@ -1,5 +1,4 @@
 import type { HomeContent, SiteContent } from '@/types/content'
-import EarthBand from '@/components/brand/EarthBand'
 import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import About from './sections/About'
@@ -17,7 +16,6 @@ type Props = { site: SiteContent; content: HomeContent }
 export default function HomePage({ site, content }: Props) {
   return (
     <>
-      <EarthBand />
       <SiteHeader site={site} />
       <main>
         <Hero hero={content.hero} donateHref={site.donateHref} />

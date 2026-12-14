@@ -21,34 +21,32 @@ export default function NextGoal({ goal }: Props) {
   const families = { reached: Math.floor(raised / goal.perFamily), total: Math.round(target / goal.perFamily) }
 
   return (
-    <section id="next-goal" aria-labelledby="goal-title" className="relative isolate bg-forest text-white">
-      <div aria-hidden="true" className="grain absolute inset-0 -z-10" />
-
+    <section id="next-goal" aria-labelledby="goal-title" className="bg-mist text-ink">
       <div
         ref={ref}
-        className="wrap grid grid-cols-[1fr_auto] gap-x-5 gap-y-6 pt-12 pb-4 sm:gap-x-8 sm:pt-16 lg:grid-cols-[minmax(0,38rem)_auto] lg:grid-rows-[1fr_auto_auto_auto_auto_1fr] lg:justify-center lg:gap-x-24 lg:gap-y-0 lg:pt-20 xl:gap-x-28"
+        className="wrap grid grid-cols-[1fr_auto] gap-x-5 gap-y-6 py-12 sm:gap-x-8 sm:py-16 lg:grid-cols-[minmax(0,38rem)_auto] lg:grid-rows-[1fr_auto_auto_auto_auto_1fr] lg:justify-center lg:gap-x-24 lg:gap-y-0 lg:py-20 xl:gap-x-28"
       >
         <div className="col-span-2 lg:col-span-1 lg:row-start-2">
-          <p className="text-[13px] font-bold text-soil sm:text-sm">{goal.lead}</p>
-          <h2 id="goal-title" className="mt-2 font-display text-[clamp(1.8rem,3.8vw,3.1rem)] leading-tight font-bold">
+          <p className="text-[13px] font-bold text-rust sm:text-sm">{goal.lead}</p>
+          <h2 id="goal-title" className="mt-2 text-[clamp(1.8rem,3.8vw,3.1rem)] leading-tight font-bold text-forest">
             {goal.title} <Underline className="fill-soil">{goal.accent}</Underline>
           </h2>
         </div>
 
-        <p className="col-span-2 row-start-3 max-w-[34em] text-[15px] text-white/75 sm:text-base lg:col-span-1 lg:row-start-3 lg:mt-4">{goal.text}</p>
+        <p className="col-span-2 row-start-3 max-w-[34em] text-[15px] text-ink/75 sm:text-base lg:col-span-1 lg:row-start-3 lg:mt-4">{goal.text}</p>
 
         {/* numbers, beside the drop on phones */}
         <dl className="row-start-2 self-center lg:row-start-4 lg:mt-7 sm:flex sm:items-end sm:gap-10">
           <div>
-            <dt className="text-[13px] text-white/65 sm:text-sm">{t.raisedSoFar}</dt>
-            <dd className="mt-1 text-[clamp(1.9rem,4.2vw,2.8rem)] leading-none font-bold">{money(raised)}</dd>
-            <dd className="mt-1.5 text-[13px] text-white/65 sm:text-sm">{t.ofGoal(money(target), percent(pct))}</dd>
+            <dt className="text-[13px] text-muted sm:text-sm">{t.raisedSoFar}</dt>
+            <dd className="mt-1 text-[clamp(1.9rem,4.2vw,2.8rem)] leading-none font-bold text-forest">{money(raised)}</dd>
+            <dd className="mt-1.5 text-[13px] text-muted sm:text-sm">{t.ofGoal(money(target), percent(pct))}</dd>
           </div>
-          <div className="mt-5 border-t border-white/15 pt-4 sm:mt-0 sm:border-t-0 sm:border-s sm:ps-10 sm:pt-0">
-            <dt className="text-[13px] text-white/65 sm:text-sm">{goal.familiesLabel}</dt>
-            <dd className="mt-1 text-[clamp(1.3rem,2.6vw,1.8rem)] leading-none font-bold">
+          <div className="mt-5 border-t border-line pt-4 sm:mt-0 sm:border-t-0 sm:border-s sm:ps-10 sm:pt-0">
+            <dt className="text-[13px] text-muted sm:text-sm">{goal.familiesLabel}</dt>
+            <dd className="mt-1 text-[clamp(1.3rem,2.6vw,1.8rem)] leading-none font-bold text-forest">
               {number(families.reached)}{' '}
-              <span className="text-[0.6em] font-medium text-white/65">
+              <span className="text-[0.6em] font-medium text-muted">
                 {t.of} {number(families.total)}
               </span>
             </dd>
@@ -56,10 +54,10 @@ export default function NextGoal({ goal }: Props) {
         </dl>
 
         <div className="col-span-2 row-start-4 flex flex-wrap gap-3 lg:col-span-1 lg:row-start-5 lg:mt-8">
-          <Button href={goal.donateHref} variant="light" className="max-sm:grow">
+          <Button href={goal.donateHref} className="max-sm:grow">
             {goal.donateLabel}
           </Button>
-          <Button href={goal.secondary.href} variant="ghost" icon={null} className="max-sm:grow">
+          <Button href={goal.secondary.href} variant="outline" icon={null} className="max-sm:grow">
             {goal.secondary.label}
           </Button>
         </div>
@@ -91,7 +89,7 @@ function Drop({ image, seen, className }: DropProps) {
           <span
             key={d}
             style={{ animationDelay: `${d}s` }}
-            className="absolute inset-0 rounded-[50%] border border-white/35 opacity-0 motion-safe:animate-ripple motion-reduce:opacity-40"
+            className="absolute inset-0 rounded-[50%] border border-forest/25 opacity-0 motion-safe:animate-ripple motion-reduce:opacity-40"
           />
         ))}
       </div>
