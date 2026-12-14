@@ -177,10 +177,16 @@ export const home: HomeContent = {
   },
 
   partners: {
-    title: 'Our partners in giving',
+    lead: 'In partnership with',
+    title: 'Our partners',
+    accent: 'in giving',
     items: [
       { name: 'National Ribat for the Support of the Palestinian People', logo: '/images/partners/ribat.webp', place: 'Mauritania' },
       { name: 'Kaaf Humanitarian', logo: '/images/partners/kaf.webp', place: 'Al Islah Society · Bahrain', href: 'https://kaaf.bh' },
+      // from the live site's partner strip; TODO: their logos
+      { name: 'Palestinian Ministry of Health', icon: 'health', place: 'Gaza' },
+      { name: 'Beit Lahia Municipality', icon: 'place', place: 'North Gaza' },
+      { name: 'Ministry of Education and Higher Education', icon: 'education', place: 'Gaza' },
     ],
     invite: { text: 'Represent an organization and want to give with us?', link: { label: 'Get in touch', href: '#contact' } },
   },

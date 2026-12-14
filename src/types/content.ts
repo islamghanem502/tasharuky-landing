@@ -59,10 +59,12 @@ export type Vision = {
   goals: Goal[]
 }
 
-export type Partner = { name: string; logo: string; place: string; href?: string }
+export type Partner = { name: string; logo?: string; icon?: IconName; place: string; href?: string } // icon until the logo comes
 
 export type Partners = {
+  lead: string // small line above the title
   title: string
+  accent: string // last words, underlined
   items: Partner[]
   invite: { text: string; link: NavLink } // for groups that want to join
 }

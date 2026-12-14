@@ -165,10 +165,16 @@ export const home: HomeContent = {
   },
 
   partners: {
-    title: 'شركاؤنا في الخير',
+    lead: 'بالشراكة مع',
+    title: 'شركاؤنا',
+    accent: 'في الخير',
     items: [
       { name: 'الرباط الوطني لنصرة الشعب الفلسطيني', logo: '/images/partners/ribat.webp', place: 'موريتانيا' },
       { name: 'كاف الإنسانية', logo: '/images/partners/kaf.webp', place: 'جمعية الإصلاح · البحرين', href: 'https://kaaf.bh' }, // TODO: larger logo
+      // from the live site's partner strip; TODO: their logos
+      { name: 'وزارة الصحة الفلسطينية', icon: 'health', place: 'غزة' },
+      { name: 'بلدية بيت لاهيا', icon: 'place', place: 'شمال غزة' },
+      { name: 'وزارة التربية والتعليم العالي', icon: 'education', place: 'غزة' },
     ],
     invite: { text: 'تمثّل جهة وتودّ أن تشاركنا الخير؟', link: { label: 'تواصل معنا', href: '#contact' } },
   },
