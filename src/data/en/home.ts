@@ -86,6 +86,7 @@ export const home: HomeContent = {
         target: 15000,
         donors: 78,
         ends: '2026-12-24',
+        virtue: { text: 'Or feeding on a day of severe hunger', source: 'Al-Balad 90:14' },
       },
       {
         id: 8911,
