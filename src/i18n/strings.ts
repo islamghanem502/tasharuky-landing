@@ -27,8 +27,6 @@ const ar = {
   nextPhoto: (caption: string) => `الصورة التالية: ${caption}`,
   play: 'تشغيل',
   pause: 'إيقاف',
-  // hadith
-  charityVirtue: 'من فضل الصدقة',
   // projects
   prevProject: 'المشروع السابق',
   nextProject: 'المشروع التالي',
@@ -68,7 +66,6 @@ const en: Strings = {
   nextPhoto: (caption: string) => `Next photo: ${caption}`,
   play: 'Play',
   pause: 'Pause',
-  charityVirtue: 'On the virtue of charity',
   prevProject: 'Previous project',
   nextProject: 'Next project',
   projectOf: (n: number, total: number) => `Project ${n} of ${total}`,

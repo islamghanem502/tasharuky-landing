@@ -1,30 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Slide } from '@/types/content'
-import { frameMask, frameOver, framePedestal, frameRim } from '@/components/brand/paint'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 
 type Props = { slides: Slide[]; className?: string }
 
-// Cut-out as a CSS mask over the whole frame box
-const cutout = `url("data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 640" preserveAspectRatio="none"><path d="${frameMask}"/></svg>`,
-)}")`
-const masked = {
-  maskImage: cutout,
-  WebkitMaskImage: cutout,
-  maskSize: '100% 100%',
-  WebkitMaskSize: '100% 100%',
-  maskRepeat: 'no-repeat',
-  WebkitMaskRepeat: 'no-repeat',
-}
+// Shapes share a 560 x 640 box. The photo is a circle at (280, 262), radius 212, in a paper ring.
+// The stand leaves the ring on its tangent, narrows to a waist and flares to the bottom edge,
+// 20 past it so no seam shows.
+const stand =
+  'M20,660L20,640C84,640 140,600 140,548C140,496 136.7,447.8 96.5,390.5A224,224 0 1 1 463.5,390.5C423.3,447.8 420,496 420,548C420,600 476,640 540,640L540,660Z'
 
 // Photos are 1600px, with an 800px copy and a 120px-tall thumbnail beside them
 const small = (src: string) => src.replace(/\.webp$/, '-800.webp')
 const thumb = (src: string) => src.replace(/\.webp$/, '-thumb.webp')
 
-// Field photos in a paint frame on a paper stand.
+// Field photos in a round frame on a paper stand, with a dotted orbit behind.
 // The side photos switch slides; the middle button pauses, its ring shows the time left.
 export default function HeroPhotos({ slides, className }: Props) {
   const reduced = useReducedMotion()
@@ -70,42 +62,41 @@ export default function HeroPhotos({ slides, className }: Props) {
 
   return (
     <section ref={ref} aria-roledescription={t.gallery} aria-label={t.fromField} className={cn('group/photos @container relative aspect-[560/640]', className)}>
-      {/* paper: the stand and the blotchy rim */}
-      <svg aria-hidden="true" viewBox="0 0 560 640" className="absolute inset-0 size-full overflow-visible fill-white">
-        <path d={framePedestal} />
-        <path d={frameRim} />
+      {/* behind: a dotted orbit with slow dots, a green crescent and the paper stand */}
+      <svg aria-hidden="true" viewBox="0 0 560 640" className="absolute inset-0 size-full overflow-visible ltr:-scale-x-100">
+        <circle cx="280" cy="262" r="258" fill="none" strokeWidth="1.5" strokeDasharray="1 9" strokeLinecap="round" className="stroke-white/35" />
+        <g className="origin-[280px_262px] [transform-box:view-box] motion-safe:animate-orbit">
+          <circle cx="82" cy="96" r="9" className="fill-orange" />
+          <circle cx="503" cy="133" r="5" className="fill-white" />
+          <circle cx="38" cy="350" r="6" className="fill-green-light" />
+        </g>
+        <circle cx="258" cy="244" r="230" className="fill-green" />
+        <path d={stand} className="fill-paper" />
       </svg>
 
-      {/* photos inside the cut-out, crossfading */}
-      <div className="absolute inset-0" style={masked}>
-        <div className="absolute start-[8%] top-[4%] h-[74%] w-[84%] bg-forest-deep">
-          {slides.map((s, i) =>
-            mounted(i) ? (
-              <img
-                key={s.src}
-                src={s.src}
-                srcSet={`${small(s.src)} 800w, ${s.src} 1600w`}
-                sizes="(min-width: 1024px) 460px, min(78vw, 340px)"
-                alt={i === active ? s.alt : ''}
-                aria-hidden={i !== active}
-                width={1600}
-                height={1200}
-                fetchPriority={i === 0 ? 'high' : 'low'}
-                style={{ objectPosition: s.focus }}
-                className={cn(
-                  'absolute inset-0 size-full object-cover transition-[opacity,scale] duration-[1.4s] ease-soft motion-reduce:transition-none',
-                  i === active ? 'scale-100 opacity-100' : 'scale-[1.06] opacity-0',
-                )}
-              />
-            ) : null,
-          )}
-        </div>
+      {/* photos in the circle, crossfading */}
+      <div className="absolute start-[12.14%] top-[7.81%] h-[66.25%] w-[75.71%] overflow-hidden rounded-full bg-forest-deep">
+        {slides.map((s, i) =>
+          mounted(i) ? (
+            <img
+              key={s.src}
+              src={s.src}
+              srcSet={`${small(s.src)} 800w, ${s.src} 1600w`}
+              sizes="(min-width: 1280px) 364px, (min-width: 1024px) 303px, (min-width: 640px) 333px, min(76vw, 288px)"
+              alt={i === active ? s.alt : ''}
+              aria-hidden={i !== active}
+              width={1600}
+              height={1200}
+              fetchPriority={i === 0 ? 'high' : 'low'}
+              style={{ objectPosition: s.focus }}
+              className={cn(
+                'absolute inset-0 size-full object-cover transition-[opacity,scale] duration-[1.4s] ease-soft motion-reduce:transition-none',
+                i === active ? 'scale-100 opacity-100' : 'scale-[1.06] opacity-0',
+              )}
+            />
+          ) : null,
+        )}
       </div>
-
-      {/* paper over the photo edge */}
-      <svg aria-hidden="true" viewBox="0 0 560 640" className="pointer-events-none absolute inset-0 size-full fill-white">
-        <path d={frameOver} />
-      </svg>
 
       {/* controls on the stand: previous, pause, next */}
       <div className="absolute inset-x-0 top-[87.5%] flex -translate-y-1/2 items-center justify-center gap-[clamp(10px,3cqw,18px)] motion-safe:animate-rise">
@@ -118,15 +109,15 @@ export default function HeroPhotos({ slides, className }: Props) {
               aria-label={label(s.caption)}
               onClick={() => show(at(step))}
               className={cn(
-                'size-[clamp(40px,9.6cqw,54px)] overflow-hidden rounded-full ring-[3px] ring-white shadow-[0_6px_16px_-6px_rgb(1_34_25/0.55)] transition-transform duration-300 ease-soft hover:scale-110',
+                'size-[clamp(40px,9.6cqw,54px)] overflow-hidden rounded-full ring-[3px] ring-white shadow-[0_8px_18px_-8px_rgb(1_34_25/0.6)] transition-transform duration-300 ease-soft hover:scale-110',
                 step === 1 ? 'order-3' : 'order-1',
               )}
             >
               <img
                 src={thumb(s.src)}
                 alt=""
-                width={213}
-                height={160}
+                width={160}
+                height={120}
                 fetchPriority="low"
                 style={{ objectPosition: s.focus }}
                 className="size-full object-cover"

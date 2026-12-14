@@ -1,5 +1,5 @@
 import type { Icon as PhosphorIcon, IconProps } from '@phosphor-icons/react'
-import { Basket, BookOpenText, Carrot, Drop, FirstAidKit, HandCoins, HandHeart, Plant } from '@phosphor-icons/react'
+import { Basket, BookOpenText, Carrot, Drop, FirstAidKit, HandCoins, HandHeart, MapPin, Package, Plant, UsersThree } from '@phosphor-icons/react'
 import type { IconName } from '@/types/content'
 import { cn } from '@/lib/utils'
 
@@ -13,6 +13,9 @@ const icons: Record<IconName, PhosphorIcon> = {
   health: FirstAidKit,
   empower: Plant,
   education: BookOpenText,
+  people: UsersThree,
+  parcel: Package,
+  place: MapPin,
 }
 
 // Duotone icon in brand colors

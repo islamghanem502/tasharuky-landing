@@ -1,35 +1,33 @@
 import { Drop, HandHeart } from '@phosphor-icons/react'
 import type { Hero as HeroContent } from '@/types/content'
+import Birds from '@/components/brand/Birds'
 import DrawnHeart from '@/components/brand/DrawnHeart'
-import { splash } from '@/components/brand/paint'
 import Button from '@/components/shared/Button'
 import HeroPhotos from './HeroPhotos'
 
 type Props = { hero: HeroContent; donateHref: string }
 
-// Hero in the dark green: words beside field photos in a paint frame.
-// The frame's paper stand runs into the white section below.
+// Hero in the dark green: words beside field photos in a round frame.
+// The frame's paper stand runs into the paper section below; an orange sun rises beside it.
 export default function Hero({ hero, donateHref }: Props) {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-forest [&_:focus-visible]:outline-orange">
-      {/* faded field photo behind it all: small, gray and soft, it is barely seen */}
+      {/* field photo in gray under an even green shade */}
       <img
         src={hero.backdrop}
+        srcSet={`${hero.backdrop.replace(/\.webp$/, '-800.webp')} 800w, ${hero.backdrop} 1280w`}
+        sizes="100vw"
         alt=""
-        width={720}
-        height={405}
-        fetchPriority="low"
-        className="absolute inset-0 -z-20 size-full object-cover opacity-[.11] mix-blend-luminosity"
+        width={1280}
+        height={720}
+        fetchPriority="high"
+        className="absolute inset-0 -z-20 size-full object-cover"
       />
-      {/* shade: deep behind the words and under the header, a green glow behind the photos */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-forest)_80%,transparent),transparent_28%),linear-gradient(to_left,var(--color-forest)_8%,color-mix(in_oklab,var(--color-forest)_55%,transparent)_52%,transparent_80%),radial-gradient(42%_58%_at_24%_62%,color-mix(in_oklab,var(--color-green)_22%,transparent),transparent_72%)] ltr:bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-forest)_80%,transparent),transparent_28%),linear-gradient(to_right,var(--color-forest)_8%,color-mix(in_oklab,var(--color-forest)_55%,transparent)_52%,transparent_80%),radial-gradient(42%_58%_at_76%_62%,color-mix(in_oklab,var(--color-green)_22%,transparent),transparent_72%)]"
-      />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-forest/90" />
 
-      <div className="wrap grid pt-[calc(var(--nav-h)+1.75rem)] sm:pt-[calc(var(--nav-h)+2.5rem)] lg:min-h-[min(100svh,880px)] lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-x-10 lg:pt-(--nav-h) xl:grid-cols-[minmax(0,1fr)_530px]">
+      <div className="wrap grid pt-[calc(var(--nav-h)+2rem)] sm:pt-[calc(var(--nav-h)+3rem)] lg:min-h-[min(100svh,860px)] lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-x-14 lg:pt-(--nav-h) xl:grid-cols-[minmax(0,1fr)_480px] xl:gap-x-24">
         {/* words */}
-        <div className="relative z-10 self-center pb-9 sm:pb-12 lg:pb-14">
+        <div className="relative z-10 self-center pb-10 sm:pb-14 lg:pb-16">
           <p className="flex items-center gap-3 text-orange">
             <Drop aria-hidden="true" weight="light" className="size-7 shrink-0 sm:size-8" />
             <span aria-hidden="true" className="h-7 w-px bg-white/25" />
@@ -40,7 +38,7 @@ export default function Hero({ hero, donateHref }: Props) {
 
           <h1
             id="hero-title"
-            className="mt-4 text-[clamp(2.15rem,5.6vw,4.25rem)] leading-[1.3] font-bold text-white sm:mt-5 lg:text-[clamp(2.5rem,4.4vw,4.25rem)] en:text-[clamp(1.9rem,5.4vw,3.9rem)] en:leading-[1.12] lg:en:text-[clamp(2.3rem,4vw,3.9rem)]"
+            className="mt-4 text-[clamp(2.15rem,5.6vw,4rem)] leading-[1.3] font-bold text-white sm:mt-5 lg:text-[clamp(2.5rem,4.2vw,4rem)] en:text-[clamp(1.9rem,5.4vw,3.75rem)] en:leading-[1.12] lg:en:text-[clamp(2.3rem,3.9vw,3.75rem)]"
           >
             {hero.lead} <DrawnHeart className="-ms-2 h-[0.58em] -rotate-12 align-[0.4em] ltr:rotate-12" />
             <span className="block text-green-light">{hero.accent}</span>
@@ -59,17 +57,17 @@ export default function Hero({ hero, donateHref }: Props) {
           </div>
         </div>
 
-        {/* photos, with the splash peeking from behind the paper */}
-        <div className="relative mx-auto w-full max-w-[380px] self-end sm:max-w-[440px] lg:max-w-none">
+        {/* photos; a half sun on the section's bottom edge, on the words' side; birds over the frame */}
+        <div className="relative mx-auto w-full max-w-[340px] self-end sm:max-w-[440px] lg:max-w-none">
+          <Birds className="absolute -end-[4%] -top-[9%] w-[32%] text-white/55" />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -start-[34%] bottom-0 w-[64%] origin-bottom motion-safe:animate-splat lg:-start-[36%] lg:w-[78%]"
+            className="pointer-events-none absolute -start-[30%] top-full aspect-square w-[58%] -translate-y-1/2 motion-safe:animate-sunrise"
           >
-            {/* the tall side faces the words */}
-            <svg viewBox="0 0 420 240" className="block w-full fill-orange rtl:-scale-x-100">
-              <path d={splash} />
-            </svg>
-            <HandHeart weight="light" className="absolute start-[28%] bottom-[8%] size-[24%] -rotate-6 text-white max-sm:hidden" />
+            <span className="absolute inset-0 rounded-full border-2 border-orange/50 motion-safe:animate-ripple" />
+            <span className="absolute inset-0 rounded-full border-2 border-orange/50 [animation-delay:1.8s] motion-safe:animate-ripple" />
+            <span className="absolute inset-0 rounded-full bg-orange" />
+            <HandHeart weight="light" className="absolute start-[28%] top-[12%] size-[30%] -rotate-6 text-white max-sm:hidden" />
           </div>
           <HeroPhotos slides={hero.slides} className="relative z-10" />
         </div>

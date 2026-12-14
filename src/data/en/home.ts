@@ -38,23 +38,22 @@ export const home: HomeContent = {
     secondary: { label: 'See our projects', href: '#projects' },
   },
 
+  // real totals from the live site counters
   impact: {
     title: 'Thank you for all we’ve achieved together',
-    note: 'North Gaza, since 2023',
+    note: 'Behind every number, a family',
     stats: [
-      // mock totals
-      { value: 1250, label: 'Families reached', icon: 'family' },
-      { value: 18000, label: 'Gallons of clean water', icon: 'water' },
-      { value: 2400, label: 'Food baskets', icon: 'food' },
-      { value: 950, label: 'Vegetable baskets', icon: 'veg' },
+      { value: 101507, label: 'Beneficiaries of our services', icon: 'people', plus: true },
+      { value: 78, label: 'Charity projects', icon: 'parcel' },
+      { value: 2023, label: 'The year we began in Beit Lahia', icon: 'place', year: true },
     ],
   },
 
-  hadith: {
-    narrator: 'Narrated by Abu Hurayrah (may Allah be pleased with him)',
-    text: 'The Messenger of Allah ﷺ said: “Charity does not decrease wealth. No one forgives except that Allah increases him in honor, and no one humbles himself for the sake of Allah except that Allah raises him.”',
-    highlight: 'Charity does not decrease wealth.',
-    source: 'Sahih Muslim, 2588',
+  dua: {
+    label: 'Our prayer with every contribution',
+    text: 'رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ',
+    meaning: 'Our Lord, accept this from us. You are the All-Hearing, the All-Knowing.',
+    source: 'Al-Baqarah 2:127',
   },
 
   about: {
@@ -63,10 +62,6 @@ export const home: HomeContent = {
     text: 'A charity from Beit Lahia providing relief and development across the Gaza Strip, with a focus on those most in need: emergency relief, health, psychosocial support and education. Our aim is a capable, empowered Palestinian community.',
     area: 'Beit Lahia, North Gaza',
     since: 2023,
-    figures: [
-      { value: 101507, label: 'Beneficiaries', plus: true },
-      { value: 78, label: 'Charity projects' },
-    ],
     serves: {
       title: 'Who we serve:',
       text: 'individuals and families across North Gaza facing economic hardship, displacement or other circumstances that call for support. We work to ease their burden and improve their quality of life.',

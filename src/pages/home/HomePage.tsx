@@ -2,8 +2,8 @@ import type { HomeContent, SiteContent } from '@/types/content'
 import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import About from './sections/About'
+import Dua from './sections/Dua'
 import Field from './sections/Field'
-import HadithCard from './sections/HadithCard'
 import Hero from './sections/Hero'
 import Impact from './sections/Impact'
 import NextGoal from './sections/NextGoal'
@@ -21,7 +21,7 @@ export default function HomePage({ site, content }: Props) {
       <main>
         <Hero hero={content.hero} donateHref={site.donateHref} />
         <Impact impact={content.impact} />
-        <HadithCard hadith={content.hadith} />
+        <Dua dua={content.dua} />
         <Projects projects={content.projects} />
         <Field field={content.field} socials={site.socials} />
         <About about={content.about} />

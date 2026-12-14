@@ -1,17 +1,14 @@
 import type { About as AboutContent } from '@/types/content'
 import Underline from '@/components/brand/Underline'
-import { useCountUp } from '@/hooks/useCountUp'
 import { useInView } from '@/hooks/useInView'
 import { useLocale } from '@/i18n/locale'
-import { number, plus } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 type Props = { about: AboutContent }
 
-// About: who we are and our totals, beside the olive tree
+// About: who we are and whom we serve, beside the olive tree
 export default function About({ about }: Props) {
-  const { dir, t } = useLocale()
-  const { ref, values } = useCountUp<HTMLDListElement>(about.figures.map((f) => f.value))
+  const { t } = useLocale()
 
   return (
     <section id="about" aria-labelledby="about-title" className="section-y bg-white">
@@ -25,17 +22,6 @@ export default function About({ about }: Props) {
           </h2>
           <p className="mt-4 max-w-[36em] text-[15px] text-ink/80 sm:text-base">{about.text}</p>
 
-          {/* real totals, then who they are */}
-          <dl ref={ref} className="mt-7 flex max-w-[36em] gap-x-7 border-t border-line pt-6 sm:gap-x-10">
-            {about.figures.map((f, i) => (
-              <div key={f.label} className="flex flex-col-reverse gap-1.5 not-first:border-s not-first:border-line not-first:ps-7 sm:not-first:ps-10">
-                <dt className="text-[13px] font-medium text-muted sm:text-sm">{f.label}</dt>
-                <dd className="text-[clamp(1.75rem,3vw,2.4rem)] leading-none font-bold text-forest tabular-nums">
-                  {f.plus ? plus(values[i], dir) : number(values[i])}
-                </dd>
-              </div>
-            ))}
-          </dl>
           <p className="mt-6 max-w-[36em] rounded-2xl bg-green-pale px-4 py-3.5 text-[13.5px] leading-relaxed text-ink/80 sm:px-5 sm:text-[14.5px]">
             <b className="font-bold text-forest">{about.serves.title}</b> {about.serves.text}
           </p>

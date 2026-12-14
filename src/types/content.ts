@@ -27,7 +27,7 @@ export type Quote = { text: string; source: string }
 export type ProjectStatus = 'ongoing' | 'completed'
 
 // Brand icon keys
-export type IconName = 'family' | 'water' | 'food' | 'veg' | 'cash' | 'support' | 'health' | 'empower' | 'education'
+export type IconName = 'family' | 'water' | 'food' | 'veg' | 'cash' | 'support' | 'health' | 'empower' | 'education' | 'people' | 'parcel' | 'place'
 
 export type Project = {
   id: string
@@ -73,12 +73,9 @@ export type About = {
   text: string
   area: string
   since: number
-  figures: Figure[] // totals from the live site counters
   serves: { title: string; text: string } // who we serve
   image: Image
 }
-
-export type Figure = { value: number; label: string; plus?: boolean }
 
 export type Image = { src: string; alt: string }
 
@@ -100,16 +97,16 @@ export type Hero = {
   lead: string // first headline line
   accent: string // second line, in light green
   text: string
-  slides: Slide[] // field photos in the paint frame
-  backdrop: string // faded photo behind the hero
+  slides: Slide[] // field photos in the round frame
+  backdrop: string // gray field photo under the green shade
   donateLabel: string
   secondary: NavLink // the quieter second action
 }
 
-export type Hadith = {
-  narrator: string
-  text: string
-  highlight: string // colored part of text
+export type Dua = {
+  label: string // small heading above it
+  text: string // always the Arabic words
+  meaning?: string // English page: the meaning under the Arabic
   source: string
 }
 
@@ -117,12 +114,14 @@ export type Stat = {
   value: number
   label: string
   icon: IconName
+  plus?: boolean // shown as 1,250+
+  year?: boolean // shown as is, not counted
 }
 
 export type Impact = {
   title: string
-  note: string
-  stats: Stat[]
+  note: string // handwritten line under the title
+  stats: Stat[] // three, one per card color
 }
 
 export type NextGoal = {
@@ -142,7 +141,7 @@ export type NextGoal = {
 export type HomeContent = {
   hero: Hero
   impact: Impact
-  hadith: Hadith
+  dua: Dua
   about: About
   vision: Vision
   projects: Projects

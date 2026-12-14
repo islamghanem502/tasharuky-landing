@@ -29,23 +29,22 @@ export const home: HomeContent = {
     secondary: { label: 'شاهد مشاريعنا', href: '#projects' },
   },
 
+  // real totals from the live site counters
   impact: {
     title: 'شكرًا على ما حققناه معًا',
-    note: 'منذ 2023 في شمال غزة',
+    note: 'وراء كل رقم أسرة',
     stats: [
-      // mock totals
-      { value: 1250, label: 'أسرة وصلها الدعم', icon: 'family' },
-      { value: 18000, label: 'جالون ماء نقي', icon: 'water' },
-      { value: 2400, label: 'سلة غذائية', icon: 'food' },
-      { value: 950, label: 'سلة خضار طازجة', icon: 'veg' },
+      { value: 101507, label: 'مستفيد من خدماتنا', icon: 'people', plus: true },
+      { value: 78, label: 'مشروعًا خيريًا', icon: 'parcel' },
+      { value: 2023, label: 'بدأنا العمل في بيت لاهيا', icon: 'place', year: true },
     ],
   },
 
-  hadith: {
-    narrator: 'عن أبي هريرة رضي الله عنه',
-    text: 'قال رسول الله ﷺ: مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ، وَمَا زَادَ اللَّهُ عَبْدًا بِعَفْوٍ إِلَّا عِزًّا، وَمَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلَّا رَفَعَهُ اللَّهُ',
-    highlight: 'مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ',
-    source: 'أخرجه مسلم (2588)',
+  // verse said when a gift is given (Al-Baqarah 127)
+  dua: {
+    label: 'دعاؤنا مع كل مساهمة',
+    text: 'رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ',
+    source: 'سورة البقرة، الآية 127',
   },
 
   // from the live about page, shortened
@@ -55,10 +54,6 @@ export const home: HomeContent = {
     text: 'جمعية خيرية من بيت لاهيا، تقدّم الإغاثة والتنمية لأهل قطاع غزة وتخصّ الفئات الأشد حاجة، في الإغاثة والصحة والدعم النفسي والاجتماعي والتعليم. غايتنا مجتمع فلسطيني قادر ومتمكّن.',
     area: 'شمال غزة، بيت لاهيا',
     since: 2023,
-    figures: [
-      { value: 101507, label: 'مستفيد من خدماتنا', plus: true },
-      { value: 78, label: 'مشروعًا خيريًا' },
-    ],
     serves: {
       title: 'من نخدم؟',
       text: 'الأفراد والأسر في شمال قطاع غزة ممن يواجهون ضيقًا اقتصاديًا أو نزوحًا أو ظروفًا أخرى تتطلب العون، نسعى لتحسين حياتهم وتخفيف معاناتهم.',
