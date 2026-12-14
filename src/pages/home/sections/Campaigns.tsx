@@ -1,10 +1,11 @@
-import type { ReactNode } from 'react'
-import { ArrowLeft, LockSimple, Receipt, SealCheck, Users } from '@phosphor-icons/react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { ArrowLeft, Users } from '@phosphor-icons/react'
 import type { Campaign, Campaigns as CampaignsContent, IconName } from '@/types/content'
 import Underline from '@/components/brand/Underline'
 import BrandIcon from '@/components/shared/BrandIcon'
 import Button from '@/components/shared/Button'
 import { useInView } from '@/hooks/useInView'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useLocale } from '@/i18n/locale'
 import { money, number } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -17,7 +18,8 @@ const tone = (c: Campaign) => tones[c.icon] ?? 'bg-green-light'
 
 const pct = (c: Campaign) => Math.min(100, Math.round((c.raised / c.target) * 100))
 const usd = (n: number) => money(Math.round(n))
-const page = (giving: string, c: Campaign) => `${giving}/campaign/${c.id}`
+// a sample has no page yet: it opens the campaign list
+const page = (giving: string, c: Campaign) => (c.sample ? `${giving}/campaigns` : `${giving}/campaign/${c.id}`)
 
 // whole days until the last day; 0 once it has passed
 function daysLeft(ends?: string) {
@@ -25,13 +27,12 @@ function daysLeft(ends?: string) {
   return Math.max(0, Math.ceil((new Date(ends).getTime() - Date.now()) / 864e5))
 }
 
-const slot = 'w-[84%] max-w-[340px] shrink-0 snap-start sm:w-auto sm:max-w-none'
 const shadow = 'shadow-[0_2px_6px_rgb(7_58_47/0.05),0_30px_60px_-32px_rgb(7_58_47/0.55)]'
 
 // Open campaigns from the giving platform: the one nearest its goal large, the rest as cards under it.
 // Every button goes to the platform, where the payment happens.
 export default function Campaigns({ campaigns, giving }: Props) {
-  const lead = campaigns.open.reduce((a, b) => (pct(b) > pct(a) ? b : a))
+  const lead = campaigns.open.filter((c) => !c.sample).reduce((a, b) => (pct(b) > pct(a) ? b : a)) // a real one
   const rest = campaigns.open.filter((c) => c !== lead)
 
   return (
@@ -48,19 +49,105 @@ export default function Campaigns({ campaigns, giving }: Props) {
 
         <Featured c={lead} giving={giving} />
 
-        {/* phones: a row that scrolls sideways; wider screens: a grid */}
-        <ul className="no-scrollbar relative -mx-(--gutter) mt-5 flex snap-x snap-mandatory scroll-px-(--gutter) gap-4 overflow-x-auto px-(--gutter) pt-1 pb-10 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pt-0 sm:pb-0 lg:grid-cols-3 lg:gap-6">
+        <Rail giving={giving}>
           {rest.map((c) => (
-            <li key={c.id} className={slot}>
-              <Card c={c} giving={giving} />
-            </li>
+            <Card key={c.id} c={c} giving={giving} />
           ))}
-          <li className={cn(slot, rest.length % 2 === 0 && 'sm:col-span-2 lg:col-span-1')}>
-            <More giving={giving} />
-          </li>
-        </ul>
+        </Rail>
       </div>
     </section>
+  )
+}
+
+// The other open campaigns in a row that scrolls sideways, with arrows while some are out of view
+function Rail({ giving, children }: { giving: string; children: ReactNode[] }) {
+  const { dir, t } = useLocale()
+  const reduce = useReducedMotion()
+  const rail = useRef<HTMLUListElement>(null)
+  const [edge, setEdge] = useState({ start: true, end: true }) // arrows stay hidden until measured
+
+  // RTL: scrollLeft goes negative
+  const track = () => {
+    const ul = rail.current
+    if (!ul) return
+    const x = Math.abs(ul.scrollLeft)
+    setEdge({ start: x < 4, end: x > ul.scrollWidth - ul.clientWidth - 4 })
+  }
+  useEffect(() => {
+    track()
+    window.addEventListener('resize', track)
+    return () => window.removeEventListener('resize', track)
+  }, [])
+
+  const go = (by: 1 | -1) => {
+    const ul = rail.current
+    const li = ul?.firstElementChild as HTMLElement | null
+    if (!ul || !li) return
+    const step = li.offsetWidth + parseFloat(getComputedStyle(ul).columnGap)
+    ul.scrollBy({ left: (dir === 'rtl' ? -by : by) * step, behavior: reduce ? 'auto' : 'smooth' })
+  }
+
+  return (
+    <div className="mt-10 sm:mt-12">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <h3 className="text-lg font-bold text-forest sm:text-xl">{t.otherCampaigns}</h3>
+        <div className="flex items-center gap-4">
+          <a
+            href={`${giving}/campaigns`}
+            className="inline-flex items-center gap-2 text-[15px] font-semibold whitespace-nowrap text-forest underline decoration-forest/25 decoration-[1.5px] underline-offset-[8px] transition-colors hover:decoration-orange"
+          >
+            {t.allCampaigns}
+            <ArrowLeft aria-hidden="true" weight="bold" className="size-4 ltr:rotate-180" />
+          </a>
+          {!(edge.start && edge.end) && (
+            <div className="flex gap-2">
+              <Flip label={t.prevCampaign} disabled={edge.start} onClick={() => go(-1)} />
+              <Flip label={t.nextCampaign} next disabled={edge.end} onClick={() => go(1)} />
+            </div>
+          )}
+        </div>
+      </div>
+
+      <ul
+        ref={rail}
+        id="open-campaigns"
+        onScroll={track}
+        className="no-scrollbar relative -mx-(--gutter) mt-5 -mb-8 flex [mask-image:linear-gradient(to_right,transparent,black_var(--gutter),black_calc(100%-var(--gutter)),transparent)] snap-x snap-mandatory scroll-px-(--gutter) gap-4 overflow-x-auto px-(--gutter) pt-1 pb-16 sm:gap-5 lg:gap-6"
+      >
+        {children.map((card, i) => (
+          <li key={i} className="w-[84%] max-w-[340px] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] sm:max-w-none lg:w-[calc((100%-3rem)/3)]">
+            {card}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+type FlipProps = { label: string; next?: boolean; disabled: boolean; onClick: () => void }
+
+// Round arrow button, mirrored by direction
+function Flip({ label, next, disabled, onClick }: FlipProps) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      aria-controls="open-campaigns"
+      disabled={disabled}
+      onClick={onClick}
+      className="grid size-10 place-items-center rounded-full bg-white text-forest shadow-soft ring-1 ring-forest/10 transition-[opacity,scale] active:scale-95 disabled:opacity-35"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className={cn('size-5 fill-none stroke-current', next ? 'ltr:rotate-180' : 'rtl:rotate-180')}
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M14.5 6 8.5 12l6 6" />
+      </svg>
+    </button>
   )
 }
 
@@ -151,7 +238,7 @@ function Featured({ c, giving }: { c: Campaign; giving: string }) {
   )
 }
 
-// Another open campaign: photo to the edges, thick bar, and the contribute tab set in its lower corner
+// Another open campaign: photo to the edges, thick bar, the same contribute button as everywhere
 function Card({ c, giving }: { c: Campaign; giving: string }) {
   const { t } = useLocale()
   const v = pct(c)
@@ -196,50 +283,18 @@ function Card({ c, giving }: { c: Campaign; giving: string }) {
         </div>
       </div>
 
-      <div className="mt-4 flex items-end justify-between gap-3">
+      <div className="mt-5 flex items-center justify-between gap-3 px-5 pb-5 sm:px-6 sm:pb-6">
         {c.donors !== undefined && (
-          <p className="flex items-center gap-1.5 ps-5 pb-4 text-[13px] text-muted sm:ps-6">
-            <Users aria-hidden="true" className="size-4" />
+          <p className="flex items-center gap-1.5 text-[13px] text-muted">
+            <Users aria-hidden="true" className="size-4 shrink-0" />
             {t.contributors(number(c.donors))}
           </p>
         )}
-        <a
-          href={`${to}/donation`}
-          className="relative ms-auto inline-flex h-14 shrink-0 items-center gap-2.5 rounded-ss-[26px] bg-orange ps-6 pe-5 text-[15px] font-bold text-forest-deep transition-colors duration-300 hover:bg-forest hover:text-white"
-        >
+        <Button href={`${to}/donation`} className="ms-auto">
           {t.contributeNow}
           <span className="sr-only">: {c.title}</span>
-          <ArrowLeft aria-hidden="true" weight="bold" className="size-[18px] ltr:rotate-180" />
-        </a>
+        </Button>
       </div>
     </article>
-  )
-}
-
-// Last card: the platform's promises and a way to all campaigns
-function More({ giving }: { giving: string }) {
-  const { t } = useLocale()
-  const icons = [SealCheck, LockSimple, Receipt]
-
-  return (
-    <div className="flex h-full flex-col rounded-[28px] bg-paper p-6 sm:p-7">
-      <p className="text-lg leading-snug font-bold text-forest">{t.more}</p>
-      <ul className="mt-5 mb-7 grid gap-3.5">
-        {t.trust.map((label, i) => {
-          const Icon = icons[i]
-          return (
-            <li key={label} className="flex items-center gap-3 text-[15px] font-semibold text-forest">
-              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white shadow-[0_6px_16px_-10px_rgb(1_34_25/0.5)]">
-                <Icon aria-hidden="true" weight="duotone" className="size-[22px] text-green-ink" />
-              </span>
-              {label}
-            </li>
-          )
-        })}
-      </ul>
-      <Button href={`${giving}/campaigns`} variant="outline" small className="mt-auto self-start">
-        {t.allCampaigns}
-      </Button>
-    </div>
   )
 }

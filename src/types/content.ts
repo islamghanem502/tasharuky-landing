@@ -40,6 +40,7 @@ export type Campaign = {
   donors?: number
   ends?: string // last day, yyyy-mm-dd
   virtue?: Quote // verse or hadith, featured card only
+  sample?: true // made up to fill the row until the platform feed is wired; links to the campaign list
 }
 
 export type Campaigns = {
@@ -73,6 +74,8 @@ export type About = {
   area: string
   since: number
   serves: { title: string; text: string } // who we serve
+  fields: { icon: IconName; label: string }[] // what we work in
+  figures: { value: number; label: string }[] // from the site's counters
   image: Image
 }
 
