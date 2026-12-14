@@ -1,4 +1,4 @@
-import type { About as AboutContent, Goal } from '@/types/content'
+import type { About as AboutContent } from '@/types/content'
 import Underline from '@/components/brand/Underline'
 import { useCountUp } from '@/hooks/useCountUp'
 import { useInView } from '@/hooks/useInView'
@@ -6,27 +6,27 @@ import { useLocale } from '@/i18n/locale'
 import { number, plus } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
-type Props = { about: AboutContent; goals: Goal[] }
+type Props = { about: AboutContent }
 
-// About: text and vision, goals beside the image on wide screens
-export default function About({ about, goals }: Props) {
+// About: who we are and our totals, beside the olive tree
+export default function About({ about }: Props) {
   const { dir, t } = useLocale()
   const { ref, values } = useCountUp<HTMLDListElement>(about.figures.map((f) => f.value))
 
   return (
-    <section id="about" aria-labelledby="about-title" className="bg-white pt-[calc(var(--section-y)/2)] pb-(--section-y)">
-      <div className="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_400px] lg:grid-rows-[auto_1fr] xl:grid-cols-[1fr_440px] xl:gap-x-20">
-        <div className="lg:col-start-1">
-          <p className="text-[13px] font-bold text-rust sm:text-sm">
+    <section id="about" aria-labelledby="about-title" className="section-y bg-white">
+      <div className="wrap grid items-center gap-x-14 gap-y-10 lg:grid-cols-[1fr_420px] xl:grid-cols-[1fr_460px] xl:gap-x-24">
+        <div>
+          <p className="text-[13px] font-bold text-orange-ink sm:text-sm">
             {about.area} · {t.since} {about.since}
           </p>
           <h2 id="about-title" className="mt-2 text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold text-forest">
-            {about.title} <Underline className="fill-soil">{about.accent}</Underline>
+            {about.title} <Underline className="fill-orange">{about.accent}</Underline>
           </h2>
           <p className="mt-4 max-w-[36em] text-[15px] text-ink/80 sm:text-base">{about.text}</p>
 
           {/* real totals, then who they are */}
-          <dl ref={ref} className="mt-6 flex max-w-[36em] gap-x-7 border-t border-line pt-5 sm:gap-x-10">
+          <dl ref={ref} className="mt-7 flex max-w-[36em] gap-x-7 border-t border-line pt-6 sm:gap-x-10">
             {about.figures.map((f, i) => (
               <div key={f.label} className="flex flex-col-reverse gap-1.5 not-first:border-s not-first:border-line not-first:ps-7 sm:not-first:ps-10">
                 <dt className="text-[13px] font-medium text-muted sm:text-sm">{f.label}</dt>
@@ -36,34 +36,12 @@ export default function About({ about, goals }: Props) {
               </div>
             ))}
           </dl>
-          <p className="mt-4 max-w-[36em] text-[13.5px] leading-relaxed text-muted sm:text-[14.5px]">
-            <b className="font-semibold text-rust">{about.serves.title}</b> {about.serves.text}
+          <p className="mt-6 max-w-[36em] rounded-2xl bg-teal-pale px-4 py-3.5 text-[13.5px] leading-relaxed text-ink/80 sm:px-5 sm:text-[14.5px]">
+            <b className="font-bold text-forest">{about.serves.title}</b> {about.serves.text}
           </p>
         </div>
 
         <Collage about={about} />
-
-        <div className="lg:col-start-1">
-          <figure className="border-s-2 border-soil ps-4">
-            <figcaption className="text-[15px] font-bold text-forest">{t.vision}</figcaption>
-            <blockquote className="mt-1 text-[14.5px] text-ink/80 sm:text-[15px]">{about.vision}</blockquote>
-          </figure>
-
-          <h3 className="mt-7 text-lg font-bold text-forest sm:text-xl">{about.goalsTitle}</h3>
-          <ol className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3">
-            {goals.map((g, i) => (
-              <li key={g.id} className="rounded-2xl bg-mist px-3.5 py-3 sm:px-4 sm:py-3.5">
-                <h4 className="flex items-baseline gap-2 text-[15px] font-bold sm:gap-2.5 text-forest sm:text-[17px]">
-                  <span aria-hidden="true" className="text-[20px] leading-none text-transparent sm:text-[22px] [-webkit-text-stroke:1.2px_var(--color-soil)]">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  {g.title}
-                </h4>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-muted sm:text-[13.5px]">{g.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
       </div>
     </section>
   )
@@ -76,14 +54,14 @@ function Collage({ about }: { about: AboutContent }) {
   const rise = cn('w-full transition-[translate] duration-[1.4s] ease-soft', !seen && 'motion-safe:translate-y-[9%]')
 
   return (
-    <div
-      ref={ref}
-      className="relative mx-auto w-full max-w-[360px] self-center [--r:22px] sm:max-w-[400px] sm:[--r:28px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none"
-    >
+    <div ref={ref} className="relative mx-auto w-full max-w-[360px] [--r:22px] sm:max-w-[420px] sm:[--r:28px] lg:max-w-none">
+      {/* green box: light rays from behind the house */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-[41.7%] bottom-0 overflow-hidden rounded-(--r) bg-forest shadow-[inset_0_16px_24px_-18px_rgb(0_0_0/0.35),0_28px_50px_-28px_rgb(7_58_47/0.7)]"
-      />
+        className="absolute inset-x-0 top-[41.7%] bottom-0 overflow-hidden rounded-(--r) bg-forest bg-[radial-gradient(60%_75%_at_50%_58%,rgb(26_196_160/0.45),transparent_75%)] shadow-[inset_0_16px_24px_-18px_rgb(0_0_0/0.35),0_28px_50px_-28px_rgb(7_58_47/0.7)]"
+      >
+        <span className="absolute inset-0 bg-[repeating-conic-gradient(from_0deg_at_50%_62%,rgb(26_196_160/0.22)_0deg_4deg,transparent_4deg_10deg)] [mask-image:radial-gradient(circle_at_50%_62%,black_10%,transparent_80%)]" />
+      </div>
 
       {/* shadow on the green only */}
       <div aria-hidden="true" className="absolute inset-0 px-[7%] [clip-path:inset(41.7%_0_0_0_round_var(--r))]">

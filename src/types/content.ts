@@ -27,7 +27,7 @@ export type Quote = { text: string; source: string }
 export type ProjectStatus = 'ongoing' | 'completed'
 
 // Brand icon keys
-export type IconName = 'family' | 'water' | 'food' | 'veg' | 'cash'
+export type IconName = 'family' | 'water' | 'food' | 'veg' | 'cash' | 'support' | 'health' | 'empower' | 'education'
 
 export type Project = {
   id: string
@@ -51,7 +51,13 @@ export type Projects = {
   items: Project[]
 }
 
-export type Goal = { id: string; title: string; text: string }
+export type Goal = { id: string; title: string; text: string; icon: IconName }
+
+export type Vision = {
+  text: string // vision statement
+  goalsTitle: string
+  goals: Goal[]
+}
 
 export type Partner = { name: string; logo: string; place: string; href?: string }
 
@@ -65,13 +71,11 @@ export type About = {
   title: string
   accent: string // last words, underlined
   text: string
-  vision: string
   area: string
   since: number
   figures: Figure[] // totals from the live site counters
   serves: { title: string; text: string } // who we serve
   image: Image
-  goalsTitle: string
 }
 
 export type Figure = { value: number; label: string; plus?: boolean }
@@ -139,8 +143,8 @@ export type HomeContent = {
   impact: Impact
   hadith: Hadith
   about: About
+  vision: Vision
   projects: Projects
-  goals: Goal[]
   field: Field
   partners: Partners
   nextGoal: NextGoal

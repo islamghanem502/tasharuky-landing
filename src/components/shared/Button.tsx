@@ -1,13 +1,12 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-type Variant = 'light' | 'forest' | 'ghost' | 'outline'
-type Icon = 'drop'
+type Variant = 'accent' | 'outline'
 
 type Props = {
   href: string
   variant?: Variant
-  icon?: Icon | null
+  arrow?: boolean
   small?: boolean
   children: ReactNode
   className?: string
@@ -15,20 +14,17 @@ type Props = {
 
 // Colors per variant; --sweep is the hover fill
 const variants: Record<Variant, string> = {
-  light: 'border-transparent bg-white text-forest-deep [--sweep:var(--color-forest-soft)] shadow-[0_12px_26px_-14px_rgb(0_0_0/0.5)]',
-  forest: 'border-transparent bg-forest text-white [--sweep:var(--color-forest-deep)] shadow-[0_10px_24px_-14px_rgb(6_46_37/0.6)]',
-  ghost: 'border-white/30 bg-transparent text-white [--sweep:rgb(255_255_255/0.08)] hover:border-white/60',
-  outline: 'border-forest/20 bg-white text-forest [--sweep:var(--color-forest-soft)] hover:border-forest/40',
+  accent:
+    'border-orange bg-orange text-forest-deep [--sweep:var(--color-forest)] hover:border-forest hover:text-white shadow-[0_10px_24px_-14px_rgb(150_84_20/0.7)]',
+  outline: 'border-forest/20 bg-white text-forest [--sweep:var(--color-teal-pale)] hover:border-forest/40',
 }
 const boxes: Record<Variant, string> = {
-  light: 'bg-forest text-white',
-  forest: 'bg-white text-forest',
-  ghost: 'bg-white text-forest',
+  accent: 'bg-forest-deep text-white group-hover:bg-orange group-hover:text-forest-deep',
   outline: 'bg-forest text-white',
 }
 
-// Button with a label and a drop icon box
-export default function Button({ href, variant = 'forest', icon = 'drop', small, children, className }: Props) {
+// Button with a label and an arrow box
+export default function Button({ href, variant = 'accent', arrow = true, small, children, className }: Props) {
   return (
     <a
       href={href}
@@ -37,13 +33,13 @@ export default function Button({ href, variant = 'forest', icon = 'drop', small,
         'transition-[border-color,box-shadow,color,scale] duration-300 active:scale-[0.98]',
         'before:absolute before:inset-0 before:-z-10 before:origin-right before:scale-x-0 ltr:before:origin-left before:bg-(--sweep) before:transition-transform before:duration-500 before:ease-swing hover:before:scale-x-100 motion-reduce:before:transition-none',
         small ? 'h-10 text-[14px] lg:h-11 lg:text-[15px]' : 'h-11 text-[14px] sm:h-[52px] sm:text-base',
-        icon ? (small ? 'ps-4 pe-1 lg:ps-[18px] lg:pe-[5px]' : 'ps-4 pe-[5px] sm:ps-[22px] sm:pe-1.5') : small ? 'px-5' : 'px-5 sm:px-[26px]',
+        arrow ? (small ? 'ps-4 pe-1 lg:ps-[18px] lg:pe-[5px]' : 'ps-4 pe-[5px] sm:ps-[22px] sm:pe-1.5') : small ? 'px-5' : 'px-5 sm:px-[26px]',
         variants[variant],
         className,
       )}
     >
       <span className="leading-[1.6]">{children}</span>
-      {icon && (
+      {arrow && (
         <span
           aria-hidden="true"
           className={cn(
@@ -52,25 +48,29 @@ export default function Button({ href, variant = 'forest', icon = 'drop', small,
             boxes[variant],
           )}
         >
-          <Drip />
+          <Arrow />
         </span>
       )}
     </a>
   )
 }
 
-const dropPath = 'M12 2.5C12 2.5 5 11.5 5 16.5A7 7 0 0 0 19 16.5C19 11.5 12 2.5 12 2.5Z'
-
-// Drop falls out on hover, a new one drips in
-function Drip() {
+// Arrow leaves forward on hover, a new one comes in behind it
+function Arrow() {
   return (
-    <span className="grid size-[18px] overflow-hidden">
-      {[
-        'transition-transform duration-500 ease-swing group-hover:translate-y-[170%]',
-        '-translate-y-[170%] transition-transform duration-500 ease-swing group-hover:translate-y-0',
-      ].map((motion) => (
-        <svg key={motion} viewBox="0 0 24 24" className={cn('size-full fill-current [grid-area:1/1] motion-reduce:transition-none', motion)}>
-          <path d={dropPath} />
+    <span className="grid size-[18px] overflow-hidden ltr:-scale-x-100">
+      {['group-hover:-translate-x-[150%]', 'translate-x-[150%] group-hover:translate-x-0'].map((motion) => (
+        <svg
+          key={motion}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2.4}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={cn('size-full [grid-area:1/1] transition-transform duration-500 ease-swing motion-reduce:transition-none', motion)}
+        >
+          <path d="M19 12H5m6-6-6 6 6 6" />
         </svg>
       ))}
     </span>

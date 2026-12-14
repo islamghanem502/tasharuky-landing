@@ -12,7 +12,7 @@ export default function DrawnHeart({ className }: Props) {
 
   return (
     <svg ref={ref} aria-hidden="true" viewBox="0 0 32 29" className={cn('inline-block h-[0.95em] w-auto overflow-visible align-[-0.1em]', className)}>
-      <path d={heart} transform="translate(1.6 1.4)" className="fill-soil/30" />
+      <path d={heart} transform="translate(1.6 1.4)" className="fill-orange/30" />
       <path
         d={heart}
         pathLength={1}
@@ -20,7 +20,7 @@ export default function DrawnHeart({ className }: Props) {
         strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="stroke-soil transition-[stroke-dashoffset] delay-300 duration-[1.2s] ease-swing motion-reduce:transition-none"
+        className="stroke-orange transition-[stroke-dashoffset] delay-300 duration-[1.2s] ease-swing motion-reduce:transition-none"
         style={{ strokeDasharray: 1, strokeDashoffset: seen ? 0 : 1 }}
       />
     </svg>

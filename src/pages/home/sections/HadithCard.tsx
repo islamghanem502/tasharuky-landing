@@ -20,7 +20,7 @@ export default function HadithCard({ hadith }: Props) {
         <span aria-hidden="true" className="absolute inset-x-[8%] -bottom-2 h-8 rounded-[50%] bg-[rgb(60_40_20/0.22)] blur-xl" />
 
         <figcaption
-          className="absolute inset-x-0 top-0 z-10 mx-auto w-fit max-w-[calc(100%-2rem)] -rotate-[1.5deg] bg-earth px-5 text-center text-balance pt-2 pb-3 text-[15px] font-bold text-cream drop-shadow-[0_3px_3px_rgb(40_25_15/0.25)] sm:px-7 sm:pt-2.5 sm:pb-3.5 sm:text-lg"
+          className="absolute inset-x-0 top-0 z-10 mx-auto w-fit max-w-[calc(100%-2rem)] -rotate-[1.5deg] bg-forest px-5 text-center text-balance pt-2 pb-3 text-[15px] font-bold text-white drop-shadow-[0_3px_3px_rgb(6_46_37/0.25)] sm:px-7 sm:pt-2.5 sm:pb-3.5 sm:text-lg"
           style={{ clipPath: label }}
         >
           {hadith.narrator}
@@ -42,7 +42,7 @@ export default function HadithCard({ hadith }: Props) {
 
             <blockquote className="relative text-[17px] leading-[1.9] font-medium text-ink sm:text-[23px] sm:leading-[1.9] en:text-[16px] en:leading-[1.65] sm:en:text-[21px] sm:en:leading-[1.6]">
               {before}
-              <span className="font-bold text-rust">{hadith.highlight}</span>
+              <span className="font-bold text-orange-ink">{hadith.highlight}</span>
               {after}
             </blockquote>
             <p className="relative mt-3 text-[13px] font-medium text-muted sm:mt-4 sm:text-sm">{hadith.source}</p>

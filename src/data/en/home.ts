@@ -48,7 +48,6 @@ export const home: HomeContent = {
     title: 'About',
     accent: 'Gayth Alkhayre',
     text: 'A charity from Beit Lahia providing relief and development across the Gaza Strip, with a focus on those most in need: emergency relief, health, psychosocial support and education. Our aim is a capable, empowered Palestinian community.',
-    vision: 'To be a leading charity in Palestine, working to the highest standards of quality and making a real difference in the lives of people in need.',
     area: 'Beit Lahia, North Gaza',
     since: 2023,
     figures: [
@@ -60,7 +59,6 @@ export const home: HomeContent = {
       text: 'individuals and families across North Gaza facing economic hardship, displacement or other circumstances that call for support. We work to ease their burden and improve their quality of life.',
     },
     image: { src: '/images/about/olive-rubble.webp', alt: 'An olive tree growing from a destroyed house, as a volunteer carries a water jug toward it' },
-    goalsTitle: 'Our goals',
   },
 
   projects: {
@@ -131,12 +129,21 @@ export const home: HomeContent = {
     ],
   },
 
-  goals: [
-    { id: 'support', title: 'Support', text: 'We stand with orphans and families in need and help them live with dignity.' },
-    { id: 'health', title: 'Healthcare', text: 'We care for people with disabilities and help them take an active part in society.' },
-    { id: 'empower', title: 'Empowerment', text: 'We empower women and children, opening the way to hope and self-reliance.' },
-    { id: 'education', title: 'Education', text: 'We promote learning and cultural awareness to unlock the potential of a new generation.' },
-  ],
+  vision: {
+    text: 'To be a leading charity in Palestine, working to the highest standards of quality and making a real difference in the lives of people in need.',
+    goalsTitle: 'Our goals',
+    goals: [
+      { id: 'support', icon: 'support', title: 'Support', text: 'We stand with orphans and families in need and help them live with dignity.' },
+      { id: 'health', icon: 'health', title: 'Healthcare', text: 'We care for people with disabilities and help them take an active part in society.' },
+      { id: 'empower', icon: 'empower', title: 'Empowerment', text: 'We empower women and children, opening the way to hope and self-reliance.' },
+      {
+        id: 'education',
+        icon: 'education',
+        title: 'Education',
+        text: 'We promote learning and cultural awareness to unlock the potential of a new generation.',
+      },
+    ],
+  },
 
   field: {
     tag: 'Team rounds · Beit Lahia',

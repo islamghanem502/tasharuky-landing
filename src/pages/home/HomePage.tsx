@@ -9,6 +9,7 @@ import Impact from './sections/Impact'
 import NextGoal from './sections/NextGoal'
 import Partners from './sections/Partners'
 import Projects from './sections/Projects'
+import Vision from './sections/Vision'
 
 type Props = { site: SiteContent; content: HomeContent }
 
@@ -23,7 +24,8 @@ export default function HomePage({ site, content }: Props) {
         <HadithCard hadith={content.hadith} />
         <Projects projects={content.projects} />
         <Field field={content.field} socials={site.socials} />
-        <About about={content.about} goals={content.goals} />
+        <About about={content.about} />
+        <Vision vision={content.vision} />
         <Partners partners={content.partners} />
         <NextGoal goal={content.nextGoal} />
       </main>

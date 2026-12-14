@@ -42,6 +42,19 @@ Each language is its own HTML page, so search engines and link previews get the 
 - Use logical classes (`ms-`, `ps-`, `start-`, `end-`) so the layout flips by itself. Where it can't, add an `ltr:` class.
 - `en:` styles the English page only (line height, a few type sizes).
 
+## Colors
+
+Four colors from the logo green by the golden ratio (tokens in `globals.css`):
+
+| Role   | Token        | Value     | Rule                                |
+| ------ | ------------ | --------- | ----------------------------------- |
+| main   | `teal`       | `#1ac4a0` | logo hue, brightness 77%            |
+| accent | `orange`     | `#f28820` | hue − 137.5°, brightness 95%        |
+| light  | `teal-light` | `#8acfc0` | saturation × 0.382, brightness 81%  |
+| dark   | `forest`     | `#0a4b3d` | brightness × 0.382 (the logo green) |
+
+Orange is for calls to action. The footer uses `clay`, a deep accent, so it stands apart from the pages.
+
 ## Rules
 
 - Pages and sections get their data as props. No fetching inside pages.

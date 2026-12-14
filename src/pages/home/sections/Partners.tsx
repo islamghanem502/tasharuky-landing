@@ -10,7 +10,7 @@ export default function Partners({ partners }: Props) {
   const { ref, seen } = useInView<HTMLUListElement>(0.4)
 
   return (
-    <section id="partners" aria-labelledby="partners-title" className="bg-white pb-(--section-y)">
+    <section id="partners" aria-labelledby="partners-title" className="section-y bg-white">
       <div className="wrap">
         <h2
           id="partners-title"
@@ -38,7 +38,7 @@ export default function Partners({ partners }: Props) {
           {partners.invite.text}{' '}
           <a
             href={partners.invite.link.href}
-            className="font-bold text-forest underline decoration-soil decoration-2 underline-offset-4 hover:decoration-forest"
+            className="font-bold text-forest underline decoration-orange decoration-2 underline-offset-4 hover:decoration-forest"
           >
             {partners.invite.link.label}
           </a>
@@ -63,7 +63,7 @@ function PartnerCard({ partner }: { partner: Partner }) {
   const box = 'flex items-center gap-4 rounded-2xl p-2'
 
   return partner.href ? (
-    <a href={partner.href} target="_blank" rel="noreferrer" className={cn(box, 'transition-colors hover:bg-mist')}>
+    <a href={partner.href} target="_blank" rel="noreferrer" className={cn(box, 'transition-colors hover:bg-teal-pale')}>
       {body}
     </a>
   ) : (
