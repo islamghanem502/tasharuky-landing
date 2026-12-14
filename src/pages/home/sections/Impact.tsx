@@ -18,7 +18,7 @@ export default function Impact({ impact }: Props) {
   const shown = (s: Stat, i: number) => (s.money ? money(values[i]) : s.plus ? plus(values[i], dir) : number(values[i]))
 
   return (
-    <section aria-labelledby="impact-title" className="relative isolate bg-paper pt-12 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+    <section aria-labelledby="impact-title" className="relative isolate bg-paper pt-10 pb-4 sm:pt-12 sm:pb-6 lg:pt-14 lg:pb-8">
       {/* faint drops, fading out toward the verse below */}
       <span aria-hidden="true" className="absolute inset-0 -z-10 bg-drops [mask-image:linear-gradient(to_bottom,black_50%,transparent)]" />
       <div className="wrap grid gap-y-7 md:gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:items-center lg:gap-x-12">

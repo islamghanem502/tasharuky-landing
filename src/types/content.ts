@@ -23,8 +23,6 @@ export type SiteContent = {
   socials: Social[]
 }
 
-export type Quote = { text: string; source: string }
-
 // Brand icon keys
 export type IconName = 'family' | 'water' | 'food' | 'veg' | 'cash' | 'support' | 'health' | 'empower' | 'education' | 'people' | 'parcel' | 'place'
 
@@ -39,7 +37,6 @@ export type Campaign = {
   target: number // USD
   donors?: number
   ends?: string // last day, yyyy-mm-dd
-  virtue?: Quote // verse or hadith, featured card only
 }
 
 export type Campaigns = {

@@ -7,9 +7,9 @@ type Props = { dua: DuaContent }
 // The English page shows the Arabic first, then its meaning.
 export default function Dua({ dua }: Props) {
   return (
-    <section aria-labelledby="dua-title" className="bg-paper pt-4 pb-16 sm:pt-6 sm:pb-24 lg:pb-28">
-      <figure className="wrap relative isolate max-w-[920px] py-6 text-center sm:py-10">
-        <Star rosette className="absolute top-1/2 left-1/2 -z-10 size-[min(400px,94vw)] -translate-x-1/2 -translate-y-1/2 text-forest/[.09]" />
+    <section aria-labelledby="dua-title" className="bg-paper pb-10 sm:pb-12">
+      <figure className="wrap relative isolate max-w-[920px] py-8 text-center">
+        <Star rosette className="absolute top-1/2 left-1/2 -z-10 size-[min(330px,86vw)] -translate-x-1/2 -translate-y-1/2 text-forest/[.09]" />
 
         <h2 id="dua-title" className="flex items-center justify-center gap-3 text-[13px] font-bold text-clay sm:text-[15px]">
           <span aria-hidden="true" className="h-px w-14 bg-clay/35 max-sm:hidden" />
