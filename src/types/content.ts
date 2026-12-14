@@ -48,7 +48,6 @@ export type Campaigns = {
   accent: string // last words, underlined
   text: string
   open: Campaign[] // the one nearest its goal is shown large
-  done: { lead: string; title: string; items: Campaign[] }
 }
 
 export type Goal = { id: string; title: string; text: string; icon: IconName }
@@ -80,17 +79,6 @@ export type About = {
 export type Image = { src: string; alt: string }
 
 export type Slide = Image & { caption: string; focus?: string } // focus: CSS object-position
-
-export type FieldStop = Image & { title: string; text: string }
-
-export type Field = {
-  tag: string
-  title: string
-  accent: string // last words, underlined
-  text: string
-  stops: FieldStop[] // in the order a donation travels
-  follow: { label: string; on: SocialId[] }
-}
 
 export type Hero = {
   tag: string // handwritten line above the headline
@@ -145,7 +133,6 @@ export type HomeContent = {
   about: About
   vision: Vision
   campaigns: Campaigns
-  field: Field
   partners: Partners
   nextGoal: NextGoal
 }

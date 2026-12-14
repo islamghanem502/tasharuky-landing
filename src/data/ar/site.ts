@@ -6,8 +6,8 @@ export const site: SiteContent = {
   tagline: 'جمعية خيرية من بيت لاهيا في شمال غزة، تقدّم الإغاثة والتنمية للأسر الأشد حاجة منذ 2023.',
   nav: [
     { label: 'الحملات', href: '#campaigns' },
-    { label: 'من الميدان', href: '#field' },
     { label: 'من نحن', href: '#about' },
+    { label: 'رؤيتنا', href: '#vision' },
     { label: 'تواصل معنا', href: '#contact' },
   ],
   donateHref: '#campaigns', // pick a campaign, then pay on the giving platform

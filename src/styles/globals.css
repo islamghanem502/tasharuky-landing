@@ -119,7 +119,6 @@
       --gutter: 40px;
       --section-y: 72px;
       --section-y-lg: 96px;
-      --nav-h: 84px;
     }
   }
   @media (min-width: 80rem) {

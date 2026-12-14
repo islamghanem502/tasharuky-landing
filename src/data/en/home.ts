@@ -111,66 +111,6 @@ export const home: HomeContent = {
         ends: '2027-01-11',
       },
     ],
-    done: {
-      lead: 'Real success stories',
-      title: 'Campaigns your kindness completed',
-      items: [
-        {
-          id: 8912,
-          title: 'Winter clothes for 1,000 children in the camps',
-          category: 'health',
-          icon: 'support',
-          image: '/images/field/child-gift-800.webp',
-          raised: 50088.36,
-          target: 50000,
-        },
-        {
-          id: 8898,
-          title: '1,000 food parcels for Gaza',
-          category: 'food',
-          icon: 'food',
-          image: '/images/field/parcels-shelf.webp',
-          raised: 40012.98,
-          target: 40000,
-        },
-        {
-          id: 8894,
-          title: 'Winter aid (2) for displaced families in shelters',
-          category: 'health',
-          icon: 'support',
-          image: '/images/field/team-overlook-800.webp',
-          raised: 10000.49,
-          target: 10000,
-        },
-        {
-          id: 8887,
-          title: 'Winter aid for displaced families in Gaza',
-          category: 'health',
-          icon: 'support',
-          image: '/images/field/aid-ruins-800.webp',
-          raised: 30002.68,
-          target: 30000,
-        },
-        {
-          id: 8657,
-          title: 'Water for displaced families in Gaza',
-          category: 'food',
-          icon: 'water',
-          image: '/images/field/water-truck-800.webp',
-          raised: 10149.97,
-          target: 10000,
-        },
-        {
-          id: 8656,
-          title: 'Shelter tents for displaced families in Gaza',
-          category: 'health',
-          icon: 'support',
-          image: '/images/field/team-rubble-800.webp',
-          raised: 20019.37,
-          target: 20000,
-        },
-      ],
-    },
   },
 
   vision: {
@@ -187,40 +127,6 @@ export const home: HomeContent = {
         text: 'We promote learning and cultural awareness to unlock the potential of a new generation.',
       },
     ],
-  },
-
-  field: {
-    tag: 'Team rounds · Beit Lahia',
-    title: 'From the field:',
-    accent: 'how your gift arrives',
-    text: 'Real photos from our team’s rounds, from assessing needs to the family’s door.',
-    stops: [
-      {
-        src: '/images/field/team-rubble.webp',
-        alt: 'A Gayth Alkhayre volunteer checks on a destroyed neighborhood',
-        title: 'We assess needs',
-        text: 'We visit each neighborhood and record what every family needs.',
-      },
-      {
-        src: '/images/field/parcels-shelf.webp',
-        alt: 'Two volunteers stack food parcels on shelves',
-        title: 'We pack the baskets',
-        text: 'We buy from local markets and pack every basket.',
-      },
-      {
-        src: '/images/field/water-truck.webp',
-        alt: 'Our team fills water from a tanker among destroyed homes',
-        title: 'We fill the water',
-        text: 'Clean water goes from the tanker into each family’s jugs.',
-      },
-      {
-        src: '/images/field/aid-ruins.webp',
-        alt: 'Two volunteers carry aid through the rubble',
-        title: 'We deliver',
-        text: 'We carry it through the rubble to the door and record every handover.',
-      },
-    ],
-    follow: { label: 'Follow our daily rounds', on: ['facebook', 'instagram', 'telegram'] },
   },
 
   partners: {

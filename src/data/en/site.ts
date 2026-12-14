@@ -6,8 +6,8 @@ export const site: SiteContent = {
   tagline: 'A charity from Beit Lahia, North Gaza, bringing relief and development to the families most in need since 2023.',
   nav: [
     { label: 'Campaigns', href: '#campaigns' },
-    { label: 'From the field', href: '#field' },
     { label: 'About us', href: '#about' },
+    { label: 'Our vision', href: '#vision' },
     { label: 'Contact', href: '#contact' },
   ],
   donateHref: '#campaigns', // pick a campaign, then pay on the giving platform

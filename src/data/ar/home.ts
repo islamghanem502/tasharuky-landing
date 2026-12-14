@@ -104,66 +104,6 @@ export const home: HomeContent = {
         ends: '2027-01-11',
       },
     ],
-    done: {
-      lead: 'قصص نجاح حقيقية',
-      title: 'حملات اكتملت بخيركم',
-      items: [
-        {
-          id: 8912,
-          title: 'كسوة الشتاء لـ 1000 طفل من أطفال الخيام',
-          category: 'health',
-          icon: 'support',
-          image: '/images/field/child-gift-800.webp',
-          raised: 50088.36,
-          target: 50000,
-        },
-        {
-          id: 8898,
-          title: 'مشروع توفير 1000 طرد لأهل غزة',
-          category: 'food',
-          icon: 'food',
-          image: '/images/field/parcels-shelf.webp',
-          raised: 40012.98,
-          target: 40000,
-        },
-        {
-          id: 8894,
-          title: 'مشروع معونة الشتاء (2) للعائلات النازحة في مراكز الإيواء',
-          category: 'health',
-          icon: 'support',
-          image: '/images/field/team-overlook-800.webp',
-          raised: 10000.49,
-          target: 10000,
-        },
-        {
-          id: 8887,
-          title: 'مشروع معونة الشتاء للعائلات النازحة في قطاع غزة',
-          category: 'health',
-          icon: 'support',
-          image: '/images/field/aid-ruins-800.webp',
-          raised: 30002.68,
-          target: 30000,
-        },
-        {
-          id: 8657,
-          title: 'مشروع سقيا الماء للعائلات النازحة في قطاع غزة',
-          category: 'food',
-          icon: 'water',
-          image: '/images/field/water-truck-800.webp',
-          raised: 10149.97,
-          target: 10000,
-        },
-        {
-          id: 8656,
-          title: 'مشروع خيام الإيواء للعائلات النازحة في قطاع غزة',
-          category: 'health',
-          icon: 'support',
-          image: '/images/field/team-rubble-800.webp',
-          raised: 20019.37,
-          target: 20000,
-        },
-      ],
-    },
   },
 
   vision: {
@@ -175,41 +115,6 @@ export const home: HomeContent = {
       { id: 'empower', icon: 'empower', title: 'التمكين', text: 'نمكّن النساء والأطفال، ونفتح لهم أبواب الأمل والاعتماد على النفس.' },
       { id: 'education', icon: 'education', title: 'التعليم', text: 'نعزّز التعليم والوعي الثقافي، لنُطلق طاقات الأجيال.' },
     ],
-  },
-
-  // steps to confirm with the team
-  field: {
-    tag: 'جولات الفريق · بيت لاهيا',
-    title: 'من الميدان،',
-    accent: 'هكذا تصل مساهمتك',
-    text: 'صور حقيقية من جولات فريقنا، من حصر الاحتياج حتى باب الأسرة.',
-    stops: [
-      {
-        src: '/images/field/team-rubble.webp',
-        alt: 'متطوع من غيث الخير يتفقد حيًا مهدّمًا',
-        title: 'نحصر الاحتياج',
-        text: 'نزور الأحياء ونسجّل ما تحتاجه كل أسرة.',
-      },
-      {
-        src: '/images/field/parcels-shelf.webp',
-        alt: 'متطوعان يرتّبان الطرود الغذائية على الرفوف',
-        title: 'نجهّز الطرود',
-        text: 'نشتري من السوق المحلي ونرتّب السلال.',
-      },
-      {
-        src: '/images/field/water-truck.webp',
-        alt: 'فريق الجمعية يعبّئ المياه من صهريج بين البيوت المهدّمة',
-        title: 'نعبّئ الماء',
-        text: 'ماء نقي من الصهريج إلى جالونات الأسر.',
-      },
-      {
-        src: '/images/field/aid-ruins.webp',
-        alt: 'متطوعان يحملان المساعدات بين الأنقاض',
-        title: 'نصل إليهم',
-        text: 'نحملها بين الركام إلى البيت، ونوثّق التسليم.',
-      },
-    ],
-    follow: { label: 'تابع جولاتنا اليومية', on: ['facebook', 'instagram', 'telegram'] },
   },
 
   partners: {
