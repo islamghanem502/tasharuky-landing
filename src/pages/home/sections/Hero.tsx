@@ -29,11 +29,9 @@ export default function Hero({ hero, donateHref }: Props) {
         {/* words */}
         <div className="relative z-10 self-center pb-10 sm:pb-14 lg:pb-16">
           <p className="flex items-center gap-3 text-orange">
-            <Drop aria-hidden="true" weight="light" className="size-7 shrink-0 sm:size-8" />
-            <span aria-hidden="true" className="h-7 w-px bg-white/25" />
-            <span className="font-ruqaa text-[23px] leading-none font-bold sm:text-[28px] lg:text-[30px] en:font-hand en:text-[23px] sm:en:text-[30px] lg:en:text-[32px]">
-              {hero.tag}
-            </span>
+            <Drop aria-hidden="true" weight="light" className="size-6 shrink-0 sm:size-7" />
+            <span aria-hidden="true" className="h-6 w-px bg-white/25" />
+            <span className="text-[15px] font-semibold sm:text-[17px] lg:text-lg">{hero.tag}</span>
           </p>
 
           <h1

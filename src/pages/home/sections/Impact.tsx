@@ -29,9 +29,7 @@ export default function Impact({ impact }: Props) {
           >
             {impact.title} <DrawnHeart className="ms-0.5" />
           </h2>
-          <p className="mt-2 font-ruqaa text-[24px] leading-snug font-bold text-balance text-clay sm:mt-3 sm:text-[30px] en:font-hand en:text-[28px] sm:en:text-[32px]">
-            {impact.note}
-          </p>
+          <p className="mt-2 text-[15px] font-semibold text-balance text-clay sm:mt-3 sm:text-[17px]">{impact.note}</p>
         </div>
 
         <ul ref={ref} className="grid gap-3 md:grid-cols-3 md:gap-5">

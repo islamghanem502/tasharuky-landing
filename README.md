@@ -55,7 +55,7 @@ Four colors by the golden ratio from the dark green `#013c2a` (tokens in `global
 
 Orange is for calls to action. The footer uses `clay`, the accent at brightness × 0.618, so it stands apart from the pages.
 
-Type: Readex Pro for everything, Amiri (`font-naskh`) for verses and hadith, and a handwritten line above the hero headline: Aref Ruqaa (`font-ruqaa`) in Arabic, Caveat (`font-hand`) in English.
+Type: Readex Pro for everything; Amiri (`font-naskh`) for verses and hadith only.
 
 Hero shapes (round photo frame, paper stand, dotted orbit) are inline SVG in `src/pages/home/sections/HeroPhotos.tsx`.
 

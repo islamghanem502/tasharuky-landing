@@ -36,7 +36,7 @@ export const home: HomeContent = {
     stats: [
       { value: 101507, label: 'مستفيد من خدماتنا', icon: 'people', plus: true },
       { value: 78, label: 'مشروعًا خيريًا', icon: 'parcel' },
-      { value: 222942, label: 'تبرعات قدّمتموها لنا', icon: 'cash', money: true },
+      { value: 222942, label: 'مساهمات قدّمتموها لنا', icon: 'cash', money: true },
     ],
   },
 

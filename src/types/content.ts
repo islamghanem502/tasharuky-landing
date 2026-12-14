@@ -87,7 +87,7 @@ export type Image = { src: string; alt: string }
 export type Slide = Image & { caption: string; focus?: string } // focus: CSS object-position
 
 export type Hero = {
-  tag: string // handwritten line above the headline
+  tag: string // short line above the headline
   lead: string // first headline line
   accent: string // second line, in light green
   text: string
@@ -114,7 +114,7 @@ export type Stat = {
 
 export type Impact = {
   title: string
-  note: string // handwritten line under the title
+  note: string // short line under the title
   stats: Stat[] // three, one per card color
 }
 
