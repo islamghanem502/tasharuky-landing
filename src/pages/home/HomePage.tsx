@@ -21,7 +21,7 @@ export default function HomePage({ site, content }: Props) {
         <Hero hero={content.hero} donateHref={site.donateHref} />
         <Impact impact={content.impact} />
         <Dua dua={content.dua} />
-        <Campaigns campaigns={content.campaigns} giving={site.giving} />
+        <Campaigns campaigns={content.campaigns} />
         <About about={content.about} />
         <Vision vision={content.vision} />
         <Partners partners={content.partners} />

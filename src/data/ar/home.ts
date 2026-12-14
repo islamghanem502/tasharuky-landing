@@ -72,12 +72,12 @@ export const home: HomeContent = {
     image: { src: '/images/about/olive-rubble.webp', alt: 'شجرة زيتون تنمو فوق بيت مهدّم، ومتطوع يحمل جالون ماء نحوه' },
   },
 
-  // snapshot of the giving platform, 14 Dec 2026: update amounts and dates by hand
+  // snapshot of the live campaigns, 14 Dec 2026: update amounts and dates by hand
   campaigns: {
     lead: 'حملات تحتاج دعمك الآن',
     title: 'اختر أين يصل',
     accent: 'خيرك',
-    text: 'حملات مفتوحة الآن في قطاع غزة. ساهم في التي تختارها؛ الدفع آمن عبر منصة إنساني، ويصلك إيصال فوري.',
+    text: 'حملات مفتوحة الآن في قطاع غزة. ساهم في التي تختارها؛ الدفع آمن، ويصلك إيصال فوري.',
     open: [
       {
         id: 8658,

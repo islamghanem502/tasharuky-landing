@@ -10,8 +10,7 @@ export const site: SiteContent = {
     { label: 'رؤيتنا', href: '#vision' },
     { label: 'تواصل معنا', href: '#contact' },
   ],
-  donateHref: '#campaigns', // pick a campaign, then pay on the giving platform
-  giving: 'https://ghaithalkhair.ensany.com', // giving platform: campaigns and payment
+  donateHref: '#campaigns', // pick a campaign first
   contact: {
     phone: '+970594401316',
     whatsapp: 'https://wa.me/970594401316',

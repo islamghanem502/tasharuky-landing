@@ -79,12 +79,12 @@ export const home: HomeContent = {
     image: { src: '/images/about/olive-rubble.webp', alt: 'An olive tree growing from a destroyed house, as a volunteer carries a water jug toward it' },
   },
 
-  // snapshot of the giving platform, 14 Dec 2026: update amounts and dates by hand
+  // snapshot of the live campaigns, 14 Dec 2026: update amounts and dates by hand
   campaigns: {
     lead: 'Campaigns that need you now',
     title: 'Choose where your',
     accent: 'kindness goes',
-    text: 'Campaigns open now in Gaza. Contribute to the one you choose; payment is secure on the Ensany platform, with an instant receipt.',
+    text: 'Campaigns open now in Gaza. Contribute to the one you choose; payment is secure, with an instant receipt.',
     open: [
       {
         id: 8658,

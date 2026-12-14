@@ -5,12 +5,13 @@ import Underline from '@/components/brand/Underline'
 import BrandIcon from '@/components/shared/BrandIcon'
 import Button from '@/components/shared/Button'
 import { useInView } from '@/hooks/useInView'
+import { usePaths } from '@/hooks/usePaths'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useLocale } from '@/i18n/locale'
 import { money, number } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
-type Props = { campaigns: CampaignsContent; giving: string }
+type Props = { campaigns: CampaignsContent }
 
 // bar color by what the campaign gives
 const tones: Partial<Record<IconName, string>> = { water: 'bg-mint', food: 'bg-mustard', support: 'bg-coral' }
@@ -18,8 +19,6 @@ const tone = (c: Campaign) => tones[c.icon] ?? 'bg-green-light'
 
 const pct = (c: Campaign) => Math.min(100, Math.round((c.raised / c.target) * 100))
 const usd = (n: number) => money(Math.round(n))
-// a sample has no page yet: it opens the campaign list
-const page = (giving: string, c: Campaign) => (c.sample ? `${giving}/campaigns` : `${giving}/campaign/${c.id}`)
 
 // whole days until the last day; 0 once it has passed
 function daysLeft(ends?: string) {
@@ -29,9 +28,9 @@ function daysLeft(ends?: string) {
 
 const shadow = 'shadow-[0_2px_6px_rgb(7_58_47/0.05),0_30px_60px_-32px_rgb(7_58_47/0.55)]'
 
-// Open campaigns from the giving platform: the one nearest its goal large, the rest as cards under it.
-// Every button goes to the platform, where the payment happens.
-export default function Campaigns({ campaigns, giving }: Props) {
+// Open campaigns: the one nearest its goal large, the rest in a row under it.
+// Links go to our own campaign pages only.
+export default function Campaigns({ campaigns }: Props) {
   const lead = campaigns.open.filter((c) => !c.sample).reduce((a, b) => (pct(b) > pct(a) ? b : a)) // a real one
   const rest = campaigns.open.filter((c) => c !== lead)
 
@@ -47,11 +46,11 @@ export default function Campaigns({ campaigns, giving }: Props) {
         </h2>
         <p className="mt-4 max-w-[36em] text-[15px] text-muted sm:text-base">{campaigns.text}</p>
 
-        <Featured c={lead} giving={giving} />
+        <Featured c={lead} />
 
-        <Rail giving={giving}>
+        <Rail>
           {rest.map((c) => (
-            <Card key={c.id} c={c} giving={giving} />
+            <Card key={c.id} c={c} />
           ))}
         </Rail>
       </div>
@@ -60,8 +59,9 @@ export default function Campaigns({ campaigns, giving }: Props) {
 }
 
 // The other open campaigns in a row that scrolls sideways, with arrows while some are out of view
-function Rail({ giving, children }: { giving: string; children: ReactNode[] }) {
+function Rail({ children }: { children: ReactNode[] }) {
   const { dir, t } = useLocale()
+  const paths = usePaths()
   const reduce = useReducedMotion()
   const rail = useRef<HTMLUListElement>(null)
   const [edge, setEdge] = useState({ start: true, end: true }) // arrows stay hidden until measured
@@ -93,7 +93,7 @@ function Rail({ giving, children }: { giving: string; children: ReactNode[] }) {
         <h3 className="text-lg font-bold text-forest sm:text-xl">{t.otherCampaigns}</h3>
         <div className="flex items-center gap-4">
           <a
-            href={`${giving}/campaigns`}
+            href={paths.campaigns}
             className="inline-flex items-center gap-2 text-[15px] font-semibold whitespace-nowrap text-forest underline decoration-forest/25 decoration-[1.5px] underline-offset-[8px] transition-colors hover:decoration-orange"
           >
             {t.allCampaigns}
@@ -169,11 +169,12 @@ function Bar({ value, label, className, fill, children }: { value: number; label
 }
 
 // The open campaign nearest its goal, large on the dark green
-function Featured({ c, giving }: { c: Campaign; giving: string }) {
+function Featured({ c }: { c: Campaign }) {
   const { t } = useLocale()
+  const paths = usePaths()
   const v = pct(c)
   const days = daysLeft(c.ends)
-  const to = page(giving, c)
+  const to = paths.campaign(c.id)
 
   return (
     <article
@@ -221,7 +222,7 @@ function Featured({ c, giving }: { c: Campaign; giving: string }) {
             </p>
           )}
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Button href={`${to}/donation`}>
+            <Button href={paths.contribute(c.id)}>
               {t.contributeNow}
               <span className="sr-only">: {c.title}</span>
             </Button>
@@ -239,11 +240,12 @@ function Featured({ c, giving }: { c: Campaign; giving: string }) {
 }
 
 // Another open campaign: photo to the edges, thick bar, the same contribute button as everywhere
-function Card({ c, giving }: { c: Campaign; giving: string }) {
+function Card({ c }: { c: Campaign }) {
   const { t } = useLocale()
+  const paths = usePaths()
   const v = pct(c)
   const days = daysLeft(c.ends)
-  const to = page(giving, c)
+  const to = paths.campaign(c.id)
 
   return (
     <article
@@ -290,7 +292,7 @@ function Card({ c, giving }: { c: Campaign; giving: string }) {
             {t.contributors(number(c.donors))}
           </p>
         )}
-        <Button href={`${to}/donation`} className="ms-auto">
+        <Button href={paths.contribute(c.id)} className="ms-auto">
           {t.contributeNow}
           <span className="sr-only">: {c.title}</span>
         </Button>

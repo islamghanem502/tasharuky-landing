@@ -18,7 +18,6 @@ export type SiteContent = {
   tagline: string // footer line under the logo
   nav: NavLink[]
   donateHref: string
-  giving: string // giving platform base URL
   contact: Contact
   socials: Social[]
 }
@@ -28,9 +27,9 @@ export type Quote = { text: string; source: string }
 // Brand icon keys
 export type IconName = 'family' | 'water' | 'food' | 'veg' | 'cash' | 'support' | 'health' | 'empower' | 'education' | 'people' | 'parcel' | 'place'
 
-// A campaign on the giving platform, where the payment happens
+// A campaign; its page and payment are ours to build
 export type Campaign = {
-  id: number // platform id: links are built from it
+  id: number // links to its page are built from it
   title: string
   category: 'food' | 'health' // as the platform files it
   icon: IconName
@@ -40,7 +39,7 @@ export type Campaign = {
   donors?: number
   ends?: string // last day, yyyy-mm-dd
   virtue?: Quote // verse or hadith, featured card only
-  sample?: true // made up to fill the row until the platform feed is wired; links to the campaign list
+  sample?: true // made up to fill the row: replace with a real campaign
 }
 
 export type Campaigns = {
