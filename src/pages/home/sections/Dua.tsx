@@ -9,7 +9,11 @@ export default function Dua({ dua }: Props) {
   return (
     <section aria-labelledby="dua-title" className="bg-paper pb-10 sm:pb-12">
       <figure className="wrap relative isolate max-w-[920px] py-8 text-center">
-        <Star rosette className="absolute top-1/2 left-1/2 -z-10 size-[min(330px,86vw)] -translate-x-1/2 -translate-y-1/2 text-forest/[.09]" />
+        {/* rosette fades out over its lower half */}
+        <Star
+          rosette
+          className="absolute top-1/2 left-1/2 -z-10 size-[min(330px,86vw)] -translate-x-1/2 -translate-y-1/2 text-forest/[.09] [mask-image:linear-gradient(to_bottom,black_45%,transparent_90%)]"
+        />
 
         <h2 id="dua-title" className="flex items-center justify-center gap-3 text-[13px] font-bold text-clay sm:text-[15px]">
           <span aria-hidden="true" className="h-px w-14 bg-clay/35 max-sm:hidden" />
