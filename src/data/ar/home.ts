@@ -190,7 +190,7 @@ export const home: HomeContent = {
     perFamily: 40, // one basket
     familiesLabel: 'أسر ضمنّا سلّتها',
     donateLabel: 'ساهم في الهدف',
-    donateHref: '#donate', // TODO: goal payment link
+    donateHref: '/campaigns', // our page, not built yet
     secondary: { label: 'تصفّح الحملات', href: '#campaigns' },
   },
 }

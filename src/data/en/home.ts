@@ -201,7 +201,7 @@ export const home: HomeContent = {
     perFamily: 40, // one basket
     familiesLabel: 'Families covered',
     donateLabel: 'Contribute to this goal',
-    donateHref: '#donate', // TODO: goal payment link
+    donateHref: '/en/campaigns', // our page, not built yet
     secondary: { label: 'Browse campaigns', href: '#campaigns' },
   },
 }
