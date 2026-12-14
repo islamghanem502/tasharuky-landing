@@ -64,8 +64,6 @@ export default function Hero({ hero, donateHref }: Props) {
             aria-hidden="true"
             className="pointer-events-none absolute -start-[30%] top-full aspect-square w-[58%] -translate-y-1/2 motion-safe:animate-sunrise"
           >
-            <span className="absolute inset-0 rounded-full border-2 border-orange/50 motion-safe:animate-ripple" />
-            <span className="absolute inset-0 rounded-full border-2 border-orange/50 [animation-delay:1.8s] motion-safe:animate-ripple" />
             <span className="absolute inset-0 rounded-full bg-orange" />
             <HandHeart weight="light" className="absolute start-[28%] top-[12%] size-[30%] -rotate-6 text-white max-sm:hidden" />
           </div>

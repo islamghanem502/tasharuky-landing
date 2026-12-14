@@ -62,14 +62,9 @@ export default function HeroPhotos({ slides, className }: Props) {
 
   return (
     <section ref={ref} aria-roledescription={t.gallery} aria-label={t.fromField} className={cn('group/photos @container relative aspect-[560/640]', className)}>
-      {/* behind: a dotted orbit with slow dots, a green crescent and the paper stand */}
+      {/* behind: a dotted orbit, a green crescent and the paper stand */}
       <svg aria-hidden="true" viewBox="0 0 560 640" className="absolute inset-0 size-full overflow-visible ltr:-scale-x-100">
         <circle cx="280" cy="262" r="258" fill="none" strokeWidth="1.5" strokeDasharray="1 9" strokeLinecap="round" className="stroke-white/35" />
-        <g className="origin-[280px_262px] [transform-box:view-box] motion-safe:animate-orbit">
-          <circle cx="82" cy="96" r="9" className="fill-orange" />
-          <circle cx="503" cy="133" r="5" className="fill-white" />
-          <circle cx="38" cy="350" r="6" className="fill-green-light" />
-        </g>
         <circle cx="258" cy="244" r="230" className="fill-green" />
         <path d={stand} className="fill-paper" />
       </svg>
