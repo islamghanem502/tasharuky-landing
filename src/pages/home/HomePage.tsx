@@ -3,10 +3,10 @@ import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import About from './sections/About'
 import Campaigns from './sections/Campaigns'
+import Closing from './sections/Closing'
 import Dua from './sections/Dua'
 import Hero from './sections/Hero'
 import Impact from './sections/Impact'
-import NextGoal from './sections/NextGoal'
 import Partners from './sections/Partners'
 import Vision from './sections/Vision'
 
@@ -25,7 +25,7 @@ export default function HomePage({ site, content }: Props) {
         <About about={content.about} />
         <Vision vision={content.vision} />
         <Partners partners={content.partners} />
-        <NextGoal goal={content.nextGoal} />
+        <Closing closing={content.closing} donateHref={site.donateHref} />
       </main>
       <SiteFooter site={site} />
     </>

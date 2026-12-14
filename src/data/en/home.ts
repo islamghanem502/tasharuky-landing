@@ -191,17 +191,11 @@ export const home: HomeContent = {
     invite: { text: 'Represent an organization and want to give with us?', link: { label: 'Get in touch', href: '#contact' } },
   },
 
-  nextGoal: {
-    lead: 'Help us reach our next goal',
-    title: 'Ramadan baskets',
-    accent: 'for 500 families',
-    text: 'Before Ramadan, we are preparing a food basket for each of the families most in need in Beit Lahia. Give what you can: a drop from you is rain for them.',
-    image: { src: '/images/goal/child-gift.webp', alt: 'A Gayth Alkhayre volunteer sits with a child and hands him a gift' },
-    funding: { raised: 6400, target: 20000 },
-    perFamily: 40, // one basket
-    familiesLabel: 'Families covered',
-    donateLabel: 'Contribute to this goal',
-    donateHref: '/en/campaigns', // our page, not built yet
-    secondary: { label: 'Browse campaigns', href: '#campaigns' },
+  closing: {
+    lead: 'Start your impact today',
+    title: 'Every contribution is a drop',
+    accent: 'that falls as rain on a family',
+    text: 'Pick the campaign closest to your heart and give what you can. A little from you makes a big difference to a family waiting in North Gaza.',
+    cta: 'Contribute now',
   },
 }

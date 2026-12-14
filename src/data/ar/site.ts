@@ -12,6 +12,8 @@ export const site: SiteContent = {
   ],
   donateHref: '#campaigns', // pick a campaign first
   contact: {
+    title: 'هل لديك سؤال؟',
+    accent: 'نحن هنا لنسمعك',
     phone: '+970594401316',
     whatsapp: 'https://wa.me/970594401316',
     email: 'contact@gaythalkhayre.org',

@@ -6,6 +6,8 @@ export type SocialId = 'facebook' | 'instagram' | 'telegram' | 'whatsapp' | 'x' 
 export type Social = { id: SocialId; label: string; href: string }
 
 export type Contact = {
+  title: string // footer heading, where the nav's contact link lands
+  accent: string // underlined
   phone: string
   whatsapp: string
   email: string
@@ -116,18 +118,12 @@ export type Impact = {
   stats: Stat[] // three, one per card color
 }
 
-export type NextGoal = {
+export type Closing = {
   lead: string // small line above the title
   title: string
   accent: string // underlined
   text: string
-  image: Image // shown in an arch
-  funding: { raised: number; target: number } // USD
-  perFamily: number // USD that covers one family
-  familiesLabel: string // label for families covered so far
-  donateLabel: string
-  donateHref: string
-  secondary: NavLink
+  cta: string // button label; it goes to site.donateHref
 }
 
 export type HomeContent = {
@@ -138,5 +134,5 @@ export type HomeContent = {
   vision: Vision
   campaigns: Campaigns
   partners: Partners
-  nextGoal: NextGoal
+  closing: Closing
 }

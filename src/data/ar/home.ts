@@ -180,17 +180,11 @@ export const home: HomeContent = {
   },
 
   // mock goal and totals, to confirm with the team
-  nextGoal: {
-    lead: 'ساعدنا في الهدف القادم',
-    title: 'سلال رمضان',
-    accent: 'لـ 500 أسرة',
-    text: 'نجهّز قبل رمضان سلة غذائية لكل أسرة من الأسر الأشد حاجة في بيت لاهيا. ساهم بما تستطيع، فقطرة منك غيثٌ لهم.',
-    image: { src: '/images/goal/child-gift.webp', alt: 'متطوع من غيث الخير يجلس مع طفل ويعطيه هدية' },
-    funding: { raised: 6400, target: 20000 },
-    perFamily: 40, // one basket
-    familiesLabel: 'أسر ضمنّا سلّتها',
-    donateLabel: 'ساهم في الهدف',
-    donateHref: '/campaigns', // our page, not built yet
-    secondary: { label: 'تصفّح الحملات', href: '#campaigns' },
+  closing: {
+    lead: 'ابدأ أثرك اليوم',
+    title: 'كل مساهمة منك قطرة،',
+    accent: 'تصير غيثًا لأسرة',
+    text: 'اختر الحملة الأقرب لقلبك وساهم بما تستطيع؛ فالقليل منك يصنع فرقًا كبيرًا لأسرة تنتظر في شمال غزة.',
+    cta: 'ساهم الآن',
   },
 }

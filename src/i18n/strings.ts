@@ -15,6 +15,8 @@ const ar = {
   contributeNow: 'ساهم الآن',
   contactUs: 'تواصل معنا',
   messageWhatsapp: 'راسلنا على واتساب',
+  contactDetails: 'بيانات التواصل',
+  callUs: 'اتصل بنا',
   rights: (name: string) => `جمعية ${name}. جميع الحقوق محفوظة.`,
   backToTop: 'العودة للأعلى',
   // about
@@ -57,6 +59,8 @@ const en: Strings = {
   contributeNow: 'Contribute now',
   contactUs: 'Contact us',
   messageWhatsapp: 'Message us on WhatsApp',
+  contactDetails: 'Contact details',
+  callUs: 'Call us',
   rights: (name: string) => `${name}. All rights reserved.`,
   backToTop: 'Back to top',
   since: 'Since',
