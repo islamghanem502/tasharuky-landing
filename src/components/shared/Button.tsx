@@ -15,25 +15,25 @@ type Props = {
 // Colors per variant; --sweep is the hover fill
 const variants: Record<Variant, string> = {
   accent:
-    'border-orange bg-orange text-forest-deep [--sweep:var(--color-forest)] hover:border-forest hover:text-white shadow-[0_10px_24px_-14px_color-mix(in_oklab,var(--color-clay)_70%,transparent)]',
-  outline: 'border-forest/20 bg-white text-forest [--sweep:var(--color-green-pale)] hover:border-forest/40',
+    'bg-orange text-forest-deep ring-orange [--sweep:var(--color-white)] hover:text-forest shadow-[0_14px_30px_-16px_color-mix(in_oklab,var(--color-orange)_85%,transparent)]',
+  outline: 'bg-white text-forest ring-forest/20 [--sweep:var(--color-green-pale)] hover:ring-forest/40',
 }
-const boxes: Record<Variant, string> = {
-  accent: 'bg-forest-deep text-white group-hover:bg-orange group-hover:text-forest-deep',
+const circles: Record<Variant, string> = {
+  accent: 'bg-white text-forest-deep group-hover:bg-orange',
   outline: 'bg-forest text-white',
 }
 
-// Button with a label and an arrow box
+// Pill button with a label and an arrow in a circle
 export default function Button({ href, variant = 'accent', arrow = true, small, children, className }: Props) {
   return (
     <a
       href={href}
       className={cn(
-        'group relative isolate inline-flex shrink-0 items-center justify-center gap-3.5 overflow-hidden rounded-xl border-[1.5px] leading-none font-bold whitespace-nowrap',
-        'transition-[border-color,box-shadow,color,scale] duration-300 active:scale-[0.98]',
+        'group relative isolate inline-flex shrink-0 items-center justify-center gap-3 overflow-hidden rounded-full leading-none font-bold whitespace-nowrap ring-2 ring-inset',
+        'transition-[box-shadow,color,scale] duration-300 active:scale-[0.98]',
         'before:absolute before:inset-0 before:-z-10 before:origin-right before:scale-x-0 ltr:before:origin-left before:bg-(--sweep) before:transition-transform before:duration-500 before:ease-swing hover:before:scale-x-100 motion-reduce:before:transition-none',
-        small ? 'h-10 text-[14px] lg:h-11 lg:text-[15px]' : 'h-11 text-[14px] sm:h-[52px] sm:text-base',
-        arrow ? (small ? 'ps-4 pe-1 lg:ps-[18px] lg:pe-[5px]' : 'ps-4 pe-[5px] sm:ps-[22px] sm:pe-1.5') : small ? 'px-5' : 'px-5 sm:px-[26px]',
+        small ? 'h-10 text-[14px] lg:h-11 lg:text-[15px]' : 'h-12 text-[15px] sm:h-14 sm:text-[17px]',
+        arrow ? (small ? 'ps-4 pe-1 lg:ps-5 lg:pe-1.5' : 'ps-5 pe-1.5 sm:ps-7 sm:pe-2') : small ? 'px-5' : 'px-6 sm:px-8',
         variants[variant],
         className,
       )}
@@ -42,11 +42,7 @@ export default function Button({ href, variant = 'accent', arrow = true, small, 
       {arrow && (
         <span
           aria-hidden="true"
-          className={cn(
-            'grid place-items-center transition-colors duration-300',
-            small ? 'size-8 rounded-lg lg:size-[34px]' : 'size-[34px] rounded-lg sm:size-10 sm:rounded-[9px]',
-            boxes[variant],
-          )}
+          className={cn('grid place-items-center rounded-full transition-colors duration-300', small ? 'size-8' : 'size-9 sm:size-10', circles[variant])}
         >
           <Arrow />
         </span>

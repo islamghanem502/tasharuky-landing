@@ -3,19 +3,30 @@ import type { HomeContent } from '@/types/content'
 // Home page content, Arabic (mock until the API is ready)
 export const home: HomeContent = {
   hero: {
-    tag: 'شمال غزة · بيت لاهيا',
-    lead: 'قطرة منك',
-    accent: 'غيث لهم',
-    text: 'جمعية غيث الخير، من بيت لاهيا في شمال غزة. نحوّل مساهمتك إلى ماءٍ نقي وسلالِ غذاء ومساعدةٍ نقدية تصل إلى الأسر، ونُريك أين وصلت.',
+    tag: 'قطرة منك، غيث لهم',
+    lead: 'معًا نصل بخيرك',
+    accent: 'إلى شمال غزة',
+    text: 'ماءٌ نقي وسلالُ غذاء ومساعدةٌ نقدية تصل إلى الأسر في بيت لاهيا، ونُريك أين وصلت مساهمتك.',
     // captions to confirm with the team
     slides: [
-      { src: '/images/field/team-overlook.webp', alt: 'اثنان من فريق غيث الخير يطلّان على شارع مدمّر في بيت لاهيا', caption: 'جولة الفريق في أحياء بيت لاهيا' },
-      { src: '/images/field/water-truck.webp', alt: 'فريق الجمعية يعبّئ المياه من صهريج بين البيوت المهدّمة', caption: 'سقيا الماء من الصهريج إلى الأسر' },
-      { src: '/images/field/team-walk.webp', alt: 'ثلاثة من فريق غيث الخير يحملون وجبات بين الخيام', caption: 'وجبات تُحمل إلى الخيام' },
-      { src: '/images/field/child-gift.webp', alt: 'متطوع من غيث الخير يجلس مع طفل ويعطيه هدية', caption: 'لحظة مع طفل من الأسر المستفيدة' },
+      { src: '/images/field/child-gift.webp', alt: 'متطوع من غيث الخير يجلس مع طفل ويعطيه هدية', caption: 'لحظة مع طفل من الأسر المستفيدة', focus: '62% 55%' },
+      {
+        src: '/images/field/water-truck.webp',
+        alt: 'فريق الجمعية يعبّئ المياه من صهريج بين البيوت المهدّمة',
+        caption: 'سقيا الماء من الصهريج إلى الأسر',
+        focus: '45% 45%',
+      },
+      { src: '/images/field/team-walk.webp', alt: 'ثلاثة من فريق غيث الخير يحملون وجبات بين الخيام', caption: 'وجبات تُحمل إلى الخيام', focus: '50% 50%' },
+      {
+        src: '/images/field/team-overlook.webp',
+        alt: 'اثنان من فريق غيث الخير يطلّان على شارع مدمّر في بيت لاهيا',
+        caption: 'جولة الفريق في أحياء بيت لاهيا',
+        focus: '55% 50%',
+      },
     ],
+    backdrop: '/images/field/aid-ruins-backdrop.webp',
     donateLabel: 'ساهم الآن',
-    secondary: { label: 'تصفّح مشاريعنا', href: '#projects' },
+    secondary: { label: 'شاهد مشاريعنا', href: '#projects' },
   },
 
   impact: {

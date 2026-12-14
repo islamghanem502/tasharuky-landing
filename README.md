@@ -44,18 +44,20 @@ Each language is its own HTML page, so search engines and link previews get the 
 
 ## Colors and type
 
-Four colors by the golden ratio from a green of hue 157 (tokens in `globals.css`):
+Four colors by the golden ratio from the dark green `#013c2a` (tokens in `globals.css`):
 
-| Role   | Token         | Value     | Rule                                |
-| ------ | ------------- | --------- | ----------------------------------- |
-| main   | `green`       | `#1ac483` | brightness 77%                      |
-| accent | `orange`      | `#f26420` | hue − 137.5°, brightness 95%        |
-| light  | `green-light` | `#8acfb4` | saturation × 0.382, brightness 81%  |
-| dark   | `forest`      | `#0a4b3d` | brightness × 0.382 (the logo green) |
+| Role   | Token         | Value     | Rule                               |
+| ------ | ------------- | --------- | ---------------------------------- |
+| dark   | `forest`      | `#013c2a` | the chosen green: main × 0.382     |
+| main   | `green`       | `#039d6e` | same hue, brightness 61.8%         |
+| accent | `orange`      | `#f26404` | hue − 137.5°, brightness 95%       |
+| light  | `green-light` | `#81cfb7` | saturation × 0.382, brightness 81% |
 
 Orange is for calls to action. The footer uses `clay`, the accent at brightness × 0.618, so it stands apart from the pages.
 
-Type: Readex Pro for everything, Amiri (`font-naskh`) for hadith and verses only.
+Type: Readex Pro for everything, Amiri (`font-naskh`) for hadith and verses, and a handwritten line above the hero headline: Aref Ruqaa (`font-ruqaa`) in Arabic, Caveat (`font-hand`) in English.
+
+Hero shapes (photo frame, paper stand, splash) are fixed SVG paths in `src/components/brand/paint.ts`.
 
 ## Rules
 

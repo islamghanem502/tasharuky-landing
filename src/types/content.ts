@@ -82,7 +82,7 @@ export type Figure = { value: number; label: string; plus?: boolean }
 
 export type Image = { src: string; alt: string }
 
-export type Slide = Image & { caption: string }
+export type Slide = Image & { caption: string; focus?: string } // focus: CSS object-position
 
 export type FieldStop = Image & { title: string; text: string }
 
@@ -96,13 +96,14 @@ export type Field = {
 }
 
 export type Hero = {
-  tag: string // small label above the headline
+  tag: string // handwritten line above the headline
   lead: string // first headline line
-  accent: string // second line, with the brush underline
+  accent: string // second line, in light green
   text: string
-  slides: Slide[] // field photos, shown as a deck
+  slides: Slide[] // field photos in the paint frame
+  backdrop: string // faded photo behind the hero
   donateLabel: string
-  secondary: NavLink // the quieter second button
+  secondary: NavLink // the quieter second action
 }
 
 export type Hadith = {

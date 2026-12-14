@@ -7,13 +7,13 @@ import { plus } from '@/lib/format'
 
 type Props = { impact: ImpactContent }
 
-// Figures card, half over the hero
+// Figures card under the hero
 export default function Impact({ impact }: Props) {
   const { dir } = useLocale()
   const { ref, values } = useCountUp<HTMLUListElement>(impact.stats.map((s) => s.value))
 
   return (
-    <section aria-labelledby="impact-title" className="relative z-10 -mt-(--card-lift)">
+    <section aria-labelledby="impact-title" className="relative z-10 pt-8 sm:pt-12">
       <div className="wrap rounded-[20px] bg-white px-5 py-6 shadow-[0_1px_3px_rgb(7_58_47/0.06),0_30px_70px_-30px_rgb(7_58_47/0.5)] sm:rounded-[24px] sm:px-9 sm:py-8 lg:px-11">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <h2 id="impact-title" className="text-xl font-bold text-forest sm:text-2xl lg:text-[28px]">

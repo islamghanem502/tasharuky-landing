@@ -3,26 +3,39 @@ import type { HomeContent } from '@/types/content'
 // Home page content, English. Numbers, images and links match ar/home.ts.
 export const home: HomeContent = {
   hero: {
-    tag: 'North Gaza · Beit Lahia',
-    lead: 'A drop from you,',
-    accent: 'rain for them',
-    text: 'Gayth Alkhayre is a charity in Beit Lahia, North Gaza. We turn your gift into clean water, food baskets and cash support for families, then show you where it went.',
+    tag: 'A drop from you, rain for them',
+    lead: 'Your kindness,',
+    accent: 'reaches North Gaza',
+    text: 'Clean water, food baskets and cash aid reach families in Beit Lahia, and we show you where your gift went.',
     slides: [
-      {
-        src: '/images/field/team-overlook.webp',
-        alt: 'Two Gayth Alkhayre team members look over a destroyed street in Beit Lahia',
-        caption: 'On our rounds in Beit Lahia',
-      },
-      { src: '/images/field/water-truck.webp', alt: 'Our team fills water from a tanker among destroyed homes', caption: 'Water from the tanker to families' },
-      { src: '/images/field/team-walk.webp', alt: 'Three Gayth Alkhayre team members carry meals between tents', caption: 'Meals carried to the tents' },
       {
         src: '/images/field/child-gift.webp',
         alt: 'A Gayth Alkhayre volunteer sits with a child and hands him a gift',
         caption: 'A moment with a child from one of our families',
+        focus: '62% 55%',
+      },
+      {
+        src: '/images/field/water-truck.webp',
+        alt: 'Our team fills water from a tanker among destroyed homes',
+        caption: 'Water from the tanker to families',
+        focus: '45% 45%',
+      },
+      {
+        src: '/images/field/team-walk.webp',
+        alt: 'Three Gayth Alkhayre team members carry meals between tents',
+        caption: 'Meals carried to the tents',
+        focus: '50% 50%',
+      },
+      {
+        src: '/images/field/team-overlook.webp',
+        alt: 'Two Gayth Alkhayre team members look over a destroyed street in Beit Lahia',
+        caption: 'On our rounds in Beit Lahia',
+        focus: '55% 50%',
       },
     ],
+    backdrop: '/images/field/aid-ruins-backdrop.webp',
     donateLabel: 'Contribute now',
-    secondary: { label: 'Explore our projects', href: '#projects' },
+    secondary: { label: 'See our projects', href: '#projects' },
   },
 
   impact: {

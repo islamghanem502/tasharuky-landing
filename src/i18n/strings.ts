@@ -5,6 +5,8 @@ export type Locale = 'ar' | 'en'
 const ar = {
   // header
   menu: 'القائمة',
+  closeMenu: 'إغلاق القائمة',
+  home: 'الصفحة الرئيسية',
   chatWhatsapp: 'تواصل معنا على واتساب',
   contribute: 'ساهم',
   // footer
@@ -18,10 +20,11 @@ const ar = {
   // about
   since: 'منذ',
   vision: 'رؤيتنا',
-  // photo deck
+  // hero photos
   gallery: 'معرض صور',
   fromField: 'من الميدان',
-  photo: (n: number, caption: string) => `الصورة ${n}: ${caption}`,
+  prevPhoto: (caption: string) => `الصورة السابقة: ${caption}`,
+  nextPhoto: (caption: string) => `الصورة التالية: ${caption}`,
   play: 'تشغيل',
   pause: 'إيقاف',
   // hadith
@@ -46,6 +49,8 @@ export type Strings = typeof ar
 
 const en: Strings = {
   menu: 'Menu',
+  closeMenu: 'Close menu',
+  home: 'Home page',
   chatWhatsapp: 'Chat with us on WhatsApp',
   contribute: 'Contribute',
   siteLinks: 'Site links',
@@ -59,7 +64,8 @@ const en: Strings = {
   vision: 'Our vision',
   gallery: 'Photo gallery',
   fromField: 'From the field',
-  photo: (n: number, caption: string) => `Photo ${n}: ${caption}`,
+  prevPhoto: (caption: string) => `Previous photo: ${caption}`,
+  nextPhoto: (caption: string) => `Next photo: ${caption}`,
   play: 'Play',
   pause: 'Pause',
   charityVirtue: 'On the virtue of charity',

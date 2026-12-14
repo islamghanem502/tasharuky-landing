@@ -10,9 +10,10 @@ import { cn } from '@/lib/utils'
 type Props = { site: SiteContent }
 
 const link =
-  'relative z-[1] block rounded-[10px] px-3.5 py-2 text-[15px] font-medium text-ink/75 transition-colors duration-200 hover:text-forest aria-[current]:font-semibold aria-[current]:text-forest xl:px-4'
+  'relative z-[1] block rounded-full px-4 py-2 text-[15px] font-medium text-white/75 transition-colors duration-200 hover:text-white aria-[current]:font-semibold aria-[current]:text-white xl:px-5'
+const ring = 'ring-1 ring-white/20 transition-colors duration-200 hover:bg-white/10 hover:ring-white/40'
 
-// Sticky navbar. Phones get a drop-down menu.
+// Header over the hero: clear at the top, dark green once the page scrolls. Phones get a drop-down menu.
 export default function SiteHeader({ site }: Props) {
   const [open, setOpen] = useState(false)
   const { t } = useLocale()
@@ -22,13 +23,20 @@ export default function SiteHeader({ site }: Props) {
   const linksRef = useRef<HTMLUListElement>(null)
   const [pill, setPill] = useState<{ x: number; w: number } | null>(null)
 
-  // stronger shadow after scrolling
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  // Escape closes the menu
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
 
   // move the pill under the link; re-measure on resize
   const target = hovered ?? (active ? `#${active}` : null)
@@ -46,17 +54,23 @@ export default function SiteHeader({ site }: Props) {
   }, [target])
 
   const close = () => setOpen(false)
+  const solid = scrolled || open
 
   return (
-    <header className="pointer-events-none sticky top-(--nav-top) z-50 mt-(--nav-top) -mb-[calc(var(--nav-top)+var(--nav-h))] h-(--nav-h)">
+    <header
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 [&_:focus-visible]:outline-orange',
+        solid ? 'bg-forest/95 shadow-[0_12px_32px_-20px_rgb(1_34_25/0.9)] backdrop-blur-md' : 'bg-transparent',
+      )}
+    >
       <div
         className={cn(
-          'wrap pointer-events-auto flex h-(--nav-h) items-center justify-between rounded-2xl bg-white ps-3.5 pe-2 ring-1 ring-forest/[.07] transition-shadow duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:rounded-[18px] lg:ps-5 lg:pe-2.5',
-          scrolled || open ? 'shadow-lift' : 'shadow-soft',
+          'wrap flex h-(--nav-h) items-center justify-between gap-3 border-b transition-colors duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr]',
+          solid ? 'border-transparent' : 'border-white/10',
         )}
       >
         <a href="#top" className="justify-self-start py-1" onClick={close}>
-          <img src="/images/brand/mark-sm.webp" alt={site.name} width={200} height={171} className="h-9 w-auto lg:h-12" />
+          <img src="/images/brand/mark-white-sm.webp" alt={site.name} width={150} height={128} className="h-10 w-auto sm:h-12 lg:h-[54px]" />
         </a>
 
         <nav aria-label={t.menu} className="hidden lg:block">
@@ -64,7 +78,7 @@ export default function SiteHeader({ site }: Props) {
           <ul ref={linksRef} className="relative flex" onPointerLeave={() => setHovered(null)}>
             <span
               aria-hidden="true"
-              className="absolute inset-y-0 left-0 rounded-[10px] bg-forest/[.07] transition-[translate,width,opacity] duration-400 ease-soft"
+              className="absolute inset-y-0 left-0 rounded-full bg-white/10 transition-[translate,width,opacity] duration-400 ease-soft"
               style={{
                 translate: `${pill?.x ?? 0}px 0`,
                 width: pill?.w ?? 0,
@@ -88,59 +102,59 @@ export default function SiteHeader({ site }: Props) {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2 justify-self-end">
+        <div className="flex items-center gap-2 justify-self-end sm:gap-2.5">
           <a
             href={site.contact.whatsapp}
             target="_blank"
             rel="noreferrer"
             aria-label={t.chatWhatsapp}
-            className="hidden size-11 place-items-center rounded-xl text-forest ring-1 ring-line transition-colors hover:bg-green-pale hover:ring-forest/20 lg:grid"
+            className={cn('hidden size-11 place-items-center rounded-full lg:grid', ring)}
           >
             <WhatsappIcon className="size-[22px] text-whatsapp" />
           </a>
           <LanguageLink
             short
-            className="grid h-10 min-w-10 place-items-center rounded-xl px-2.5 text-[14px] font-semibold text-forest ring-1 ring-line transition-colors hover:bg-green-pale hover:ring-forest/20 lg:h-11 lg:min-w-11"
+            className={cn('grid h-10 min-w-10 place-items-center rounded-full px-3 text-[14px] font-semibold text-white lg:h-11 lg:min-w-11', ring)}
           />
           <Button href={site.donateHref} small>
             {t.contribute}
           </Button>
           <button
             type="button"
-            className="group relative size-10 rounded-xl bg-white ring-1 ring-line lg:hidden"
+            className={cn('group relative size-10 rounded-full lg:hidden', ring)}
             aria-expanded={open}
-            aria-label={t.menu}
+            aria-controls="site-menu"
+            aria-label={open ? t.closeMenu : t.menu}
             onClick={() => setOpen(!open)}
           >
-            <span className="absolute inset-x-[11px] top-[15px] h-0.5 rounded-sm bg-ink transition-transform duration-250 group-aria-expanded:translate-y-[3.5px] group-aria-expanded:rotate-45" />
-            <span className="absolute inset-x-[11px] top-[22px] h-0.5 rounded-sm bg-ink transition-transform duration-250 group-aria-expanded:-translate-y-[3.5px] group-aria-expanded:-rotate-45" />
+            <span className="absolute inset-x-[12px] top-[15px] h-0.5 rounded-sm bg-white transition-transform duration-250 group-aria-expanded:translate-y-[3.5px] group-aria-expanded:rotate-45" />
+            <span className="absolute inset-x-[12px] top-[22px] h-0.5 rounded-sm bg-white transition-transform duration-250 group-aria-expanded:-translate-y-[3.5px] group-aria-expanded:-rotate-45" />
           </button>
         </div>
       </div>
 
       {open && (
-        <nav
-          aria-label={t.menu}
-          className="wrap pointer-events-auto mt-2 origin-top rounded-[18px] bg-white p-2 shadow-lift ring-1 ring-forest/[.07] motion-safe:animate-drop lg:hidden"
-        >
-          <div className="grid gap-0.5">
+        <nav id="site-menu" aria-label={t.menu} className="wrap origin-top pt-1 pb-5 motion-safe:animate-drop lg:hidden">
+          <ul className="divide-y divide-white/10">
             {site.nav.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={close}
-                aria-current={l.href === `#${active}` ? 'location' : undefined}
-                className="rounded-xl px-3.5 py-2.5 text-[15px] font-medium text-ink active:bg-forest/[.07] aria-[current]:bg-forest/[.07] aria-[current]:font-semibold aria-[current]:text-forest"
-              >
-                {l.label}
-              </a>
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  onClick={close}
+                  aria-current={l.href === `#${active}` ? 'location' : undefined}
+                  className="flex items-center justify-between py-3.5 text-[17px] font-medium text-white/85 aria-[current]:font-semibold aria-[current]:text-white"
+                >
+                  {l.label}
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-orange opacity-0 [[aria-current]>&]:opacity-100" />
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
           <a
             href={site.contact.whatsapp}
             target="_blank"
             rel="noreferrer"
-            className="mt-2 flex items-center justify-between rounded-xl bg-green-pale px-3.5 py-3 text-[15px] font-semibold text-forest"
+            className="mt-3 flex items-center justify-between rounded-2xl bg-white/10 px-4 py-3.5 text-[15px] font-semibold text-white"
           >
             {t.chatWhatsapp}
             <WhatsappIcon className="size-[22px] text-whatsapp" />
