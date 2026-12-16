@@ -34,9 +34,9 @@ export const home: HomeContent = {
     title: 'شكرًا على ما حققناه معًا',
     note: 'وراء كل رقم أسرة',
     stats: [
-      { value: 101507, label: 'مستفيد من خدماتنا', icon: 'people', plus: true },
-      { value: 78, label: 'مشروعًا خيريًا', icon: 'parcel' },
-      { value: 222942, label: 'مساهمات قدّمتموها لنا', icon: 'cash', money: true },
+      { value: 101507, label: 'مستفيد من خدماتنا', text: 'أسر وأفراد في شمال غزة وصلتهم الإغاثة والرعاية.', icon: 'people', plus: true },
+      { value: 78, label: 'مشروعًا خيريًا', text: 'في الغذاء والماء والصحة والتعليم والتمكين.', icon: 'parcel' },
+      { value: 222942, label: 'مساهمات قدّمتموها لنا', text: 'عبر منصة المساهمات، لصالح الأسر الأشد حاجة.', icon: 'cash', money: true },
     ],
   },
 
@@ -81,14 +81,5 @@ export const home: HomeContent = {
       { id: 'empower', icon: 'empower', title: 'التمكين', text: 'نمكّن النساء والأطفال، ونفتح لهم أبواب الأمل والاعتماد على النفس.' },
       { id: 'education', icon: 'education', title: 'التعليم', text: 'نعزّز التعليم والوعي الثقافي، لنُطلق طاقات الأجيال.' },
     ],
-  },
-
-  // mock goal and totals, to confirm with the team
-  closing: {
-    lead: 'ابدأ أثرك اليوم',
-    title: 'كل مساهمة منك قطرة،',
-    accent: 'تصير غيثًا لأسرة',
-    text: 'اختر الحملة الأقرب لقلبك وساهم بما تستطيع؛ فالقليل منك يصنع فرقًا كبيرًا لأسرة تنتظر في شمال غزة.',
-    cta: 'ساهم الآن',
   },
 }

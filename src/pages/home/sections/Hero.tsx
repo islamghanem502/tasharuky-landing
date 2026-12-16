@@ -16,7 +16,7 @@ const Slider = pick ? sliders[pick] : undefined
 type Props = { hero: HeroContent; donateHref: string }
 
 // Hero in the dark green: words beside field photos in a round frame.
-// The frame's paper stand runs into the paper section below; an orange sun rises beside it.
+// The frame's white stand runs into the white section below; an orange sun rises beside it.
 export default function Hero({ hero, donateHref }: Props) {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-forest [&_:focus-visible]:outline-orange">

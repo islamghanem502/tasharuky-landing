@@ -43,9 +43,15 @@ export const home: HomeContent = {
     title: 'Thank you for all we’ve achieved together',
     note: 'Behind every number, a family',
     stats: [
-      { value: 101507, label: 'Beneficiaries of our services', icon: 'people', plus: true },
-      { value: 78, label: 'Charity projects', icon: 'parcel' },
-      { value: 222942, label: 'Given by you so far', icon: 'cash', money: true },
+      {
+        value: 101507,
+        label: 'Beneficiaries of our services',
+        text: 'Families and individuals in North Gaza reached with aid and care.',
+        icon: 'people',
+        plus: true,
+      },
+      { value: 78, label: 'Charity projects', text: 'In food, water, health, education and empowerment.', icon: 'parcel' },
+      { value: 222942, label: 'Given by you so far', text: 'Through our contribution platform, for the families most in need.', icon: 'cash', money: true },
     ],
   },
 
@@ -93,13 +99,5 @@ export const home: HomeContent = {
         text: 'We promote learning and cultural awareness to unlock the potential of a new generation.',
       },
     ],
-  },
-
-  closing: {
-    lead: 'Start your impact today',
-    title: 'Every contribution is a drop',
-    accent: 'that falls as rain on a family',
-    text: 'Pick the campaign closest to your heart and give what you can. A little from you makes a big difference to a family waiting in North Gaza.',
-    cta: 'Contribute now',
   },
 }

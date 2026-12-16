@@ -95,6 +95,7 @@ export type Hero = {
 export type Stat = {
   value: number
   label: string
+  text: string // one line under the label
   icon: IconName
   plus?: boolean // shown as 1,250+
   money?: boolean // shown as $1,250
@@ -103,15 +104,7 @@ export type Stat = {
 export type Impact = {
   title: string
   note: string // short line under the title
-  stats: Stat[] // three, one per card color
-}
-
-export type Closing = {
-  lead: string // small line above the title
-  title: string
-  accent: string // underlined
-  text: string
-  cta: string // button label; it goes to site.donateHref
+  stats: Stat[] // three
 }
 
 export type HomeContent = {
@@ -120,5 +113,4 @@ export type HomeContent = {
   about: About
   vision: Vision
   campaigns: Campaigns
-  closing: Closing
 }

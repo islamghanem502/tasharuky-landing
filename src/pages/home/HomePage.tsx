@@ -4,7 +4,6 @@ import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import About from './sections/About'
 import Campaigns from './sections/Campaigns'
-import Closing from './sections/Closing'
 import Hero from './sections/Hero'
 import Impact from './sections/Impact'
 import Vision from './sections/Vision'
@@ -24,11 +23,10 @@ export default function HomePage({ site, content, campaigns }: Props) {
       <SiteHeader site={site} />
       <main>
         <Hero hero={content.hero} donateHref={site.donateHref} />
-        <Impact impact={content.impact} />
         <Campaigns campaigns={content.campaigns} list={campaigns} />
         <About about={content.about} />
         <Vision vision={content.vision} />
-        <Closing closing={content.closing} donateHref={site.donateHref} />
+        <Impact impact={content.impact} />
       </main>
       <SiteFooter site={site} />
     </>

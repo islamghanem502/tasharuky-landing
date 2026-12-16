@@ -1,58 +1,53 @@
 import type { Impact as ImpactContent, Stat } from '@/types/content'
-import DrawnHeart from '@/components/brand/DrawnHeart'
 import BrandIcon from '@/components/shared/BrandIcon'
 import { useCountUp } from '@/hooks/useCountUp'
+import { useInView } from '@/hooks/useInView'
 import { useLocale } from '@/i18n/locale'
 import { money, number, plus } from '@/lib/format'
-import { cn } from '@/lib/utils'
+import Sapling from './Sapling'
 
 type Props = { impact: ImpactContent }
 
-const tones = ['bg-mint', 'bg-coral', 'bg-mustard']
-
-// Real totals under the hero, on the paper the hero's stand runs into.
-// Cards hang like arches from md up; on phones they are rows with a round end.
+// Real totals in the last card, before the footer: three figures beside the olive sapling.
+// Two colors only: dark green text, green icon circles.
 export default function Impact({ impact }: Props) {
   const { dir } = useLocale()
-  const { ref, values } = useCountUp<HTMLUListElement>(impact.stats.map((s) => s.value))
+  const { ref, seen } = useInView<HTMLDivElement>(0.4)
+  const { ref: list, values } = useCountUp<HTMLUListElement>(impact.stats.map((s) => s.value))
   const shown = (s: Stat, i: number) => (s.money ? money(values[i]) : s.plus ? plus(values[i], dir) : number(values[i]))
 
   return (
-    <section aria-labelledby="impact-title" className="relative isolate bg-paper pt-10 pb-4 sm:pt-12 sm:pb-6 lg:pt-14 lg:pb-8">
-      {/* faint drops, fading out toward the campaigns below */}
-      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-drops [mask-image:linear-gradient(to_bottom,black_50%,transparent)]" />
-      <div className="wrap grid gap-y-7 md:gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:items-center lg:gap-x-12">
-        <div>
-          <h2
-            id="impact-title"
-            className="max-w-[14em] text-[clamp(1.6rem,2.6vw,2.25rem)] leading-tight font-bold text-balance text-forest lg:en:text-[clamp(1.6rem,2.2vw,2rem)]"
-          >
-            {impact.title} <DrawnHeart className="ms-0.5" />
+    <section id="impact" aria-labelledby="impact-title" className="section-y bg-white">
+      <div className="wrap">
+        <div className="mx-auto max-w-[40em] text-center">
+          <h2 id="impact-title" className="text-[clamp(1.6rem,3vw,2.5rem)] leading-tight font-bold text-balance text-forest">
+            {impact.title}
           </h2>
-          <p className="mt-2 text-[15px] font-semibold text-balance text-clay sm:mt-3 sm:text-[17px]">{impact.note}</p>
+          <p className="mt-3 text-[15px] text-balance text-muted sm:text-[17px]">{impact.note}</p>
         </div>
 
-        <ul ref={ref} className="grid gap-3 md:grid-cols-3 md:gap-5">
-          {impact.stats.map((s, i) => (
-            <li key={s.label} className="@container">
-              <div
-                className={cn(
-                  'flex min-h-[84px] items-center gap-4 rounded-s-[20px] rounded-e-[42px] py-2.5 ps-5 pe-2.5 text-forest',
-                  'md:h-full md:min-h-[calc(50cqw+7.5rem)] md:flex-col md:rounded-t-[22px] md:rounded-b-[50cqw] md:px-4 md:pt-8 md:pb-[7cqw] md:text-center',
-                  tones[i % tones.length],
-                )}
-              >
-                <div className="flex-1 md:flex-none">
-                  <p className="text-[clamp(1.75rem,3vw,2.6rem)] leading-none font-bold tabular-nums">{shown(s, i)}</p>
-                  <p className="mt-1.5 text-sm/snug font-medium md:mt-2.5 md:text-[15px]">{s.label}</p>
-                </div>
-                <span className="grid size-16 shrink-0 place-items-center rounded-full bg-white shadow-[0_8px_20px_-10px_rgb(1_34_25/0.45)] md:mt-auto md:size-[34cqw]">
-                  <BrandIcon name={s.icon} className="size-8 text-forest md:size-[46%]" />
-                </span>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div
+          ref={ref}
+          className="mt-8 flex flex-col overflow-hidden rounded-[26px] border border-line bg-paper shadow-lift sm:mt-10 sm:rounded-[32px] lg:min-h-[296px] lg:flex-row"
+        >
+          <ul ref={list} className="grid flex-1 content-center gap-y-8 px-6 pt-9 sm:px-10 sm:pt-11 md:grid-cols-3 md:gap-x-8 lg:py-12 lg:ps-12 lg:pe-0">
+            {impact.stats.map((s, i) => (
+              <li key={s.label} className="text-center">
+                <p className="flex items-center justify-center gap-4">
+                  <span className="text-[clamp(2rem,3.4vw,2.75rem)] leading-none font-bold text-forest tabular-nums">{shown(s, i)}</span>
+                  <span className="grid size-14 shrink-0 place-items-center rounded-full bg-green text-white">
+                    <BrandIcon name={s.icon} className="size-7 [&_[opacity]]:fill-white [&_[opacity]]:opacity-30" />
+                  </span>
+                </p>
+                <hr className="mx-auto my-5 w-4/5 border-line" />
+                <h3 className="text-lg font-bold text-forest">{s.label}</h3>
+                <p className="mx-auto mt-1 max-w-[18em] text-[15px] text-muted">{s.text}</p>
+              </li>
+            ))}
+          </ul>
+
+          <Sapling seen={seen} className="-mb-px w-[96px] shrink-0 self-end me-6 sm:w-[130px] sm:me-10 lg:w-[180px] lg:me-12" />
+        </div>
       </div>
     </section>
   )
