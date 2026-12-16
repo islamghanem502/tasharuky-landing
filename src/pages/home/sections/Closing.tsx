@@ -11,7 +11,7 @@ export default function Closing({ closing, donateHref }: Props) {
   const { ref, seen } = useInView<HTMLDivElement>(0.4)
 
   return (
-    <section id="closing" aria-labelledby="closing-title" className="bg-white pb-(--section-y)">
+    <section id="closing" aria-labelledby="closing-title" className="section-y bg-white">
       <div className="wrap">
         <div
           ref={ref}

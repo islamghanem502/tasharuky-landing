@@ -19,7 +19,7 @@ export default function Impact({ impact }: Props) {
 
   return (
     <section aria-labelledby="impact-title" className="relative isolate bg-paper pt-10 pb-4 sm:pt-12 sm:pb-6 lg:pt-14 lg:pb-8">
-      {/* faint drops, fading out toward the verse below */}
+      {/* faint drops, fading out toward the campaigns below */}
       <span aria-hidden="true" className="absolute inset-0 -z-10 bg-drops [mask-image:linear-gradient(to_bottom,black_50%,transparent)]" />
       <div className="wrap grid gap-y-7 md:gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:items-center lg:gap-x-12">
         <div>

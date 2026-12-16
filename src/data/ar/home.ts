@@ -40,13 +40,6 @@ export const home: HomeContent = {
     ],
   },
 
-  // verse said when a gift is given (Al-Baqarah 127)
-  dua: {
-    label: 'دعاؤنا مع كل مساهمة',
-    text: 'رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ',
-    source: 'سورة البقرة، الآية 127',
-  },
-
   // from the live about page, shortened
   about: {
     title: 'عن',
@@ -88,21 +81,6 @@ export const home: HomeContent = {
       { id: 'empower', icon: 'empower', title: 'التمكين', text: 'نمكّن النساء والأطفال، ونفتح لهم أبواب الأمل والاعتماد على النفس.' },
       { id: 'education', icon: 'education', title: 'التعليم', text: 'نعزّز التعليم والوعي الثقافي، لنُطلق طاقات الأجيال.' },
     ],
-  },
-
-  partners: {
-    lead: 'بالشراكة مع',
-    title: 'شركاؤنا',
-    accent: 'في الخير',
-    items: [
-      { name: 'الرباط الوطني لنصرة الشعب الفلسطيني', logo: '/images/partners/ribat.webp', place: 'موريتانيا' },
-      { name: 'كاف الإنسانية', logo: '/images/partners/kaf.webp', place: 'جمعية الإصلاح · البحرين', href: 'https://kaaf.bh' }, // TODO: larger logo
-      // from the live site's partner strip; TODO: their logos
-      { name: 'وزارة الصحة الفلسطينية', icon: 'health', place: 'غزة' },
-      { name: 'بلدية بيت لاهيا', icon: 'place', place: 'شمال غزة' },
-      { name: 'وزارة التربية والتعليم العالي', icon: 'education', place: 'غزة' },
-    ],
-    invite: { text: 'تمثّل جهة وتودّ أن تشاركنا الخير؟', link: { label: 'تواصل معنا', href: '#contact' } },
   },
 
   // mock goal and totals, to confirm with the team
