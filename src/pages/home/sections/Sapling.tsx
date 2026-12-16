@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { cn } from '@/lib/utils'
 
-type Props = { seen: boolean; dark?: boolean; className?: string } // dark: on the dark green card
+type Props = { seen: boolean; className?: string }
 
 // Olive leaf from its stalk (0, 0) to its tip (44, -6), with a midrib
 const LEAF = 'M0 0C10 -9 28 -13 44 -6C30 3 12 4 0 0Z'
@@ -43,8 +43,7 @@ const DROPS = [
 
 // Grows once seen: stem draws up, leaves open bottom to top, olives come last.
 // Light rain keeps falling over it, except with reduced motion.
-export default function Sapling({ seen, dark, className }: Props) {
-  const stem = dark ? '#81cfb7' : '#013c2a'
+export default function Sapling({ seen, className }: Props) {
   const draw = (delay: number): { className: string; style: CSSProperties } => ({
     className: 'transition-[stroke-dashoffset] duration-[1.3s] ease-soft motion-reduce:transition-none',
     style: { strokeDasharray: 1, strokeDashoffset: seen ? 0 : 1, transitionDelay: `${delay}s` },
@@ -66,7 +65,7 @@ export default function Sapling({ seen, dark, className }: Props) {
         r="36"
         fill="#f2b450"
         className="transition-opacity duration-1000 motion-reduce:transition-none"
-        style={{ opacity: seen ? (dark ? 0.85 : 0.4) : 0 }}
+        style={{ opacity: seen ? 0.4 : 0 }}
       />
 
       {/* rain */}
@@ -75,7 +74,7 @@ export default function Sapling({ seen, dark, className }: Props) {
           key={d.x}
           d={DROP}
           transform={`translate(${d.x} ${d.y})`}
-          fill={dark ? '#81cfb7' : '#039d6e'}
+          fill="#039d6e"
           fillOpacity=".55"
           className={cn(seen ? 'motion-safe:animate-rain' : 'opacity-0')}
           style={{ animationDelay: `${d.delay}s` }}
@@ -83,7 +82,7 @@ export default function Sapling({ seen, dark, className }: Props) {
       ))}
 
       {/* stem and branches */}
-      <g fill="none" stroke={stem} strokeLinecap="round">
+      <g fill="none" stroke="#013c2a" strokeLinecap="round">
         <path pathLength={1} strokeWidth="4.6" d="M90 262C88 230 95 204 91 176C88 150 92 122 97 92C99 80 100 72 100 64" {...draw(0)} />
         <path pathLength={1} strokeWidth="3" d="M91 182C102 170 116 162 134 158" {...draw(0.5)} />
         <path pathLength={1} strokeWidth="2.8" d="M92 142C80 132 68 126 52 124" {...draw(0.7)} />
@@ -101,7 +100,7 @@ export default function Sapling({ seen, dark, className }: Props) {
       {OLIVES.map((o, i) => (
         <g key={`${o.x}-${o.y}`} transform={`translate(${o.x} ${o.y})`}>
           <g {...pop(1.5 + i * 0.12)}>
-            <ellipse rx="4.2" ry="5.4" fill={dark ? '#e8f5f0' : o.tone} />
+            <ellipse rx="4.2" ry="5.4" fill={o.tone} />
             <circle cx="-1.4" cy="-2" r="1.2" fill="#fff" fillOpacity=".5" />
           </g>
         </g>
