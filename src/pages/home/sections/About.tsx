@@ -2,32 +2,29 @@ import type { About as AboutContent } from '@/types/content'
 import Birds from '@/components/brand/Birds'
 import Underline from '@/components/brand/Underline'
 import BrandIcon from '@/components/shared/BrandIcon'
+import Eyebrow from '@/components/shared/Eyebrow'
 import { useCountUp } from '@/hooks/useCountUp'
 import { useInView } from '@/hooks/useInView'
 import { useLocale } from '@/i18n/locale'
 import { number } from '@/lib/format'
-import { torn } from '@/lib/torn'
 import { cn } from '@/lib/utils'
 
 type Props = { about: AboutContent }
 
-const tear = torn({ seed: 11 })
-
-// About: who we are, what we work in and whom we serve, on a green band torn at both edges.
-// The page behind the tears is white above and the next section's tint below.
+// About: who we are, what we work in and whom we serve, on a dark green band with rounded corners
+// like the footer's. The page behind the corners is white above and the next section's tint below.
 export default function About({ about }: Props) {
   const { t } = useLocale()
   const { ref, values } = useCountUp<HTMLUListElement>(about.figures.map((f) => f.value))
 
   return (
     <section id="about" aria-labelledby="about-title" className="bg-[linear-gradient(to_bottom,var(--color-white)_50%,var(--color-green-pale)_50%)]">
-      <div className="bg-forest text-white [&_:focus-visible]:outline-orange" style={{ clipPath: tear }}>
-        <div className="wrap grid items-center gap-x-14 gap-y-10 py-[calc(var(--section-y)+8px)] lg:grid-cols-[1fr_400px] xl:grid-cols-[1fr_440px] xl:gap-x-20">
+      <div className="rounded-[28px] bg-forest text-white sm:rounded-[44px] [&_:focus-visible]:outline-white">
+        <div className="wrap grid items-center gap-x-14 gap-y-10 py-(--section-y) lg:grid-cols-[1fr_400px] xl:grid-cols-[1fr_440px] xl:gap-x-20">
           <div>
-            <p className="flex items-center gap-2 text-[13px] font-bold text-green-light sm:text-sm">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-orange" />
+            <Eyebrow dark>
               {about.area} · {t.since} {about.since}
-            </p>
+            </Eyebrow>
             <h2 id="about-title" className="mt-2 text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold">
               {about.title} <Underline className="fill-orange">{about.accent}</Underline>
             </h2>
@@ -50,7 +47,7 @@ export default function About({ about }: Props) {
             {/* counters from the site, counting up when seen */}
             <ul ref={ref} className="mt-7 flex gap-8 sm:gap-12">
               {about.figures.map((f, i) => (
-                <li key={f.label} className="border-s-2 border-orange ps-4">
+                <li key={f.label} className="border-s-2 border-green-light/40 ps-4">
                   <b className="block text-[clamp(1.8rem,3vw,2.4rem)] leading-none text-green-light tabular-nums">{number(values[i])}</b>
                   <span className="mt-2 block text-sm text-white/70">{f.label}</span>
                 </li>
@@ -116,7 +113,7 @@ function Scene() {
         strokeWidth="1.2"
       />
       <path d="M0 170C62 146 118 152 186 166S306 142 400 158V216H0Z" className="fill-green-light" opacity="0.55" />
-      <path d="M0 194C78 174 150 186 228 192S340 174 400 186V216H0Z" className="fill-mint" opacity="0.65" />
+      <path d="M0 194C78 174 150 186 228 192S340 174 400 186V216H0Z" className="fill-green" opacity="0.45" />
     </svg>
   )
 }

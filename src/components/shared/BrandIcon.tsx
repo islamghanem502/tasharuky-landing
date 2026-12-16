@@ -18,8 +18,8 @@ const icons: Record<IconName, PhosphorIcon> = {
   place: MapPin,
 }
 
-// Duotone icon in brand colors
+// Duotone icon: lines in the text color, fill in the brand green
 export default function BrandIcon({ name, className, ...rest }: { name: IconName } & IconProps) {
   const Icon = icons[name]
-  return <Icon aria-hidden="true" weight="duotone" className={cn('[&_[opacity]]:fill-orange [&_[opacity]]:opacity-90', className)} {...rest} />
+  return <Icon aria-hidden="true" weight="duotone" className={cn('[&_[opacity]]:fill-green [&_[opacity]]:opacity-30', className)} {...rest} />
 }

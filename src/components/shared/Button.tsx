@@ -12,14 +12,14 @@ type Props = {
   className?: string
 }
 
-// Colors per variant; --sweep is the hover fill
+// Colors per variant; --sweep is the hover fill. Orange turns brand green on hover.
 const variants: Record<Variant, string> = {
   accent:
-    'bg-orange text-forest-deep ring-orange [--sweep:var(--color-white)] hover:text-forest shadow-[0_14px_30px_-16px_color-mix(in_oklab,var(--color-orange)_85%,transparent)]',
+    'bg-orange text-white ring-orange [--sweep:var(--color-green-ink)] hover:ring-green-ink shadow-[0_12px_26px_-16px_color-mix(in_oklab,var(--color-orange)_70%,transparent)]',
   outline: 'bg-white text-forest ring-forest/20 [--sweep:var(--color-green-pale)] hover:ring-forest/40',
 }
 const circles: Record<Variant, string> = {
-  accent: 'bg-white text-forest-deep group-hover:bg-orange',
+  accent: 'bg-white text-orange group-hover:text-green-ink',
   outline: 'bg-forest text-white',
 }
 

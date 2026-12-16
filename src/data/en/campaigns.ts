@@ -13,7 +13,7 @@ export const campaigns: Campaign[] = [
     target: 15000,
     donors: 78,
     ends: '2026-12-24',
-    virtue: { text: 'Or feeding on a day of severe hunger', source: 'Al-Balad 90:14' },
+    summary: 'Food baskets with the basics, delivered to families in need across the Gaza Strip.', // TODO: confirm with the team
   },
   {
     id: 8911,

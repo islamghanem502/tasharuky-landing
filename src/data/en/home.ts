@@ -49,13 +49,6 @@ export const home: HomeContent = {
     ],
   },
 
-  dua: {
-    label: 'Our prayer with every contribution',
-    text: 'رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ',
-    meaning: 'Our Lord, accept this from us. You are the All-Hearing, the All-Knowing.',
-    source: 'Al-Baqarah 2:127',
-  },
-
   about: {
     title: 'About',
     accent: 'Gayth Alkhayre',
@@ -100,21 +93,6 @@ export const home: HomeContent = {
         text: 'We promote learning and cultural awareness to unlock the potential of a new generation.',
       },
     ],
-  },
-
-  partners: {
-    lead: 'In partnership with',
-    title: 'Our partners',
-    accent: 'in giving',
-    items: [
-      { name: 'National Ribat for the Support of the Palestinian People', logo: '/images/partners/ribat.webp', place: 'Mauritania' },
-      { name: 'Kaaf Humanitarian', logo: '/images/partners/kaf.webp', place: 'Al Islah Society · Bahrain', href: 'https://kaaf.bh' },
-      // from the live site's partner strip; TODO: their logos
-      { name: 'Palestinian Ministry of Health', icon: 'health', place: 'Gaza' },
-      { name: 'Beit Lahia Municipality', icon: 'place', place: 'North Gaza' },
-      { name: 'Ministry of Education and Higher Education', icon: 'education', place: 'Gaza' },
-    ],
-    invite: { text: 'Represent an organization and want to give with us?', link: { label: 'Get in touch', href: '#contact' } },
   },
 
   closing: {

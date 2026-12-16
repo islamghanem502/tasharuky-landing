@@ -4,6 +4,7 @@ import type { SiteContent } from '@/types/content'
 import SocialLogo from '@/components/brand/SocialLogo'
 import Underline from '@/components/brand/Underline'
 import WhatsappIcon from '@/components/brand/WhatsappIcon'
+import Eyebrow from '@/components/shared/Eyebrow'
 import LanguageLink from '@/components/layout/LanguageLink'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
@@ -28,7 +29,7 @@ export default function SiteFooter({ site, current }: Props) {
     <footer
       id="contact"
       aria-labelledby="contact-title"
-      className="relative isolate overflow-hidden rounded-t-[28px] bg-forest text-[14.5px] text-white sm:rounded-t-[44px] [&_:focus-visible]:outline-orange"
+      className="relative isolate overflow-hidden rounded-t-[28px] bg-forest text-[14.5px] text-white sm:rounded-t-[44px] [&_:focus-visible]:outline-white"
     >
       {/* faint drops, a soft light from the top corner */}
       <span aria-hidden="true" className="absolute inset-0 -z-10 bg-drops-light [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
@@ -41,10 +42,7 @@ export default function SiteFooter({ site, current }: Props) {
         {/* contact strip */}
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-7 border-b border-white/12 pt-12 pb-10 sm:pt-14 lg:pt-16 lg:pb-12">
           <div>
-            <p className="flex items-center gap-2 text-[13px] font-bold text-green-light sm:text-sm">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-orange" />
-              {t.contactUs}
-            </p>
+            <Eyebrow dark>{t.contactUs}</Eyebrow>
             <h2 id="contact-title" className="mt-2 text-[clamp(1.6rem,3.2vw,2.5rem)] leading-[1.35] font-bold text-balance">
               {contact.title} <Underline className="fill-orange">{contact.accent}</Underline>
             </h2>
@@ -110,7 +108,7 @@ export default function SiteFooter({ site, current }: Props) {
                   </li>
                 ))}
               <li>
-                <a href={to(site.donateHref)} className="font-semibold text-orange transition-colors hover:text-white">
+                <a href={to(site.donateHref)} className="font-semibold text-green-light transition-colors hover:text-white">
                   {t.contributeNow}
                 </a>
               </li>

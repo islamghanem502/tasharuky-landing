@@ -13,7 +13,7 @@ export const campaigns: Campaign[] = [
     target: 15000,
     donors: 78,
     ends: '2026-12-24',
-    virtue: { text: 'أَوْ إِطْعَامٌ فِي يَوْمٍ ذِي مَسْغَبَةٍ', source: 'سورة البلد، 14' },
+    summary: 'سلال غذائية بالمواد الأساسية تصل إلى الأسر المحتاجة في قطاع غزة.', // TODO: confirm with the team
   },
   {
     id: 8911,

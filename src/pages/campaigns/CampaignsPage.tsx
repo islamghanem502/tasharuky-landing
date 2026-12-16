@@ -6,6 +6,7 @@ import CampaignCard from '@/components/campaign/CampaignCard'
 import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import BrandIcon from '@/components/shared/BrandIcon'
+import Eyebrow from '@/components/shared/Eyebrow'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { left, pct, usd } from '@/lib/campaign'
@@ -146,10 +147,7 @@ function Intro({ page, list }: { page: PageContent; list: Campaign[] }) {
 
         <div className="mt-6 grid items-end gap-8 sm:mt-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12">
           <div>
-            <p className="flex items-center gap-2 text-[13px] font-bold text-clay sm:text-sm">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-orange" />
-              {page.lead}
-            </p>
+            <Eyebrow>{page.lead}</Eyebrow>
             <h1 id="page-title" className="mt-2 text-[clamp(1.9rem,4vw,3rem)] leading-tight font-bold text-balance text-forest">
               {page.title} <Underline className="fill-orange">{page.accent}</Underline>
             </h1>

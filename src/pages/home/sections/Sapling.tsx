@@ -58,16 +58,6 @@ export default function Sapling({ seen, className }: Props) {
 
   return (
     <svg aria-hidden="true" viewBox="0 -24 180 286" className={cn('block h-auto overflow-visible', className)}>
-      {/* sun */}
-      <circle
-        cx="130"
-        cy="62"
-        r="36"
-        fill="#f2b450"
-        className="transition-opacity duration-1000 motion-reduce:transition-none"
-        style={{ opacity: seen ? 0.4 : 0 }}
-      />
-
       {/* rain */}
       {DROPS.map((d) => (
         <path

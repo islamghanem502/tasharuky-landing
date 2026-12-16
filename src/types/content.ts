@@ -24,8 +24,6 @@ export type SiteContent = {
   socials: Social[]
 }
 
-export type Quote = { text: string; source: string }
-
 // Brand icon keys
 export type IconName = 'family' | 'water' | 'food' | 'veg' | 'cash' | 'support' | 'health' | 'empower' | 'education' | 'people' | 'parcel' | 'place'
 
@@ -40,7 +38,7 @@ export type Campaign = {
   target: number // USD
   donors?: number
   ends?: string // last day, yyyy-mm-dd
-  virtue?: Quote // verse or hadith, featured card only
+  summary?: string // one line on what it gives, featured card only
   sample?: true // made up to fill the row: replace with a real campaign
 }
 
@@ -68,16 +66,6 @@ export type Vision = {
   goals: Goal[]
 }
 
-export type Partner = { name: string; logo?: string; icon?: IconName; place: string; href?: string } // icon until the logo comes
-
-export type Partners = {
-  lead: string // small line above the title
-  title: string
-  accent: string // last words, underlined
-  items: Partner[]
-  invite: { text: string; link: NavLink } // for groups that want to join
-}
-
 export type About = {
   title: string
   accent: string // last words, underlined
@@ -99,17 +87,10 @@ export type Hero = {
   lead: string // first headline line
   accent: string // second line, in light green
   text: string
-  slides: Slide[] // field photos in the round frame
+  slides: Slide[] // field photos in the slider
   backdrop: string // gray field photo under the green shade
   donateLabel: string
   secondary: NavLink // the quieter second action
-}
-
-export type Dua = {
-  label: string // small heading above it
-  text: string // always the Arabic words
-  meaning?: string // English page: the meaning under the Arabic
-  source: string
 }
 
 export type Stat = {
@@ -123,7 +104,7 @@ export type Stat = {
 export type Impact = {
   title: string
   note: string // short line under the title
-  stats: Stat[] // three, one per card color
+  stats: Stat[] // three
 }
 
 export type Closing = {
@@ -137,10 +118,8 @@ export type Closing = {
 export type HomeContent = {
   hero: Hero
   impact: Impact
-  dua: Dua
   about: About
   vision: Vision
   campaigns: Campaigns
-  partners: Partners
   closing: Closing
 }
