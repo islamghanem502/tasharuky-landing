@@ -10,4 +10,14 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/" />
   </url>
+  <url>
+    <loc>https://tasharuky-landing.vercel.app/campaigns</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/campaigns" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/campaigns" />
+  </url>
+  <url>
+    <loc>https://tasharuky-landing.vercel.app/en/campaigns</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/campaigns" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/campaigns" />
+  </url>
 </urlset>

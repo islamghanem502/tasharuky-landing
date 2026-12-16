@@ -44,6 +44,21 @@ const ar = {
   raised: 'جُمع',
   goal: 'الهدف',
   quote: (text: string) => `«${text}»`,
+  // campaigns page
+  campaigns: 'الحملات',
+  breadcrumb: 'مسار الصفحة',
+  openCampaigns: 'حملة مفتوحة',
+  raisedSoFar: 'جُمع حتى الآن',
+  contributorsLabel: 'مساهمًا',
+  filterField: 'المجال',
+  all: 'الكل',
+  search: 'ابحث عن حملة',
+  sortBy: 'الترتيب',
+  sorts: { near: 'الأقرب لهدفها', ending: 'تنتهي قريبًا', need: 'الأكثر احتياجًا' },
+  found: (n: number) => (n === 0 ? 'لا نتائج' : n === 1 ? 'حملة واحدة' : n === 2 ? 'حملتان' : n <= 10 ? `${n} حملات` : `${n} حملة`),
+  noResults: 'لا توجد حملة تطابق بحثك',
+  noResultsHint: 'جرّب كلمة أخرى، أو اعرض كل الحملات.',
+  showAll: 'عرض كل الحملات',
 }
 
 export type Strings = typeof ar
@@ -85,6 +100,20 @@ const en: Strings = {
   raised: 'Raised',
   goal: 'Goal',
   quote: (text: string) => `“${text}”`,
+  campaigns: 'Campaigns',
+  breadcrumb: 'Breadcrumb',
+  openCampaigns: 'Open campaigns',
+  raisedSoFar: 'Raised so far',
+  contributorsLabel: 'Contributors',
+  filterField: 'Field',
+  all: 'All',
+  search: 'Search campaigns',
+  sortBy: 'Sort by',
+  sorts: { near: 'Nearest its goal', ending: 'Ending soon', need: 'Most needed' },
+  found: (n: number) => (n === 0 ? 'No results' : n === 1 ? '1 campaign' : `${n} campaigns`),
+  noResults: 'No campaign matches your search',
+  noResultsHint: 'Try another word, or show all campaigns.',
+  showAll: 'Show all campaigns',
 }
 
 export const strings: Record<Locale, Strings> = { ar, en }

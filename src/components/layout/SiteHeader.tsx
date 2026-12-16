@@ -4,22 +4,29 @@ import WhatsappIcon from '@/components/brand/WhatsappIcon'
 import LanguageLink from '@/components/layout/LanguageLink'
 import Button from '@/components/shared/Button'
 import { useActiveSection } from '@/hooks/useActiveSection'
+import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 
-type Props = { site: SiteContent }
+// current: the nav link this page stands for, off the home page
+type Props = { site: SiteContent; current?: string }
 
 // each link lights in place; the current section stays lit
 const link =
   'block rounded-full px-4 py-1.5 text-[15px] font-medium text-white/75 transition-colors duration-200 hover:bg-white/[.07] hover:text-white aria-[current]:bg-white/10 aria-[current]:font-semibold aria-[current]:text-white xl:px-5'
 const ring = 'ring-1 ring-white/20 transition-colors duration-200 hover:bg-white/10 hover:ring-white/40'
 
-// Header over the hero: clear at the top, dark green once the page scrolls. Phones get a drop-down menu.
-export default function SiteHeader({ site }: Props) {
+// Header over the hero: clear at the top, dark green once the page scrolls; always dark green on other pages.
+// Phones get a drop-down menu.
+export default function SiteHeader({ site, current }: Props) {
   const [open, setOpen] = useState(false)
   const { t } = useLocale()
+  const paths = usePaths()
   const [scrolled, setScrolled] = useState(false)
-  const active = useActiveSection(site.nav.map((l) => l.href.slice(1)))
+  const spy = useActiveSection(current ? [] : site.nav.map((l) => l.href.slice(1)))
+  const active = current ?? `#${spy}`
+  const to = (href: string) => paths.section(href, current)
+  const mark = (href: string) => (href === active ? (current ? 'page' : 'location') : undefined)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -37,7 +44,7 @@ export default function SiteHeader({ site }: Props) {
   }, [open])
 
   const close = () => setOpen(false)
-  const solid = scrolled || open
+  const solid = scrolled || open || !!current
 
   return (
     <header
@@ -52,7 +59,7 @@ export default function SiteHeader({ site }: Props) {
           solid ? 'border-transparent' : 'border-white/10',
         )}
       >
-        <a href="#top" className="justify-self-start py-1" onClick={close}>
+        <a href={current ? paths.home : '#top'} className="justify-self-start py-1" onClick={close}>
           <img src="/images/brand/mark-white-sm.webp" alt={site.name} width={150} height={128} className="h-10 w-auto sm:h-11" />
         </a>
 
@@ -60,7 +67,7 @@ export default function SiteHeader({ site }: Props) {
           <ul className="flex gap-1">
             {site.nav.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className={link} aria-current={l.href === `#${active}` ? 'location' : undefined}>
+                <a href={to(l.href)} className={link} aria-current={mark(l.href)}>
                   {l.label}
                 </a>
               </li>
@@ -79,7 +86,7 @@ export default function SiteHeader({ site }: Props) {
             <WhatsappIcon className="size-[22px] text-whatsapp" />
           </a>
           <LanguageLink short className={cn('grid h-10 min-w-10 place-items-center rounded-full px-3 text-[14px] font-semibold text-white', ring)} />
-          <Button href={site.donateHref} small className="lg:h-10 lg:text-[14px]">
+          <Button href={to(site.donateHref)} small className="lg:h-10 lg:text-[14px]">
             {t.contribute}
           </Button>
           <button
@@ -102,9 +109,9 @@ export default function SiteHeader({ site }: Props) {
             {site.nav.map((l) => (
               <li key={l.href}>
                 <a
-                  href={l.href}
+                  href={to(l.href)}
                   onClick={close}
-                  aria-current={l.href === `#${active}` ? 'location' : undefined}
+                  aria-current={mark(l.href)}
                   className="flex items-center justify-between py-3.5 text-[17px] font-medium text-white/85 aria-[current]:font-semibold aria-[current]:text-white"
                 >
                   {l.label}

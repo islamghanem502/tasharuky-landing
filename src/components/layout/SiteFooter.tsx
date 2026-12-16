@@ -5,9 +5,11 @@ import SocialLogo from '@/components/brand/SocialLogo'
 import Underline from '@/components/brand/Underline'
 import WhatsappIcon from '@/components/brand/WhatsappIcon'
 import LanguageLink from '@/components/layout/LanguageLink'
+import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 
-type Props = { site: SiteContent }
+// current: the nav link this page stands for, off the home page
+type Props = { site: SiteContent; current?: string }
 
 const heading = 'text-[15px] font-bold text-white sm:text-base'
 const link = 'text-white/75 transition-colors hover:text-white'
@@ -16,9 +18,11 @@ const year = new Date().getFullYear()
 
 // Footer in the brand green, rounded off the white above it. Opens with a contact strip:
 // the nav's contact link lands here.
-export default function SiteFooter({ site }: Props) {
+export default function SiteFooter({ site, current }: Props) {
   const { contact } = site
   const { t } = useLocale()
+  const paths = usePaths()
+  const to = (href: string) => paths.section(href, current)
 
   return (
     <footer
@@ -100,13 +104,13 @@ export default function SiteFooter({ site }: Props) {
                 .filter((l) => l.href !== '#contact')
                 .map((l) => (
                   <li key={l.href}>
-                    <a href={l.href} className={link}>
+                    <a href={to(l.href)} className={link}>
                       {l.label}
                     </a>
                   </li>
                 ))}
               <li>
-                <a href={site.donateHref} className="font-semibold text-orange transition-colors hover:text-white">
+                <a href={to(site.donateHref)} className="font-semibold text-orange transition-colors hover:text-white">
                   {t.contributeNow}
                 </a>
               </li>

@@ -44,12 +44,20 @@ export type Campaign = {
   sample?: true // made up to fill the row: replace with a real campaign
 }
 
+// Home section text; the list itself is shared with the campaigns page
 export type Campaigns = {
   lead: string // small line above the title
   title: string
   accent: string // last words, underlined
   text: string
-  open: Campaign[] // the one nearest its goal is shown large
+}
+
+// Campaigns page intro
+export type CampaignsPage = {
+  lead: string // small line above the title
+  title: string
+  accent: string // last words, underlined
+  text: string // also the page's meta description
 }
 
 export type Goal = { id: string; title: string; text: string; icon: IconName }
