@@ -43,6 +43,7 @@ const ar = {
   nextCampaign: 'الحملة التالية',
   raised: 'جُمع',
   goal: 'الهدف',
+  quote: (text: string) => `«${text}»`,
   // campaigns page
   campaigns: 'الحملات',
   breadcrumb: 'مسار الصفحة',
@@ -98,6 +99,7 @@ const en: Strings = {
   nextCampaign: 'Next campaign',
   raised: 'Raised',
   goal: 'Goal',
+  quote: (text: string) => `“${text}”`,
   campaigns: 'Campaigns',
   breadcrumb: 'Breadcrumb',
   openCampaigns: 'Open campaigns',

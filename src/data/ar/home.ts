@@ -34,10 +34,17 @@ export const home: HomeContent = {
     title: 'شكرًا على ما حققناه معًا',
     note: 'وراء كل رقم أسرة',
     stats: [
-      { value: 101507, label: 'مستفيد من خدماتنا', text: 'أسر وأفراد في شمال غزة وصلتهم الإغاثة والرعاية.', icon: 'people', plus: true },
-      { value: 78, label: 'مشروعًا خيريًا', text: 'في الغذاء والماء والصحة والتعليم والتمكين.', icon: 'parcel' },
-      { value: 222942, label: 'مساهمات قدّمتموها لنا', text: 'عبر منصة المساهمات، لصالح الأسر الأشد حاجة.', icon: 'cash', money: true },
+      { value: 101507, label: 'مستفيد من خدماتنا', icon: 'people', plus: true },
+      { value: 78, label: 'مشروعًا خيريًا', icon: 'parcel' },
+      { value: 222942, label: 'مساهمات قدّمتموها لنا', icon: 'cash', money: true },
     ],
+  },
+
+  // verse said when a gift is given (Al-Baqarah 127)
+  dua: {
+    label: 'دعاؤنا مع كل مساهمة',
+    text: 'رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ',
+    source: 'سورة البقرة، الآية 127',
   },
 
   // from the live about page, shortened
@@ -81,5 +88,29 @@ export const home: HomeContent = {
       { id: 'empower', icon: 'empower', title: 'التمكين', text: 'نمكّن النساء والأطفال، ونفتح لهم أبواب الأمل والاعتماد على النفس.' },
       { id: 'education', icon: 'education', title: 'التعليم', text: 'نعزّز التعليم والوعي الثقافي، لنُطلق طاقات الأجيال.' },
     ],
+  },
+
+  partners: {
+    lead: 'بالشراكة مع',
+    title: 'شركاؤنا',
+    accent: 'في الخير',
+    items: [
+      { name: 'الرباط الوطني لنصرة الشعب الفلسطيني', logo: '/images/partners/ribat.webp', place: 'موريتانيا' },
+      { name: 'كاف الإنسانية', logo: '/images/partners/kaf.webp', place: 'جمعية الإصلاح · البحرين', href: 'https://kaaf.bh' }, // TODO: larger logo
+      // from the live site's partner strip; TODO: their logos
+      { name: 'وزارة الصحة الفلسطينية', icon: 'health', place: 'غزة' },
+      { name: 'بلدية بيت لاهيا', icon: 'place', place: 'شمال غزة' },
+      { name: 'وزارة التربية والتعليم العالي', icon: 'education', place: 'غزة' },
+    ],
+    invite: { text: 'تمثّل جهة وتودّ أن تشاركنا الخير؟', link: { label: 'تواصل معنا', href: '#contact' } },
+  },
+
+  // mock goal and totals, to confirm with the team
+  closing: {
+    lead: 'ابدأ أثرك اليوم',
+    title: 'كل مساهمة منك قطرة،',
+    accent: 'تصير غيثًا لأسرة',
+    text: 'اختر الحملة الأقرب لقلبك وساهم بما تستطيع؛ فالقليل منك يصنع فرقًا كبيرًا لأسرة تنتظر في شمال غزة.',
+    cta: 'ساهم الآن',
   },
 }

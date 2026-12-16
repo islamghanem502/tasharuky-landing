@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 
 type Props = { slides: Slide[]; className?: string }
 
-// Shapes share a 560 x 640 box. The photo is a circle at (280, 262), radius 212, in a white ring.
+// Shapes share a 560 x 640 box. The photo is a circle at (280, 262), radius 212, in a paper ring.
 // The stand leaves the ring on its tangent, narrows to a waist and flares to the bottom edge,
 // 20 past it so no seam shows.
 const stand =
@@ -16,7 +16,7 @@ const stand =
 const small = (src: string) => src.replace(/\.webp$/, '-800.webp')
 const thumb = (src: string) => src.replace(/\.webp$/, '-thumb.webp')
 
-// Field photos in a round frame on a white stand, with a dotted orbit behind.
+// Field photos in a round frame on a paper stand, with a dotted orbit behind.
 // The side photos switch slides; the middle button pauses, its ring shows the time left.
 export default function HeroPhotos({ slides, className }: Props) {
   const reduced = useReducedMotion()
@@ -62,11 +62,11 @@ export default function HeroPhotos({ slides, className }: Props) {
 
   return (
     <section ref={ref} aria-roledescription={t.gallery} aria-label={t.fromField} className={cn('group/photos @container relative aspect-[560/640]', className)}>
-      {/* behind: a dotted orbit, a green crescent and the white stand */}
+      {/* behind: a dotted orbit, a green crescent and the paper stand */}
       <svg aria-hidden="true" viewBox="0 0 560 640" className="absolute inset-0 size-full overflow-visible ltr:-scale-x-100">
         <circle cx="280" cy="262" r="258" fill="none" strokeWidth="1.5" strokeDasharray="1 9" strokeLinecap="round" className="stroke-white/35" />
         <circle cx="258" cy="244" r="230" className="fill-green" />
-        <path d={stand} className="fill-white" />
+        <path d={stand} className="fill-paper" />
       </svg>
 
       {/* photos in the circle, crossfading */}
