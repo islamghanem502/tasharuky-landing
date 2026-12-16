@@ -6,12 +6,10 @@ import CampaignCard from '@/components/campaign/CampaignCard'
 import ProgressBar from '@/components/campaign/ProgressBar'
 import BrandIcon from '@/components/shared/BrandIcon'
 import Button from '@/components/shared/Button'
-import Eyebrow from '@/components/shared/Eyebrow'
-import Reveal from '@/components/shared/Reveal'
 import { usePaths } from '@/hooks/usePaths'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useLocale } from '@/i18n/locale'
-import { cardShadow, daysLeft, left, pct, usd } from '@/lib/campaign'
+import { cardShadow, daysLeft, pct, usd } from '@/lib/campaign'
 import { number } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
@@ -26,25 +24,22 @@ export default function Campaigns({ campaigns, list }: Props) {
   return (
     <section id="campaigns" aria-labelledby="campaigns-title" className="section-y bg-white">
       <div className="wrap">
-        <Reveal>
-          <Eyebrow>{campaigns.lead}</Eyebrow>
-          <h2 id="campaigns-title" className="mt-2 text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold text-forest">
-            {campaigns.title} <Underline className="fill-green">{campaigns.accent}</Underline>
-          </h2>
-          <p className="mt-4 max-w-[36em] text-[15px] text-muted sm:text-base">{campaigns.text}</p>
-        </Reveal>
+        <p className="flex items-center gap-2 text-[13px] font-bold text-clay sm:text-sm">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-orange" />
+          {campaigns.lead}
+        </p>
+        <h2 id="campaigns-title" className="mt-2 text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold text-forest">
+          {campaigns.title} <Underline className="fill-orange">{campaigns.accent}</Underline>
+        </h2>
+        <p className="mt-4 max-w-[36em] text-[15px] text-muted sm:text-base">{campaigns.text}</p>
 
-        <Reveal delay={0.1}>
-          <Featured c={lead} />
-        </Reveal>
+        <Featured c={lead} />
 
-        <Reveal delay={0.1}>
-          <Rail>
-            {rest.map((c) => (
-              <CampaignCard key={c.id} c={c} />
-            ))}
-          </Rail>
-        </Reveal>
+        <Rail>
+          {rest.map((c) => (
+            <CampaignCard key={c.id} c={c} />
+          ))}
+        </Rail>
       </div>
     </section>
   )
@@ -86,7 +81,7 @@ function Rail({ children }: { children: ReactNode[] }) {
         <div className="flex items-center gap-4">
           <a
             href={paths.campaigns}
-            className="inline-flex items-center gap-2 text-[15px] font-semibold whitespace-nowrap text-forest underline decoration-forest/25 decoration-[1.5px] underline-offset-[8px] transition-colors hover:decoration-green"
+            className="inline-flex items-center gap-2 text-[15px] font-semibold whitespace-nowrap text-forest underline decoration-forest/25 decoration-[1.5px] underline-offset-[8px] transition-colors hover:decoration-orange"
           >
             {t.allCampaigns}
             <ArrowLeft aria-hidden="true" weight="bold" className="size-4 ltr:rotate-180" />
@@ -143,62 +138,55 @@ function Flip({ label, next, disabled, onClick }: FlipProps) {
   )
 }
 
-// The open campaign nearest its goal, large: photo beside what it gives, the money in three cells, the bar
+// The open campaign nearest its goal, large on the dark green
 function Featured({ c }: { c: Campaign }) {
   const { t } = useLocale()
   const paths = usePaths()
   const v = pct(c)
   const days = daysLeft(c.ends)
   const to = paths.campaign(c.id)
-  const cells = [
-    { label: t.goal, value: c.target },
-    { label: t.raised, value: c.raised },
-    { label: t.remaining, value: left(c) },
-  ]
 
   return (
     <article
       className={cn(
-        'mt-8 grid overflow-hidden rounded-[28px] bg-white ring-1 ring-forest/5 sm:mt-10 sm:rounded-[32px] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]',
+        'mt-8 grid overflow-hidden rounded-[32px] bg-forest text-white [&_:focus-visible]:outline-orange sm:mt-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]',
         cardShadow,
       )}
     >
       <div className="relative min-h-[240px] sm:min-h-[300px]">
         <img src={c.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
-        {days > 0 && <span className="absolute start-4 top-4 rounded-full bg-white px-3 py-1 text-xs font-bold text-forest shadow-sm">{t.daysLeft(days)}</span>}
+        {days > 0 && <span className="absolute start-4 top-4 rounded-full bg-orange px-3 py-1 text-xs font-bold text-forest-deep">{t.daysLeft(days)}</span>}
       </div>
 
       <div className="flex flex-col p-6 sm:p-8 lg:p-10">
-        <p className="flex items-center gap-2 text-sm font-bold text-green-ink">
+        <p className="flex items-center gap-2 text-sm font-bold text-green-light">
           <BrandIcon name={c.icon} size={20} />
           {t.category[c.category]}
         </p>
-        <h3 className="mt-2 text-[clamp(1.4rem,2.4vw,2rem)] leading-snug font-bold text-forest">
-          <a href={to} className="transition-colors hover:text-green-ink">
+        <h3 className="mt-2 text-[clamp(1.4rem,2.4vw,2rem)] leading-snug font-bold">
+          <a href={to} className="transition-colors hover:text-green-light">
             {c.title}
           </a>
         </h3>
-        {c.summary && <p className="mt-2 text-[15px] text-muted sm:text-base">{c.summary}</p>}
+        {c.virtue && (
+          <p className="mt-3">
+            <span className="font-naskh text-lg font-bold text-green-light">{t.quote(c.virtue.text)}</span>
+            <span className="mt-1 block text-xs text-white/55">{c.virtue.source}</span>
+          </p>
+        )}
 
-        <dl className="mt-6 grid grid-cols-3 rounded-2xl border border-line">
-          {cells.map((cell) => (
-            <div key={cell.label} className="flex flex-col-reverse px-2 py-3 text-center not-first:border-s not-first:border-line sm:py-3.5">
-              <dt className="mt-0.5 text-xs text-muted sm:text-[13px]">{cell.label}</dt>
-              <dd className="text-[15px] font-bold text-forest tabular-nums sm:text-lg">{usd(cell.value)}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="mt-auto pt-6">
-          <p className="flex items-baseline justify-between gap-3 text-sm font-semibold text-forest">
-            {t.raisedSoFar}
-            <b className="text-2xl leading-none tabular-nums" dir="ltr">
+        <div className="mt-auto pt-7">
+          <p className="flex items-baseline justify-between gap-3">
+            <b className="text-[44px] leading-none tabular-nums" dir="ltr">
               {v}%
             </b>
+            <span className="text-sm text-white/70">
+              <b className="text-white">{usd(c.raised)}</b> {t.of} {usd(c.target)}
+            </span>
           </p>
-          <ProgressBar value={v} label={t.raisedFor(c.title)} className="mt-2.5 h-3 bg-forest/[.07]" fill="bg-green" />
+          <ProgressBar value={v} label={t.raisedFor(c.title)} className="mt-3 h-4 bg-white/15" fill="bg-orange" />
           {c.donors !== undefined && (
-            <p className="mt-3 flex items-center gap-1.5 text-[13px] text-muted">
+            <p className="mt-3 flex items-center gap-1.5 text-[13px] text-white/70">
               <Users aria-hidden="true" className="size-4" />
               {t.contributors(number(c.donors))}
             </p>
@@ -210,7 +198,7 @@ function Featured({ c }: { c: Campaign }) {
             </Button>
             <a
               href={to}
-              className="text-[15px] font-semibold text-forest underline decoration-forest/25 decoration-[1.5px] underline-offset-[8px] transition-colors hover:decoration-green"
+              className="text-[15px] font-semibold underline decoration-white/35 decoration-[1.5px] underline-offset-[8px] transition-colors hover:decoration-orange"
             >
               {t.details}
             </a>

@@ -2,13 +2,14 @@ import type { CSSProperties } from 'react'
 import { Quotes } from '@phosphor-icons/react'
 import type { Vision as VisionContent } from '@/types/content'
 import BrandIcon from '@/components/shared/BrandIcon'
-import Eyebrow from '@/components/shared/Eyebrow'
-import Reveal from '@/components/shared/Reveal'
 import { useInView } from '@/hooks/useInView'
 import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 
 type Props = { vision: VisionContent }
+
+// icon circle colors, the same as the figure cards under the hero
+const tones = ['bg-mint', 'bg-mustard', 'bg-coral', 'bg-green-light']
 
 // Vision statement beside the four goals
 export default function Vision({ vision }: Props) {
@@ -18,13 +19,14 @@ export default function Vision({ vision }: Props) {
   return (
     <section id="vision" aria-labelledby="vision-title" className="section-y bg-green-pale">
       <div className="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-center xl:gap-x-20">
-        <Reveal>
-          <Quotes aria-hidden="true" weight="fill" className="size-10 text-green ltr:rotate-180 sm:size-12" />
-          <Eyebrow as="h2" id="vision-title" className="mt-3">
+        <div>
+          <Quotes aria-hidden="true" weight="fill" className="size-10 text-orange ltr:rotate-180 sm:size-12" />
+          <h2 id="vision-title" className="mt-3 flex items-center gap-2 text-[13px] font-bold text-clay sm:text-sm">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-orange" />
             {t.vision}
-          </Eyebrow>
+          </h2>
           <p className="mt-2 text-[clamp(1.4rem,2.6vw,2.15rem)] leading-[1.55] font-bold text-balance text-forest">{vision.text}</p>
-        </Reveal>
+        </div>
 
         <div>
           <h3 className="text-lg font-bold text-forest sm:text-xl">{vision.goalsTitle}</h3>
@@ -38,8 +40,10 @@ export default function Vision({ vision }: Props) {
                   !seen && 'motion-safe:translate-y-4 motion-safe:opacity-0',
                 )}
               >
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-green-pale sm:size-14">
-                  <BrandIcon name={g.icon} className="size-6 text-green-ink sm:size-7" />
+                <span className={cn('grid size-12 shrink-0 place-items-center rounded-full sm:size-14', tones[i % tones.length])}>
+                  <span className="grid size-9 place-items-center rounded-full bg-white sm:size-10">
+                    <BrandIcon name={g.icon} className="size-5 text-forest sm:size-[22px]" />
+                  </span>
                 </span>
                 <span
                   aria-hidden="true"

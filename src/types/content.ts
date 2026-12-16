@@ -24,24 +24,10 @@ export type SiteContent = {
   socials: Social[]
 }
 
+export type Quote = { text: string; source: string }
+
 // Brand icon keys
-export type IconName =
-  | 'family'
-  | 'water'
-  | 'food'
-  | 'veg'
-  | 'cash'
-  | 'support'
-  | 'health'
-  | 'empower'
-  | 'education'
-  | 'people'
-  | 'parcel'
-  | 'place'
-  | 'pick'
-  | 'secure'
-  | 'deliver'
-  | 'report'
+export type IconName = 'family' | 'water' | 'food' | 'veg' | 'cash' | 'support' | 'health' | 'empower' | 'education' | 'people' | 'parcel' | 'place'
 
 // A campaign; its page and payment are ours to build
 export type Campaign = {
@@ -54,7 +40,7 @@ export type Campaign = {
   target: number // USD
   donors?: number
   ends?: string // last day, yyyy-mm-dd
-  summary?: string // one line on what it gives, featured card only
+  virtue?: Quote // verse or hadith, featured card only
   sample?: true // made up to fill the row: replace with a real campaign
 }
 
@@ -82,6 +68,16 @@ export type Vision = {
   goals: Goal[]
 }
 
+export type Partner = { name: string; logo?: string; icon?: IconName; place: string; href?: string } // icon until the logo comes
+
+export type Partners = {
+  lead: string // small line above the title
+  title: string
+  accent: string // last words, underlined
+  items: Partner[]
+  invite: { text: string; link: NavLink } // for groups that want to join
+}
+
 export type About = {
   title: string
   accent: string // last words, underlined
@@ -103,9 +99,17 @@ export type Hero = {
   lead: string // first headline line
   accent: string // second line, in light green
   text: string
-  slides: Slide[] // field photos behind the words
+  slides: Slide[] // field photos in the round frame
+  backdrop: string // gray field photo under the green shade
   donateLabel: string
   secondary: NavLink // the quieter second action
+}
+
+export type Dua = {
+  label: string // small heading above it
+  text: string // always the Arabic words
+  meaning?: string // English page: the meaning under the Arabic
+  source: string
 }
 
 export type Stat = {
@@ -119,25 +123,7 @@ export type Stat = {
 export type Impact = {
   title: string
   note: string // short line under the title
-  stats: Stat[] // three
-}
-
-// How a contribution reaches a family
-export type Steps = {
-  lead: string // small line above the title
-  title: string
-  accent: string // last words, underlined
-  text: string
-  items: { icon: IconName; title: string; text: string }[] // four, in order
-}
-
-// Strip of field photos
-export type Field = {
-  lead: string // small line above the title
-  title: string
-  accent: string // last words, underlined
-  text: string
-  photos: Image[]
+  stats: Stat[] // three, one per card color
 }
 
 export type Closing = {
@@ -151,10 +137,10 @@ export type Closing = {
 export type HomeContent = {
   hero: Hero
   impact: Impact
+  dua: Dua
   about: About
   vision: Vision
   campaigns: Campaigns
-  steps: Steps
-  field: Field
+  partners: Partners
   closing: Closing
 }

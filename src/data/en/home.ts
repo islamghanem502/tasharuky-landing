@@ -12,27 +12,28 @@ export const home: HomeContent = {
         src: '/images/field/child-gift.webp',
         alt: 'A Gayth Alkhayre volunteer sits with a child and hands him a gift',
         caption: 'A moment with a child from one of our families',
-        focus: '40% 50%',
+        focus: '62% 55%',
       },
       {
         src: '/images/field/water-truck.webp',
         alt: 'Our team fills water from a tanker among destroyed homes',
         caption: 'Water from the tanker to families',
-        focus: '55% 45%',
+        focus: '45% 45%',
       },
       {
         src: '/images/field/team-walk.webp',
         alt: 'Three Gayth Alkhayre team members carry meals between tents',
         caption: 'Meals carried to the tents',
-        focus: '50% 55%',
+        focus: '50% 50%',
       },
       {
         src: '/images/field/team-overlook.webp',
         alt: 'Two Gayth Alkhayre team members look over a destroyed street in Beit Lahia',
         caption: 'On our rounds in Beit Lahia',
-        focus: '78% 50%',
+        focus: '55% 50%',
       },
     ],
+    backdrop: '/images/field/aid-ruins-backdrop.webp',
     donateLabel: 'Contribute now',
     secondary: { label: 'Browse campaigns', href: '#campaigns' },
   },
@@ -46,6 +47,13 @@ export const home: HomeContent = {
       { value: 78, label: 'Charity projects', icon: 'parcel' },
       { value: 222942, label: 'Given by you so far', icon: 'cash', money: true },
     ],
+  },
+
+  dua: {
+    label: 'Our prayer with every contribution',
+    text: 'رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ',
+    meaning: 'Our Lord, accept this from us. You are the All-Hearing, the All-Knowing.',
+    source: 'Al-Baqarah 2:127',
   },
 
   about: {
@@ -78,36 +86,6 @@ export const home: HomeContent = {
     text: 'Campaigns open now in Gaza. Contribute to the one you choose; payment is secure, with an instant receipt.',
   },
 
-  steps: {
-    lead: 'Clear steps',
-    title: 'How your contribution',
-    accent: 'reaches them',
-    text: 'From choosing a campaign to aid reaching a family, every step is clear and yours to follow.',
-    items: [
-      { icon: 'pick', title: 'Choose a campaign', text: 'Browse the open campaigns and see what each one is for and what it still needs.' },
-      { icon: 'secure', title: 'Contribute safely', text: 'Pay securely and get an instant receipt for your contribution.' },
-      { icon: 'deliver', title: 'We deliver it', text: 'Our team in Beit Lahia prepares what families need and brings it to them.' },
-      { icon: 'report', title: 'See the impact', text: 'We share distribution photos and campaign news until it is complete.' },
-    ],
-  },
-
-  field: {
-    lead: 'From the field',
-    title: 'Moments from',
-    accent: 'our team’s work',
-    text: 'Real photos from our distributions in Beit Lahia and North Gaza.',
-    photos: [
-      { src: '/images/field/child-gift-800.webp', alt: 'A Gayth Alkhayre volunteer sits with a child and hands him a gift' },
-      { src: '/images/field/water-fill.webp', alt: 'A Gayth Alkhayre volunteer fills water from a tanker' },
-      { src: '/images/field/team-walk-800.webp', alt: 'Three Gayth Alkhayre team members carry meals between tents' },
-      { src: '/images/field/parcels-shelf.webp', alt: 'Two volunteers stack meals on shelves' },
-      { src: '/images/field/water-truck-800.webp', alt: 'Our team fills water from a tanker among destroyed homes' },
-      { src: '/images/projects/food.webp', alt: 'A Gayth Alkhayre volunteer stands before rows of food baskets' },
-      { src: '/images/field/aid-ruins-backdrop-800.webp', alt: 'Two Gayth Alkhayre team members carry aid through the rubble' },
-      { src: '/images/field/team-overlook-800.webp', alt: 'Two Gayth Alkhayre team members look over a destroyed street in Beit Lahia' },
-    ],
-  },
-
   vision: {
     text: 'To be a leading charity in Palestine, working to the highest standards of quality and making a real difference in the lives of people in need.',
     goalsTitle: 'Our goals',
@@ -122,6 +100,21 @@ export const home: HomeContent = {
         text: 'We promote learning and cultural awareness to unlock the potential of a new generation.',
       },
     ],
+  },
+
+  partners: {
+    lead: 'In partnership with',
+    title: 'Our partners',
+    accent: 'in giving',
+    items: [
+      { name: 'National Ribat for the Support of the Palestinian People', logo: '/images/partners/ribat.webp', place: 'Mauritania' },
+      { name: 'Kaaf Humanitarian', logo: '/images/partners/kaf.webp', place: 'Al Islah Society · Bahrain', href: 'https://kaaf.bh' },
+      // from the live site's partner strip; TODO: their logos
+      { name: 'Palestinian Ministry of Health', icon: 'health', place: 'Gaza' },
+      { name: 'Beit Lahia Municipality', icon: 'place', place: 'North Gaza' },
+      { name: 'Ministry of Education and Higher Education', icon: 'education', place: 'Gaza' },
+    ],
+    invite: { text: 'Represent an organization and want to give with us?', link: { label: 'Get in touch', href: '#contact' } },
   },
 
   closing: {

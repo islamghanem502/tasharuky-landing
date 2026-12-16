@@ -5,7 +5,7 @@ import BrandIcon from '@/components/shared/BrandIcon'
 import Button from '@/components/shared/Button'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
-import { cardShadow, daysLeft, pct, usd } from '@/lib/campaign'
+import { cardShadow, daysLeft, pct, tone, usd } from '@/lib/campaign'
 import { number } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
@@ -43,7 +43,7 @@ export default function CampaignCard({ c, heading: Heading = 'h3' }: Props) {
         </Heading>
 
         <div className="mt-auto pt-5">
-          <ProgressBar value={v} label={t.raisedFor(c.title)} className="h-7 bg-forest/[.07]" fill="bg-green-light">
+          <ProgressBar value={v} label={t.raisedFor(c.title)} className="h-7 bg-forest/[.07]" fill={tone(c)}>
             <span dir="ltr">{v}%</span>
           </ProgressBar>
           <p className="mt-3 flex justify-between gap-3 text-[13px] text-muted">

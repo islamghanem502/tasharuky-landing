@@ -49,7 +49,7 @@ export default function SiteHeader({ site, current }: Props) {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 [&_:focus-visible]:outline-white',
+        'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 [&_:focus-visible]:outline-orange',
         solid ? 'bg-forest/95 shadow-[0_12px_32px_-20px_rgb(1_34_25/0.9)] backdrop-blur-md' : 'bg-transparent',
       )}
     >
@@ -115,7 +115,7 @@ export default function SiteHeader({ site, current }: Props) {
                   className="flex items-center justify-between py-3.5 text-[17px] font-medium text-white/85 aria-[current]:font-semibold aria-[current]:text-white"
                 >
                   {l.label}
-                  <span aria-hidden="true" className="size-1.5 rounded-full bg-green-light opacity-0 [[aria-current]>&]:opacity-100" />
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-orange opacity-0 [[aria-current]>&]:opacity-100" />
                 </a>
               </li>
             ))}
