@@ -4,6 +4,14 @@ import Birds from '@/components/brand/Birds'
 import DrawnHeart from '@/components/brand/DrawnHeart'
 import Button from '@/components/shared/Button'
 import HeroPhotos from './HeroPhotos'
+import SliderArch from './sliders/SliderArch'
+import SliderDeck from './sliders/SliderDeck'
+import SliderPanels from './sliders/SliderPanels'
+
+// preview: ?slider=1|2|3
+const sliders = { '1': SliderDeck, '2': SliderPanels, '3': SliderArch } as const
+const pick = new URLSearchParams(window.location.search).get('slider') as keyof typeof sliders | null
+const Slider = pick ? sliders[pick] : undefined
 
 type Props = { hero: HeroContent; donateHref: string }
 
@@ -55,18 +63,26 @@ export default function Hero({ hero, donateHref }: Props) {
           </div>
         </div>
 
-        {/* photos; a half sun on the section's bottom edge, on the words' side; birds over the frame */}
-        <div className="relative mx-auto w-full max-w-[340px] self-end sm:max-w-[440px] lg:max-w-none">
-          <Birds className="absolute -end-[4%] -top-[9%] w-[32%] text-white/55" />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -start-[30%] top-full aspect-square w-[58%] -translate-y-1/2 motion-safe:animate-sunrise"
-          >
-            <span className="absolute inset-0 rounded-full bg-orange" />
-            <HandHeart weight="light" className="absolute start-[28%] top-[12%] size-[30%] -rotate-6 text-white max-sm:hidden" />
+        {Slider ? (
+          <div className="relative mx-auto w-full max-w-[340px] self-center pb-12 sm:max-w-[420px] lg:max-w-none lg:py-16">
+            <Slider slides={hero.slides} />
           </div>
-          <HeroPhotos slides={hero.slides} className="relative z-10" />
-        </div>
+        ) : (
+          <>
+            {/* photos; a half sun on the section's bottom edge, on the words' side; birds over the frame */}
+            <div className="relative mx-auto w-full max-w-[340px] self-end sm:max-w-[440px] lg:max-w-none">
+              <Birds className="absolute -end-[4%] -top-[9%] w-[32%] text-white/55" />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -start-[30%] top-full aspect-square w-[58%] -translate-y-1/2 motion-safe:animate-sunrise"
+              >
+                <span className="absolute inset-0 rounded-full bg-orange" />
+                <HandHeart weight="light" className="absolute start-[28%] top-[12%] size-[30%] -rotate-6 text-white max-sm:hidden" />
+              </div>
+              <HeroPhotos slides={hero.slides} className="relative z-10" />
+            </div>
+          </>
+        )}
       </div>
     </section>
   )
