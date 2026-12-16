@@ -149,7 +149,7 @@ function Intro({ page, list }: { page: PageContent; list: Campaign[] }) {
           <div>
             <Eyebrow>{page.lead}</Eyebrow>
             <h1 id="page-title" className="mt-2 text-[clamp(1.9rem,4vw,3rem)] leading-tight font-bold text-balance text-forest">
-              {page.title} <Underline className="fill-orange">{page.accent}</Underline>
+              {page.title} <Underline className="fill-green">{page.accent}</Underline>
             </h1>
             <p className="mt-4 max-w-[36em] text-[15px] text-muted sm:text-base">{page.text}</p>
           </div>

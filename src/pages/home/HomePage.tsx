@@ -5,8 +5,10 @@ import SiteHeader from '@/components/layout/SiteHeader'
 import About from './sections/About'
 import Campaigns from './sections/Campaigns'
 import Closing from './sections/Closing'
+import FieldStrip from './sections/FieldStrip'
 import Hero from './sections/Hero'
 import Impact from './sections/Impact'
+import Steps from './sections/Steps'
 import Vision from './sections/Vision'
 
 type Props = { site: SiteContent; content: HomeContent; campaigns: Campaign[] }
@@ -26,7 +28,9 @@ export default function HomePage({ site, content, campaigns }: Props) {
         <Hero hero={content.hero} donateHref={site.donateHref} />
         <Impact impact={content.impact} />
         <Campaigns campaigns={content.campaigns} list={campaigns} />
+        <Steps steps={content.steps} />
         <About about={content.about} />
+        <FieldStrip field={content.field} />
         <Vision vision={content.vision} />
         <Closing closing={content.closing} donateHref={site.donateHref} />
       </main>

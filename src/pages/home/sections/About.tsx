@@ -3,6 +3,7 @@ import Birds from '@/components/brand/Birds'
 import Underline from '@/components/brand/Underline'
 import BrandIcon from '@/components/shared/BrandIcon'
 import Eyebrow from '@/components/shared/Eyebrow'
+import Reveal from '@/components/shared/Reveal'
 import { useCountUp } from '@/hooks/useCountUp'
 import { useInView } from '@/hooks/useInView'
 import { useLocale } from '@/i18n/locale'
@@ -12,21 +13,21 @@ import { cn } from '@/lib/utils'
 type Props = { about: AboutContent }
 
 // About: who we are, what we work in and whom we serve, on a dark green band with rounded corners
-// like the footer's. The page behind the corners is white above and the next section's tint below.
+// like the footer's. Behind the corners: the steps' tint above, the white photo strip below.
 export default function About({ about }: Props) {
   const { t } = useLocale()
   const { ref, values } = useCountUp<HTMLUListElement>(about.figures.map((f) => f.value))
 
   return (
-    <section id="about" aria-labelledby="about-title" className="bg-[linear-gradient(to_bottom,var(--color-white)_50%,var(--color-green-pale)_50%)]">
+    <section id="about" aria-labelledby="about-title" className="bg-[linear-gradient(to_bottom,var(--color-green-pale)_50%,var(--color-white)_50%)]">
       <div className="rounded-[28px] bg-forest text-white sm:rounded-[44px] [&_:focus-visible]:outline-white">
         <div className="wrap grid items-center gap-x-14 gap-y-10 py-(--section-y) lg:grid-cols-[1fr_400px] xl:grid-cols-[1fr_440px] xl:gap-x-20">
-          <div>
+          <Reveal>
             <Eyebrow dark>
               {about.area} · {t.since} {about.since}
             </Eyebrow>
             <h2 id="about-title" className="mt-2 text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold">
-              {about.title} <Underline className="fill-orange">{about.accent}</Underline>
+              {about.title} <Underline className="fill-green-light">{about.accent}</Underline>
             </h2>
             <p className="mt-4 max-w-[36em] text-[15px] text-white/80 sm:text-base">{about.text}</p>
 
@@ -57,7 +58,7 @@ export default function About({ about }: Props) {
             <p className="mt-7 max-w-[36em] rounded-2xl bg-white/[.07] px-4 py-3.5 text-[13.5px] leading-relaxed text-white/80 ring-1 ring-white/10 sm:px-5 sm:text-[14.5px]">
               <b className="font-bold text-white">{about.serves.title}</b> {about.serves.text}
             </p>
-          </div>
+          </Reveal>
 
           <Collage about={about} />
         </div>
@@ -67,7 +68,7 @@ export default function About({ about }: Props) {
 }
 
 // House in a light box cut at its base; only the tree rises above it.
-// Behind it a sun, hills and birds; its shadow falls on the box.
+// Behind it a cloud, hills and birds; its shadow falls on the box.
 function Collage({ about }: { about: AboutContent }) {
   const { ref, seen } = useInView<HTMLDivElement>(0.35)
   const rise = cn('w-full transition-[translate] duration-[1.4s] ease-soft', !seen && 'motion-safe:translate-y-[9%]')
@@ -96,17 +97,10 @@ function Collage({ about }: { about: AboutContent }) {
   )
 }
 
-// Sun behind a cloud, birds, two hills the house stands on
+// A cloud and two hills the house stands on
 function Scene() {
-  const rays = Array.from({ length: 12 }, (_, i) => (i * 360) / 12)
   return (
     <svg viewBox="0 0 400 216" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 size-full">
-      <g className="stroke-orange" strokeWidth="2" strokeLinecap="round" opacity="0.7">
-        {rays.map((deg) => (
-          <line key={deg} x1="62" y1="44" x2="62" y2="12" transform={`rotate(${deg} 62 44)`} strokeDasharray="0.1 6" />
-        ))}
-      </g>
-      <circle cx="62" cy="44" r="15" className="fill-orange" />
       <path
         d="M66 70a9 9 0 0 1 2-17.6a13 13 0 0 1 24.6-5.2a10 10 0 0 1 14.4 10.4a6.4 6.4 0 0 1-1 12.4Z"
         className="fill-white stroke-forest/15"

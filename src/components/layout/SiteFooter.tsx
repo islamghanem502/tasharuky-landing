@@ -44,7 +44,7 @@ export default function SiteFooter({ site, current }: Props) {
           <div>
             <Eyebrow dark>{t.contactUs}</Eyebrow>
             <h2 id="contact-title" className="mt-2 text-[clamp(1.6rem,3.2vw,2.5rem)] leading-[1.35] font-bold text-balance">
-              {contact.title} <Underline className="fill-orange">{contact.accent}</Underline>
+              {contact.title} <Underline className="fill-green-light">{contact.accent}</Underline>
             </h2>
           </div>
 

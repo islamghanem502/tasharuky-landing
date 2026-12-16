@@ -7,6 +7,7 @@ import ProgressBar from '@/components/campaign/ProgressBar'
 import BrandIcon from '@/components/shared/BrandIcon'
 import Button from '@/components/shared/Button'
 import Eyebrow from '@/components/shared/Eyebrow'
+import Reveal from '@/components/shared/Reveal'
 import { usePaths } from '@/hooks/usePaths'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useLocale } from '@/i18n/locale'
@@ -25,19 +26,25 @@ export default function Campaigns({ campaigns, list }: Props) {
   return (
     <section id="campaigns" aria-labelledby="campaigns-title" className="section-y bg-white">
       <div className="wrap">
-        <Eyebrow>{campaigns.lead}</Eyebrow>
-        <h2 id="campaigns-title" className="mt-2 text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold text-forest">
-          {campaigns.title} <Underline className="fill-orange">{campaigns.accent}</Underline>
-        </h2>
-        <p className="mt-4 max-w-[36em] text-[15px] text-muted sm:text-base">{campaigns.text}</p>
+        <Reveal>
+          <Eyebrow>{campaigns.lead}</Eyebrow>
+          <h2 id="campaigns-title" className="mt-2 text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold text-forest">
+            {campaigns.title} <Underline className="fill-green">{campaigns.accent}</Underline>
+          </h2>
+          <p className="mt-4 max-w-[36em] text-[15px] text-muted sm:text-base">{campaigns.text}</p>
+        </Reveal>
 
-        <Featured c={lead} />
+        <Reveal delay={0.1}>
+          <Featured c={lead} />
+        </Reveal>
 
-        <Rail>
-          {rest.map((c) => (
-            <CampaignCard key={c.id} c={c} />
-          ))}
-        </Rail>
+        <Reveal delay={0.1}>
+          <Rail>
+            {rest.map((c) => (
+              <CampaignCard key={c.id} c={c} />
+            ))}
+          </Rail>
+        </Reveal>
       </div>
     </section>
   )

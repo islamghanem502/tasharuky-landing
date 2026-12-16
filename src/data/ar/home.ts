@@ -9,22 +9,21 @@ export const home: HomeContent = {
     text: 'ماءٌ نقي وسلالُ غذاء ومساعدةٌ نقدية تصل إلى الأسر في بيت لاهيا، ونُريك أين وصلت مساهمتك.',
     // captions to confirm with the team
     slides: [
-      { src: '/images/field/child-gift.webp', alt: 'متطوع من غيث الخير يجلس مع طفل ويعطيه هدية', caption: 'لحظة مع طفل من الأسر المستفيدة', focus: '62% 55%' },
+      { src: '/images/field/child-gift.webp', alt: 'متطوع من غيث الخير يجلس مع طفل ويعطيه هدية', caption: 'لحظة مع طفل من الأسر المستفيدة', focus: '40% 50%' },
       {
         src: '/images/field/water-truck.webp',
         alt: 'فريق الجمعية يعبّئ المياه من صهريج بين البيوت المهدّمة',
         caption: 'سقيا الماء من الصهريج إلى الأسر',
-        focus: '45% 45%',
+        focus: '55% 45%',
       },
-      { src: '/images/field/team-walk.webp', alt: 'ثلاثة من فريق غيث الخير يحملون وجبات بين الخيام', caption: 'وجبات تُحمل إلى الخيام', focus: '50% 50%' },
+      { src: '/images/field/team-walk.webp', alt: 'ثلاثة من فريق غيث الخير يحملون وجبات بين الخيام', caption: 'وجبات تُحمل إلى الخيام', focus: '50% 55%' },
       {
         src: '/images/field/team-overlook.webp',
         alt: 'اثنان من فريق غيث الخير يطلّان على شارع مدمّر في بيت لاهيا',
         caption: 'جولة الفريق في أحياء بيت لاهيا',
-        focus: '55% 50%',
+        focus: '78% 50%',
       },
     ],
-    backdrop: '/images/field/aid-ruins-backdrop.webp',
     donateLabel: 'ساهم الآن',
     secondary: { label: 'تصفح الحملات', href: '#campaigns' },
   },
@@ -70,6 +69,37 @@ export const home: HomeContent = {
     title: 'اختر أين يصل',
     accent: 'خيرك',
     text: 'حملات مفتوحة الآن في قطاع غزة. ساهم في التي تختارها؛ الدفع آمن، ويصلك إيصال فوري.',
+  },
+
+  // TODO: confirm the steps with the team
+  steps: {
+    lead: 'خطوات واضحة',
+    title: 'كيف تصل',
+    accent: 'مساهمتك؟',
+    text: 'من اختيارك للحملة حتى وصول العون إلى الأسرة، خطوات واضحة تتابعها بنفسك.',
+    items: [
+      { icon: 'pick', title: 'اختر حملة', text: 'تصفّح الحملات المفتوحة، وتعرّف على هدف كل حملة وما بقي لها.' },
+      { icon: 'secure', title: 'ساهم بأمان', text: 'ادفع بطريقة آمنة، ويصلك إيصال فوري بمساهمتك.' },
+      { icon: 'deliver', title: 'نوصلها في الميدان', text: 'يجهّز فريقنا في بيت لاهيا ما تحتاجه الأسر ويوصله إليها.' },
+      { icon: 'report', title: 'ترى الأثر', text: 'نشاركك صور التوزيع وأخبار الحملة حتى تكتمل.' },
+    ],
+  },
+
+  field: {
+    lead: 'من الميدان',
+    title: 'لحظات من عمل',
+    accent: 'فريقنا',
+    text: 'صور حقيقية من توزيعاتنا في بيت لاهيا وشمال غزة.',
+    photos: [
+      { src: '/images/field/child-gift-800.webp', alt: 'متطوع من غيث الخير يجلس مع طفل ويعطيه هدية' },
+      { src: '/images/field/water-fill.webp', alt: 'متطوع من غيث الخير يملأ الماء من صهريج' },
+      { src: '/images/field/team-walk-800.webp', alt: 'ثلاثة من فريق غيث الخير يحملون وجبات بين الخيام' },
+      { src: '/images/field/parcels-shelf.webp', alt: 'متطوعان يرتّبان وجبات على الرفوف' },
+      { src: '/images/field/water-truck-800.webp', alt: 'فريق الجمعية يعبّئ المياه من صهريج بين البيوت المهدّمة' },
+      { src: '/images/projects/food.webp', alt: 'متطوع من غيث الخير أمام صفوف من السلال الغذائية' },
+      { src: '/images/field/aid-ruins-backdrop-800.webp', alt: 'اثنان من فريق غيث الخير يحملان المساعدات بين الركام' },
+      { src: '/images/field/team-overlook-800.webp', alt: 'اثنان من فريق غيث الخير يطلّان على شارع مدمّر في بيت لاهيا' },
+    ],
   },
 
   vision: {

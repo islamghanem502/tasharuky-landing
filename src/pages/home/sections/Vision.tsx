@@ -3,6 +3,7 @@ import { Quotes } from '@phosphor-icons/react'
 import type { Vision as VisionContent } from '@/types/content'
 import BrandIcon from '@/components/shared/BrandIcon'
 import Eyebrow from '@/components/shared/Eyebrow'
+import Reveal from '@/components/shared/Reveal'
 import { useInView } from '@/hooks/useInView'
 import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
@@ -17,13 +18,13 @@ export default function Vision({ vision }: Props) {
   return (
     <section id="vision" aria-labelledby="vision-title" className="section-y bg-green-pale">
       <div className="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-center xl:gap-x-20">
-        <div>
+        <Reveal>
           <Quotes aria-hidden="true" weight="fill" className="size-10 text-green ltr:rotate-180 sm:size-12" />
           <Eyebrow as="h2" id="vision-title" className="mt-3">
             {t.vision}
           </Eyebrow>
           <p className="mt-2 text-[clamp(1.4rem,2.6vw,2.15rem)] leading-[1.55] font-bold text-balance text-forest">{vision.text}</p>
-        </div>
+        </Reveal>
 
         <div>
           <h3 className="text-lg font-bold text-forest sm:text-xl">{vision.goalsTitle}</h3>

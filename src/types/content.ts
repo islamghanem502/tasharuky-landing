@@ -25,7 +25,23 @@ export type SiteContent = {
 }
 
 // Brand icon keys
-export type IconName = 'family' | 'water' | 'food' | 'veg' | 'cash' | 'support' | 'health' | 'empower' | 'education' | 'people' | 'parcel' | 'place'
+export type IconName =
+  | 'family'
+  | 'water'
+  | 'food'
+  | 'veg'
+  | 'cash'
+  | 'support'
+  | 'health'
+  | 'empower'
+  | 'education'
+  | 'people'
+  | 'parcel'
+  | 'place'
+  | 'pick'
+  | 'secure'
+  | 'deliver'
+  | 'report'
 
 // A campaign; its page and payment are ours to build
 export type Campaign = {
@@ -87,8 +103,7 @@ export type Hero = {
   lead: string // first headline line
   accent: string // second line, in light green
   text: string
-  slides: Slide[] // field photos in the slider
-  backdrop: string // gray field photo under the green shade
+  slides: Slide[] // field photos behind the words
   donateLabel: string
   secondary: NavLink // the quieter second action
 }
@@ -107,6 +122,24 @@ export type Impact = {
   stats: Stat[] // three
 }
 
+// How a contribution reaches a family
+export type Steps = {
+  lead: string // small line above the title
+  title: string
+  accent: string // last words, underlined
+  text: string
+  items: { icon: IconName; title: string; text: string }[] // four, in order
+}
+
+// Strip of field photos
+export type Field = {
+  lead: string // small line above the title
+  title: string
+  accent: string // last words, underlined
+  text: string
+  photos: Image[]
+}
+
 export type Closing = {
   lead: string // small line above the title
   title: string
@@ -121,5 +154,7 @@ export type HomeContent = {
   about: About
   vision: Vision
   campaigns: Campaigns
+  steps: Steps
+  field: Field
   closing: Closing
 }
