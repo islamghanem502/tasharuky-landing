@@ -1,5 +1,5 @@
 import type { Impact as ImpactContent, Stat } from '@/types/content'
-import BrandIcon from '@/components/shared/BrandIcon'
+import { HandCoins, HandHeart, UsersThree, type Icon as PhosphorIcon } from '@phosphor-icons/react'
 import { useCountUp } from '@/hooks/useCountUp'
 import { useInView } from '@/hooks/useInView'
 import { useLocale } from '@/i18n/locale'
@@ -8,8 +8,11 @@ import Sapling from './Sapling'
 
 type Props = { impact: ImpactContent }
 
+// plain line icons, white on green
+const icons: Partial<Record<Stat['icon'], PhosphorIcon>> = { people: UsersThree, parcel: HandHeart, cash: HandCoins }
+
 // Real totals in the last card, before the footer: three figures beside the olive sapling.
-// Two colors only: dark green text, green icon circles.
+// Two colors only: a dark green card, green icon circles; white text.
 export default function Impact({ impact }: Props) {
   const { dir } = useLocale()
   const { ref, seen } = useInView<HTMLDivElement>(0.4)
@@ -28,25 +31,39 @@ export default function Impact({ impact }: Props) {
 
         <div
           ref={ref}
-          className="mt-8 flex flex-col overflow-hidden rounded-[26px] border border-line bg-paper shadow-lift sm:mt-10 sm:rounded-[32px] lg:min-h-[296px] lg:flex-row"
+          className="relative mt-8 flex overflow-hidden rounded-[24px] bg-forest text-white shadow-lift sm:mt-10 sm:rounded-[32px] lg:min-h-[296px]"
         >
-          <ul ref={list} className="grid flex-1 content-center gap-y-8 px-6 pt-9 sm:px-10 sm:pt-11 md:grid-cols-3 md:gap-x-8 lg:py-12 lg:ps-12 lg:pe-0">
-            {impact.stats.map((s, i) => (
-              <li key={s.label} className="text-center">
-                <p className="flex items-center justify-center gap-4">
-                  <span className="text-[clamp(2rem,3.4vw,2.75rem)] leading-none font-bold text-forest tabular-nums">{shown(s, i)}</span>
-                  <span className="grid size-14 shrink-0 place-items-center rounded-full bg-green text-white">
-                    <BrandIcon name={s.icon} className="size-7 [&_[opacity]]:fill-white [&_[opacity]]:opacity-30" />
-                  </span>
-                </p>
-                <hr className="mx-auto my-5 w-4/5 border-line" />
-                <h3 className="text-lg font-bold text-forest">{s.label}</h3>
-                <p className="mx-auto mt-1 max-w-[18em] text-[15px] text-muted">{s.text}</p>
-              </li>
-            ))}
+          {/* phones and tablets: compact rows; desktop: three columns */}
+          <ul
+            ref={list}
+            className="grid flex-1 content-center divide-y divide-white/10 py-3 ps-5 pe-[92px] sm:ps-8 sm:pe-[150px] lg:grid-cols-3 lg:gap-x-8 lg:divide-y-0 lg:py-12 lg:ps-12 lg:pe-0"
+          >
+            {impact.stats.map((s, i) => {
+              const Icon = icons[s.icon] ?? HandHeart
+              return (
+                <li key={s.label} className="flex items-center gap-4 py-4 lg:block lg:py-0 lg:text-center">
+                  <p className="flex shrink-0 items-center justify-center gap-4 lg:flex-row-reverse">
+                    <span className="grid size-11 place-items-center rounded-full bg-green sm:size-12 lg:size-14">
+                      <Icon aria-hidden="true" className="size-6 lg:size-7" />
+                    </span>
+                    <span className="text-[1.6rem] leading-none font-bold tabular-nums max-lg:hidden lg:text-[clamp(2rem,3.4vw,2.75rem)]">{shown(s, i)}</span>
+                  </p>
+                  <hr className="mx-auto my-5 w-4/5 border-white/15 max-lg:hidden" />
+                  <div className="min-w-0">
+                    <p className="text-[1.6rem] leading-none font-bold tabular-nums lg:hidden">{shown(s, i)}</p>
+                    <h3 className="mt-1.5 text-[15px] font-bold text-green-light lg:mt-0 lg:text-lg lg:text-white">{s.label}</h3>
+                    <p className="mx-auto mt-1 max-w-[18em] text-sm text-white/65 max-sm:hidden lg:text-[15px]">{s.text}</p>
+                  </div>
+                </li>
+              )
+            })}
           </ul>
 
-          <Sapling seen={seen} className="-mb-px w-[96px] shrink-0 self-end me-6 sm:w-[130px] sm:me-10 lg:w-[180px] lg:me-12" />
+          <Sapling
+            seen={seen}
+            dark
+            className="absolute end-3 bottom-0 -mb-px w-[76px] sm:end-8 sm:w-[110px] lg:static lg:me-12 lg:w-[180px] lg:shrink-0 lg:self-end"
+          />
         </div>
       </div>
     </section>

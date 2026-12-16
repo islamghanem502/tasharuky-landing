@@ -164,29 +164,26 @@
     @apply bg-orange text-forest-deep;
   }
 
-  /* Scrollbar: green thumb on a dark green track */
+  /* Scrollbar: square dark green thumb on a plain dark track */
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--color-forest-deep);
+    background: #1e2221;
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--color-green);
-    border-radius: 3px;
+    background: var(--color-green-ink);
   }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-green-light);
-  }
+  ::-webkit-scrollbar-thumb:hover,
   ::-webkit-scrollbar-thumb:active {
-    background: var(--color-green-light);
+    background: var(--color-green);
   }
   /* Firefox */
   @supports not selector(::-webkit-scrollbar) {
     html {
       scrollbar-width: thin;
-      scrollbar-color: var(--color-green) var(--color-forest-deep);
+      scrollbar-color: var(--color-green-ink) #1e2221;
     }
   }
   :focus-visible {
