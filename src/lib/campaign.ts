@@ -18,3 +18,7 @@ export function daysLeft(ends?: string) {
 
 // Card shadow, shared by the home row and the campaigns page
 export const cardShadow = 'shadow-[0_2px_6px_rgb(7_58_47/0.05),0_30px_60px_-32px_rgb(7_58_47/0.55)]'
+
+// Fill colour by level: red-orange far from the goal, amber half way, green at the goal
+export const levelColor = (v: number) =>
+  v <= 50 ? `color-mix(in oklab, #d4572a ${100 - v * 2}%, #d18e1c)` : `color-mix(in oklab, #d18e1c ${200 - v * 2}%, var(--color-green-ink))`

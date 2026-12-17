@@ -33,11 +33,8 @@ export const home: HomeContent = {
   impact: {
     title: 'شكرًا على ما حققناه معًا',
     note: 'وراء كل رقم أسرة',
-    stats: [
-      { value: 101507, label: 'مستفيد من خدماتنا', text: 'أسر وأفراد في شمال غزة وصلتهم الإغاثة والرعاية.', icon: 'people', plus: true },
-      { value: 78, label: 'مشروعًا خيريًا', text: 'في الغذاء والماء والصحة والتعليم والتمكين.', icon: 'parcel' },
-      { value: 222942, label: 'مساهمات قدّمتموها لنا', text: 'عبر منصة المساهمات، لصالح الأسر الأشد حاجة.', icon: 'cash', money: true },
-    ],
+    sentence: 'خدمنا أكثر من {0} مستفيد في شمال غزة، ونفّذنا {1} مشروعًا خيريًا، وكل ذلك بفضل مساهماتكم البالغة {2}.',
+    stats: [{ value: 101507 }, { value: 78 }, { value: 222942, money: true }],
   },
 
   // from the live about page, shortened

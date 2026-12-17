@@ -1,71 +1,47 @@
-import type { Impact as ImpactContent, Stat } from '@/types/content'
-import { HandCoins, HandHeart, UsersThree, type Icon as PhosphorIcon } from '@phosphor-icons/react'
+import type { Impact as ImpactContent } from '@/types/content'
+import DrawnHeart from '@/components/brand/DrawnHeart'
 import { useCountUp } from '@/hooks/useCountUp'
 import { useInView } from '@/hooks/useInView'
-import { useLocale } from '@/i18n/locale'
-import { money, number, plus } from '@/lib/format'
-import { RainSapling } from '@/components/brand/Illustrations'
+import { money, number } from '@/lib/format'
 import Sapling from './Sapling'
 
 type Props = { impact: ImpactContent }
 
-// plain line icons, white on green
-const icons: Partial<Record<Stat['icon'], PhosphorIcon>> = { people: UsersThree, parcel: HandHeart, cash: HandCoins }
-
-// Real totals in the last card, before the footer: three figures beside the olive sapling.
-// Two colors only: dark green text, green icon circles, on a light card.
+// Real totals before the footer: a small card with one sentence, the figures inside it, beside the olive sapling.
 export default function Impact({ impact }: Props) {
-  const { dir } = useLocale()
   const { ref, seen } = useInView<HTMLDivElement>(0.4)
-  const { ref: list, values } = useCountUp<HTMLUListElement>(impact.stats.map((s) => s.value))
-  const shown = (s: Stat, i: number) => (s.money ? money(values[i]) : s.plus ? plus(values[i], dir) : number(values[i]))
+  const { ref: line, values } = useCountUp<HTMLParagraphElement>(impact.stats.map((s) => s.value))
+  const shown = (i: number) => (impact.stats[i].money ? money(values[i]) : number(values[i]))
+
+  // {0}, {1}, {2} in the sentence become the counting figures
+  const parts = impact.sentence.split(/\{(\d)\}/)
 
   return (
-    <section id="impact" aria-labelledby="impact-title" className="relative section-y">
-      <div className="wrap relative">
-        {/* rain on a sapling beside the heading */}
-        <RainSapling className="pointer-events-none absolute -top-8 start-0 w-[110px] text-forest/15 max-lg:hidden" />
-        <div className="mx-auto max-w-[40em] text-center">
-          <h2 id="impact-title" className="section-title">
-            {impact.title}
-          </h2>
-          <p className="section-text mx-auto mt-3 text-balance">{impact.note}</p>
-        </div>
+    <section id="impact" aria-labelledby="impact-title" className="section-y">
+      <div className="wrap">
+        <h2 id="impact-title" className="section-title text-center">
+          {impact.title} <DrawnHeart className="ms-1 -rotate-12 ltr:rotate-12" />
+        </h2>
 
         <div
           ref={ref}
-          className="relative mt-8 flex overflow-hidden rounded-[24px] border border-line bg-white text-forest shadow-lift sm:mt-10 sm:rounded-[32px] lg:min-h-[296px]"
+          className="mx-auto mt-8 flex max-w-[760px] items-end gap-4 overflow-hidden rounded-[22px] border border-line bg-white ps-6 pt-6 shadow-card sm:mt-10 sm:gap-8 sm:ps-9 sm:pt-8"
         >
-          {/* phones and tablets: compact rows; desktop: three columns */}
-          <ul
-            ref={list}
-            className="grid flex-1 content-center divide-y divide-line py-3 ps-5 pe-[92px] sm:ps-8 sm:pe-[150px] lg:grid-cols-3 lg:gap-x-8 lg:divide-y-0 lg:py-12 lg:ps-12 lg:pe-0"
-          >
-            {impact.stats.map((s, i) => {
-              const Icon = icons[s.icon] ?? HandHeart
-              return (
-                <li key={s.label} className="flex items-center gap-4 py-4 lg:block lg:py-0 lg:text-center">
-                  <p className="flex shrink-0 items-center justify-center gap-4 lg:flex-row-reverse">
-                    <span className="grid size-11 place-items-center rounded-full bg-green sm:size-12 lg:size-14">
-                      <Icon aria-hidden="true" className="size-6 text-white lg:size-7" />
-                    </span>
-                    <span className="text-[1.6rem] leading-none font-bold tabular-nums max-lg:hidden lg:text-[clamp(2rem,3.4vw,2.75rem)]">{shown(s, i)}</span>
-                  </p>
-                  <hr className="mx-auto my-5 w-4/5 border-line max-lg:hidden" />
-                  <div className="min-w-0">
-                    <p className="text-[1.6rem] leading-none font-bold tabular-nums lg:hidden">{shown(s, i)}</p>
-                    <h3 className="mt-1.5 text-[15px] font-bold text-green-ink lg:mt-0 lg:text-lg lg:text-forest">{s.label}</h3>
-                    <p className="mx-auto mt-1 max-w-[18em] text-sm text-muted max-sm:hidden lg:text-[15px]">{s.text}</p>
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
-
-          <Sapling
-            seen={seen}
-            className="absolute end-3 bottom-0 -mb-px w-[76px] sm:end-8 sm:w-[110px] lg:static lg:me-12 lg:w-[180px] lg:shrink-0 lg:self-end"
-          />
+          <div className="flex-1 pb-6 sm:pb-8">
+            <p className="text-[13px] font-bold text-green-ink sm:text-sm">{impact.note}</p>
+            <p ref={line} className="mt-1.5 text-[clamp(1.05rem,2.2vw,1.4rem)] leading-[1.85] font-bold text-forest">
+              {parts.map((part, i) =>
+                i % 2 ? (
+                  <b key={i} className="font-extrabold text-green-ink tabular-nums">
+                    {shown(Number(part))}
+                  </b>
+                ) : (
+                  part
+                ),
+              )}
+            </p>
+          </div>
+          <Sapling seen={seen} className="-mb-px w-[64px] shrink-0 self-end sm:me-6 sm:w-[96px]" />
         </div>
       </div>
     </section>

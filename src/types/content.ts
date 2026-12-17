@@ -94,16 +94,13 @@ export type Hero = {
 
 export type Stat = {
   value: number
-  label: string
-  text: string // one line under the label
-  icon: IconName
-  plus?: boolean // shown as 1,250+
   money?: boolean // shown as $1,250
 }
 
 export type Impact = {
   title: string
-  note: string // short line under the title
+  note: string // small line at the top of the card
+  sentence: string // one line with the figures in it: {0}, {1}, {2} stand for stats[0..2]
   stats: Stat[] // three
 }
 

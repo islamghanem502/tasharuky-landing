@@ -17,6 +17,10 @@
   --color-green-pale: #e8f5f0; /* quiet section background */
   --color-green-ink: #027e58; /* green text on light backgrounds */
   --color-page: #f8f7f3; /* page background: a soft warm white, cards stay white on it */
+  /* neutral text and panels in the campaign cards */
+  --color-charcoal: #26292c;
+  --color-gray: #6c7075;
+  --color-smoke: #f4f3f0;
   --color-stone: #efeeea; /* soft grey band: vision section */
   --color-paper: #f1efe7; /* a deeper warm band: campaigns page intro, search field */
 

@@ -42,17 +42,8 @@ export const home: HomeContent = {
   impact: {
     title: 'Thank you for all we’ve achieved together',
     note: 'Behind every number, a family',
-    stats: [
-      {
-        value: 101507,
-        label: 'Beneficiaries of our services',
-        text: 'Families and individuals in North Gaza reached with aid and care.',
-        icon: 'people',
-        plus: true,
-      },
-      { value: 78, label: 'Charity projects', text: 'In food, water, health, education and empowerment.', icon: 'parcel' },
-      { value: 222942, label: 'Given by you so far', text: 'Through our contribution platform, for the families most in need.', icon: 'cash', money: true },
-    ],
+    sentence: 'We have served over {0} people in North Gaza and carried out {1} charity projects, all thanks to the {2} you have given.',
+    stats: [{ value: 101507 }, { value: 78 }, { value: 222942, money: true }],
   },
 
   about: {

@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { Vision as VisionContent } from '@/types/content'
+import { RainHand } from '@/components/brand/Illustrations'
 import BrandIcon from '@/components/shared/BrandIcon'
 import { useInView } from '@/hooks/useInView'
 import { useLocale } from '@/i18n/locale'
@@ -13,7 +14,9 @@ export default function Vision({ vision }: Props) {
   const { t } = useLocale()
 
   return (
-    <section id="vision" aria-labelledby="vision-title" className="section-y bg-stone">
+    <section id="vision" aria-labelledby="vision-title" className="relative isolate section-y bg-stone md:pb-[calc(var(--section-y)+230px)]">
+      {/* rain on the Ghaith hand, rising from the bottom edge under the goals */}
+      <RainHand className="pointer-events-none absolute bottom-0 left-1/2 -z-10 w-[190px] -translate-x-1/2 text-forest/30 max-md:hidden" />
       <div className="wrap">
         <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] xl:gap-x-20">
           <div>

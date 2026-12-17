@@ -20,48 +20,50 @@ export default function CampaignCard({ c, heading: Heading = 'h3' }: Props) {
   return (
     <article className="group/card flex h-full flex-col rounded-[22px] bg-white p-2 shadow-card ring-1 ring-forest/[.04] transition-shadow duration-300 hover:shadow-card-hover">
       {/* photo inset 8px: inner radius 22 - 8 */}
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-green-pale">
+      <div className="relative aspect-[16/9] overflow-hidden rounded-[14px] bg-smoke">
         <img
           src={c.image}
           alt=""
           loading="lazy"
           className="size-full object-cover transition-[scale] duration-700 ease-soft group-hover/card:scale-[1.04] motion-reduce:transition-none"
         />
-        <span className="absolute start-3 top-3 flex items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-bold text-green-ink">
-          <BrandIcon name={c.icon} size={16} />
+        <span className="absolute start-3 top-3 flex items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-bold text-charcoal">
+          <BrandIcon name={c.icon} size={16} className="text-green" />
           {t.category[c.category]}
         </span>
-        {days > 0 && <span className="absolute end-3 top-3 rounded-lg bg-forest/85 px-2.5 py-1 text-xs font-bold text-white">{t.daysLeft(days)}</span>}
+        {days > 0 && (
+          <span className="absolute end-3 top-3 rounded-lg bg-charcoal/80 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm">{t.daysLeft(days)}</span>
+        )}
       </div>
 
-      <div className="flex flex-1 flex-col px-2.5 pt-4 pb-2">
-        <Heading className="line-clamp-2 text-lg leading-snug font-bold text-forest">
+      <div className="flex flex-1 flex-col px-2 pt-3.5 pb-1.5">
+        <Heading className="line-clamp-2 text-base leading-snug font-bold text-charcoal sm:text-[17px]">
           <a href={to} className="transition-colors hover:text-green-ink">
             {c.title}
           </a>
         </Heading>
 
         {/* panel and button pinned to the bottom so cards line up */}
-        <div className="mt-auto pt-4">
-          <div className="flex items-center gap-3.5 rounded-2xl bg-green-pale p-3">
+        <div className="mt-auto pt-3.5">
+          <div className="flex items-center gap-3 rounded-2xl bg-smoke p-2.5">
             <Liquid value={v} label={t.raisedPct(v)} />
             <div className="min-w-0">
-              <p className="text-[13px] font-bold text-green-ink">{t.raised}</p>
-              <p className="text-[22px] leading-[1.3] font-extrabold text-forest tabular-nums">{usd(c.raised)}</p>
-              <p className="text-[13px] text-muted tabular-nums">
+              <p className="text-xs font-semibold text-gray">{t.raised}</p>
+              <p className="text-[19px] leading-[1.3] font-extrabold text-charcoal tabular-nums">{usd(c.raised)}</p>
+              <p className="truncate text-xs text-gray tabular-nums">
                 {t.of} {usd(c.target)}
                 {c.donors !== undefined && <> · {t.backers(number(c.donors))}</>}
               </p>
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2.5">
             <Button href={paths.contribute(c.id)} small>
               {t.contributeNow}
               <span className="sr-only">: {c.title}</span>
             </Button>
-            <p className="text-[13px] text-muted tabular-nums">
-              {t.stillNeeded} <b className="text-base font-extrabold text-forest">{usd(left(c))}</b>
+            <p className="text-xs text-gray tabular-nums">
+              {t.stillNeeded} <b className="text-[15px] font-extrabold text-charcoal">{usd(left(c))}</b>
             </p>
           </div>
         </div>
