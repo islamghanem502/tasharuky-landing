@@ -41,16 +41,16 @@ public/images/       brand, about, field, projects (cover of each campaign)
 | `/how-it-works`             | How it works        | `howItWorks`                         |
 | `/policies/:slug`           | Policy              | `policies`                           |
 
-- `campaigns`, `sectors` and `how-it-works` have their own HTML file (own title and share card); the rest share `index.html` and set their title with `usePageMeta`. A new page with its own HTML: add the folder (copy `sectors/index.html` and `en/sectors/index.html`), its name to `pages` in `vite.config.ts`, a rewrite in `vercel.json`, and the sitemap.
+- `campaigns`, `sectors`, `how-it-works` and `contact` have their own HTML file (own title and share card); the rest share `index.html` and set their title with `usePageMeta`. A new page with its own HTML: add the folder (copy `sectors/index.html` and `en/sectors/index.html`), its name to `pages` in `vite.config.ts`, a rewrite in `vercel.json`, and the sitemap.
 - Add a policy: one entry in `data/ar/policies.ts` and `data/en/policies.ts`, one link in `policies` of `site.ts`. Remove `draft` when its text is final.
 - Nav entries in `site.ts` are a link, or a group with `children`. `href` is `#section` (home) or a page path without the language (`/sectors`).
 
 ## Backend
 
-The checkout calls `createDonation` (`src/services/donations.ts`), passed down as a prop. Shapes are in `src/types/api.ts`.
+The checkout calls `createDonation` (`src/services/donations.ts`) and the contact form `sendContact` (`src/services/contact.ts`), both passed down as props. Shapes are in `src/types/api.ts`.
 
 - No API yet: it answers with a mock `paid` result.
-- With the API: set `VITE_API_URL` and it posts `DonationRequest` to `POST {VITE_API_URL}/donations`, expecting a `DonationResult` (`paid`, `redirect` to the gateway, or `failed`).
+- With the API: set `VITE_API_URL` and it posts `DonationRequest` to `POST {VITE_API_URL}/donations`, expecting a `DonationResult` (`paid`, `redirect` to the gateway, or `failed`). The contact form posts `ContactRequest` to `POST {VITE_API_URL}/contact`.
 - Campaigns, details, sectors and policies are still files in `src/data/`. Moving them to the API means filling the same types in `App.tsx`; no page changes.
 - Rules for amounts (`MIN_DONATION`, presets) are in `src/lib/donation.ts`.
 

@@ -41,7 +41,7 @@ export default function SectorsPage({ site, page }: Props) {
                 <Button href={paths.campaigns} variant="gold">
                   {t.allCampaigns}
                 </Button>
-                <Button href="#contact" variant="ghost">
+                <Button href={paths.contact} variant="ghost">
                   {t.contactUs}
                 </Button>
               </div>

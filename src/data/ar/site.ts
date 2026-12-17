@@ -23,7 +23,7 @@ export const site: SiteContent = {
     { label: 'آلية العمل', children: [{ label: 'كيف نعمل؟', href: '/how-it-works' }, ...policies] },
     { label: 'الحملات', href: '/campaigns' },
     { label: 'القطاعات', href: '/sectors' },
-    { label: 'تواصل معنا', href: '#contact' },
+    { label: 'تواصل معنا', href: '/contact' },
   ],
   legal: policies,
   donateHref: '/campaigns', // pick a campaign first

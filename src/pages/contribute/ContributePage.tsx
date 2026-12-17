@@ -269,7 +269,7 @@ function Checkout({ site, c, onDonate }: { site: SiteContent; c: Campaign; onDon
                         {t.failed}
                       </p>
                     )}
-                    <Button type="submit" disabled={state === 'sending'} className="w-full justify-between sm:w-auto sm:self-start">
+                    <Button type="submit" disabled={state === 'sending'} className="w-full justify-between sm:w-auto sm:justify-self-start">
                       {state === 'sending' ? t.paying : amount !== null ? t.contributeAmount(usd(amount)) : t.contributeNow}
                     </Button>
                   </div>

@@ -16,6 +16,7 @@ export function usePaths() {
     },
     // campaigns of one field
     campaignsIn: (field: string) => `${base}campaigns?field=${field}`,
+    contact: `${base}contact`,
     policy: (slug: string) => `${base}policies/${slug}`,
     // Home section link. Off the home page it leads home, except the page's own link
     // and #contact (the footer, on every page).

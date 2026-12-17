@@ -23,7 +23,7 @@ export const site: SiteContent = {
     { label: 'How it works', children: [{ label: 'How we work', href: '/how-it-works' }, ...policies] },
     { label: 'Campaigns', href: '/campaigns' },
     { label: 'Sectors', href: '/sectors' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Contact', href: '/contact' },
   ],
   legal: policies,
   donateHref: '/campaigns', // pick a campaign first

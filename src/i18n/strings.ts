@@ -121,6 +121,15 @@ const ar = {
   draftNotice: 'نسخة تجريبية قيد المراجعة، وقد تتغير قبل الاعتماد.',
   onThisPage: 'في هذه الصفحة',
   notFoundTitle: 'الصفحة غير موجودة',
+  // contact page
+  contactPage: 'تواصل معنا',
+  yourMessage: 'رسالتك',
+  sendMessage: 'أرسل الرسالة',
+  sending: 'جارٍ الإرسال...',
+  sendFailed: 'تعذّر إرسال الرسالة. حاول مرة أخرى أو راسلنا على واتساب.',
+  sentTitle: 'وصلتنا رسالتك',
+  sentText: 'شكرًا لتواصلك. سنرد عليك على بريدك في أقرب وقت.',
+  writeAnother: 'أرسل رسالة أخرى',
 }
 
 export type Strings = typeof ar
@@ -234,6 +243,14 @@ const en: Strings = {
   draftNotice: 'Trial text under review; it may change before it is final.',
   onThisPage: 'On this page',
   notFoundTitle: 'Page not found',
+  contactPage: 'Contact us',
+  yourMessage: 'Your message',
+  sendMessage: 'Send message',
+  sending: 'Sending...',
+  sendFailed: 'We could not send your message. Try again or write to us on WhatsApp.',
+  sentTitle: 'We got your message',
+  sentText: 'Thank you for writing. We will reply to your email as soon as we can.',
+  writeAnother: 'Send another message',
 }
 
 export const strings: Record<Locale, Strings> = { ar, en }

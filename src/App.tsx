@@ -4,11 +4,13 @@ import { content } from '@/data'
 import { LocaleContext } from '@/i18n/locale'
 import { locales, type Locale } from '@/i18n/strings'
 import HomePage from '@/pages/home/HomePage'
+import { sendContact } from '@/services/contact'
 import { createDonation } from '@/services/donations'
 
 // Every page but the home page loads when it is opened
 const CampaignPage = lazy(() => import('@/pages/campaign/CampaignPage'))
 const CampaignsPage = lazy(() => import('@/pages/campaigns/CampaignsPage'))
+const ContactPage = lazy(() => import('@/pages/contact/ContactPage'))
 const ContributePage = lazy(() => import('@/pages/contribute/ContributePage'))
 const HowItWorksPage = lazy(() => import('@/pages/how-it-works/HowItWorksPage'))
 const PolicyPage = lazy(() => import('@/pages/policy/PolicyPage'))
@@ -16,9 +18,9 @@ const SectorsPage = lazy(() => import('@/pages/sectors/SectorsPage'))
 
 type Props = { locale: Locale }
 
-// Routes. Pages get data as props; the checkout also gets the function that creates a donation.
+// Routes. Pages get data as props; the checkout and contact pages also get the function that sends their data.
 export default function App({ locale }: Props) {
-  const { site, home, campaigns, campaignsPage, campaignDetails, sectors, howItWorks, policies } = content[locale]
+  const { site, home, campaigns, campaignsPage, campaignDetails, sectors, howItWorks, policies, contact } = content[locale]
 
   return (
     <LocaleContext value={locale}>
@@ -31,6 +33,7 @@ export default function App({ locale }: Props) {
             <Route path="/campaigns/:id/contribute" element={<ContributePage site={site} list={campaigns} onDonate={createDonation} />} />
             <Route path="/sectors" element={<SectorsPage site={site} page={sectors} />} />
             <Route path="/how-it-works" element={<HowItWorksPage site={site} page={howItWorks} />} />
+            <Route path="/contact" element={<ContactPage site={site} page={contact} onSend={sendContact} />} />
             <Route path="/policies/:slug" element={<PolicyPage site={site} list={policies} />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

@@ -169,3 +169,11 @@ export type Policy = {
   draft?: true // trial text, not yet reviewed
   sections: { heading: string; paragraphs: string[] }[]
 }
+
+// Contact page intro
+export type ContactPage = {
+  lead: string
+  title: string
+  accent: string // last words, underlined
+  text: string // also the page's meta description
+}

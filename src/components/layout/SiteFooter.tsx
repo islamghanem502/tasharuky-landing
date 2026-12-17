@@ -99,7 +99,7 @@ export default function SiteFooter({ site, current }: Props) {
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-1">
               {site.nav
                 .map((item) => ({ label: item.label, href: item.href ?? item.children?.[0]?.href })) // a group links to its first page
-                .filter((l): l is { label: string; href: string } => !!l.href && l.href !== '#contact')
+                .filter((l): l is { label: string; href: string } => !!l.href)
                 .map((l) => (
                   <li key={l.href}>
                     <a href={to(l.href)} className={link}>

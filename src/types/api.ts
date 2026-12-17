@@ -28,3 +28,13 @@ export type DonationResult =
   | { status: 'paid'; reference: string } // done on the spot
   | { status: 'redirect'; url: string } // go to the gateway's page
   | { status: 'failed'; message?: string }
+
+// POST /contact
+export type ContactRequest = {
+  name: string
+  email: string
+  message: string
+  locale: 'ar' | 'en'
+}
+
+export type ContactResult = { status: 'sent' } | { status: 'failed'; message?: string }

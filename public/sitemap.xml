@@ -80,4 +80,14 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/policies/aml" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/policies/aml" />
   </url>
+  <url>
+    <loc>https://tasharuky-landing.vercel.app/contact</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/contact" />
+  </url>
+  <url>
+    <loc>https://tasharuky-landing.vercel.app/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/contact" />
+  </url>
 </urlset>
