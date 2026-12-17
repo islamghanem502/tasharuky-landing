@@ -48,8 +48,8 @@ export default function About({ about }: Props) {
   )
 }
 
-// House in a deep green card cut at its base; only the tree rises above it, with a soft shadow behind it,
-// and the house's shadow falls on the card.
+// House in a deep green card cut at its base; only the tree rises above it, with a soft shadow behind it.
+// The house throws its shadow on the card to one side, and the card darkens toward its base.
 // Motion, once in view: the house and its shadow rise gently into place.
 function Collage({ about }: { about: AboutContent }) {
   const { ref, seen } = useInView<HTMLDivElement>(0.35)
@@ -60,18 +60,19 @@ function Collage({ about }: { about: AboutContent }) {
     <div ref={ref} className="relative mx-auto w-full max-w-[360px] [--r:22px] sm:max-w-[420px] sm:[--r:28px] lg:max-w-none">
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-[41.7%] bottom-0 overflow-hidden rounded-(--r) bg-deep shadow-[0_34px_60px_-26px_rgb(4_40_31/0.85)]"
+        className="absolute inset-x-0 top-[41.7%] bottom-0 overflow-hidden rounded-(--r) bg-deep shadow-[inset_0_-70px_80px_-60px_rgb(0_0_0/0.4),0_2px_4px_rgb(4_40_31/0.15),0_32px_56px_-28px_rgb(4_40_31/0.75)]"
       />
 
-      {/* the house's shadow, on the card only */}
+      {/* the house's shadow thrown on the card behind it, as if lit from the front and a little to the side;
+          darkest at the base, fading upward */}
       <div aria-hidden="true" className="absolute inset-0 px-[7%] [clip-path:inset(41.7%_0_0_0_round_var(--r))]">
-        <div className="origin-bottom scale-x-[1.07] opacity-60 blur-[8px] brightness-0 [mask-image:linear-gradient(to_top,black_10%,transparent_75%)]">
+        <div className="translate-x-[5%] opacity-45 blur-[5px] brightness-0 [mask-image:linear-gradient(to_top,black_15%,transparent_80%)]">
           <img {...img} alt="" className={rise} />
         </div>
       </div>
 
       <div className="relative px-[7%] [clip-path:inset(-20%_0_0_0_round_0_0_var(--r)_var(--r))]">
-        <img {...img} alt={about.image.alt} className={cn(rise, 'drop-shadow-[0_6px_6px_rgb(0_0_0/0.22)] drop-shadow-[0_28px_32px_rgb(0_0_0/0.4)]')} />
+        <img {...img} alt={about.image.alt} className={cn(rise, 'drop-shadow-[0_2px_3px_rgb(0_0_0/0.16)] drop-shadow-[0_18px_22px_rgb(0_0_0/0.3)]')} />
       </div>
     </div>
   )

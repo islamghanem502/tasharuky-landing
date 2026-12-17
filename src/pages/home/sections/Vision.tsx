@@ -89,10 +89,14 @@ function Collage({ image }: { image: VisionContent['collage'] }) {
         loading="lazy"
         className="w-full"
       />
-      {/* ground shadow under the rubble, darkening the page colour */}
+      {/* ground shadows under the rubble, darkening the page colour: a wide soft one, a tight one at the base */}
       <span
         aria-hidden="true"
-        className="absolute inset-x-[4%] bottom-[-3%] h-[13%] bg-[radial-gradient(closest-side,rgb(60_52_40/0.45),rgb(60_52_40/0.15)_60%,transparent)] mix-blend-multiply"
+        className="absolute inset-x-[3%] bottom-[-6%] h-[14%] bg-[radial-gradient(closest-side,rgb(70_60_45/0.32),rgb(70_60_45/0.1)_65%,transparent)] mix-blend-multiply"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-[12%] bottom-[-1%] h-[5%] bg-[radial-gradient(closest-side,rgb(40_34_26/0.5),rgb(40_34_26/0.18)_70%,transparent)] mix-blend-multiply"
       />
     </div>
   )
