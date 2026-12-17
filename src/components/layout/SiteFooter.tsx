@@ -22,7 +22,7 @@ export default function SiteFooter({ site, current }: Props) {
   const { contact } = site
   const { t } = useLocale()
   const paths = usePaths()
-  const to = (href: string) => paths.section(href, current)
+  const to = (href: string) => paths.link(href, current)
 
   return (
     <footer
@@ -70,7 +70,7 @@ export default function SiteFooter({ site, current }: Props) {
           </div>
         </div>
 
-        <div className="grid gap-x-10 gap-y-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_1.3fr] lg:py-14">
+        <div className="grid gap-x-10 gap-y-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1.2fr] lg:py-14">
           {/* brand */}
           <div className="sm:col-span-2 lg:col-span-1">
             <img src="/images/brand/mark-white.webp" alt={site.name} width={240} height={205} loading="lazy" className="h-14 w-auto sm:h-16" />
@@ -98,7 +98,8 @@ export default function SiteFooter({ site, current }: Props) {
             <h3 className={heading}>{t.links}</h3>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-1">
               {site.nav
-                .filter((l) => l.href !== '#contact')
+                .map((item) => ({ label: item.label, href: item.href ?? item.children?.[0]?.href })) // a group links to its first page
+                .filter((l): l is { label: string; href: string } => !!l.href && l.href !== '#contact')
                 .map((l) => (
                   <li key={l.href}>
                     <a href={to(l.href)} className={link}>
@@ -111,6 +112,20 @@ export default function SiteFooter({ site, current }: Props) {
                   {t.contributeNow}
                 </a>
               </li>
+            </ul>
+          </nav>
+
+          {/* policies */}
+          <nav aria-label={t.policies}>
+            <h3 className={heading}>{t.policies}</h3>
+            <ul className="mt-4 grid gap-3">
+              {site.legal.map((l) => (
+                <li key={l.href}>
+                  <a href={to(l.href)} className={link}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </nav>
 

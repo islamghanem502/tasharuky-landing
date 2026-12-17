@@ -4,7 +4,10 @@ import { cn } from '@/lib/utils'
 type Variant = 'primary' | 'outline' | 'gold' | 'ghost'
 
 type Props = {
-  href: string
+  href?: string // a link; without it the button acts on click or submits a form
+  type?: 'button' | 'submit'
+  disabled?: boolean
+  onClick?: () => void
   variant?: Variant
   arrow?: boolean
   small?: boolean
@@ -28,21 +31,20 @@ const boxes: Record<Variant, string> = {
   ghost: 'bg-white/12 text-white group-hover:bg-white group-hover:text-forest',
 }
 
-// Button with a label and an arrow in a small square box
-export default function Button({ href, variant = 'primary', arrow = true, small, children, className }: Props) {
-  return (
-    <a
-      href={href}
-      className={cn(
-        'group relative isolate inline-flex shrink-0 items-center justify-center gap-3.5 overflow-hidden rounded-[9px] border-[1.5px] leading-none font-bold whitespace-nowrap',
-        'transition-[border-color,box-shadow,color,scale] duration-300 active:scale-[0.98]',
-        'before:absolute before:inset-0 before:-z-10 before:origin-right before:scale-x-0 ltr:before:origin-left before:bg-(--sweep) before:transition-transform before:duration-500 before:ease-swing hover:before:scale-x-100 motion-reduce:before:transition-none',
-        small ? 'h-10 text-[14px] lg:h-11 lg:text-[15px]' : 'h-12 text-[15px] sm:h-[52px] sm:text-base',
-        arrow ? (small ? 'ps-4 pe-[5px] lg:ps-[18px]' : 'ps-5 pe-1.5 sm:ps-[22px]') : small ? 'px-5' : 'px-6 sm:px-[26px]',
-        variants[variant],
-        className,
-      )}
-    >
+// Button with a label and an arrow in a small square box. A link with href, otherwise a <button>.
+export default function Button({ href, type = 'button', disabled, onClick, variant = 'primary', arrow = true, small, children, className }: Props) {
+  const classes = cn(
+    'group relative isolate inline-flex shrink-0 items-center justify-center gap-3.5 overflow-hidden rounded-[9px] border-[1.5px] leading-none font-bold whitespace-nowrap',
+    'transition-[border-color,box-shadow,color,scale] duration-300 active:scale-[0.98]',
+    'before:absolute before:inset-0 before:-z-10 before:origin-right before:scale-x-0 ltr:before:origin-left before:bg-(--sweep) before:transition-transform before:duration-500 before:ease-swing hover:before:scale-x-100 motion-reduce:before:transition-none',
+    small ? 'h-10 text-[14px] lg:h-11 lg:text-[15px]' : 'h-12 text-[15px] sm:h-[52px] sm:text-base',
+    arrow ? (small ? 'ps-4 pe-[5px] lg:ps-[18px]' : 'ps-5 pe-1.5 sm:ps-[22px]') : small ? 'px-5' : 'px-6 sm:px-[26px]',
+    'disabled:pointer-events-none disabled:opacity-60',
+    variants[variant],
+    className,
+  )
+  const inner = (
+    <>
       <span className="leading-[1.6]">{children}</span>
       {arrow && (
         <span
@@ -56,7 +58,17 @@ export default function Button({ href, variant = 'primary', arrow = true, small,
           <Arrow />
         </span>
       )}
+    </>
+  )
+
+  return href ? (
+    <a href={href} className={classes}>
+      {inner}
     </a>
+  ) : (
+    <button type={type} disabled={disabled} onClick={onClick} className={classes}>
+      {inner}
+    </button>
   )
 }
 

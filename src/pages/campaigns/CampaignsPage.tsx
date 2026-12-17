@@ -1,12 +1,11 @@
 import { useSearchParams } from 'react-router'
-import { ArrowsDownUp, CaretDown, CaretLeft, MagnifyingGlass } from '@phosphor-icons/react'
+import { ArrowsDownUp, CaretDown, MagnifyingGlass } from '@phosphor-icons/react'
 import type { Campaign, CampaignsPage as PageContent, IconName, SiteContent } from '@/types/content'
-import Underline from '@/components/brand/Underline'
 import CampaignCard from '@/components/campaign/CampaignCard'
 import SiteFooter from '@/components/layout/SiteFooter'
+import PageHero from '@/components/layout/PageHero'
 import SiteHeader from '@/components/layout/SiteHeader'
 import BrandIcon from '@/components/shared/BrandIcon'
-import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { left, pct, usd } from '@/lib/campaign'
 import { number } from '@/lib/format'
@@ -63,7 +62,7 @@ export default function CampaignsPage({ site, page, list }: Props) {
 
   return (
     <>
-      <SiteHeader site={site} current="#campaigns" />
+      <SiteHeader site={site} current="/campaigns" />
       <main>
         <Intro page={page} list={list} />
 
@@ -97,15 +96,14 @@ export default function CampaignsPage({ site, page, list }: Props) {
           </div>
         </section>
       </main>
-      <SiteFooter site={site} current="#campaigns" />
+      <SiteFooter site={site} current="/campaigns" />
     </>
   )
 }
 
-// Breadcrumb, title and the totals of what is open
+// Title and the totals of what is open
 function Intro({ page, list }: { page: PageContent; list: Campaign[] }) {
   const { t } = useLocale()
-  const paths = usePaths()
   const raised = list.reduce((sum, c) => sum + c.raised, 0)
   const donors = list.reduce((sum, c) => sum + (c.donors ?? 0), 0)
   const figures = [
@@ -115,55 +113,23 @@ function Intro({ page, list }: { page: PageContent; list: Campaign[] }) {
   ]
 
   return (
-    <section
-      id="top"
-      aria-labelledby="page-title"
-      className="relative isolate overflow-hidden bg-paper pt-[calc(var(--nav-top)+var(--nav-h)+28px)] pb-20 sm:pt-[calc(var(--nav-top)+var(--nav-h)+40px)] sm:pb-24"
-    >
-      {/* faint drops, a soft green light from the end corner */}
-      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-drops [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
-      <span
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(50%_80%_at_0%_0%,color-mix(in_oklab,var(--color-green-light)_30%,transparent),transparent_70%)] ltr:bg-[radial-gradient(50%_80%_at_100%_0%,color-mix(in_oklab,var(--color-green-light)_30%,transparent),transparent_70%)]"
-      />
-
-      <div className="wrap">
-        <nav aria-label={t.breadcrumb}>
-          <ol className="flex items-center gap-1.5 text-[13px] text-muted sm:text-sm">
-            <li>
-              <a href={paths.home} className="underline-offset-4 transition-colors hover:text-ink hover:underline">
-                {t.home}
-              </a>
-            </li>
-            <li aria-hidden="true">
-              <CaretLeft weight="bold" className="size-3 ltr:rotate-180" />
-            </li>
-            <li aria-current="page" className="font-semibold text-ink">
-              {t.campaigns}
-            </li>
-          </ol>
-        </nav>
-
-        <div className="mt-6 grid items-end gap-8 sm:mt-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12">
-          <div>
-            <p className="eyebrow">{page.lead}</p>
-            <h1 id="page-title" className="mt-2 text-[clamp(1.9rem,4vw,3rem)] leading-[1.3] font-extrabold text-balance text-ink">
-              {page.title} <Underline className="fill-green-light">{page.accent}</Underline>
-            </h1>
-            <p className="section-text mt-3">{page.text}</p>
-          </div>
-
-          <dl className="grid grid-cols-3 rounded-[22px] bg-white py-4 shadow-soft ring-1 ring-forest/5 sm:py-5">
-            {figures.map((f, i) => (
-              <div key={f.label} className={cn('flex flex-col-reverse px-3 text-center sm:px-7', i > 0 && 'border-s border-line')}>
-                <dt className="mt-1 text-xs text-muted sm:text-[13px]">{f.label}</dt>
-                <dd className="text-lg font-bold text-ink tabular-nums sm:text-2xl">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
-    </section>
+    <PageHero
+      crumbs={[{ label: t.campaigns }]}
+      lead={page.lead}
+      title={page.title}
+      accent={page.accent}
+      text={page.text}
+      aside={
+        <dl className="grid grid-cols-3 rounded-[22px] bg-white py-4 shadow-soft ring-1 ring-forest/5 sm:py-5">
+          {figures.map((f, i) => (
+            <div key={f.label} className={cn('flex flex-col-reverse px-3 text-center sm:px-7', i > 0 && 'border-s border-line')}>
+              <dt className="mt-1 text-xs text-muted sm:text-[13px]">{f.label}</dt>
+              <dd className="text-lg font-bold text-ink tabular-nums sm:text-2xl">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      }
+    />
   )
 }
 

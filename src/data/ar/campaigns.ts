@@ -1,6 +1,6 @@
-import type { Campaign, CampaignsPage } from '@/types/content'
+import type { Campaign, CampaignDetails, CampaignsPage } from '@/types/content'
 
-// Snapshot of the live campaigns, 14 Dec 2026: update amounts and dates by hand.
+// The live campaigns of the giving platform (ghaithalkhair.ensany.com), 18 Dec 2026: update amounts by hand.
 // Shared by the home row and the campaigns page.
 export const campaigns: Campaign[] = [
   {
@@ -8,21 +8,21 @@ export const campaigns: Campaign[] = [
     title: 'مشروع سلة الخير للأسر المحتاجة في قطاع غزة',
     category: 'food',
     icon: 'food',
-    image: '/images/projects/food.webp',
-    raised: 9263.12,
+    image: '/images/projects/good-basket.webp',
+    raised: 9650.12,
     target: 15000,
-    donors: 78,
-    ends: '2026-12-24',
+    donors: 84,
+    ends: '2026-12-25',
   },
   {
     id: 8911,
     title: 'سقيا الخير للعائلات النازحة في مراكز الإيواء والخيام',
     category: 'health',
     icon: 'water',
-    image: '/images/field/water-fill.webp',
-    raised: 1730,
+    image: '/images/projects/water-relief.webp',
+    raised: 1930,
     target: 10000,
-    donors: 14,
+    donors: 17,
     ends: '2026-12-31',
   },
   {
@@ -30,48 +30,33 @@ export const campaigns: Campaign[] = [
     title: 'الدفعة الثانية من مشروع معونة الشتاء',
     category: 'health',
     icon: 'support',
-    image: '/images/field/team-walk-800.webp',
-    raised: 14306.05,
+    image: '/images/projects/winter-aid-2.webp',
+    raised: 35015.45,
     target: 60000,
-    donors: 103,
-    ends: '2027-01-11',
-  },
-  // samples: replace with live campaigns
-  {
-    id: 1,
-    sample: true,
-    title: 'الرغيف الخيري للأسر النازحة في شمال غزة',
-    category: 'food',
-    icon: 'food',
-    image: '/images/field/parcels-shelf.webp',
-    raised: 4200,
-    target: 12000,
-    donors: 41,
-    ends: '2027-01-20',
+    donors: 234,
+    ends: '2027-01-12',
   },
   {
-    id: 2,
-    sample: true,
-    title: 'الأغطية الشتوية لأطفال الخيام',
-    category: 'health',
-    icon: 'support',
-    image: '/images/field/child-gift-800.webp',
-    raised: 7800,
-    target: 20000,
-    donors: 66,
-    ends: '2027-01-05',
-  },
-  {
-    id: 3,
-    sample: true,
-    title: 'خيام الإيواء للعائلات النازحة',
+    id: 8935,
+    title: 'كسوة شتوية لـ 1000 طفل من أهل العزة',
     category: 'health',
     icon: 'family',
-    image: '/images/field/team-overlook-800.webp',
-    raised: 11250,
-    target: 35000,
-    donors: 89,
-    ends: '2027-01-31',
+    image: '/images/projects/winter-clothing-1000.webp',
+    raised: 0,
+    target: 50000,
+    donors: 0,
+    ends: '2027-01-15',
+  },
+  {
+    id: 8936,
+    title: 'مشروع توزيع الأغطية الشتوية للأسر النازحة',
+    category: 'health',
+    icon: 'support',
+    image: '/images/projects/winter-blankets.webp',
+    raised: 0,
+    target: 10000,
+    donors: 0,
+    ends: '2027-01-15',
   },
 ]
 
@@ -80,4 +65,63 @@ export const campaignsPage: CampaignsPage = {
   title: 'كل حملاتنا،',
   accent: 'في مكان واحد',
   text: 'حملات مفتوحة في شمال قطاع غزة. اختر المجال أو ابحث باسم الحملة، وتابع ما جُمع لكل حملة وما بقي حتى تكتمل.',
+}
+
+// What each campaign's page shows: the text of the giving platform. Gifts are our own sums from its unit prices.
+export const campaignDetails: Record<number, CampaignDetails> = {
+  8658: {
+    summary: 'سلال غذائية متكاملة تصل إلى الأسر المحتاجة والمتعففة في قطاع غزة.',
+    story: [
+      'في ظل الظروف الإنسانية والاقتصادية الصعبة التي تعيشها الأسر في القطاع، تأتي حملة «سلة الخير» لتوفير سلال غذائية متكاملة تسهم في تأمين الاحتياجات الأساسية للأسر المحتاجة والمتعففة، والتخفيف من الأعباء المعيشية التي تواجهها.',
+      'نستهدف من خلال الحملة توفير 300 سلة غذائية، تبلغ قيمة السلة الواحدة 50 دولارًا، ليصل عطاؤكم مباشرة إلى العائلات الأكثر احتياجًا.',
+      'سلة الخير.. عطاء يملأ البيوت.',
+    ],
+    gifts: [
+      { amount: 50, text: 'سلة غذائية متكاملة لأسرة' },
+      { amount: 100, text: 'سلتان غذائيتان لأسرتين' },
+      { amount: 250, text: 'خمس سلال غذائية لخمس أسر' },
+    ],
+  },
+  8911: {
+    summary: 'مياه شرب نقية تصل بالشاحنات إلى العائلات النازحة في مراكز الإيواء والخيام.',
+    story: [
+      'وسط قسوة النزوح وشحّ المياه، تواجه آلاف العائلات النازحة في الخيام صعوبة في تأمين مياه شرب نقية وآمنة.',
+      'تأتي حملة «سقيا الماء» لتروي عطش الأسر في مراكز الإيواء، وتخفف أعباء البحث عن الماء، من خلال توفير شاحنات بسعة 5000 لتر للشاحنة الواحدة، وبتكلفة 200 دولار، تصل إلى العائلات الأكثر احتياجًا.',
+      'سقيا الماء.. قطرة خير تصنع حياة.',
+    ],
+    gifts: [
+      { amount: 50, text: 'ربع شاحنة: نحو 1,250 لترًا من الماء النقي' },
+      { amount: 100, text: 'نصف شاحنة: نحو 2,500 لتر' },
+      { amount: 200, text: 'شاحنة كاملة: 5,000 لتر تصل إلى عائلات محتاجة' },
+    ],
+  },
+  8926: {
+    summary: 'خيام وشوادر وفراش وأغطية شتوية تحمي الأسر النازحة من قسوة البرد والأمطار.',
+    story: [
+      'مع اشتداد برد الشتاء وتوالي المنخفضات الجوية، تتفاقم معاناة آلاف العائلات النازحة في مراكز الإيواء، في ظل افتقارها لأبسط مقومات الدفء والحماية.',
+      'وانطلاقًا من مسؤوليتنا الإنسانية، تأتي الدفعة الثانية من مشروع «معونة الشتاء» استكمالًا لجهود توفير الخيام والشوادر والفراش والأغطية الشتوية، بما يسهم في حماية الأسر من قسوة البرد والأمطار.',
+      'بعطائكم المتواصل، نمنحهم دفئًا يخفف معاناتهم، وأمانًا يصون كرامتهم.',
+    ],
+  },
+  8935: {
+    summary: 'كسوة شتوية تُدفئ أطفال الخيام وتدخل الفرحة إلى قلوب أسرهم.',
+    story: [
+      'بين خيام النزوح، ترتجف أجسادٌ صغيرة لا تملك ما يقيها قسوة الشتاء، وتتعلّق قلوب أمهاتٍ بأمنية بسيطة.. أن ينعم أطفالهنّ بالدفء.',
+      'بعطائكم، نكسو أطفال الخيام دفئًا، ونرسم على وجوههم فرحة الثياب الجديدة، ونخفّف عن قلوب أسرهم همًّا أثقلته ظروف النزوح.',
+      'بـ 50 دولارًا فقط، تكسو طفلًا وتُدفئ قلب أمّ.',
+    ],
+    gifts: [
+      { amount: 50, text: 'كسوة شتوية لطفل' },
+      { amount: 100, text: 'كسوة شتوية لطفلين' },
+      { amount: 500, text: 'كسوة شتوية لعشرة أطفال' },
+    ],
+  },
+  8936: {
+    summary: 'أغطية شتوية دافئة للأسر النازحة في مراكز الإيواء.',
+    story: [
+      'في خيام النزوح التي لا تقي برد الشتاء، تقضي آلاف الأسر لياليها القارسة وهي تفتقر لأبسط مقومات الدفء، ويواجه الأطفال وكبار السن قسوة البرد بأغطية لا تكفيهم.',
+      'نسعى من خلال هذه الحملة إلى توفير أغطية شتوية دافئة للأسر النازحة في مراكز الإيواء، لحمايتها من البرد والتخفيف من معاناتها، بتكلفة إجمالية قدرها 10,000 دولار أمريكي.',
+      'ساهموا معنا لنُدثّرهم بدفء عطائكم في ليالي النزوح الباردة.',
+    ],
+  },
 }

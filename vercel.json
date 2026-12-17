@@ -1,9 +1,40 @@
 {
   "rewrites": [
-    { "source": "/en/campaigns", "destination": "/en/campaigns/index.html" },
-    { "source": "/campaigns", "destination": "/campaigns/index.html" },
-    { "source": "/en", "destination": "/en/index.html" },
-    { "source": "/en/(.*)", "destination": "/en/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/en/campaigns",
+      "destination": "/en/campaigns/index.html"
+    },
+    {
+      "source": "/campaigns",
+      "destination": "/campaigns/index.html"
+    },
+    {
+      "source": "/en/sectors",
+      "destination": "/en/sectors/index.html"
+    },
+    {
+      "source": "/sectors",
+      "destination": "/sectors/index.html"
+    },
+    {
+      "source": "/en/how-it-works",
+      "destination": "/en/how-it-works/index.html"
+    },
+    {
+      "source": "/how-it-works",
+      "destination": "/how-it-works/index.html"
+    },
+    {
+      "source": "/en",
+      "destination": "/en/index.html"
+    },
+    {
+      "source": "/en/(.*)",
+      "destination": "/en/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }

@@ -20,4 +20,64 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/campaigns" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/campaigns" />
   </url>
+  <url>
+    <loc>https://tasharuky-landing.vercel.app/sectors</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/sectors" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/sectors" />
+  </url>
+  <url>
+    <loc>https://tasharuky-landing.vercel.app/en/sectors</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/sectors" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/sectors" />
+  </url>
+  <url>
+    <loc>https://tasharuky-landing.vercel.app/how-it-works</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/how-it-works" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/how-it-works" />
+  </url>
+  <url>
+    <loc>https://tasharuky-landing.vercel.app/en/how-it-works</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/how-it-works" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/how-it-works" />
+  </url>
+  <url>
+    <loc>https://tasharuky-landing.vercel.app/policies/refund</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/policies/refund" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/policies/refund" />
+  </url>
+  <url>
+    <loc>https://tasharuky-landing.vercel.app/en/policies/refund</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/policies/refund" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/policies/refund" />
+  </url>
+  <url>
+    <loc>https://tasharuky-landing.vercel.app/policies/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/policies/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/policies/privacy" />
+  </url>
+  <url>
+    <loc>https://tasharuky-landing.vercel.app/en/policies/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/policies/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/policies/privacy" />
+  </url>
+  <url>
+    <loc>https://tasharuky-landing.vercel.app/policies/terms</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/policies/terms" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/policies/terms" />
+  </url>
+  <url>
+    <loc>https://tasharuky-landing.vercel.app/en/policies/terms</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/policies/terms" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/policies/terms" />
+  </url>
+  <url>
+    <loc>https://tasharuky-landing.vercel.app/policies/aml</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/policies/aml" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/policies/aml" />
+  </url>
+  <url>
+    <loc>https://tasharuky-landing.vercel.app/en/policies/aml</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/policies/aml" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/policies/aml" />
+  </url>
 </urlset>

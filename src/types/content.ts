@@ -1,6 +1,10 @@
 // Content types. Pages get these as props.
 
+// href: '#section' on the home page, or a page path without the language base ('/sectors')
 export type NavLink = { label: string; href: string }
+
+// A top-level nav entry: a link, or a drop-down group of links
+export type NavItem = { label: string; href?: string; children?: NavLink[] }
 
 export type SocialId = 'facebook' | 'instagram' | 'telegram' | 'whatsapp' | 'x' | 'tiktok'
 export type Social = { id: SocialId; label: string; href: string }
@@ -18,7 +22,8 @@ export type Contact = {
 export type SiteContent = {
   name: string
   tagline: string // footer line under the logo
-  nav: NavLink[]
+  nav: NavItem[]
+  legal: NavLink[] // policy pages, listed in the footer
   donateHref: string
   contact: Contact
   socials: Social[]
@@ -38,7 +43,13 @@ export type Campaign = {
   target: number // USD
   donors?: number
   ends?: string // last day, yyyy-mm-dd
-  sample?: true // made up to fill the row: replace with a real campaign
+}
+
+// What a campaign's own page shows; the platform serves it per campaign id
+export type CampaignDetails = {
+  summary: string // one line under the title, also the meta description
+  story: string[] // paragraphs
+  gifts?: { amount: number; text: string }[] // what a given amount does, when the platform gives a unit price
 }
 
 // Home section text; the list itself is shared with the campaigns page
@@ -111,4 +122,50 @@ export type HomeContent = {
   about: About
   vision: Vision
   campaigns: Campaigns
+}
+
+// Sectors page
+export type Sector = {
+  id: string
+  icon: IconName
+  title: string
+  text: string
+  field?: Campaign['category'] // links to that campaign filter when set
+}
+
+export type SectorsPage = {
+  lead: string
+  title: string
+  accent: string // last words, underlined
+  text: string // also the page's meta description
+  sectors: Sector[]
+  cta: { title: string; text: string }
+}
+
+// How it works page
+export type Step = { title: string; text: string }
+
+export type Faq = { q: string; a: string }
+
+export type HowItWorksPage = {
+  lead: string
+  title: string
+  accent: string
+  text: string // also the page's meta description
+  stepsTitle: string
+  steps: Step[] // for a donor, in order
+  promiseTitle: string
+  promises: Step[] // what we commit to
+  faqTitle: string
+  faqs: Faq[]
+}
+
+// A policy page: numbered sections of paragraphs
+export type Policy = {
+  slug: string // /policies/<slug>
+  title: string
+  summary: string // meta description
+  updated: string // yyyy-mm-dd
+  draft?: true // trial text, not yet reviewed
+  sections: { heading: string; paragraphs: string[] }[]
 }
