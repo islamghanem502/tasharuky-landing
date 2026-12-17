@@ -13,7 +13,7 @@ export default function Vision({ vision }: Props) {
   const { t } = useLocale()
 
   return (
-    <section id="vision" aria-labelledby="vision-title" className="section-y bg-green-pale">
+    <section id="vision" aria-labelledby="vision-title" className="section-y bg-stone">
       <div className="wrap">
         <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] xl:gap-x-20">
           <div>
