@@ -15,22 +15,28 @@ const ContributePage = lazy(() => import('@/pages/contribute/ContributePage'))
 const HowItWorksPage = lazy(() => import('@/pages/how-it-works/HowItWorksPage'))
 const PolicyPage = lazy(() => import('@/pages/policy/PolicyPage'))
 const SectorsPage = lazy(() => import('@/pages/sectors/SectorsPage'))
+const StoriesPage = lazy(() => import('@/pages/stories/StoriesPage'))
 
 type Props = { locale: Locale }
 
 // Routes. Pages get data as props; the checkout and contact pages also get the function that sends their data.
 export default function App({ locale }: Props) {
-  const { site, home, campaigns, campaignsPage, campaignDetails, sectors, howItWorks, policies, contact } = content[locale]
+  const { site, home, campaigns, campaignsPage, campaignDetails, stories, storiesPage, sectors, howItWorks, policies, contact } = content[locale]
 
   return (
     <LocaleContext value={locale}>
       <BrowserRouter basename={locales[locale].base}>
         <Suspense>
           <Routes>
-            <Route path="/" element={<HomePage site={site} content={home} campaigns={campaigns} />} />
+            <Route path="/" element={<HomePage site={site} content={home} campaigns={campaigns} stories={stories} storiesPage={storiesPage} />} />
             <Route path="/campaigns" element={<CampaignsPage site={site} page={campaignsPage} list={campaigns} />} />
             <Route path="/campaigns/:id" element={<CampaignPage site={site} list={campaigns} details={campaignDetails} />} />
-            <Route path="/campaigns/:id/contribute" element={<ContributePage site={site} list={campaigns} onDonate={createDonation} />} />
+            <Route
+              path="/campaigns/:id/contribute"
+              element={<ContributePage site={site} list={campaigns} details={campaignDetails} onDonate={createDonation} />}
+            />
+            <Route path="/stories" element={<StoriesPage site={site} page={storiesPage} list={stories} />} />
+            <Route path="/stories/:id" element={<CampaignPage site={site} list={stories} details={campaignDetails} kind="story" />} />
             <Route path="/sectors" element={<SectorsPage site={site} page={sectors} />} />
             <Route path="/how-it-works" element={<HowItWorksPage site={site} page={howItWorks} />} />
             <Route path="/contact" element={<ContactPage site={site} page={contact} onSend={sendContact} />} />

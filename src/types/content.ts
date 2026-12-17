@@ -36,13 +36,15 @@ export type IconName = 'family' | 'water' | 'food' | 'veg' | 'cash' | 'support' 
 export type Campaign = {
   id: number // links to its page are built from it
   title: string
-  category: 'food' | 'health' // as the platform files it
+  category: 'food' | 'health' | 'education' // as the platform files it
+  status: 'open' | 'ended' | 'completed' // completed ones are the success stories
   icon: IconName
   image: string // TODO: the campaign's own field photo
   raised: number // USD
   target: number // USD
   donors?: number
   ends?: string // last day, yyyy-mm-dd
+  impact?: string // completed only: what the sum covered, from the platform's unit price or stated goal
 }
 
 // What a campaign's own page shows; the platform serves it per campaign id
@@ -50,6 +52,7 @@ export type CampaignDetails = {
   summary: string // one line under the title, also the meta description
   story: string[] // paragraphs
   gifts?: { amount: number; text: string }[] // what a given amount does, when the platform gives a unit price
+  video?: string // YouTube id of the campaign's video
 }
 
 // Home section text; the list itself is shared with the campaigns page
@@ -176,4 +179,13 @@ export type ContactPage = {
   title: string
   accent: string // last words, underlined
   text: string // also the page's meta description
+}
+
+// Success stories page: the completed campaigns, with a call to join the next one
+export type StoriesPage = {
+  lead: string
+  title: string
+  accent: string // last words, underlined
+  text: string // also the page's meta description
+  cta: { title: string; text: string }
 }

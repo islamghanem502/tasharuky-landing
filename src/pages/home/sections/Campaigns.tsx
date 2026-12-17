@@ -189,12 +189,17 @@ function Featured({ c }: { c: Campaign }) {
   return (
     <article
       className={cn(
-        'mt-8 grid overflow-hidden rounded-[28px] panel-deep text-white [&_:focus-visible]:outline-white sm:mt-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]',
+        'group/card mt-8 grid overflow-hidden rounded-[28px] panel-deep text-white [&_:focus-visible]:outline-white sm:mt-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]',
         cardShadow,
       )}
     >
-      <div className="relative min-h-[200px] sm:min-h-[260px]">
-        <img src={c.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+      <div className="photo-sweep relative min-h-[200px] sm:min-h-[260px]">
+        <img
+          src={c.image}
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 size-full object-cover transition-[scale] duration-700 ease-soft group-hover/card:scale-[1.04] motion-reduce:transition-none"
+        />
         {days > 0 && <span className="absolute start-4 top-4 rounded-lg bg-white px-3 py-1 text-xs font-bold text-charcoal">{t.daysLeft(days)}</span>}
       </div>
 

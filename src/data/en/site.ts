@@ -22,6 +22,7 @@ export const site: SiteContent = {
     },
     { label: 'How it works', children: [{ label: 'How we work', href: '/how-it-works' }, ...policies] },
     { label: 'Campaigns', href: '/campaigns' },
+    { label: 'Success stories', href: '/stories' },
     { label: 'Sectors', href: '/sectors' },
     { label: 'Contact', href: '/contact' },
   ],

@@ -8,7 +8,7 @@ import PageHero from '@/components/layout/PageHero'
 import SiteHeader from '@/components/layout/SiteHeader'
 import BrandIcon from '@/components/shared/BrandIcon'
 import { useLocale } from '@/i18n/locale'
-import { left, pct, usd } from '@/lib/campaign'
+import { isOpen, left, pct, usd } from '@/lib/campaign'
 import { number } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
@@ -18,7 +18,7 @@ type Field = Campaign['category']
 type Sort = 'near' | 'ending' | 'need'
 
 const sorts: Sort[] = ['near', 'ending', 'need']
-const fieldIcon: Record<Field, IconName> = { food: 'food', health: 'health' }
+const fieldIcon: Record<Field, IconName> = { food: 'food', health: 'health', education: 'education' }
 
 const order: Record<Sort, (a: Campaign, b: Campaign) => number> = {
   near: (a, b) => pct(b) - pct(a),
@@ -36,7 +36,7 @@ const fold = (s: string) =>
     .toLowerCase()
     .trim()
 
-// All open campaigns, with field, search and sort kept in the address so a view can be shared
+// All campaigns, the open ones first, with field, search and sort kept in the address so a view can be shared
 export default function CampaignsPage({ site, page, list }: Props) {
   const { t } = useLocale()
   const [params, setParams] = useSearchParams()
@@ -59,7 +59,7 @@ export default function CampaignsPage({ site, page, list }: Props) {
   const shown = list
     .filter((c) => !field || c.category === field)
     .filter((c) => words.every((w) => fold(c.title).includes(w)))
-    .sort(order[sort])
+    .sort((a, b) => Number(isOpen(b)) - Number(isOpen(a)) || order[sort](a, b)) // ended campaigns last
 
   return (
     <>
@@ -103,8 +103,9 @@ export default function CampaignsPage({ site, page, list }: Props) {
 }
 
 // Title and the totals of what is open
-function Intro({ page, list }: { page: PageContent; list: Campaign[] }) {
+function Intro({ page, list: all }: { page: PageContent; list: Campaign[] }) {
   const { t } = useLocale()
+  const list = all.filter(isOpen)
   const raised = list.reduce((sum, c) => sum + c.raised, 0)
   const donors = list.reduce((sum, c) => sum + (c.donors ?? 0), 0)
   const figures = [

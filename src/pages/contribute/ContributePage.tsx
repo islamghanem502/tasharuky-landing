@@ -1,11 +1,10 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type FormEvent, type ReactNode } from 'react'
 import { Navigate, useParams, useSearchParams } from 'react-router'
-import { CheckCircle, Receipt, ShieldCheck } from '@phosphor-icons/react'
-import type { DonationFrequency, DonationRequest, PaymentMethod } from '@/types/api'
-import type { Campaign, SiteContent } from '@/types/content'
+import type { DonationFrequency, DonationRequest } from '@/types/api'
+import type { Campaign, CampaignDetails, SiteContent } from '@/types/content'
 import AmountPicker from '@/components/campaign/AmountPicker'
 import FrequencyToggle from '@/components/campaign/FrequencyToggle'
-import ProgressBar from '@/components/campaign/ProgressBar'
+import { Gift, ShieldCheck } from '@phosphor-icons/react'
 import Field, { inputClass } from '@/components/form/Field'
 import PageHero from '@/components/layout/PageHero'
 import SiteFooter from '@/components/layout/SiteFooter'
@@ -14,61 +13,84 @@ import Button from '@/components/shared/Button'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
-import { left, levelColor, pct, usd } from '@/lib/campaign'
-import { countries } from '@/lib/countries'
+import { giftFor, isOpen, usd } from '@/lib/campaign'
+import { DEFAULT_COUNTRY, dialCodes } from '@/lib/countries'
 import { MIN_DONATION, parseAmount, parseFrequency } from '@/lib/donation'
 import type { CreateDonation } from '@/services/donations'
 import { cn } from '@/lib/utils'
+import Summary from './Summary'
+import Thanks from './Thanks'
 
-type Props = { site: SiteContent; list: Campaign[]; onDonate: CreateDonation }
+type Props = { site: SiteContent; list: Campaign[]; details: Record<number, CampaignDetails>; onDonate: CreateDonation }
 
 // Checkout of one campaign. The payment goes through `onDonate` (src/services/donations.ts).
-// An unknown id leads back to the campaigns.
-export default function ContributePage({ site, list, onDonate }: Props) {
+// An unknown id leads back to the campaigns; a campaign that is not open, to its own page.
+export default function ContributePage({ site, list, details, onDonate }: Props) {
   const { id } = useParams()
   const c = list.find((x) => String(x.id) === id)
-  return c ? <Checkout site={site} c={c} onDonate={onDonate} /> : <Navigate to="/campaigns" replace />
+  if (!c) return <Navigate to="/campaigns" replace />
+  return isOpen(c) ? <Checkout site={site} c={c} gifts={details[c.id]?.gifts} onDonate={onDonate} /> : <Navigate to={`/campaigns/${c.id}`} replace />
 }
 
 type Form = {
   amount: string
   frequency: DonationFrequency
-  method: PaymentMethod
   name: string
-  email: string
-  phone: string
-  country: string
-  note: string
   anonymous: boolean
+  email: string
+  country: string // picks the calling code
+  phone: string
+  note: string
+  gift: boolean
+  giftName: string
+  giftEmail: string
+  giftPhone: string
   agree: boolean
 }
-type Errors = Partial<Record<'amount' | 'name' | 'email' | 'country' | 'agree', string>>
+type Errors = Partial<Record<'amount' | 'name' | 'email' | 'giftName' | 'giftEmail' | 'agree', string>>
 
-const methods: PaymentMethod[] = ['card', 'bank']
 const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
 
-function Checkout({ site, c, onDonate }: { site: SiteContent; c: Campaign; onDonate: CreateDonation }) {
+// Calling code and number as one value, or nothing when no number was typed
+const fullPhone = (number: string, dial: string) => {
+  const digits = number.replace(/\D/g, '').replace(/^0+/, '')
+  return digits ? `${dial}${digits}` : undefined
+}
+
+type CheckoutProps = { site: SiteContent; c: Campaign; gifts: CampaignDetails['gifts']; onDonate: CreateDonation }
+
+// The association's own form, in two steps: the amount, then the donor. Same fields as its platform page.
+function Checkout({ site, c, gifts, onDonate }: CheckoutProps) {
   const { t, locale } = useLocale()
   const paths = usePaths()
   const [params] = useSearchParams()
   const [form, setForm] = useState<Form>({
     amount: String(parseAmount(params.get('amount')) ?? 50),
     frequency: parseFrequency(params.get('frequency')),
-    method: 'card',
     name: '',
-    email: '',
-    phone: '',
-    country: '',
-    note: '',
     anonymous: false,
+    email: '',
+    country: DEFAULT_COUNTRY,
+    phone: '',
+    note: '',
+    gift: false,
+    giftName: '',
+    giftEmail: '',
+    giftPhone: '',
     agree: false,
   })
   const [errors, setErrors] = useState<Errors>({})
   const [state, setState] = useState<'idle' | 'sending' | 'failed'>('idle')
   const [reference, setReference] = useState<string>()
   const legalLabel = (slug: string) => site.legal.find((l) => l.href === `/policies/${slug}`)?.label
-  const set = <K extends keyof Form>(key: K, value: Form[K]) => setForm((f) => ({ ...f, [key]: value }))
+  // A field's error goes away as soon as the donor edits it
+  const set = <K extends keyof Form>(key: K, value: Form[K]) => {
+    setForm((f) => ({ ...f, [key]: value }))
+    setErrors((e) => ({ ...e, [key]: undefined }))
+  }
   const amount = parseAmount(form.amount)
+  const codes = dialCodes(locale)
+  const dial = codes.find((o) => o.code === form.country)?.dial ?? ''
   usePageMeta(`${t.checkout}: ${c.title} — ${site.name}`)
 
   const submit = async (e: FormEvent) => {
@@ -78,7 +100,11 @@ function Checkout({ site, c, onDonate }: { site: SiteContent; c: Campaign; onDon
     if (!form.name.trim()) found.name = t.required
     if (!form.email.trim()) found.email = t.required
     else if (!emailOk(form.email.trim())) found.email = t.invalidEmail
-    if (!form.country) found.country = t.required
+    if (form.gift) {
+      if (!form.giftName.trim()) found.giftName = t.required
+      if (!form.giftEmail.trim()) found.giftEmail = t.required
+      else if (!emailOk(form.giftEmail.trim())) found.giftEmail = t.invalidEmail
+    }
     if (!form.agree) found.agree = t.mustAgree
     setErrors(found)
     if (Object.keys(found).length || amount === null) return
@@ -88,8 +114,8 @@ function Checkout({ site, c, onDonate }: { site: SiteContent; c: Campaign; onDon
       amount,
       currency: 'USD',
       frequency: form.frequency,
-      method: form.method,
-      donor: { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() || undefined, country: form.country, anonymous: form.anonymous },
+      donor: { name: form.name.trim(), email: form.email.trim(), phone: fullPhone(form.phone, dial), anonymous: form.anonymous },
+      gift: form.gift ? { name: form.giftName.trim(), email: form.giftEmail.trim(), phone: form.giftPhone.trim() || undefined } : undefined,
       note: form.note.trim() || undefined,
       locale,
     }
@@ -118,9 +144,11 @@ function Checkout({ site, c, onDonate }: { site: SiteContent; c: Campaign; onDon
               <Thanks c={c} amount={amount} reference={reference} />
             ) : (
               <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-10">
-                <form onSubmit={submit} noValidate className="grid gap-8 rounded-[24px] bg-white p-5 shadow-lift ring-1 ring-forest/5 sm:p-8">
-                  <div className="grid gap-4">
-                    <h2 className="text-lg font-extrabold text-ink">{t.yourContribution}</h2>
+                <form onSubmit={submit} noValidate className="grid gap-9 rounded-[24px] bg-white p-5 shadow-lift ring-1 ring-forest/5 sm:p-8">
+                  <section aria-labelledby="step-amount" className="grid gap-4">
+                    <StepTitle id="step-amount" n={1}>
+                      {t.yourContribution}
+                    </StepTitle>
                     <FrequencyToggle value={form.frequency} onChange={(v) => set('frequency', v)} />
                     <AmountPicker value={form.amount} onChange={(v) => set('amount', v)} />
                     {errors.amount && (
@@ -128,10 +156,12 @@ function Checkout({ site, c, onDonate }: { site: SiteContent; c: Campaign; onDon
                         {errors.amount}
                       </p>
                     )}
-                  </div>
+                  </section>
 
-                  <div className="grid gap-4">
-                    <h2 className="text-lg font-extrabold text-ink">{t.yourDetails}</h2>
+                  <section aria-labelledby="step-details" className="grid gap-4">
+                    <StepTitle id="step-details" n={2}>
+                      {t.yourDetails}
+                    </StepTitle>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <Field id="name" label={t.fullName} error={errors.name}>
                         <input
@@ -157,36 +187,35 @@ function Checkout({ site, c, onDonate }: { site: SiteContent; c: Campaign; onDon
                           className={cn(inputClass, 'h-12 text-start')}
                         />
                       </Field>
-                      <Field id="phone" label={t.phone}>
-                        <input
-                          id="phone"
-                          type="tel"
-                          dir="ltr"
-                          autoComplete="tel"
-                          value={form.phone}
-                          onChange={(e) => set('phone', e.target.value)}
-                          className={cn(inputClass, 'h-12 text-start')}
-                        />
-                      </Field>
-                      <Field id="country" label={t.country} error={errors.country}>
+                    </div>
+                    <Check checked={form.anonymous} onChange={(v) => set('anonymous', v)}>
+                      {t.anonymous}
+                    </Check>
+                    <Field id="phone" label={t.phone}>
+                      <div dir="ltr" className="flex gap-2">
                         <select
-                          id="country"
-                          autoComplete="country"
+                          aria-label={t.dialCode}
                           value={form.country}
                           onChange={(e) => set('country', e.target.value)}
-                          aria-invalid={!!errors.country}
-                          aria-describedby="country-error"
-                          className={cn(inputClass, 'h-12')}
+                          className={cn(inputClass, 'h-12 w-[7.5rem] shrink-0 px-2')}
                         >
-                          <option value="">{t.chooseCountry}</option>
-                          {countries(locale).map((o) => (
+                          {codes.map((o) => (
                             <option key={o.code} value={o.code}>
-                              {o.name}
+                              {o.flag} {o.dial} {o.code}
                             </option>
                           ))}
                         </select>
-                      </Field>
-                    </div>
+                        <input
+                          id="phone"
+                          type="tel"
+                          inputMode="tel"
+                          autoComplete="tel-national"
+                          value={form.phone}
+                          onChange={(e) => set('phone', e.target.value)}
+                          className={cn(inputClass, 'h-12 min-w-0 flex-1 text-start')}
+                        />
+                      </div>
+                    </Field>
                     <Field id="note" label={t.note}>
                       <textarea
                         id="note"
@@ -198,42 +227,59 @@ function Checkout({ site, c, onDonate }: { site: SiteContent; c: Campaign; onDon
                         className={cn(inputClass, 'py-3')}
                       />
                     </Field>
-                    <label className="flex items-center gap-3 text-[14.5px] text-ink">
-                      <input
-                        type="checkbox"
-                        checked={form.anonymous}
-                        onChange={(e) => set('anonymous', e.target.checked)}
-                        className="size-5 accent-green-ink"
-                      />
-                      {t.anonymous}
-                    </label>
-                  </div>
 
-                  <fieldset className="grid gap-3">
-                    <legend className="mb-3 text-lg font-extrabold text-ink">{t.payWith}</legend>
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      {methods.map((m) => (
-                        <label
-                          key={m}
-                          className={cn(
-                            'grid cursor-pointer grid-cols-[auto_1fr] items-start gap-x-3 rounded-2xl p-4 ring-1 ring-inset transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-green',
-                            form.method === m ? 'bg-green-pale ring-2 ring-green-ink' : 'bg-white ring-forest/15 hover:bg-smoke',
-                          )}
-                        >
-                          <input
-                            type="radio"
-                            name="method"
-                            value={m}
-                            checked={form.method === m}
-                            onChange={() => set('method', m)}
-                            className="mt-1 size-4 accent-green-ink"
-                          />
-                          <b className="text-[15px] text-ink">{t.methods[m]}</b>
-                          <span className="col-start-2 text-[13px] text-muted">{t.methodHints[m]}</span>
-                        </label>
-                      ))}
+                    {/* given in someone's name: the recipient is told by email */}
+                    <div
+                      className={cn(
+                        'rounded-2xl p-4 ring-1 ring-inset transition-colors',
+                        form.gift ? 'bg-green-pale ring-green-ink/30' : 'bg-smoke ring-transparent',
+                      )}
+                    >
+                      <Check checked={form.gift} onChange={(v) => set('gift', v)}>
+                        <span className="flex items-center gap-2 font-bold">
+                          <Gift aria-hidden="true" weight="duotone" className="size-5 text-green-ink" />
+                          {t.giftTitle}
+                        </span>
+                        <span className="mt-0.5 block text-[13px] font-normal text-muted">{t.giftHint}</span>
+                      </Check>
+                      {form.gift && (
+                        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                          <Field id="gift-name" label={t.giftName} error={errors.giftName}>
+                            <input
+                              id="gift-name"
+                              value={form.giftName}
+                              onChange={(e) => set('giftName', e.target.value)}
+                              aria-invalid={!!errors.giftName}
+                              aria-describedby="gift-name-error"
+                              className={cn(inputClass, 'h-12 bg-white')}
+                            />
+                          </Field>
+                          <Field id="gift-email" label={t.giftEmail} error={errors.giftEmail}>
+                            <input
+                              id="gift-email"
+                              type="email"
+                              dir="ltr"
+                              value={form.giftEmail}
+                              onChange={(e) => set('giftEmail', e.target.value)}
+                              aria-invalid={!!errors.giftEmail}
+                              aria-describedby="gift-email-error"
+                              className={cn(inputClass, 'h-12 bg-white text-start')}
+                            />
+                          </Field>
+                          <Field id="gift-phone" label={t.giftPhone}>
+                            <input
+                              id="gift-phone"
+                              type="tel"
+                              dir="ltr"
+                              value={form.giftPhone}
+                              onChange={(e) => set('giftPhone', e.target.value)}
+                              className={cn(inputClass, 'h-12 bg-white text-start')}
+                            />
+                          </Field>
+                        </div>
+                      )}
                     </div>
-                  </fieldset>
+                  </section>
 
                   <div className="grid gap-4">
                     <div>
@@ -272,10 +318,14 @@ function Checkout({ site, c, onDonate }: { site: SiteContent; c: Campaign; onDon
                     <Button type="submit" disabled={state === 'sending'} className="w-full justify-between sm:w-auto sm:justify-self-start">
                       {state === 'sending' ? t.paying : amount !== null ? t.contributeAmount(usd(amount)) : t.contributeNow}
                     </Button>
+                    <p className="flex items-center gap-2 text-[13px] text-muted">
+                      <ShieldCheck aria-hidden="true" weight="duotone" className="size-5 shrink-0 text-green-ink" />
+                      {t.securePayment}
+                    </p>
                   </div>
                 </form>
 
-                <Summary c={c} amount={amount} frequency={form.frequency} />
+                <Summary c={c} amount={amount} frequency={form.frequency} impact={giftFor(gifts, amount)} />
               </div>
             )}
           </div>
@@ -286,84 +336,24 @@ function Checkout({ site, c, onDonate }: { site: SiteContent; c: Campaign; onDon
   )
 }
 
-// The campaign and the sum, beside the form
-function Summary({ c, amount, frequency }: { c: Campaign; amount: number | null; frequency: DonationFrequency }) {
-  const { t } = useLocale()
-  const paths = usePaths()
-  const v = pct(c)
-
+// Numbered heading of a form step
+function StepTitle({ id, n, children }: { id: string; n: number; children: string }) {
   return (
-    <aside
-      aria-label={t.yourContribution}
-      className="rounded-[24px] bg-white p-5 shadow-card ring-1 ring-forest/5 lg:sticky lg:top-[calc(var(--nav-top)+var(--nav-h)+20px)]"
-    >
-      <img src={c.image} alt="" className="aspect-[16/10] w-full rounded-2xl object-cover" />
-      <h2 className="mt-4 text-[17px] leading-snug font-bold text-charcoal">
-        <a href={paths.campaign(c.id)} className="transition-colors hover:text-green-ink">
-          {c.title}
-        </a>
-      </h2>
-      <ProgressBar value={v} label={t.raisedPct(v)} className="mt-3 h-2.5 bg-smoke" color={levelColor(v)} />
-      <p className="mt-2 flex justify-between text-[13px] text-muted tabular-nums">
-        <span>{t.raisedPct(v)}</span>
-        <span>
-          {t.stillNeeded} {usd(left(c))}
-        </span>
-      </p>
-
-      <dl className="mt-4 grid gap-2 border-t border-line pt-4 text-[15px]">
-        <div className="flex justify-between">
-          <dt className="text-muted">{frequency === 'monthly' ? t.monthly : t.oneTime}</dt>
-          <dd className="font-semibold tabular-nums">{amount !== null ? usd(amount) : '—'}</dd>
-        </div>
-        <div className="flex justify-between text-lg font-extrabold">
-          <dt>{t.total}</dt>
-          <dd className="tabular-nums">{amount !== null ? usd(amount) : '—'}</dd>
-        </div>
-      </dl>
-
-      <ul className="mt-4 grid gap-2 border-t border-line pt-4 text-[13.5px] text-muted">
-        <li className="flex items-center gap-2">
-          <ShieldCheck aria-hidden="true" weight="duotone" className="size-5 text-green-ink" />
-          {t.securePayment}
-        </li>
-        <li className="flex items-center gap-2">
-          <Receipt aria-hidden="true" weight="duotone" className="size-5 text-green-ink" />
-          {t.instantReceipt}
-        </li>
-      </ul>
-      <a href={paths.campaign(c.id)} className="mt-4 inline-block text-[14px] font-semibold text-green-ink underline underline-offset-4">
-        {t.backToCampaign}
-      </a>
-    </aside>
+    <h2 id={id} className="flex items-center gap-3 text-lg font-extrabold text-ink">
+      <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-green-ink text-sm text-white tabular-nums">
+        {n}
+      </span>
+      {children}
+    </h2>
   )
 }
 
-// After a payment: thanks, the reference, and where to go next
-function Thanks({ c, amount, reference }: { c: Campaign; amount: number; reference: string }) {
-  const { t } = useLocale()
-  const paths = usePaths()
-
+// Checkbox with a label that may hold more than text
+function Check({ checked, onChange, children }: { checked: boolean; onChange: (checked: boolean) => void; children: ReactNode }) {
   return (
-    <output className="mx-auto block max-w-[640px] rounded-[28px] bg-white px-6 py-10 text-center shadow-lift ring-1 ring-forest/5 sm:px-10">
-      <span aria-hidden="true" className="mx-auto grid size-16 place-items-center rounded-full bg-green-pale text-green-ink">
-        <CheckCircle weight="duotone" className="size-9" />
-      </span>
-      <h2 className="mt-5 text-2xl font-extrabold text-ink">{t.thanksTitle}</h2>
-      <p className="mt-2 text-muted">{t.thanksText(usd(amount))}</p>
-      <p className="mt-1 text-sm font-semibold text-charcoal">{c.title}</p>
-      <p className="mt-5 inline-flex flex-wrap items-center justify-center gap-2 rounded-xl bg-smoke px-4 py-2 text-sm">
-        <span className="text-muted">{t.reference}</span>
-        <b dir="ltr" className="tabular-nums">
-          {reference}
-        </b>
-      </p>
-      <div className="mt-7 flex flex-wrap justify-center gap-3">
-        <Button href={paths.campaigns}>{t.browseCampaigns}</Button>
-        <Button href={paths.home} variant="outline">
-          {t.backHome}
-        </Button>
-      </div>
-    </output>
+    <label className="flex cursor-pointer items-start gap-3 text-[14.5px] text-ink">
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-green-ink" />
+      <span>{children}</span>
+    </label>
   )
 }

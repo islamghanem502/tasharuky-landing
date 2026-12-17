@@ -9,6 +9,14 @@
       "destination": "/campaigns/index.html"
     },
     {
+      "source": "/en/stories",
+      "destination": "/en/stories/index.html"
+    },
+    {
+      "source": "/stories",
+      "destination": "/stories/index.html"
+    },
+    {
       "source": "/en/sectors",
       "destination": "/en/sectors/index.html"
     },

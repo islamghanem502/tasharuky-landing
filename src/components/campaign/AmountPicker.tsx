@@ -14,7 +14,7 @@ export default function AmountPicker({ value, onChange }: Props) {
   return (
     <fieldset>
       <legend className="sr-only">{t.amountOf}</legend>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-4 gap-2">
         {PRESET_AMOUNTS.map((a) => (
           <button
             key={a}
@@ -22,7 +22,7 @@ export default function AmountPicker({ value, onChange }: Props) {
             aria-pressed={Number(value) === a}
             onClick={() => onChange(String(a))}
             className={cn(
-              'h-12 rounded-xl text-[15px] font-bold tabular-nums transition-colors',
+              'h-12 min-w-0 rounded-xl text-[15px] font-bold tabular-nums transition-colors',
               Number(value) === a ? 'bg-forest text-white' : 'bg-white text-ink ring-1 ring-forest/15 ring-inset hover:bg-green-pale',
             )}
           >
@@ -41,7 +41,7 @@ export default function AmountPicker({ value, onChange }: Props) {
           aria-label={t.otherAmount}
           aria-invalid={invalid}
           aria-describedby="amount-hint"
-          className={cn(inputClass, 'h-12 text-center font-bold tabular-nums')}
+          className={cn(inputClass, 'h-12 min-w-0 px-2 text-center font-bold tabular-nums')}
         />
       </div>
       <p id="amount-hint" aria-live="polite" className={cn('mt-2 text-[13px]', invalid ? 'font-semibold text-red-700' : 'text-muted')}>

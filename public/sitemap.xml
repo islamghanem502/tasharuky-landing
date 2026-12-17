@@ -90,4 +90,14 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/contact" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/contact" />
   </url>
+  <url>
+    <loc>https://tasharuky-landing.vercel.app/stories</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/stories" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/stories" />
+  </url>
+  <url>
+    <loc>https://tasharuky-landing.vercel.app/en/stories</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://tasharuky-landing.vercel.app/stories" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tasharuky-landing.vercel.app/en/stories" />
+  </url>
 </urlset>
