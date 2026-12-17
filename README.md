@@ -1,67 +1,55 @@
-# Gayth Alkhayre UI
+# Tasharuky landing
 
-Front end of the Gayth Alkhayre (غيث الخير) website, in Arabic (right to left) and English.
+Landing page, projects page and login / sign-up for Tasharuky. Arabic, right to left.
 
-**Stack:** React 19 · TypeScript · Vite · Tailwind CSS 4
+**Stack:** React 19 · Vite · Tailwind CSS 4 · GSAP · React Router
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # type-check, then build to dist/
+npm run dev      # http://localhost:5173
+npm run build    # output in dist/
 npm run lint
 ```
+
+## Pages
+
+| Route       | File                     |
+| ----------- | ------------------------ |
+| `/`         | `src/pages/Home.jsx`     |
+| `/projects` | `src/pages/Projects.jsx` |
+| `/login`, `/register` | `src/pages/Auth/` |
+| `/old`      | first design, static build in `public/old/` |
 
 ## Structure
 
 ```
 src/
-  App.tsx            routes; passes data to pages
-  main.tsx           entry point; reads the language from <html lang>
-  types/content.ts   content types
-  data/              mock content per language: ar/, en/ (site.ts, home.ts)
-  i18n/              UI labels per language, useLocale()
-  pages/<page>/      one folder per page, sections in <page>/sections/
-  components/        layout/, brand/, shared/
-  hooks/             in-view, count-up, active section, reduced motion
-  lib/               cn(), formatting
-  styles/globals.css design tokens and utilities
-public/images/       brand, about, field, projects, partners, goal
+  App.jsx          routes
+  main.jsx         entry point
+  styles/app.css   design tokens (colours, fonts, breakpoints) and shared utilities
+  data/
+    site.js        nav, stats, steps, footer links
+    projects.js    projects list, landing row (featured) and sectors
+  lib/             gsap setup, formatting, donate, auth
+  hooks/           useRail (card row), useActiveSection (navbar)
+  components/      shared UI: Button, Navbar, Footer, ProjectCard, Dropdown…
+  sections/        landing sections, one folder each, with their own helpers
+  pages/           one file or folder per page
+public/            images (brand, hero, projects) and the old design
 ```
 
-## Languages
+## Common edits
 
-Each language is its own HTML page, so search engines and link previews get the right language:
+- **Text, links, numbers:** `src/data/site.js`
+- **Projects:** `src/data/projects.js` (covers in `public/projects/all/`)
+- **Colours, fonts, breakpoints:** the `@theme` block in `src/styles/app.css`
+- **Donations:** `src/lib/donate.js` (every donate button calls it)
+- **Login / sign up:** `src/lib/auth.js`
+- **New section:** add `src/sections/Name/Name.jsx`, then place it in `src/pages/Home.jsx`
+- **New page:** add it to `src/pages/`, then its route in `src/App.jsx`
 
-| URL    | Page            | Content    |
-| ------ | --------------- | ---------- |
-| `/`    | `index.html`    | `data/ar/` |
-| `/en/` | `en/index.html` | `data/en/` |
+## Notes
 
-- Page text lives in `src/data/<lang>/`; keep numbers, images and links the same in both.
-- Short UI labels (buttons, aria labels) live in `src/i18n/strings.ts`.
-- Use logical classes (`ms-`, `ps-`, `start-`, `end-`) so the layout flips by itself. Where it can't, add an `ltr:` class.
-- `en:` styles the English page only (line height, a few type sizes).
-
-## Colors and type
-
-Four colors by the golden ratio from the dark green `#013c2a` (tokens in `globals.css`):
-
-| Role   | Token         | Value     | Rule                               |
-| ------ | ------------- | --------- | ---------------------------------- |
-| dark   | `forest`      | `#013c2a` | the chosen green: main × 0.382     |
-| main   | `green`       | `#039d6e` | same hue, brightness 61.8%         |
-| accent | `orange`      | `#f26404` | hue − 137.5°, brightness 95%       |
-| light  | `green-light` | `#81cfb7` | saturation × 0.382, brightness 81% |
-
-Orange is for calls to action. The footer uses `clay`, the accent at brightness × 0.618, so it stands apart from the pages.
-
-Type: Readex Pro for everything; Amiri (`font-naskh`) for verses and hadith only.
-
-Hero shapes (round photo frame, paper stand, dotted orbit) are inline SVG in `src/pages/home/sections/HeroPhotos.tsx`.
-
-## Rules
-
-- Pages and sections get their data as props. No fetching inside pages.
-- Styling is Tailwind only; tokens live in `@theme` in `src/styles/globals.css`.
-- Motion is CSS first. Respect reduced motion.
-- Comments in English, short.
+- Styling is Tailwind classes only. Shared utilities: `wrap`, `wrap-wide`, `section-y`, `sheet`, `tatreez`, `no-scrollbar`.
+- Animations use GSAP through `src/lib/gsap.js` and respect reduced motion.
+- `vercel.json` sends every route to `index.html`, and `/old` to the old design.
