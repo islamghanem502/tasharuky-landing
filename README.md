@@ -49,8 +49,8 @@ Two greens from the dark green `#013c2a`, a gold touch, on a soft warm white (to
 | Role    | Token         | Value     | Use                                       |
 | ------- | ------------- | --------- | ----------------------------------------- |
 | text    | `ink`         | `#1d1f22` | all text (black, not green)               |
-| dark    | `forest`      | `#013c2a` | footer                                    |
-| deep    | `deep`        | `#0d5a47` | `panel-deep`: hero, featured card, About  |
+| dark    | `forest`      | `#013c2a` | hero, About band, footer                  |
+| deep    | `deep`        | `#0d5a47` | `panel-deep`: featured card               |
 | main    | `green`       | `#039d6e` | buttons, icons                            |
 | light   | `green-light` | `#81cfb7` | marker and underlines                     |
 | touch   | `gold`        | `#e0a13a` | small bars, blobs, one heart. Never text. |
@@ -59,15 +59,15 @@ Two greens from the dark green `#013c2a`, a gold touch, on a soft warm white (to
 
 Type: Cairo everywhere. Section headings use the `eyebrow`, `section-title` and `section-text` utilities, so every section looks the same.
 
-Hero: one rounded photo with a thin gold frame set off behind it (`src/pages/home/sections/Slider.tsx`). Photos crossfade every 5.5 seconds; the caption and dots sit under it, and the current dot fills while it waits. It holds on hover, focus or off screen.
+Hero: dark green, over a grey field photo (`hero.backdrop`, `public/images/field/aid-ruins-backdrop.webp`) shaded by `bg-forest/90`. Beside the words, one rounded photo with a thin gold frame set off behind it (`src/pages/home/sections/Slider.tsx`). Photos crossfade every 5.5 seconds, with no pause button: under the photo sit the caption and short story bars, one per photo, and the current bar fills in gold while it waits. It holds on hover, focus or off screen. Buttons use the `gold` and `ghost` variants of `Button`.
 
-Impact: the one dark band before the footer (`bg-deep`), a white card inside with one sentence and the figures large in it.
+About: a dark green band (`bg-forest`) laid straight over the section before it (`band` in `globals.css`: no rounded top, no shadow). The house stands in a light card with fine green rain and two pale hills, only the tree above it, its shadow on the card. Once in view, the house and its shadow rise gently into place.
 
-About: the house stands in a deep green card, only the tree above it, its shadow on the card. Once in view, the house and its shadow rise gently into place.
+Impact: light, like the rest: a white card with one sentence and the figures inside it, beside the olive sapling.
 
-Vision: a collage of field photos (`public/images/field/field-collage.webp`), generated from the site's photos. Its background was shifted to the section's stone colour, so it needs no frame.
+Vision: a collage of field photos (`public/images/field/field-collage.webp`), generated from the site's photos, with the logo on the vests. Its background was shifted to the section's stone colour, so it needs no frame.
 
-Sections: each one after the hero is laid over the one before like a sheet (`sheet` in `globals.css`): rounded top, soft shadow cast up. Backgrounds alternate `page` and `stone`. `section-y` already adds the room the next sheet covers.
+Sections: after the hero, each one is laid over the one before like a sheet (`sheet` in `globals.css`): rounded top, soft shadow cast up. About and Vision, around the dark band, use `band` instead, with a straight edge. Backgrounds alternate `page` and `stone`. `section-y` already adds the room the next section covers.
 
 Gradients: only the footer has one; green panels are nearly flat (`panel-deep`).
 

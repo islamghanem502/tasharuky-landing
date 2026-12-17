@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-type Variant = 'primary' | 'outline'
+type Variant = 'primary' | 'outline' | 'gold' | 'ghost'
 
 type Props = {
   href: string
@@ -17,10 +17,15 @@ const variants: Record<Variant, string> = {
   primary:
     'border-transparent bg-green-ink text-white [--sweep:var(--color-forest)] shadow-[0_10px_24px_-14px_rgb(2_126_88/0.55)] hover:shadow-[0_16px_30px_-14px_rgb(2_126_88/0.6)]',
   outline: 'border-line bg-white text-ink [--sweep:var(--color-green-pale)] shadow-soft hover:border-green/40',
+  // on dark green
+  gold: 'border-transparent bg-gold text-forest-deep [--sweep:#eeb252] shadow-[0_12px_28px_-14px_rgb(224_161_58/0.7)]',
+  ghost: 'border-white/30 bg-white/[.06] text-white [--sweep:rgb(255_255_255/0.12)] backdrop-blur-sm hover:border-white/50',
 }
 const boxes: Record<Variant, string> = {
   primary: 'bg-white text-green-ink',
   outline: 'bg-green-pale text-green-ink group-hover:bg-green-ink group-hover:text-white',
+  gold: 'bg-forest-deep text-gold',
+  ghost: 'bg-white/12 text-white group-hover:bg-white group-hover:text-forest',
 }
 
 // Button with a label and an arrow in a small square box

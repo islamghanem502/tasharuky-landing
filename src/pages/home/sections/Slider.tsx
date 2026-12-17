@@ -10,8 +10,8 @@ type Props = { slides: Slide[]; className?: string }
 const HOLD = 5500 // ms per photo
 
 // One rounded photo with a thin gold frame set off behind it. Photos crossfade and slowly settle from a
-// small zoom. Below: the caption, and a dot per photo; the current dot fills while it waits
-// (full while held).
+// small zoom. Below, on the dark hero: the caption, and a segment per photo; the current one fills
+// while it waits (full while held).
 export default function Slider({ slides, className }: Props) {
   const reduced = useReducedMotion()
   const { t } = useLocale()
@@ -82,13 +82,13 @@ export default function Slider({ slides, className }: Props) {
         </div>
       </div>
 
-      {/* caption and dots under the photo */}
-      <div className="mt-8 flex items-center justify-between gap-3 sm:mt-10">
-        <p aria-live="polite" className="flex min-w-0 items-center gap-2 text-[13px] font-semibold text-ink sm:text-sm">
+      {/* caption, and a thin segment per photo: past ones full, the current one filling, like stories */}
+      <div className="mt-8 flex items-center justify-between gap-4 sm:mt-10">
+        <p aria-live="polite" className="flex min-w-0 items-center gap-2 text-[13px] font-semibold text-white/90 sm:text-sm">
           <Drop aria-hidden="true" weight="fill" className="size-4 shrink-0 text-gold" />
           <span className="truncate">{slides[active].caption}</span>
         </p>
-        <div className="flex shrink-0 gap-1.5">
+        <div className="flex shrink-0 items-center gap-1.5">
           {slides.map((s, i) => (
             <button
               key={s.src}
@@ -96,16 +96,17 @@ export default function Slider({ slides, className }: Props) {
               aria-label={t.showPhoto(s.caption)}
               aria-current={i === active ? 'true' : undefined}
               onClick={() => setActive(i)}
-              className="grid h-7 place-items-center"
+              className="group/seg grid h-7 place-items-center"
             >
               <span
                 aria-hidden="true"
-                className={cn('relative block h-1.5 overflow-hidden rounded-full bg-ink/15 transition-[width] duration-300', i === active ? 'w-7' : 'w-1.5')}
+                className="relative block h-[3px] w-7 overflow-hidden rounded-full bg-white/20 transition-colors group-hover/seg:bg-white/35 sm:w-9"
               >
+                {i < active && <span className="absolute inset-0 rounded-full bg-white/70" />}
                 {i === active && (
                   <span
                     key={active}
-                    className={cn('absolute inset-0 origin-left rounded-full bg-green rtl:origin-right', running && 'animate-[fill_var(--hold)_linear_both]')}
+                    className={cn('absolute inset-0 origin-left rounded-full bg-gold rtl:origin-right', running && 'animate-[fill_var(--hold)_linear_both]')}
                     style={{ '--hold': `${HOLD}ms` } as CSSProperties}
                   />
                 )}

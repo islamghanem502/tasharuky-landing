@@ -16,7 +16,7 @@ export default function Vision({ vision }: Props) {
   const { t } = useLocale()
 
   return (
-    <section id="vision" aria-labelledby="vision-title" className="sheet section-y overflow-hidden bg-stone">
+    <section id="vision" aria-labelledby="vision-title" className="band section-y overflow-hidden bg-stone">
       {/* rain on the Ghaith hand, rising from the bottom edge behind the last goal, across from the collage */}
       <RainHand className="pointer-events-none absolute end-[max(1rem,calc(50%-640px))] -bottom-2 -z-10 w-[200px] text-ink/15 sm:w-[240px]" />
       <div className="wrap">

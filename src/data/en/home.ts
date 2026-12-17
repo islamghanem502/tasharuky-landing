@@ -7,6 +7,7 @@ export const home: HomeContent = {
     lead: 'Your kindness,',
     accent: 'reaches North Gaza',
     text: 'Clean water, food baskets and cash aid reach families in Beit Lahia, and we show you where your gift went.',
+    backdrop: '/images/field/aid-ruins-backdrop.webp',
     slides: [
       {
         src: '/images/field/child-gift.webp',

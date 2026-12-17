@@ -8,6 +8,7 @@ export const home: HomeContent = {
     accent: 'إلى شمال غزة',
     text: 'ماءٌ نقي وسلالُ غذاء ومساعدةٌ نقدية تصل إلى الأسر في بيت لاهيا، ونُريك أين وصلت مساهمتك.',
     // captions to confirm with the team
+    backdrop: '/images/field/aid-ruins-backdrop.webp',
     slides: [
       { src: '/images/field/child-gift.webp', alt: 'متطوع من غيث الخير يجلس مع طفل ويعطيه هدية', caption: 'لحظة مع طفل من الأسر المستفيدة', focus: '62% 55%' },
       {
