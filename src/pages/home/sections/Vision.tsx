@@ -67,7 +67,7 @@ export default function Vision({ vision }: Props) {
 }
 
 // A collage of field photos. Its background is the section's stone colour, so it needs no frame.
-// Once in view it rises in, then floats gently.
+// A soft shadow on the ground under the rubble sets it into the page. Once in view it rises in.
 function Collage({ image }: { image: VisionContent['collage'] }) {
   const { ref, seen } = useInView<HTMLDivElement>(0.3)
 
@@ -75,7 +75,7 @@ function Collage({ image }: { image: VisionContent['collage'] }) {
     <div
       ref={ref}
       className={cn(
-        'mx-auto w-full max-w-[480px] transition-[opacity,translate] duration-1000 ease-soft',
+        'relative isolate mx-auto w-full max-w-[480px] transition-[opacity,translate] duration-1000 ease-soft',
         !seen && 'motion-safe:translate-y-6 motion-safe:opacity-0',
       )}
     >
@@ -87,7 +87,12 @@ function Collage({ image }: { image: VisionContent['collage'] }) {
         width={1254}
         height={1254}
         loading="lazy"
-        className="w-full motion-safe:animate-float"
+        className="w-full"
+      />
+      {/* ground shadow under the rubble, darkening the page colour */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-[4%] bottom-[-3%] h-[13%] bg-[radial-gradient(closest-side,rgb(60_52_40/0.45),rgb(60_52_40/0.15)_60%,transparent)] mix-blend-multiply"
       />
     </div>
   )

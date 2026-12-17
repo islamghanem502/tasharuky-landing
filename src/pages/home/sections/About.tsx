@@ -60,18 +60,18 @@ function Collage({ about }: { about: AboutContent }) {
     <div ref={ref} className="relative mx-auto w-full max-w-[360px] [--r:22px] sm:max-w-[420px] sm:[--r:28px] lg:max-w-none">
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-[41.7%] bottom-0 overflow-hidden rounded-(--r) bg-deep shadow-[0_30px_56px_-28px_rgb(13_90_71/0.8)]"
+        className="absolute inset-x-0 top-[41.7%] bottom-0 overflow-hidden rounded-(--r) bg-deep shadow-[0_34px_60px_-26px_rgb(4_40_31/0.85)]"
       />
 
       {/* the house's shadow, on the card only */}
       <div aria-hidden="true" className="absolute inset-0 px-[7%] [clip-path:inset(41.7%_0_0_0_round_var(--r))]">
-        <div className="origin-bottom scale-x-[1.07] opacity-40 blur-[8px] brightness-0 [mask-image:linear-gradient(to_top,black_10%,transparent_75%)]">
+        <div className="origin-bottom scale-x-[1.07] opacity-60 blur-[8px] brightness-0 [mask-image:linear-gradient(to_top,black_10%,transparent_75%)]">
           <img {...img} alt="" className={rise} />
         </div>
       </div>
 
       <div className="relative px-[7%] [clip-path:inset(-20%_0_0_0_round_0_0_var(--r)_var(--r))]">
-        <img {...img} alt={about.image.alt} className={cn(rise, 'drop-shadow-[0_22px_26px_rgb(0_0_0/0.3)]')} />
+        <img {...img} alt={about.image.alt} className={cn(rise, 'drop-shadow-[0_6px_6px_rgb(0_0_0/0.22)] drop-shadow-[0_28px_32px_rgb(0_0_0/0.4)]')} />
       </div>
     </div>
   )
