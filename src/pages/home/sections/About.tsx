@@ -49,7 +49,7 @@ export default function About({ about }: Props) {
 }
 
 // House in a deep green card cut at its base; only the tree rises above it, with a soft shadow behind it.
-// The house throws its shadow on the card to one side, and the card darkens toward its base.
+// Fine rain falls behind it and it stands on two low hills; it throws its shadow on the card to one side.
 // Motion, once in view: the house and its shadow rise gently into place.
 function Collage({ about }: { about: AboutContent }) {
   const { ref, seen } = useInView<HTMLDivElement>(0.35)
@@ -60,8 +60,15 @@ function Collage({ about }: { about: AboutContent }) {
     <div ref={ref} className="relative mx-auto w-full max-w-[360px] [--r:22px] sm:max-w-[420px] sm:[--r:28px] lg:max-w-none">
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-[41.7%] bottom-0 overflow-hidden rounded-(--r) bg-deep shadow-[inset_0_-70px_80px_-60px_rgb(0_0_0/0.4),0_2px_4px_rgb(4_40_31/0.15),0_32px_56px_-28px_rgb(4_40_31/0.75)]"
-      />
+        className="absolute inset-x-0 top-[41.7%] bottom-0 overflow-hidden rounded-(--r) bg-deep shadow-[0_2px_4px_rgb(4_40_31/0.15),0_32px_56px_-28px_rgb(4_40_31/0.75)]"
+      >
+        {/* gentle rain (ghaith) behind the house, and two low hills it stands on */}
+        <span className="absolute inset-0 bg-rainfall [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
+        <svg viewBox="0 0 400 216" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[45%] w-full">
+          <path d="M0 70C70 40 140 46 210 62S330 54 400 40V216H0Z" fill="#126a54" />
+          <path d="M0 120C90 96 170 104 250 116S350 104 400 96V216H0Z" fill="#0a4b3b" />
+        </svg>
+      </div>
 
       {/* the house's shadow thrown on the card behind it, as if lit from the front and a little to the side;
           darkest at the base, fading upward */}
