@@ -48,6 +48,7 @@ function CampaignView({ site, c, list, d, story }: ViewProps) {
       <SiteHeader site={site} current={parent} />
       <main>
         <PageHero
+          tone={story ? 'gold' : 'green'}
           crumbs={[story ? { label: t.stories, href: paths.stories } : { label: t.campaigns, href: paths.campaigns }, { label: c.title }]}
           lead={t.category[c.category]}
           title={c.title}
@@ -116,7 +117,7 @@ function CampaignView({ site, c, list, d, story }: ViewProps) {
         </section>
 
         {others.length > 0 && (
-          <section aria-labelledby="more-title" className="sheet section-y bg-stone">
+          <section aria-labelledby="more-title" className={cn('sheet section-y', story ? 'bg-cream' : 'bg-stone')}>
             <div className="wrap">
               <h2 id="more-title" className="section-title">
                 {story ? t.moreStories : t.moreCampaigns}

@@ -26,7 +26,7 @@ export default function CampaignCard({ c, heading: Heading = 'h3' }: Props) {
     <article
       className={cn(
         'group/card flex h-full flex-col rounded-[22px] bg-white p-2 shadow-card ring-1 transition-shadow duration-300 hover:shadow-card-hover',
-        open ? 'ring-forest/[.04]' : 'ring-gold/40',
+        open ? 'ring-forest/[.04]' : 'ring-rose/40',
       )}
     >
       {/* photo inset 8px: inner radius 22 - 8 */}
@@ -59,11 +59,11 @@ export default function CampaignCard({ c, heading: Heading = 'h3' }: Props) {
 
         {/* panel and button pinned to the bottom so cards line up */}
         <div className="mt-auto pt-4">
-          <div className={cn('flex items-center gap-3.5 rounded-2xl p-3', open ? 'bg-smoke' : 'bg-[#fbf3e4]')}>
+          <div className={cn('flex items-center gap-3.5 rounded-2xl p-3', open ? 'bg-smoke' : 'bg-rose-pale')}>
             {open ? (
               <Liquid value={v} label={t.raisedPct(v)} />
             ) : (
-              <span aria-hidden="true" className="grid size-[84px] shrink-0 place-items-center rounded-full bg-white text-gold-ink ring-4 ring-gold/25">
+              <span aria-hidden="true" className="grid size-[84px] shrink-0 place-items-center rounded-full bg-white text-rose-ink ring-4 ring-rose/25">
                 <Heart weight="fill" className="size-9" />
               </span>
             )}

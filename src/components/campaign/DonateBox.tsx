@@ -60,8 +60,8 @@ export default function DonateBox({ c, gifts }: { c: Campaign; gifts?: CampaignD
       </div>
 
       {ended ? (
-        <div className="mt-5 rounded-2xl bg-[#fbf3e4] p-4 text-center ring-1 ring-gold/30">
-          <span aria-hidden="true" className="mx-auto grid size-12 place-items-center rounded-full bg-white text-gold-ink ring-4 ring-gold/25">
+        <div className="mt-5 rounded-2xl bg-rose-pale p-4 text-center ring-1 ring-rose/30">
+          <span aria-hidden="true" className="mx-auto grid size-12 place-items-center rounded-full bg-white text-rose-ink ring-4 ring-rose/25">
             <Heart weight="fill" className="size-6" />
           </span>
           <p className="mt-3 font-extrabold text-ink">{t.campaignEnded}</p>

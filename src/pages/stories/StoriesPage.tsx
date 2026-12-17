@@ -38,6 +38,7 @@ export default function StoriesPage({ site, page, list }: Props) {
       <SiteHeader site={site} current="/stories" />
       <main>
         <PageHero
+          tone="gold"
           crumbs={[{ label: t.stories }]}
           lead={page.lead}
           title={page.title}
@@ -69,12 +70,17 @@ export default function StoriesPage({ site, page, list }: Props) {
               </ul>
             )}
 
-            <div className={cn('mt-10 flex flex-wrap items-center justify-between gap-6 rounded-[28px] panel-deep p-7 text-white sm:p-9', cardShadow)}>
+            <div
+              className={cn(
+                'mt-10 flex flex-wrap items-center justify-between gap-6 rounded-[28px] bg-linear-to-b from-gold-ink to-[#7a470a] p-7 text-white sm:p-9',
+                cardShadow,
+              )}
+            >
               <div className="max-w-xl">
                 <h2 className="text-2xl font-extrabold">{page.cta.title}</h2>
-                <p className="mt-2 text-white/75">{page.cta.text}</p>
+                <p className="mt-2 text-white/85">{page.cta.text}</p>
               </div>
-              <Button href={paths.campaigns} variant="gold">
+              <Button href={paths.campaigns} variant="outline">
                 {t.joinNext}
               </Button>
             </div>

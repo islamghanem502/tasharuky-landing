@@ -13,6 +13,10 @@
   --color-deep: #0d5a47; /* rich green for panels: hero photos, About box, featured campaign */
   --color-gold: #e0a13a; /* touch only: small bars, blobs, a heart; never text */
   --color-gold-ink: #a8650f; /* gold for figures in text: 4.6:1 on white */
+  --color-cream: #fbf3e4; /* pale gold: success stories */
+  --color-rose: #e58a9a; /* touch only: ended campaigns */
+  --color-rose-ink: #a8324b; /* rose for text and bands: 6.7:1 on white */
+  --color-rose-pale: #fcedf0; /* panel of an ended campaign */
 
   /* tints */
   --color-forest-deep: #012219;
