@@ -23,9 +23,7 @@ export default function Campaigns({ campaigns, list }: Props) {
   const rest = list.filter((c) => c !== lead)
 
   return (
-    <section id="campaigns" aria-labelledby="campaigns-title" className="relative section-y">
-      {/* rain drops hanging from the section's top edge, beside the heading */}
-      <HangingDrops className="pointer-events-none absolute end-[max(var(--gutter),calc(50%-600px))] top-0 w-[170px] text-forest/[.08] max-lg:hidden xl:w-[200px]" />
+    <section id="campaigns" aria-labelledby="campaigns-title" className="section-y">
       <div className="wrap">
         <p className="eyebrow">{campaigns.lead}</p>
         <h2 id="campaigns-title" className="section-title mt-2">
@@ -45,140 +43,126 @@ export default function Campaigns({ campaigns, list }: Props) {
   )
 }
 
-// The other open campaigns in a row that scrolls sideways, with arrows while some are out of view
+// card width plus the gap
+const stepOf = (ul: HTMLUListElement) => {
+  const li = ul.firstElementChild as HTMLElement | null
+  return li ? li.offsetWidth + parseFloat(getComputedStyle(ul).columnGap) : 1
+}
+
+// The other open campaigns in a row that scrolls sideways: arrows on its edges while some are out of view,
+// and a dot for each place the row can stop at
 function Rail({ children }: { children: ReactNode[] }) {
   const { dir, t } = useLocale()
   const paths = usePaths()
   const reduce = useReducedMotion()
   const rail = useRef<HTMLUListElement>(null)
-  const [edge, setEdge] = useState({ start: true, end: true }) // arrows stay hidden until measured
-  const [dragging, setDragging] = useState(false)
+  const [state, setState] = useState({ page: 0, pages: 1 })
 
-  // RTL: scrollLeft goes negative
-  const track = () => {
+  // which place the row is at, and how many there are; RTL: scrollLeft goes negative
+  const count = children.length
+  useEffect(() => {
     const ul = rail.current
     if (!ul) return
-    const x = Math.abs(ul.scrollLeft)
-    setEdge({ start: x < 4, end: x > ul.scrollWidth - ul.clientWidth - 4 })
-  }
-  useEffect(() => {
+    const track = () => {
+      const step = stepOf(ul)
+      const shown = Math.max(1, Math.round((ul.clientWidth - parseFloat(getComputedStyle(ul).paddingInlineStart) * 2) / step))
+      const pages = Math.max(1, count - shown + 1)
+      const page = Math.min(pages - 1, Math.round(Math.abs(ul.scrollLeft) / step))
+      setState((cur) => (cur.page === page && cur.pages === pages ? cur : { page, pages }))
+    }
     track()
+    ul.addEventListener('scroll', track, { passive: true })
     window.addEventListener('resize', track)
-    return () => window.removeEventListener('resize', track)
-  }, [])
+    return () => {
+      ul.removeEventListener('scroll', track)
+      window.removeEventListener('resize', track)
+    }
+  }, [count])
 
-  // mouse: drag the row sideways; a drag does not count as a click on a card
-  useEffect(() => {
+  const goTo = (page: number) => {
     const ul = rail.current
     if (!ul) return
-    let from: { x: number; left: number; moved: boolean } | null = null
-    let dragged = false
-    const down = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return
-      from = { x: e.clientX, left: ul.scrollLeft, moved: false }
-      dragged = false
-    }
-    const move = (e: PointerEvent) => {
-      if (!from) return
-      const dx = e.clientX - from.x
-      if (!from.moved && Math.abs(dx) > 6) {
-        from.moved = dragged = true
-        ul.setPointerCapture(e.pointerId)
-        setDragging(true)
-      }
-      if (from.moved) ul.scrollLeft = from.left - dx
-    }
-    const up = () => {
-      from = null
-      setDragging(false) // snapping comes back and settles on a card
-    }
-    const click = (e: MouseEvent) => {
-      if (dragged) {
-        e.preventDefault()
-        e.stopPropagation()
-        dragged = false
-      }
-    }
-    const noDrag = (e: DragEvent) => e.preventDefault() // no ghost image of a photo or link
-    ul.addEventListener('pointerdown', down)
-    ul.addEventListener('pointermove', move)
-    ul.addEventListener('pointerup', up)
-    ul.addEventListener('pointercancel', up)
-    ul.addEventListener('click', click, true)
-    ul.addEventListener('dragstart', noDrag)
-    return () => {
-      ul.removeEventListener('pointerdown', down)
-      ul.removeEventListener('pointermove', move)
-      ul.removeEventListener('pointerup', up)
-      ul.removeEventListener('pointercancel', up)
-      ul.removeEventListener('click', click, true)
-      ul.removeEventListener('dragstart', noDrag)
-    }
-  }, [])
-
-  const go = (by: 1 | -1) => {
-    const ul = rail.current
-    const li = ul?.firstElementChild as HTMLElement | null
-    if (!ul || !li) return
-    const step = li.offsetWidth + parseFloat(getComputedStyle(ul).columnGap)
-    ul.scrollBy({ left: (dir === 'rtl' ? -by : by) * step, behavior: reduce ? 'auto' : 'smooth' })
+    ul.scrollTo({ left: (dir === 'rtl' ? -1 : 1) * page * stepOf(ul), behavior: reduce ? 'auto' : 'smooth' })
   }
+  const { page, pages } = state
 
   return (
     <div className="mt-10 sm:mt-12">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <h3 className="text-lg font-bold text-forest sm:text-xl">{t.otherCampaigns}</h3>
-        <div className="flex items-center gap-4">
-          <a
-            href={paths.campaigns}
-            className="inline-flex items-center gap-2 text-[15px] font-semibold whitespace-nowrap text-forest underline decoration-forest/25 decoration-[1.5px] underline-offset-[8px] transition-colors hover:decoration-green"
-          >
-            {t.allCampaigns}
-            <ArrowLeft aria-hidden="true" weight="bold" className="size-4 ltr:rotate-180" />
-          </a>
-          {!(edge.start && edge.end) && (
-            <div className="flex gap-2">
-              <Flip label={t.prevCampaign} disabled={edge.start} onClick={() => go(-1)} />
-              <Flip label={t.nextCampaign} next disabled={edge.end} onClick={() => go(1)} />
-            </div>
-          )}
-        </div>
+        <h3 className="text-lg font-bold text-ink sm:text-xl">{t.otherCampaigns}</h3>
+        <a
+          href={paths.campaigns}
+          className="inline-flex items-center gap-2 text-[15px] font-semibold whitespace-nowrap text-ink underline decoration-ink/25 decoration-[1.5px] underline-offset-[8px] transition-colors hover:decoration-green"
+        >
+          {t.allCampaigns}
+          <ArrowLeft aria-hidden="true" weight="bold" className="size-4 ltr:rotate-180" />
+        </a>
       </div>
 
-      <ul
-        ref={rail}
-        id="open-campaigns"
-        onScroll={track}
-        className={cn(
-          'no-scrollbar relative -mx-(--gutter) mt-5 -mb-8 flex [mask-image:linear-gradient(to_right,transparent,black_var(--gutter),black_calc(100%-var(--gutter)),transparent)] snap-x scroll-px-(--gutter) gap-4 overflow-x-auto px-(--gutter) pt-1 pb-16 sm:gap-5 lg:gap-6',
-          dragging ? 'cursor-grabbing snap-none select-none' : 'snap-mandatory lg:cursor-grab',
+      <div className="relative">
+        <ul
+          ref={rail}
+          id="open-campaigns"
+          className="no-scrollbar relative -mx-(--gutter) mt-5 flex [mask-image:linear-gradient(to_right,transparent,black_var(--gutter),black_calc(100%-var(--gutter)),transparent)] snap-x snap-mandatory scroll-px-(--gutter) gap-4 overflow-x-auto px-(--gutter) pt-1 pb-7 sm:gap-5 lg:gap-6"
+        >
+          {children.map((card, i) => (
+            <li key={i} className="w-[84%] max-w-[340px] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] sm:max-w-none lg:w-[calc((100%-3rem)/3)]">
+              {card}
+            </li>
+          ))}
+        </ul>
+
+        {/* arrows on the edges, over the photos */}
+        {pages > 1 && (
+          <>
+            <Flip label={t.prevCampaign} hidden={page === 0} onClick={() => goTo(page - 1)} className="start-0 sm:-start-5" />
+            <Flip label={t.nextCampaign} next hidden={page >= pages - 1} onClick={() => goTo(page + 1)} className="end-0 sm:-end-5" />
+          </>
         )}
-      >
-        {children.map((card, i) => (
-          <li
-            key={i}
-            className="w-[78%] max-w-[300px] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] sm:max-w-none lg:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-4.5rem)/4)]"
-          >
-            {card}
-          </li>
-        ))}
-      </ul>
+      </div>
+
+      {pages > 1 && (
+        <div className="flex justify-center gap-2">
+          {Array.from({ length: pages }, (_, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-label={`${i + 1} / ${pages}`}
+              aria-current={i === page ? 'true' : undefined}
+              aria-controls="open-campaigns"
+              onClick={() => goTo(i)}
+              className="grid h-6 place-items-center px-0.5"
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'block h-2 rounded-full transition-all duration-300 ease-soft',
+                  i === page ? 'w-6 bg-green' : 'w-2 bg-charcoal/20 hover:bg-charcoal/40',
+                )}
+              />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
 
-type FlipProps = { label: string; next?: boolean; disabled: boolean; onClick: () => void }
+type FlipProps = { label: string; next?: boolean; hidden: boolean; onClick: () => void; className: string }
 
-// Round arrow button, mirrored by direction
-function Flip({ label, next, disabled, onClick }: FlipProps) {
+// Round arrow button on the edge of the row, mirrored by direction; it fades out at the row's end
+function Flip({ label, next, hidden, onClick, className }: FlipProps) {
   return (
     <button
       type="button"
       aria-label={label}
       aria-controls="open-campaigns"
-      disabled={disabled}
+      disabled={hidden}
       onClick={onClick}
-      className="grid size-10 place-items-center rounded-full bg-white text-forest shadow-soft ring-1 ring-forest/10 transition-[opacity,scale] active:scale-95 disabled:opacity-35"
+      className={cn(
+        'absolute top-[calc(50%-1.25rem)] z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white text-charcoal shadow-lift ring-1 ring-black/5 transition-[opacity,scale] duration-300 hover:scale-105 active:scale-95 disabled:pointer-events-none disabled:opacity-0',
+        className,
+      )}
     >
       <svg
         aria-hidden="true"
@@ -205,7 +189,7 @@ function Featured({ c }: { c: Campaign }) {
   return (
     <article
       className={cn(
-        'mt-8 grid overflow-hidden rounded-[28px] bg-forest text-white [&_:focus-visible]:outline-white sm:mt-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]',
+        'mt-8 grid overflow-hidden rounded-[28px] bg-deep text-white [&_:focus-visible]:outline-white sm:mt-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]',
         cardShadow,
       )}
     >
@@ -214,7 +198,8 @@ function Featured({ c }: { c: Campaign }) {
         {days > 0 && <span className="absolute start-4 top-4 rounded-lg bg-white px-3 py-1 text-xs font-bold text-charcoal">{t.daysLeft(days)}</span>}
       </div>
 
-      <div className="flex flex-col p-6 sm:p-7 lg:p-8">
+      <div className="relative isolate flex flex-col p-6 sm:p-7 lg:p-8">
+        <HangingDrops className="absolute end-[6%] top-0 -z-10 w-[30%] max-w-[150px] origin-top text-white/[.07] motion-safe:animate-sway" />
         <p className="flex items-center gap-2 text-sm font-semibold text-white/75">
           <BrandIcon name={c.icon} size={20} />
           {t.category[c.category]}

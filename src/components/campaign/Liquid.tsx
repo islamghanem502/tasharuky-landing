@@ -12,7 +12,7 @@ export default function Liquid({ value, label }: Props) {
   const style = { '--level': level, '--liquid': levelColor(values[0]) } as CSSProperties
 
   return (
-    <span ref={ref} className="relative size-14 flex-none overflow-hidden rounded-full bg-white ring-1 ring-black/5" style={style}>
+    <span ref={ref} className="relative size-16 flex-none overflow-hidden rounded-full bg-white ring-1 ring-black/5" style={style}>
       <span className="absolute inset-x-0 bottom-0 h-(--level) bg-(--liquid)">
         <svg
           aria-hidden="true"
@@ -26,7 +26,7 @@ export default function Liquid({ value, label }: Props) {
       <b
         aria-hidden="true"
         dir="ltr"
-        className="absolute inset-0 grid place-items-center bg-[linear-gradient(to_top,#fff_var(--level),var(--color-charcoal)_var(--level))] bg-clip-text text-sm font-extrabold text-transparent tabular-nums"
+        className="absolute inset-0 grid place-items-center bg-[linear-gradient(to_top,#fff_var(--level),var(--color-charcoal)_var(--level))] bg-clip-text text-base font-extrabold text-transparent tabular-nums"
       >
         {level}
       </b>

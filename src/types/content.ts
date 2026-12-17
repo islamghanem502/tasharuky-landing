@@ -95,6 +95,7 @@ export type Hero = {
 export type Stat = {
   value: number
   money?: boolean // shown as $1,250
+  plus?: boolean // shown as +1,250
 }
 
 export type Impact = {

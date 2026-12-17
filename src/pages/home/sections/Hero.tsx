@@ -4,7 +4,7 @@ import Underline from '@/components/brand/Underline'
 import Button from '@/components/shared/Button'
 import { useLocale } from '@/i18n/locale'
 import { plus } from '@/lib/format'
-import Orbit from './Orbit'
+import Capsules from './Capsules'
 
 type Props = { hero: HeroContent; donateHref: string }
 
@@ -12,7 +12,7 @@ type Props = { hero: HeroContent; donateHref: string }
 const rise = (delay: number) => ({ animationDelay: `${delay}s` })
 const enter = 'motion-safe:animate-rise'
 
-// Hero on white: words beside field photos orbiting a pale green disc,
+// Hero: words beside field photos in tilted capsules on a deep green panel,
 // with a hand-drawn note of the contributors and an arrow to the photos.
 export default function Hero({ hero, donateHref }: Props) {
   const { dir } = useLocale()
@@ -21,7 +21,7 @@ export default function Hero({ hero, donateHref }: Props) {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative isolate pt-[calc(var(--nav-top)+var(--nav-h)+28px)] pb-[84px] lg:pt-[calc(var(--nav-top)+var(--nav-h)+48px)] lg:pb-24"
+      className="relative isolate overflow-x-clip pt-[calc(var(--nav-top)+var(--nav-h)+24px)] pb-4 lg:pt-[calc(var(--nav-top)+var(--nav-h)+28px)] lg:pb-6"
     >
       <div className="wrap grid grid-cols-1 items-center gap-9 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
         {/* words */}
@@ -32,7 +32,7 @@ export default function Hero({ hero, donateHref }: Props) {
           <h1
             id="hero-title"
             style={rise(0.1)}
-            className={`${enter} mt-3.5 text-[34px] leading-[1.3] font-extrabold text-balance text-forest lg:text-[50px] en:leading-[1.15]`}
+            className={`${enter} mt-3.5 text-[34px] leading-[1.3] font-extrabold text-balance text-ink lg:text-[50px] en:leading-[1.15]`}
           >
             {hero.lead} <Highlight>{hero.accent}</Highlight>
           </h1>
@@ -47,27 +47,23 @@ export default function Hero({ hero, donateHref }: Props) {
           </div>
         </div>
 
-        {/* photos */}
-        <div className="relative w-[min(100%,420px)] justify-self-center lg:w-[min(100%,440px)] lg:justify-self-end">
-          <div className="motion-safe:animate-pop">
-            <Orbit slides={hero.slides} />
-          </div>
-
-          {/* hand-drawn note: contributors count with an arrow up to the photos */}
-          <p style={rise(0.6)} className={`${enter} absolute start-0 top-[calc(100%+4px)] z-[2] grid justify-items-start gap-1.5`}>
+        {/* photos, with a hand-drawn note of the contributors pointing at them */}
+        <div className="relative w-[min(100%,440px)] justify-self-center lg:w-[min(100%,500px)] lg:justify-self-end">
+          <Capsules slides={hero.slides} />
+          <p style={rise(0.6)} className={`${enter} absolute end-0 -top-1 z-20 grid justify-items-end gap-0.5 text-end`}>
+            <Underline className="fill-gold">
+              <b className="text-[24px] leading-[1.1] font-extrabold text-ink tabular-nums sm:text-[30px]">{plus(hero.supporters.value, dir)}</b>
+            </Underline>
+            <span className="mt-1 text-[13px] leading-normal font-semibold whitespace-nowrap text-muted sm:text-sm">{hero.supporters.label}</span>
             <svg
               aria-hidden="true"
               viewBox="0 0 56 56"
-              className="absolute start-0 bottom-full size-14 overflow-visible fill-none stroke-forest stroke-2 [stroke-linecap:round] [stroke-linejoin:round] ltr:-scale-x-100"
+              className="absolute start-full max-sm:hidden top-[30%] ms-2 size-12 overflow-visible fill-none stroke-ink stroke-2 [stroke-linecap:round] [stroke-linejoin:round] sm:size-14 ltr:-scale-x-100"
             >
-              {['M48 54C48 33 35 18 12 12', 'M12 12l10-1M12 12l6 8'].map((d, i) => (
+              {['M6 8C26 6 42 18 46 44', 'M46 44l-9-5M46 44l2-10'].map((d, i) => (
                 <path key={d} d={d} pathLength={1} strokeDasharray={1} style={{ animationDelay: `${1.3 + i * 0.65}s` }} className="motion-safe:animate-arrow" />
               ))}
             </svg>
-            <Underline className="fill-green">
-              <b className="text-[28px] leading-[1.1] font-extrabold text-forest tabular-nums lg:text-[34px]">{plus(hero.supporters.value, dir)}</b>
-            </Underline>
-            <span className="text-sm leading-normal font-semibold whitespace-nowrap text-muted">{hero.supporters.label}</span>
           </p>
         </div>
       </div>

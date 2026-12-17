@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
 type Props = { site: SiteContent; current?: string }
 
 const link =
-  'relative z-[1] block rounded-xl px-4 py-[9px] text-[15px] font-semibold text-muted transition-colors duration-200 hover:text-green-ink aria-[current]:text-green-ink xl:px-[18px]'
+  'relative z-[1] block rounded-xl px-4 py-[9px] text-[15px] font-semibold text-muted transition-colors duration-200 hover:text-ink aria-[current]:text-ink xl:px-[18px]'
 const square = 'border border-line bg-white transition-colors duration-200 hover:border-green/40 hover:bg-green-pale'
 
 // where the pill sits under a link; glide: move there, or appear in place
@@ -122,7 +122,7 @@ export default function SiteHeader({ site, current }: Props) {
           >
             <WhatsappIcon className="size-[22px] text-whatsapp" />
           </a>
-          <LanguageLink short className={cn('grid h-[42px] min-w-[42px] place-items-center rounded-xl px-3 text-[14px] font-bold text-forest', square)} />
+          <LanguageLink short className={cn('grid h-[42px] min-w-[42px] place-items-center rounded-xl px-3 text-[14px] font-bold text-ink', square)} />
           <Button href={to(site.donateHref)} small>
             {t.contribute}
           </Button>
@@ -152,7 +152,7 @@ export default function SiteHeader({ site, current }: Props) {
               href={to(l.href)}
               onClick={close}
               aria-current={mark(l.href)}
-              className="rounded-xl px-3.5 py-[13px] text-base font-semibold text-forest active:bg-green-pale active:text-green-ink aria-[current]:bg-green-pale aria-[current]:text-green-ink"
+              className="rounded-xl px-3.5 py-[13px] text-base font-semibold text-ink active:bg-green-pale active:text-ink aria-[current]:bg-green-pale aria-[current]:text-ink"
             >
               {l.label}
             </a>
@@ -162,7 +162,7 @@ export default function SiteHeader({ site, current }: Props) {
             target="_blank"
             rel="noreferrer"
             onClick={close}
-            className="mt-1 flex items-center justify-between rounded-xl border border-line px-3.5 py-3 text-[15px] font-semibold text-forest"
+            className="mt-1 flex items-center justify-between rounded-xl border border-line px-3.5 py-3 text-[15px] font-semibold text-ink"
           >
             {t.chatWhatsapp}
             <WhatsappIcon className="size-[22px] text-whatsapp" />

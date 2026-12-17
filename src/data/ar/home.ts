@@ -33,8 +33,8 @@ export const home: HomeContent = {
   impact: {
     title: 'شكرًا على ما حققناه معًا',
     note: 'وراء كل رقم أسرة',
-    sentence: 'خدمنا أكثر من {0} مستفيد في شمال غزة، ونفّذنا {1} مشروعًا خيريًا، وكل ذلك بفضل مساهماتكم البالغة {2}.',
-    stats: [{ value: 101507 }, { value: 78 }, { value: 222942, money: true }],
+    sentence: 'خدمنا {0} مستفيد في شمال غزة، ونفّذنا {1} مشروعًا خيريًا، وكل ذلك بفضل مساهماتكم البالغة {2}.',
+    stats: [{ value: 101507, plus: true }, { value: 78 }, { value: 222942, money: true }],
   },
 
   // from the live about page, shortened

@@ -14,21 +14,21 @@ export default function Vision({ vision }: Props) {
   const { t } = useLocale()
 
   return (
-    <section id="vision" aria-labelledby="vision-title" className="relative isolate section-y bg-stone md:pb-[calc(var(--section-y)+230px)]">
-      {/* rain on the Ghaith hand, rising from the bottom edge under the goals */}
-      <RainHand className="pointer-events-none absolute bottom-0 left-1/2 -z-10 w-[190px] -translate-x-1/2 text-forest/30 max-md:hidden" />
+    <section id="vision" aria-labelledby="vision-title" className="relative isolate overflow-hidden section-y bg-stone">
+      {/* rain on the Ghaith hand, rising from the bottom edge behind the first goals */}
+      <RainHand className="pointer-events-none absolute start-[max(1rem,calc(50%-640px))] -bottom-2 -z-10 w-[200px] text-ink/15 sm:w-[240px]" />
       <div className="wrap">
         <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] xl:gap-x-20">
           <div>
             <h2 id="vision-title" className="eyebrow">
               {t.vision}
             </h2>
-            <p className="mt-3 text-[clamp(1.45rem,2.7vw,2.25rem)] leading-[1.6] font-extrabold text-balance text-forest en:leading-[1.35]">{vision.text}</p>
+            <p className="mt-3 text-[clamp(1.45rem,2.7vw,2.25rem)] leading-[1.6] font-extrabold text-balance text-ink en:leading-[1.35]">{vision.text}</p>
           </div>
           <Photos photos={vision.photos} />
         </div>
 
-        <h3 className="mt-14 text-lg font-extrabold text-forest sm:mt-16 sm:text-xl">{vision.goalsTitle}</h3>
+        <h3 className="mt-14 text-lg font-extrabold text-ink sm:mt-16 sm:text-xl">{vision.goalsTitle}</h3>
         <ol ref={ref} className="mt-4 grid gap-3 sm:mt-5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {vision.goals.map((g, i) => (
             <li
@@ -44,12 +44,12 @@ export default function Vision({ vision }: Props) {
               </span>
               <span
                 aria-hidden="true"
-                className="absolute end-5 top-5 text-[22px] leading-none font-bold text-transparent [-webkit-text-stroke:1.2px_var(--color-green)] sm:end-6 sm:top-6 sm:text-[28px]"
+                className="absolute end-5 top-5 text-[22px] leading-none font-bold text-transparent [-webkit-text-stroke:1.2px_var(--color-gold)] sm:end-6 sm:top-6 sm:text-[28px]"
               >
                 {String(i + 1).padStart(2, '0')}
               </span>
               <div className="max-sm:pe-8">
-                <h4 className="text-[17px] font-bold text-forest sm:mt-4 sm:text-lg">{g.title}</h4>
+                <h4 className="text-[17px] font-bold text-ink sm:mt-4 sm:text-lg">{g.title}</h4>
                 <p className="mt-1 text-[13.5px] leading-relaxed text-muted sm:mt-1.5 sm:text-sm">{g.text}</p>
               </div>
             </li>

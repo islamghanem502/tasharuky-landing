@@ -131,14 +131,14 @@ function Intro({ page, list }: { page: PageContent; list: Campaign[] }) {
         <nav aria-label={t.breadcrumb}>
           <ol className="flex items-center gap-1.5 text-[13px] text-muted sm:text-sm">
             <li>
-              <a href={paths.home} className="underline-offset-4 transition-colors hover:text-forest hover:underline">
+              <a href={paths.home} className="underline-offset-4 transition-colors hover:text-ink hover:underline">
                 {t.home}
               </a>
             </li>
             <li aria-hidden="true">
               <CaretLeft weight="bold" className="size-3 ltr:rotate-180" />
             </li>
-            <li aria-current="page" className="font-semibold text-forest">
+            <li aria-current="page" className="font-semibold text-ink">
               {t.campaigns}
             </li>
           </ol>
@@ -147,7 +147,7 @@ function Intro({ page, list }: { page: PageContent; list: Campaign[] }) {
         <div className="mt-6 grid items-end gap-8 sm:mt-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12">
           <div>
             <p className="eyebrow">{page.lead}</p>
-            <h1 id="page-title" className="mt-2 text-[clamp(1.9rem,4vw,3rem)] leading-[1.3] font-extrabold text-balance text-forest">
+            <h1 id="page-title" className="mt-2 text-[clamp(1.9rem,4vw,3rem)] leading-[1.3] font-extrabold text-balance text-ink">
               {page.title} <Underline className="fill-green-light">{page.accent}</Underline>
             </h1>
             <p className="section-text mt-3">{page.text}</p>
@@ -157,7 +157,7 @@ function Intro({ page, list }: { page: PageContent; list: Campaign[] }) {
             {figures.map((f, i) => (
               <div key={f.label} className={cn('flex flex-col-reverse px-3 text-center sm:px-7', i > 0 && 'border-s border-line')}>
                 <dt className="mt-1 text-xs text-muted sm:text-[13px]">{f.label}</dt>
-                <dd className="text-lg font-bold text-forest tabular-nums sm:text-2xl">{f.value}</dd>
+                <dd className="text-lg font-bold text-ink tabular-nums sm:text-2xl">{f.value}</dd>
               </div>
             ))}
           </dl>
@@ -176,7 +176,7 @@ type ToolbarProps = {
   onSearch: (q: string) => void
 }
 
-const box = 'h-11 rounded-full text-[14.5px] text-forest ring-1 ring-forest/10 ring-inset transition-shadow hover:ring-forest/25'
+const box = 'h-11 rounded-full text-[14.5px] text-ink ring-1 ring-forest/10 ring-inset transition-shadow hover:ring-forest/25'
 
 // Field chips and search in one bar over the intro's edge
 function Toolbar({ fields, total, field, q, onField, onSearch }: ToolbarProps) {
@@ -225,7 +225,7 @@ function SortBy({ sort, onSort }: { sort: Sort; onSort: (s: Sort) => void }) {
           </option>
         ))}
       </select>
-      <CaretDown aria-hidden="true" weight="bold" className="pointer-events-none absolute end-4 top-1/2 size-4 -translate-y-1/2 text-forest" />
+      <CaretDown aria-hidden="true" weight="bold" className="pointer-events-none absolute end-4 top-1/2 size-4 -translate-y-1/2 text-ink" />
     </label>
   )
 }
@@ -242,7 +242,7 @@ function Chip({ on, icon, label, count, onClick }: ChipProps) {
       className={cn(
         'inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] font-semibold whitespace-nowrap transition-colors duration-200 sm:h-11 sm:pe-2 sm:text-[14.5px]',
         icon ? 'sm:ps-3.5' : 'sm:ps-5',
-        on ? 'bg-forest text-white' : 'bg-white text-forest ring-1 ring-forest/15 ring-inset hover:bg-green-pale',
+        on ? 'bg-forest text-white' : 'bg-white text-ink ring-1 ring-forest/15 ring-inset hover:bg-green-pale',
       )}
     >
       {icon && <BrandIcon name={icon} size={20} className="max-sm:hidden" />}
@@ -269,7 +269,7 @@ function Empty({ onReset }: { onReset: () => void }) {
       <span aria-hidden="true" className="mx-auto grid size-14 place-items-center rounded-full bg-white text-green-ink shadow-soft">
         <MagnifyingGlass weight="bold" className="size-6" />
       </span>
-      <p className="mt-4 text-lg font-bold text-forest">{t.noResults}</p>
+      <p className="mt-4 text-lg font-bold text-ink">{t.noResults}</p>
       <p className="mt-1 text-muted">{t.noResultsHint}</p>
       <button
         type="button"

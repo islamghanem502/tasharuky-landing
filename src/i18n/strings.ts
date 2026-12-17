@@ -9,6 +9,9 @@ const ar = {
   home: 'الصفحة الرئيسية',
   chatWhatsapp: 'تواصل معنا على واتساب',
   contribute: 'ساهم',
+  // hero photos
+  fromField: 'صور من الميدان',
+  showPhoto: (caption: string) => `اعرض: ${caption}`,
   // footer
   siteLinks: 'روابط الموقع',
   links: 'روابط',
@@ -64,6 +67,8 @@ const en: Strings = {
   home: 'Home page',
   chatWhatsapp: 'Chat with us on WhatsApp',
   contribute: 'Contribute',
+  fromField: 'Photos from the field',
+  showPhoto: (caption: string) => `Show: ${caption}`,
   siteLinks: 'Site links',
   links: 'Explore',
   contributeNow: 'Contribute now',

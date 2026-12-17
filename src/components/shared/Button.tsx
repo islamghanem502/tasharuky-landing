@@ -16,7 +16,7 @@ type Props = {
 const variants: Record<Variant, string> = {
   primary:
     'border-transparent bg-green-ink text-white [--sweep:var(--color-forest)] shadow-[0_10px_24px_-14px_rgb(2_126_88/0.55)] hover:shadow-[0_16px_30px_-14px_rgb(2_126_88/0.6)]',
-  outline: 'border-line bg-white text-forest [--sweep:var(--color-green-pale)] shadow-soft hover:border-green/40',
+  outline: 'border-line bg-white text-ink [--sweep:var(--color-green-pale)] shadow-soft hover:border-green/40',
 }
 const boxes: Record<Variant, string> = {
   primary: 'bg-white text-green-ink',

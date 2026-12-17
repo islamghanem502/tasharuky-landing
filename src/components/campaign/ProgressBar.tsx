@@ -16,7 +16,7 @@ export default function ProgressBar({ value, label, className, fill, color, chil
           className={cn('h-full rounded-full transition-[width] duration-[1.2s] ease-soft motion-reduce:transition-none', fill)}
           style={{ width: seen ? `${value}%` : 0, backgroundColor: color }}
         />
-        {children && <b className="absolute inset-0 grid place-items-center text-[13px] text-forest">{children}</b>}
+        {children && <b className="absolute inset-0 grid place-items-center text-[13px] text-ink">{children}</b>}
       </div>
     </div>
   )

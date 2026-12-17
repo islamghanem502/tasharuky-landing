@@ -52,7 +52,7 @@ export default function SiteFooter({ site, current }: Props) {
               href={contact.whatsapp}
               target="_blank"
               rel="noreferrer"
-              className={`${pill} bg-white ps-1.5 pe-6 text-forest hover:bg-green-pale max-sm:grow sm:ps-2 sm:pe-7`}
+              className={`${pill} bg-white ps-1.5 pe-6 text-ink hover:bg-green-pale max-sm:grow sm:ps-2 sm:pe-7`}
             >
               <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-whatsapp text-white sm:size-10">
                 <WhatsappIcon className="size-5" />
@@ -84,7 +84,7 @@ export default function SiteFooter({ site, current }: Props) {
                     rel="noreferrer"
                     aria-label={s.label}
                     title={s.label}
-                    className="grid size-10 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white hover:text-forest"
+                    className="grid size-10 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white hover:text-ink"
                   >
                     <SocialLogo id={s.id} mono className="size-[18px]" />
                   </a>

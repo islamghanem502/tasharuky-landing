@@ -46,23 +46,28 @@ Each language is its own HTML page, so search engines and link previews get the 
 
 Two greens from the dark green `#013c2a`, a gold touch, on a soft warm white (tokens in `globals.css`):
 
-| Role  | Token         | Value     | Use                                         |
-| ----- | ------------- | --------- | ------------------------------------------- |
-| dark  | `forest`      | `#013c2a` | headings, footer                            |
-| main  | `green`       | `#039d6e` | buttons, icons, the About box               |
-| light | `green-light` | `#81cfb7` | marker and underlines                       |
-| touch | `gold`        | `#e0a13a` | small bars, the sun, one heart. Never text. |
-| page  | `page`        | `#f8f7f3` | page background; cards stay white on it     |
+| Role    | Token         | Value     | Use                                       |
+| ------- | ------------- | --------- | ----------------------------------------- |
+| text    | `ink`         | `#1d1f22` | all text (black, not green)               |
+| dark    | `forest`      | `#013c2a` | footer, the `bg-deep` gradient            |
+| deep    | `deep`        | `#0d5a47` | hero panel, featured card, About box      |
+| main    | `green`       | `#039d6e` | buttons, icons                            |
+| light   | `green-light` | `#81cfb7` | marker and underlines                     |
+| touch   | `gold`        | `#e0a13a` | small bars, blobs, one heart. Never text. |
+| figures | `gold-ink`    | `#a8650f` | numbers inside text (4.6:1 on white)      |
+| page    | `page`        | `#f8f7f3` | page background; cards stay white on it   |
 
 Type: Cairo everywhere. Section headings use the `eyebrow`, `section-title` and `section-text` utilities, so every section looks the same.
 
-Hero: field photos orbit a pale green disc (`src/pages/home/sections/Orbit.tsx`); the middle one turns from grey to colour. A hand-drawn arrow points from the contributors count to the photos.
+Hero: three tilted capsule photos on a deep green panel with a gold blob (`src/pages/home/sections/Capsules.tsx`). Every 5 seconds each capsule wipes to the next photo, one after the other; it pauses on hover, focus or off screen, and the dots pick a photo. A hand-drawn arrow points from the contributors count to the photos.
+
+About: the house photo rises out of the deep green box as the section scrolls in (`scroll-lift`, `scroll-sink` in `globals.css`, scroll-driven CSS).
 
 Header: floating bar; a pale green pill slides under the hovered or active link.
 
-Drawings: `src/components/brand/Illustrations.tsx`: rain drops with hearts on strings, and rain on the Ghaith hand (traced from the logo) with a sapling in its palm. Faint, colour from `text-*`.
+Drawings: `src/components/brand/Illustrations.tsx`: rain drops with hearts on strings, and rain on the Ghaith hand (traced from the logo) with a sapling in its palm. Faint, colour from `text-*`. Use them only behind something (a card, a panel), never on their own.
 
-Campaign cards: the liquid and the progress bar change colour with the level (`levelColor` in `src/lib/campaign.ts`), from red-orange to amber to green. Card text is neutral (`charcoal`, `gray`), not green. With a mouse, the row of cards can be dragged sideways.
+Campaign cards: the liquid and the progress bar change colour with the level (`levelColor` in `src/lib/campaign.ts`), from red-orange to amber to green. Card text is neutral (`charcoal`, `gray`), not green. The row scrolls with arrows on its edges and dots below.
 
 ## Rules
 

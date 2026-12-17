@@ -42,8 +42,8 @@ export const home: HomeContent = {
   impact: {
     title: 'Thank you for all we’ve achieved together',
     note: 'Behind every number, a family',
-    sentence: 'We have served over {0} people in North Gaza and carried out {1} charity projects, all thanks to the {2} you have given.',
-    stats: [{ value: 101507 }, { value: 78 }, { value: 222942, money: true }],
+    sentence: 'We have served {0} people in North Gaza and carried out {1} charity projects, all thanks to the {2} you have given.',
+    stats: [{ value: 101507, plus: true }, { value: 78 }, { value: 222942, money: true }],
   },
 
   about: {

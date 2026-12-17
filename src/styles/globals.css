@@ -10,7 +10,9 @@
   --color-green: #039d6e; /* main */
   --color-green-light: #81cfb7; /* light shade */
   --color-forest: #013c2a; /* dark shade: headings, footer */
-  --color-gold: #e0a13a; /* touch only: small bars, the sun, a heart; never text */
+  --color-deep: #0d5a47; /* rich green for panels: hero photos, About box, featured campaign */
+  --color-gold: #e0a13a; /* touch only: small bars, blobs, a heart; never text */
+  --color-gold-ink: #a8650f; /* gold for figures in text: 4.6:1 on white */
 
   /* tints */
   --color-forest-deep: #012219;
@@ -27,8 +29,8 @@
   --color-whatsapp: #25d366; /* WhatsApp icon only */
 
   /* text */
-  --color-ink: #1b2b27;
-  --color-muted: #566b62;
+  --color-ink: #1d1f22; /* text: black, not green */
+  --color-muted: #63676c;
   --color-line: #e1eae7;
 
   --font-sans: 'Cairo Variable', system-ui, sans-serif;
@@ -48,6 +50,7 @@
   --animate-draw-ltr: draw-ltr 1.1s var(--ease-swing) 0.35s both;
   --animate-pop: pop 1.1s var(--ease-soft) 0.15s both; /* hero photos come in */
   --animate-arrow: arrow 0.7s ease-out both; /* hand-drawn arrow by the hero note */
+  --animate-sway: sway 5s ease-in-out infinite alternate; /* hanging drops */
   --animate-rain: rain 3.6s var(--ease-soft) infinite both; /* drops over the sapling in the figures card */
   --animate-wave: wave 2.6s linear infinite; /* surface of the liquid in campaign cards */
   @keyframes wave {
@@ -89,6 +92,14 @@
       clip-path: inset(0);
     }
   }
+  @keyframes sway {
+    from {
+      rotate: -2.5deg;
+    }
+    to {
+      rotate: 2.5deg;
+    }
+  }
   @keyframes pop {
     from {
       opacity: 0;
@@ -121,16 +132,16 @@
 @layer base {
   :root {
     --gutter: 20px; /* screen edge space */
-    --section-y: 48px; /* regular section */
-    --section-y-lg: 64px; /* statement section */
+    --section-y: 40px; /* regular section */
+    --section-y-lg: 56px; /* statement section */
     --nav-h: 58px; /* floating header */
     --nav-top: 10px; /* space above it */
   }
   @media (min-width: 48rem) {
     :root {
       --gutter: 40px;
-      --section-y: 72px;
-      --section-y-lg: 96px;
+      --section-y: 56px;
+      --section-y-lg: 72px;
       --nav-h: 64px;
       --nav-top: 16px;
     }
@@ -209,7 +220,7 @@
   font-size: 15px;
   font-weight: 700;
   line-height: 1.6;
-  color: var(--eyebrow, var(--color-green-ink));
+  color: var(--eyebrow, var(--color-ink));
   &::before {
     content: '';
     flex-shrink: 0;
@@ -224,7 +235,7 @@
   line-height: 1.35;
   font-weight: 800;
   text-wrap: balance;
-  color: var(--title, var(--color-forest));
+  color: var(--title, var(--color-ink));
   &:lang(en) {
     line-height: 1.2;
   }
@@ -250,6 +261,13 @@
   padding-block: var(--section-y-lg);
 }
 
+/* Rich green panel: deep green with light from the top corner */
+@utility bg-deep {
+  background:
+    radial-gradient(90% 70% at 20% 0%, rgb(255 255 255 / 0.1), transparent 60%),
+    linear-gradient(160deg, var(--color-deep) 0%, #0a4a3a 55%, var(--color-forest) 100%);
+}
+
 /* Faint water drops on light sections */
 @utility bg-drops {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%23013c2a' stroke-opacity='.07' stroke-width='1.5'%3E%3Cpath id='d' d='M12 2.5C9 6.5 5.5 10.6 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.6 15 6.5 12 2.5Z' transform='translate(26 30)'/%3E%3Cuse href='%23d' transform='translate(118 64) rotate(14 12 14) scale(.72)'/%3E%3Cuse href='%23d' transform='translate(58 138) rotate(-10 12 14) scale(.9)'/%3E%3Cuse href='%23d' transform='translate(176 168) scale(.6)'/%3E%3C/svg%3E");
@@ -267,5 +285,42 @@
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* Scroll-linked motion on the About collage (needs view-timeline-name: --collage on an ancestor).
+   Browsers without scroll timelines simply show the end state. */
+@keyframes lift {
+  from {
+    translate: 0 16%;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes sink {
+  from {
+    translate: 0 -6%;
+  }
+  to {
+    translate: 0 2%;
+  }
+}
+@utility scroll-lift {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: lift linear both;
+      animation-timeline: --collage;
+      animation-range: entry 10% cover 50%;
+    }
+  }
+}
+@utility scroll-sink {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: sink linear both;
+      animation-timeline: --collage;
+      animation-range: entry 10% cover 50%;
+    }
   }
 }
