@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Campaign } from '@/types/content'
+import type { Campaign, CampaignDetails } from '@/types/content'
 import type { DonationFrequency } from '@/types/api'
 import AmountPicker from '@/components/campaign/AmountPicker'
 import FrequencyToggle from '@/components/campaign/FrequencyToggle'
@@ -8,20 +8,20 @@ import ShareButton from '@/components/campaign/ShareButton'
 import Button from '@/components/shared/Button'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
-import { daysLeft, left, levelColor, pct, usd } from '@/lib/campaign'
+import { daysLeft, giftFor, isOpen, left, levelColor, pct, usd } from '@/lib/campaign'
 import { parseAmount } from '@/lib/donation'
 import { number } from '@/lib/format'
 
 // Where the amount is picked: the progress, the amounts and the way on to checkout.
 // Amount and frequency travel to the checkout in the address.
-export default function DonateBox({ c }: { c: Campaign }) {
+export default function DonateBox({ c, gifts }: { c: Campaign; gifts?: CampaignDetails['gifts'] }) {
   const { t } = useLocale()
   const paths = usePaths()
   const [amount, setAmount] = useState('50')
   const [frequency, setFrequency] = useState<DonationFrequency>('one_time')
   const v = pct(c)
   const days = daysLeft(c.ends)
-  const ended = !!c.ends && days === 0
+  const ended = !isOpen(c)
   const valid = parseAmount(amount)
 
   const figures = [
@@ -31,7 +31,7 @@ export default function DonateBox({ c }: { c: Campaign }) {
   ]
 
   return (
-    <section aria-labelledby="support-title" className="rounded-[24px] bg-white p-5 shadow-lift ring-1 ring-forest/5 sm:p-6">
+    <section id="support" aria-labelledby="support-title" className="rounded-[24px] bg-white p-5 shadow-lift ring-1 ring-forest/5 sm:p-6">
       <h2 id="support-title" className="text-xl font-extrabold text-ink">
         {t.supportCampaign}
       </h2>
@@ -64,6 +64,12 @@ export default function DonateBox({ c }: { c: Campaign }) {
         <div className="mt-5 grid gap-4">
           <FrequencyToggle value={frequency} onChange={setFrequency} />
           <AmountPicker value={amount} onChange={setAmount} />
+          {giftFor(gifts, valid) && (
+            <p aria-live="polite" className="rounded-xl bg-green-pale px-4 py-2.5 text-[14px] leading-relaxed text-forest">
+              <b className="text-green-ink">{t.yourImpact}: </b>
+              {giftFor(gifts, valid)}
+            </p>
+          )}
           <Button href={valid ? paths.contribute(c.id, { amount: valid, frequency }) : undefined} disabled={!valid} className="w-full justify-between">
             {valid ? t.contributeAmount(usd(valid)) : t.contributeNow}
           </Button>

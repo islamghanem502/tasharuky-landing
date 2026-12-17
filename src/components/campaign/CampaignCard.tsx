@@ -4,23 +4,25 @@ import BrandIcon from '@/components/shared/BrandIcon'
 import Button from '@/components/shared/Button'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
-import { daysLeft, left, pct, usd } from '@/lib/campaign'
+import { daysLeft, isOpen, left, pct, usd } from '@/lib/campaign'
 import { number } from '@/lib/format'
 
 type Props = { c: Campaign; heading?: 'h2' | 'h3' }
 
-// Open campaign card: inset photo, a panel with the filling circle, then the contribute button and what is still needed
+// Campaign card: inset photo, a panel with the filling circle, then the contribute button and what is still needed.
+// An ended campaign shows its mark and a link to its page instead.
 export default function CampaignCard({ c, heading: Heading = 'h3' }: Props) {
   const { t } = useLocale()
   const paths = usePaths()
   const v = pct(c)
   const days = daysLeft(c.ends)
+  const open = isOpen(c)
   const to = paths.campaign(c.id)
 
   return (
     <article className="group/card flex h-full flex-col rounded-[22px] bg-white p-2 shadow-card ring-1 ring-forest/[.04] transition-shadow duration-300 hover:shadow-card-hover">
       {/* photo inset 8px: inner radius 22 - 8 */}
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-smoke">
+      <div className="photo-sweep relative aspect-[16/10] overflow-hidden rounded-[14px] bg-smoke">
         <img
           src={c.image}
           alt=""
@@ -31,8 +33,11 @@ export default function CampaignCard({ c, heading: Heading = 'h3' }: Props) {
           <BrandIcon name={c.icon} size={16} className="text-green" />
           {t.category[c.category]}
         </span>
-        {days > 0 && (
+        {open && days > 0 && (
           <span className="absolute end-3 top-3 rounded-lg bg-charcoal/80 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm">{t.daysLeft(days)}</span>
+        )}
+        {!open && (
+          <span className="absolute end-3 top-3 rounded-lg bg-charcoal/80 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm">{t.campaignEnded}</span>
         )}
       </div>
 
@@ -58,13 +63,15 @@ export default function CampaignCard({ c, heading: Heading = 'h3' }: Props) {
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <Button href={paths.contribute(c.id)} small>
-              {t.contributeNow}
+            <Button href={open ? paths.contribute(c.id) : to} small variant={open ? 'primary' : 'outline'}>
+              {open ? t.contributeNow : t.viewDetails}
               <span className="sr-only">: {c.title}</span>
             </Button>
-            <p className="text-[13px] text-gray tabular-nums">
-              {t.stillNeeded} <b className="text-base font-extrabold text-charcoal">{usd(left(c))}</b>
-            </p>
+            {open && (
+              <p className="text-[13px] text-gray tabular-nums">
+                {t.stillNeeded} <b className="text-base font-extrabold text-charcoal">{usd(left(c))}</b>
+              </p>
+            )}
           </div>
         </div>
       </div>

@@ -300,6 +300,38 @@
   background: linear-gradient(175deg, #0f614d, var(--color-deep) 45%);
 }
 
+/* Photo hover: a diagonal band of light sweeps over the picture while it zooms softly (the card's hover
+   triggers it too). Put it on the photo's box with `overflow-hidden`; the image inside zooms with the card. */
+.photo-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.photo-sweep::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 0;
+  translate: -50% -50%;
+  rotate: 45deg;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.38), transparent);
+  pointer-events: none;
+}
+:is(.photo-sweep:hover, .group\/card:hover .photo-sweep)::after {
+  height: 250%;
+  background: transparent;
+  transition:
+    height 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 700ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-sweep::after {
+    display: none;
+  }
+}
+
 /* Faint water drops on light sections */
 @utility bg-drops {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%23013c2a' stroke-opacity='.07' stroke-width='1.5'%3E%3Cpath id='d' d='M12 2.5C9 6.5 5.5 10.6 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.6 15 6.5 12 2.5Z' transform='translate(26 30)'/%3E%3Cuse href='%23d' transform='translate(118 64) rotate(14 12 14) scale(.72)'/%3E%3Cuse href='%23d' transform='translate(58 138) rotate(-10 12 14) scale(.9)'/%3E%3Cuse href='%23d' transform='translate(176 168) scale(.6)'/%3E%3C/svg%3E");

@@ -22,6 +22,7 @@ export const site: SiteContent = {
     },
     { label: 'آلية العمل', children: [{ label: 'كيف نعمل؟', href: '/how-it-works' }, ...policies] },
     { label: 'الحملات', href: '/campaigns' },
+    { label: 'قصص النجاح', href: '/stories' },
     { label: 'القطاعات', href: '/sectors' },
     { label: 'تواصل معنا', href: '/contact' },
   ],

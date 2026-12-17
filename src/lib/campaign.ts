@@ -1,4 +1,4 @@
-import type { Campaign } from '@/types/content'
+import type { Campaign, CampaignDetails } from '@/types/content'
 import { money } from '@/lib/format'
 
 // Share of the goal raised, 0-100
@@ -22,3 +22,9 @@ export const cardShadow = 'shadow-[0_2px_6px_rgb(7_58_47/0.05),0_30px_60px_-32px
 // Fill colour by level: red-orange far from the goal, amber half way, green at the goal
 export const levelColor = (v: number) =>
   v <= 50 ? `color-mix(in oklab, #d4572a ${100 - v * 2}%, #d18e1c)` : `color-mix(in oklab, #d18e1c ${200 - v * 2}%, var(--color-green-ink))`
+
+// Takes contributions: marked open and not past its last day
+export const isOpen = (c: Campaign) => c.status === 'open' && (!c.ends || daysLeft(c.ends) > 0)
+
+// What exactly this amount does, when it matches one of the campaign's gift tiers
+export const giftFor = (gifts: CampaignDetails['gifts'], amount: number | null) => (amount === null ? undefined : gifts?.find((g) => g.amount === amount)?.text)

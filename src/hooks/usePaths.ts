@@ -9,6 +9,8 @@ export function usePaths() {
     home: base,
     campaigns: `${base}campaigns`,
     campaign: (id: number) => `${base}campaigns/${id}`,
+    stories: `${base}stories`,
+    story: (id: number) => `${base}stories/${id}`,
     // amount and frequency carry over from the campaign page
     contribute: (id: number, query?: Record<string, string | number>) => {
       const qs = query ? `?${new URLSearchParams(Object.entries(query).map(([k, v]) => [k, String(v)]))}` : ''
