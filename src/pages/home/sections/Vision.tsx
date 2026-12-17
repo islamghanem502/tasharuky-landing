@@ -9,17 +9,18 @@ import { cn } from '@/lib/utils'
 
 type Props = { vision: VisionContent }
 
-// Vision statement beside a collage of field photos, then the four goals in a row
+// Vision: the collage on the start side (the other sections put their picture at the end), the statement
+// beside it, then the four goals in a row
 export default function Vision({ vision }: Props) {
   const { ref, seen } = useInView<HTMLOListElement>(0.3)
   const { t } = useLocale()
 
   return (
     <section id="vision" aria-labelledby="vision-title" className="sheet section-y overflow-hidden bg-stone">
-      {/* rain on the Ghaith hand, rising from the bottom edge behind the first goals */}
-      <RainHand className="pointer-events-none absolute start-[max(1rem,calc(50%-640px))] -bottom-2 -z-10 w-[200px] text-ink/15 sm:w-[240px]" />
+      {/* rain on the Ghaith hand, rising from the bottom edge behind the last goal, across from the collage */}
+      <RainHand className="pointer-events-none absolute end-[max(1rem,calc(50%-640px))] -bottom-2 -z-10 w-[200px] text-ink/15 sm:w-[240px]" />
       <div className="wrap">
-        <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] xl:gap-x-20">
+        <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,480px)_minmax(0,1fr)] xl:gap-x-20">
           <div>
             <h2 id="vision-title" className="eyebrow">
               {t.vision}
@@ -75,7 +76,7 @@ function Collage({ image }: { image: VisionContent['collage'] }) {
     <div
       ref={ref}
       className={cn(
-        'relative isolate mx-auto w-full max-w-[480px] transition-[opacity,translate] duration-1000 ease-soft',
+        'relative isolate mx-auto w-full max-w-[480px] lg:order-first transition-[opacity,translate] duration-1000 ease-soft',
         !seen && 'motion-safe:translate-y-6 motion-safe:opacity-0',
       )}
     >
