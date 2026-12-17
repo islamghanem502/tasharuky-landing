@@ -7,7 +7,6 @@ import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import Button from '@/components/shared/Button'
 import NewsCard from '@/components/shared/NewsCard'
-import { useJsonLd } from '@/hooks/useJsonLd'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
@@ -28,20 +27,6 @@ function PostView({ site, post, list }: { site: SiteContent; post: NewsPost; lis
   const paths = usePaths()
   const others = list.filter((p) => p.id !== post.id).slice(0, 3)
   usePageMeta(`${post.title} — ${site.name}`, post.excerpt)
-
-  // search engines show it as a news result
-  useJsonLd({
-    '@context': 'https://schema.org',
-    '@type': 'NewsArticle',
-    headline: post.title,
-    description: post.excerpt,
-    datePublished: post.date,
-    inLanguage: locale,
-    image: new URL(post.image.src, location.origin).href,
-    mainEntityOfPage: location.href,
-    author: { '@type': 'Organization', name: site.name },
-    publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: `${location.origin}/images/brand/apple-touch-icon.png` } },
-  })
 
   return (
     <>
