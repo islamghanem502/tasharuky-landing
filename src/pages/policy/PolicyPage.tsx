@@ -1,5 +1,4 @@
 import { Navigate, useParams } from 'react-router'
-import { Info } from '@phosphor-icons/react'
 import type { Policy, SiteContent } from '@/types/content'
 import PageHero from '@/components/layout/PageHero'
 import SiteFooter from '@/components/layout/SiteFooter'
@@ -9,6 +8,7 @@ import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { longDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import Link from '@/components/shared/Link'
 
 type Props = { site: SiteContent; list: Policy[] }
 
@@ -39,25 +39,19 @@ function PolicyView({ site, policy, list }: { site: SiteContent; policy: Policy;
               <ul className="grid gap-0.5">
                 {list.map((p) => (
                   <li key={p.slug}>
-                    <a
+                    <Link
                       href={paths.policy(p.slug)}
                       aria-current={p.slug === policy.slug ? 'page' : undefined}
                       className="block rounded-xl px-3.5 py-2.5 text-[14.5px] font-semibold text-muted transition-colors hover:bg-green-pale hover:text-ink aria-[current]:bg-green-pale aria-[current]:text-ink"
                     >
                       {p.title}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
             </nav>
 
             <article className="rounded-[24px] bg-white p-6 shadow-lift ring-1 ring-forest/5 sm:p-9">
-              {policy.draft && (
-                <p className="mb-6 flex items-start gap-2.5 rounded-xl bg-gold/15 px-4 py-3 text-[14px] font-semibold text-charcoal">
-                  <Info aria-hidden="true" weight="bold" className="mt-0.5 size-5 shrink-0 text-gold-ink" />
-                  {t.draftNotice}
-                </p>
-              )}
               <p className="text-[13px] text-muted">
                 {t.lastUpdated}: <time dateTime={policy.updated}>{longDate(policy.updated, locale)}</time>
               </p>

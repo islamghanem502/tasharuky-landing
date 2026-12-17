@@ -1,25 +1,27 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { content } from '@/data'
 import { LocaleContext } from '@/i18n/locale'
 import { locales, type Locale } from '@/i18n/strings'
+import ScrollManager from '@/components/layout/ScrollManager'
 import HomePage from '@/pages/home/HomePage'
+import { loaders, preloadPages } from '@/pages/loaders'
 import { sendContact } from '@/services/contact'
 import { createDonation } from '@/services/donations'
 
-// Every page but the home page loads when it is opened
-const CampaignPage = lazy(() => import('@/pages/campaign/CampaignPage'))
-const CampaignsPage = lazy(() => import('@/pages/campaigns/CampaignsPage'))
-const ContactPage = lazy(() => import('@/pages/contact/ContactPage'))
-const ContributePage = lazy(() => import('@/pages/contribute/ContributePage'))
-const JoinPage = lazy(() => import('@/pages/join/JoinPage'))
-const NewsPage = lazy(() => import('@/pages/news/NewsPage'))
-const NewsPostPage = lazy(() => import('@/pages/news/NewsPostPage'))
-const HowItWorksPage = lazy(() => import('@/pages/how-it-works/HowItWorksPage'))
-const PolicyPage = lazy(() => import('@/pages/policy/PolicyPage'))
-const SectorsPage = lazy(() => import('@/pages/sectors/SectorsPage'))
-const StoriesPage = lazy(() => import('@/pages/stories/StoriesPage'))
-const VideosPage = lazy(() => import('@/pages/videos/VideosPage'))
+// Every page but the home page loads when it is opened (and is fetched in the background once the browser is idle)
+const CampaignPage = lazy(loaders.campaign)
+const CampaignsPage = lazy(loaders.campaigns)
+const ContactPage = lazy(loaders.contact)
+const ContributePage = lazy(loaders.contribute)
+const HowItWorksPage = lazy(loaders.howItWorks)
+const JoinPage = lazy(loaders.join)
+const NewsPage = lazy(loaders.news)
+const NewsPostPage = lazy(loaders.newsPost)
+const PolicyPage = lazy(loaders.policy)
+const SectorsPage = lazy(loaders.sectors)
+const StoriesPage = lazy(loaders.stories)
+const VideosPage = lazy(loaders.videos)
 
 type Props = { locale: Locale }
 
@@ -28,9 +30,12 @@ export default function App({ locale }: Props) {
   const { site, home, campaigns, campaignsPage, campaignDetails, stories, storiesPage, sectors, howItWorks, policies, contact, news, newsPage, videos, join } =
     content[locale]
 
+  useEffect(preloadPages, [])
+
   return (
     <LocaleContext value={locale}>
       <BrowserRouter basename={locales[locale].base}>
+        <ScrollManager />
         <Suspense>
           <Routes>
             <Route path="/" element={<HomePage site={site} content={home} campaigns={campaigns} />} />

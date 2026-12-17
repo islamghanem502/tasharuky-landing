@@ -8,6 +8,7 @@ import { useActiveSection } from '@/hooks/useActiveSection'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
+import Link from '@/components/shared/Link'
 
 // current: the nav link this page stands for, off the home page
 type Props = { site: SiteContent; current?: string }
@@ -102,9 +103,9 @@ export default function SiteHeader({ site, current }: Props) {
           scrolled || open ? 'bg-white/92 shadow-lift' : 'bg-white/85 shadow-soft',
         )}
       >
-        <a href={current ? paths.home : '#top'} className="justify-self-start" onClick={close}>
+        <Link href={current ? paths.home : '#top'} className="justify-self-start" onClick={close}>
           <img src="/images/brand/mark-green-sm.webp" alt={site.name} width={150} height={128} className="h-9 w-auto lg:h-10" />
-        </a>
+        </Link>
 
         <nav ref={navRef} aria-label={t.menu} className="relative hidden lg:block">
           <span
@@ -144,22 +145,28 @@ export default function SiteHeader({ site, current }: Props) {
                       <ul className="grid gap-0.5 rounded-2xl border border-line/80 bg-white p-1.5 shadow-lift">
                         {item.children.map((c) => (
                           <li key={c.href}>
-                            <a
+                            <Link
                               href={to(c.href)}
                               aria-current={mark(c.href)}
                               className="block rounded-xl px-3.5 py-2.5 text-[14.5px] font-semibold text-muted transition-colors hover:bg-green-pale hover:text-ink aria-[current]:bg-green-pale aria-[current]:text-ink"
                             >
                               {c.label}
-                            </a>
+                            </Link>
                           </li>
                         ))}
                       </ul>
                     </div>
                   </>
                 ) : (
-                  <a href={to(item.href!)} data-key={keyOf(item)} onMouseEnter={() => setHovered(keyOf(item))} className={link} aria-current={mark(item.href!)}>
+                  <Link
+                    href={to(item.href!)}
+                    data-key={keyOf(item)}
+                    onMouseEnter={() => setHovered(keyOf(item))}
+                    className={link}
+                    aria-current={mark(item.href!)}
+                  >
                     {item.label}
-                  </a>
+                  </Link>
                 )}
               </li>
             ))}
@@ -209,7 +216,7 @@ export default function SiteHeader({ site, current }: Props) {
                 </summary>
                 <div className="grid gap-0.5 ps-3 pb-1">
                   {item.children.map((c) => (
-                    <a
+                    <Link
                       key={c.href}
                       href={to(c.href)}
                       onClick={close}
@@ -217,12 +224,12 @@ export default function SiteHeader({ site, current }: Props) {
                       className="rounded-xl px-3.5 py-3 text-[15px] font-medium text-muted active:bg-green-pale aria-[current]:bg-green-pale aria-[current]:text-ink"
                     >
                       {c.label}
-                    </a>
+                    </Link>
                   ))}
                 </div>
               </details>
             ) : (
-              <a
+              <Link
                 key={keyOf(item)}
                 href={to(item.href!)}
                 onClick={close}
@@ -230,7 +237,7 @@ export default function SiteHeader({ site, current }: Props) {
                 className="rounded-xl px-3.5 py-[13px] text-base font-semibold text-ink active:bg-green-pale active:text-ink aria-[current]:bg-green-pale aria-[current]:text-ink"
               >
                 {item.label}
-              </a>
+              </Link>
             ),
           )}
           <a

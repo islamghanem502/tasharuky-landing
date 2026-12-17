@@ -5,7 +5,7 @@ import PageHero from '@/components/layout/PageHero'
 import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import Button from '@/components/shared/Button'
-import { usePageMeta } from '@/hooks/usePageMeta'
+import { useStaticMeta } from '@/hooks/usePageMeta'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 
@@ -21,7 +21,7 @@ type Props = { site: SiteContent; page: PageContent }
 export default function JoinPage({ site, page }: Props) {
   const { t } = useLocale()
   const paths = usePaths()
-  usePageMeta(`${page.lead} — ${site.name}`, page.text)
+  useStaticMeta('join')
 
   return (
     <>

@@ -7,6 +7,7 @@ import WhatsappIcon from '@/components/brand/WhatsappIcon'
 import LanguageLink from '@/components/layout/LanguageLink'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
+import Link from '@/components/shared/Link'
 
 // current: the nav link this page stands for, off the home page
 type Props = { site: SiteContent; current?: string }
@@ -102,15 +103,15 @@ export default function SiteFooter({ site, current }: Props) {
                 .filter((l): l is { label: string; href: string } => !!l.href)
                 .map((l) => (
                   <li key={l.href}>
-                    <a href={to(l.href)} className={link}>
+                    <Link href={to(l.href)} className={link}>
                       {l.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               <li>
-                <a href={to(site.donateHref)} className="font-semibold text-green-light transition-colors hover:text-white">
+                <Link href={to(site.donateHref)} className="font-semibold text-green-light transition-colors hover:text-white">
                   {t.contributeNow}
-                </a>
+                </Link>
               </li>
             </ul>
           </nav>
@@ -121,9 +122,9 @@ export default function SiteFooter({ site, current }: Props) {
             <ul className="mt-4 grid gap-3">
               {site.legal.map((l) => (
                 <li key={l.href}>
-                  <a href={to(l.href)} className={link}>
+                  <Link href={to(l.href)} className={link}>
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

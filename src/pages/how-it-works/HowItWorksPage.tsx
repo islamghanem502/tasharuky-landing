@@ -6,12 +6,15 @@ import SiteHeader from '@/components/layout/SiteHeader'
 import Button from '@/components/shared/Button'
 import { useJsonLd } from '@/hooks/useJsonLd'
 import { usePaths } from '@/hooks/usePaths'
+import { useStaticMeta } from '@/hooks/usePageMeta'
 import { useLocale } from '@/i18n/locale'
+import Link from '@/components/shared/Link'
 
 type Props = { site: SiteContent; page: PageContent }
 
 // How a gift reaches families: the steps for a supporter, what we commit to, common questions
 export default function HowItWorksPage({ site, page }: Props) {
+  useStaticMeta('how-it-works')
   const { t } = useLocale()
   const paths = usePaths()
 
@@ -76,9 +79,9 @@ export default function HowItWorksPage({ site, page }: Props) {
               <ul className="mt-3 grid gap-2">
                 {site.legal.map((l) => (
                   <li key={l.href}>
-                    <a href={paths.link(l.href)} className="text-[15px] font-semibold text-green-ink underline-offset-4 hover:underline">
+                    <Link href={paths.link(l.href)} className="text-[15px] font-semibold text-green-ink underline-offset-4 hover:underline">
                       {l.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

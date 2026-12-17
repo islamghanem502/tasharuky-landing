@@ -1,6 +1,6 @@
 import type { Policy } from '@/types/content'
 
-// Policy pages, Arabic. Trial text (draft): the team and legal review it before launch.
+// Policy pages, Arabic. The association's legal review comes before launch.
 // To add a policy: add it here and in en/policies.ts, and link it from site.ts.
 export const policies: Policy[] = [
   {
@@ -8,7 +8,6 @@ export const policies: Policy[] = [
     title: 'سياسة استرداد المساهمات',
     summary: 'متى يمكن استرداد مساهمتك وكيف تطلب ذلك.',
     updated: '2026-12-18',
-    draft: true,
     sections: [
       {
         heading: 'المبدأ العام',
@@ -36,7 +35,6 @@ export const policies: Policy[] = [
     title: 'سياسة الخصوصية',
     summary: 'كيف نجمع بياناتك ونستخدمها ونحميها عند زيارة الموقع أو دعم إحدى الحملات.',
     updated: '2026-12-18',
-    draft: true,
     sections: [
       {
         heading: 'نطاق السياسة',
@@ -73,7 +71,6 @@ export const policies: Policy[] = [
     title: 'الشروط والأحكام',
     summary: 'الشروط التي تحكم استخدام الموقع وتقديم المساهمات.',
     updated: '2026-12-18',
-    draft: true,
     sections: [
       { heading: 'القبول', paragraphs: ['باستخدامك الموقع أو تقديم مساهمة فإنك توافق على هذه الشروط. إن لم توافق عليها فنرجو ألا تستخدم الموقع.'] },
       { heading: 'المساهمات', paragraphs: ['المساهمة طوعية، وتُقدَّم بالدولار الأمريكي، ولها حد أدنى يظهر عند الدفع. وتُسجَّل باسم الحملة التي اخترتها.'] },
@@ -94,7 +91,6 @@ export const policies: Policy[] = [
     title: 'سياسة مكافحة غسل الأموال',
     summary: 'التزامنا بمنع استخدام المساهمات في غسل الأموال أو أي نشاط غير مشروع.',
     updated: '2026-12-18',
-    draft: true,
     sections: [
       {
         heading: 'التزامنا',

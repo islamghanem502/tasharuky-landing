@@ -3,7 +3,7 @@ import PageHero from '@/components/layout/PageHero'
 import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import NewsCard from '@/components/shared/NewsCard'
-import { usePageMeta } from '@/hooks/usePageMeta'
+import { useStaticMeta } from '@/hooks/usePageMeta'
 import { useLocale } from '@/i18n/locale'
 
 type Props = { site: SiteContent; page: PageContent; list: NewsPost[] }
@@ -12,7 +12,7 @@ type Props = { site: SiteContent; page: PageContent; list: NewsPost[] }
 export default function NewsPage({ site, page, list }: Props) {
   const { t } = useLocale()
   const [first, ...rest] = list
-  usePageMeta(`${page.lead} — ${site.name}`, page.text)
+  useStaticMeta('news')
 
   return (
     <>

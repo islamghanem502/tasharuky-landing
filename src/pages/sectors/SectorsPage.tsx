@@ -6,13 +6,16 @@ import SiteHeader from '@/components/layout/SiteHeader'
 import BrandIcon from '@/components/shared/BrandIcon'
 import Button from '@/components/shared/Button'
 import { usePaths } from '@/hooks/usePaths'
+import { useStaticMeta } from '@/hooks/usePageMeta'
 import { useLocale } from '@/i18n/locale'
 import { cardShadow } from '@/lib/campaign'
+import Link from '@/components/shared/Link'
 
 type Props = { site: SiteContent; page: PageContent }
 
 // The fields we work in. A sector with a campaign filter links to its campaigns.
 export default function SectorsPage({ site, page }: Props) {
+  useStaticMeta('sectors')
   const { t } = useLocale()
   const paths = usePaths()
 
@@ -71,13 +74,13 @@ function SectorCard({ sector, n }: { sector: Sector; n: number }) {
       <h2 className="mt-5 text-xl font-bold text-ink">{sector.title}</h2>
       <p className="mt-2 leading-relaxed text-muted">{sector.text}</p>
       {sector.field && (
-        <a
+        <Link
           href={paths.campaignsIn(sector.field)}
           className="mt-auto inline-flex items-center gap-2 pt-5 text-[15px] font-bold text-green-ink underline-offset-[6px] hover:underline"
         >
           {t.viewCampaigns}
           <ArrowLeft aria-hidden="true" weight="bold" className="size-4 ltr:rotate-180" />
-        </a>
+        </Link>
       )}
     </article>
   )
