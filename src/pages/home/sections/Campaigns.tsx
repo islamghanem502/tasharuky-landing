@@ -19,7 +19,7 @@ type Props = { campaigns: CampaignsContent; list: Campaign[] }
 // Open campaigns: the one nearest its goal large, the rest in a row under it.
 // Links go to our own campaign pages only.
 export default function Campaigns({ campaigns, list }: Props) {
-  const lead = list.filter((c) => !c.sample).reduce((a, b) => (pct(b) > pct(a) ? b : a)) // a real one
+  const lead = list.reduce((a, b) => (pct(b) > pct(a) ? b : a))
   const rest = list.filter((c) => c !== lead)
 
   return (

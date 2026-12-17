@@ -1,16 +1,32 @@
-import type { SiteContent } from '@/types/content'
+import type { NavLink, SiteContent } from '@/types/content'
+
+// Policy pages: in the drop-down and the footer. Text lives in policies.ts.
+const policies: NavLink[] = [
+  { label: 'Refund policy', href: '/policies/refund' },
+  { label: 'Privacy policy', href: '/policies/privacy' },
+  { label: 'Terms and conditions', href: '/policies/terms' },
+  { label: 'Anti-money laundering policy', href: '/policies/aml' },
+]
 
 // Site content, English. Links match ar/site.ts.
 export const site: SiteContent = {
   name: 'Gayth Alkhayre',
   tagline: 'A charity from Beit Lahia, North Gaza, bringing relief and development to the families most in need since 2023.',
   nav: [
-    { label: 'Campaigns', href: '#campaigns' },
-    { label: 'About us', href: '#about' },
-    { label: 'Our vision', href: '#vision' },
-    { label: 'Contact', href: '#contact' },
+    {
+      label: 'About us',
+      children: [
+        { label: 'Who we are', href: '#about' },
+        { label: 'Our vision', href: '#vision' },
+      ],
+    },
+    { label: 'How it works', children: [{ label: 'How we work', href: '/how-it-works' }, ...policies] },
+    { label: 'Campaigns', href: '/campaigns' },
+    { label: 'Sectors', href: '/sectors' },
+    { label: 'Contact', href: '/contact' },
   ],
-  donateHref: '#campaigns', // pick a campaign first
+  legal: policies,
+  donateHref: '/campaigns', // pick a campaign first
   contact: {
     title: 'Have a question?',
     accent: 'We are here to listen',

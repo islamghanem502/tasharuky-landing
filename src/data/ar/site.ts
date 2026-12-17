@@ -1,16 +1,32 @@
-import type { SiteContent } from '@/types/content'
+import type { NavLink, SiteContent } from '@/types/content'
+
+// Policy pages: in the drop-down and the footer. Text lives in policies.ts.
+const policies: NavLink[] = [
+  { label: 'سياسة استرداد المساهمات', href: '/policies/refund' },
+  { label: 'سياسة الخصوصية', href: '/policies/privacy' },
+  { label: 'الشروط والأحكام', href: '/policies/terms' },
+  { label: 'سياسة مكافحة غسل الأموال', href: '/policies/aml' },
+]
 
 // Site content, Arabic: nav, contact, socials
 export const site: SiteContent = {
   name: 'غيث الخير',
   tagline: 'جمعية خيرية من بيت لاهيا في شمال غزة، تقدّم الإغاثة والتنمية للأسر الأشد حاجة منذ 2023.',
   nav: [
-    { label: 'الحملات', href: '#campaigns' },
-    { label: 'من نحن', href: '#about' },
-    { label: 'رؤيتنا', href: '#vision' },
-    { label: 'تواصل معنا', href: '#contact' },
+    {
+      label: 'من نحن',
+      children: [
+        { label: 'عن الجمعية', href: '#about' },
+        { label: 'رؤيتنا', href: '#vision' },
+      ],
+    },
+    { label: 'آلية العمل', children: [{ label: 'كيف نعمل؟', href: '/how-it-works' }, ...policies] },
+    { label: 'الحملات', href: '/campaigns' },
+    { label: 'القطاعات', href: '/sectors' },
+    { label: 'تواصل معنا', href: '/contact' },
   ],
-  donateHref: '#campaigns', // pick a campaign first
+  legal: policies,
+  donateHref: '/campaigns', // pick a campaign first
   contact: {
     title: 'هل لديك سؤال؟',
     accent: 'نحن هنا لنسمعك',

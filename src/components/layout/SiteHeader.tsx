@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { SiteContent } from '@/types/content'
+import { CaretDown } from '@phosphor-icons/react'
+import type { NavItem, NavLink, SiteContent } from '@/types/content'
 import WhatsappIcon from '@/components/brand/WhatsappIcon'
 import LanguageLink from '@/components/layout/LanguageLink'
 import Button from '@/components/shared/Button'
@@ -18,18 +19,26 @@ const square = 'border border-line bg-white transition-colors duration-200 hover
 // where the pill sits under a link; glide: move there, or appear in place
 type Pill = { x: number; w: number; on: boolean; glide: boolean }
 
+// A group is keyed by its label, a link by its href
+const keyOf = (item: NavItem) => item.href ?? item.label
+const linksOf = (item: NavItem): NavLink[] => item.children ?? (item.href ? [{ label: item.label, href: item.href }] : [])
+
 // Floating navbar. The active link follows the section on screen (home) or the current page.
-// A pill slides under the hovered or active link; phones get a drop-down menu.
+// A pill slides under the hovered or active link; groups open a drop-down; phones get a menu.
 export default function SiteHeader({ site, current }: Props) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hovered, setHovered] = useState<string | null>(null)
   const { t } = useLocale()
   const paths = usePaths()
-  const spy = useActiveSection(current ? [] : site.nav.map((l) => l.href.slice(1)))
-  const active = current ?? `#${spy}`
-  const to = (href: string) => paths.section(href, current)
+  const hashes = site.nav.flatMap(linksOf).filter((l) => l.href.startsWith('#'))
+  const spy = useActiveSection(current ? [] : hashes.map((l) => l.href.slice(1)))
+  const active = current ?? (spy ? `#${spy}` : undefined)
+  const to = (href: string) => paths.link(href, current)
   const mark = (href: string) => (href === active ? (current ? 'page' : 'location') : undefined)
+  const inItem = (item: NavItem) => linksOf(item).some((l) => l.href === active)
+  const markItem = (item: NavItem) => (inItem(item) ? (current ? 'page' : 'location') : undefined)
+  const activeItem = site.nav.find(inItem)
   const navRef = useRef<HTMLElement>(null)
   const [pill, setPill] = useState<Pill>({ x: 0, w: 0, on: false, glide: false })
 
@@ -58,13 +67,15 @@ export default function SiteHeader({ site, current }: Props) {
   }, [])
 
   // move the pill under the hovered or active link
-  const target = hovered ?? active
+  const target = hovered ?? (activeItem && keyOf(activeItem))
   useLayoutEffect(() => {
     const nav = navRef.current
     if (!nav) return
     const place = (glide: boolean) => {
-      const a = nav.querySelector<HTMLElement>(`[data-href="${target}"]`)
-      setPill((p) => (a ? { x: a.offsetLeft, w: a.offsetWidth, on: true, glide: glide && p.on } : { ...p, on: false, glide: false }))
+      const el = [...nav.querySelectorAll<HTMLElement>('[data-key]')].find((e) => e.dataset.key === target)
+      const box = nav.getBoundingClientRect()
+      const at = el?.getBoundingClientRect()
+      setPill((p) => (at ? { x: at.left - box.left, w: at.width, on: true, glide: glide && p.on } : { ...p, on: false, glide: false }))
     }
     place(true)
     // widths change with fonts and screen size; skip the first call, which comes right away
@@ -102,11 +113,47 @@ export default function SiteHeader({ site, current }: Props) {
             }}
           />
           <ul className="flex gap-1">
-            {site.nav.map((l) => (
-              <li key={l.href}>
-                <a href={to(l.href)} data-href={l.href} className={link} aria-current={mark(l.href)} onMouseEnter={() => setHovered(l.href)}>
-                  {l.label}
-                </a>
+            {site.nav.map((item) => (
+              <li key={keyOf(item)} className="group/menu relative">
+                {item.children ? (
+                  <>
+                    <button
+                      type="button"
+                      data-key={keyOf(item)}
+                      aria-haspopup="true"
+                      onMouseEnter={() => setHovered(keyOf(item))}
+                      aria-current={markItem(item)}
+                      className={cn(link, 'flex items-center gap-1.5')}
+                    >
+                      {item.label}
+                      <CaretDown
+                        aria-hidden="true"
+                        weight="bold"
+                        className="size-3 transition-transform duration-200 group-focus-within/menu:rotate-180 group-hover/menu:rotate-180"
+                      />
+                    </button>
+                    {/* pt-2 keeps the pointer inside the group on its way down */}
+                    <div className="invisible absolute start-0 top-full z-10 min-w-60 translate-y-1 pt-2 opacity-0 transition-[opacity,translate,visibility] duration-200 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100">
+                      <ul className="grid gap-0.5 rounded-2xl border border-line/80 bg-white p-1.5 shadow-lift">
+                        {item.children.map((c) => (
+                          <li key={c.href}>
+                            <a
+                              href={to(c.href)}
+                              aria-current={mark(c.href)}
+                              className="block rounded-xl px-3.5 py-2.5 text-[14.5px] font-semibold text-muted transition-colors hover:bg-green-pale hover:text-ink aria-[current]:bg-green-pale aria-[current]:text-ink"
+                            >
+                              {c.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </>
+                ) : (
+                  <a href={to(item.href!)} data-key={keyOf(item)} onMouseEnter={() => setHovered(keyOf(item))} className={link} aria-current={mark(item.href!)}>
+                    {item.label}
+                  </a>
+                )}
               </li>
             ))}
           </ul>
@@ -144,19 +191,41 @@ export default function SiteHeader({ site, current }: Props) {
         <nav
           id="site-menu"
           aria-label={t.menu}
-          className="wrap pointer-events-auto mt-2 grid origin-top gap-0.5 rounded-[18px] border border-line/80 bg-white p-2 shadow-lift motion-safe:animate-drop lg:hidden"
+          className="wrap pointer-events-auto mt-2 grid max-h-[calc(100dvh-var(--nav-top)-var(--nav-h)-24px)] origin-top gap-0.5 overflow-y-auto rounded-[18px] border border-line/80 bg-white p-2 shadow-lift motion-safe:animate-drop lg:hidden"
         >
-          {site.nav.map((l) => (
-            <a
-              key={l.href}
-              href={to(l.href)}
-              onClick={close}
-              aria-current={mark(l.href)}
-              className="rounded-xl px-3.5 py-[13px] text-base font-semibold text-ink active:bg-green-pale active:text-ink aria-[current]:bg-green-pale aria-[current]:text-ink"
-            >
-              {l.label}
-            </a>
-          ))}
+          {site.nav.map((item) =>
+            item.children ? (
+              <details key={keyOf(item)} open={inItem(item)} className="group/group">
+                <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-3.5 py-[13px] text-base font-semibold text-ink active:bg-green-pale [&::-webkit-details-marker]:hidden">
+                  {item.label}
+                  <CaretDown aria-hidden="true" weight="bold" className="size-4 transition-transform group-open/group:rotate-180" />
+                </summary>
+                <div className="grid gap-0.5 ps-3 pb-1">
+                  {item.children.map((c) => (
+                    <a
+                      key={c.href}
+                      href={to(c.href)}
+                      onClick={close}
+                      aria-current={mark(c.href)}
+                      className="rounded-xl px-3.5 py-3 text-[15px] font-medium text-muted active:bg-green-pale aria-[current]:bg-green-pale aria-[current]:text-ink"
+                    >
+                      {c.label}
+                    </a>
+                  ))}
+                </div>
+              </details>
+            ) : (
+              <a
+                key={keyOf(item)}
+                href={to(item.href!)}
+                onClick={close}
+                aria-current={mark(item.href!)}
+                className="rounded-xl px-3.5 py-[13px] text-base font-semibold text-ink active:bg-green-pale active:text-ink aria-[current]:bg-green-pale aria-[current]:text-ink"
+              >
+                {item.label}
+              </a>
+            ),
+          )}
           <a
             href={site.contact.whatsapp}
             target="_blank"

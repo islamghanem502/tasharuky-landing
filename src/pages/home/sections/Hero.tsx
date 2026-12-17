@@ -1,6 +1,7 @@
 import type { Hero as HeroContent } from '@/types/content'
 import Highlight from '@/components/brand/Highlight'
 import Button from '@/components/shared/Button'
+import { usePaths } from '@/hooks/usePaths'
 import Slider from './Slider'
 
 type Props = { hero: HeroContent; donateHref: string }
@@ -14,6 +15,7 @@ const tight = 'max-sm:gap-2.5 max-sm:ps-4'
 // Hero in the dark green: a grey field photo under an even green shade, words beside the photo slider.
 // The next section is laid over its foot as a sheet.
 export default function Hero({ hero, donateHref }: Props) {
+  const paths = usePaths()
   return (
     <section
       id="top"
@@ -49,7 +51,7 @@ export default function Hero({ hero, donateHref }: Props) {
             {hero.text}
           </p>
           <div style={rise(0.3)} className={`${enter} mt-7 flex flex-wrap gap-3 max-lg:*:grow lg:mt-9`}>
-            <Button href={donateHref} variant="gold" className={tight}>
+            <Button href={paths.link(donateHref)} variant="gold" className={tight}>
               {hero.donateLabel}
             </Button>
             <Button href={hero.secondary.href} variant="ghost" className={tight}>

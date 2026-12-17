@@ -15,18 +15,44 @@ npm run lint
 
 ```
 src/
-  App.tsx            routes; passes data to pages
+  App.tsx            routes; passes data (and the donation function) to pages
   main.tsx           entry point; reads the language from <html lang>
-  types/content.ts   content types
-  data/              mock content per language: ar/, en/ (site.ts, home.ts)
+  types/             content.ts (page content) and api.ts (backend contract)
+  data/              mock content per language: ar/, en/ (site, home, campaigns, sectors, how-it-works, policies)
   i18n/              UI labels per language, useLocale()
+  services/          backend calls: donations.ts, http.ts (mock until VITE_API_URL is set)
   pages/<page>/      one folder per page, sections in <page>/sections/
-  components/        layout/, brand/, shared/
-  hooks/             in-view, count-up, active section, reduced motion
-  lib/               cn(), formatting
+  components/        layout/, brand/, campaign/, form/, shared/
+  hooks/             paths, page meta, in-view, count-up, active section, reduced motion
+  lib/               cn(), formatting, campaign maths, donation rules, countries
   styles/globals.css design tokens and utilities
-public/images/       brand, about, field, projects, partners, goal
+public/images/       brand, about, field, projects (cover of each campaign)
 ```
+
+## Pages
+
+| Route (`/en/` for English)  | Page                | Data                                 |
+| --------------------------- | ------------------- | ------------------------------------ |
+| `/`                         | Home                | `home`, `campaigns`                  |
+| `/campaigns`                | All campaigns       | `campaignsPage`, `campaigns`         |
+| `/campaigns/:id`            | Campaign            | `campaigns`, `campaignDetails[id]`   |
+| `/campaigns/:id/contribute` | Checkout and thanks | `campaigns`, `createDonation` (prop) |
+| `/sectors`                  | Sectors             | `sectors`                            |
+| `/how-it-works`             | How it works        | `howItWorks`                         |
+| `/policies/:slug`           | Policy              | `policies`                           |
+
+- `campaigns`, `sectors`, `how-it-works` and `contact` have their own HTML file (own title and share card); the rest share `index.html` and set their title with `usePageMeta`. A new page with its own HTML: add the folder (copy `sectors/index.html` and `en/sectors/index.html`), its name to `pages` in `vite.config.ts`, a rewrite in `vercel.json`, and the sitemap.
+- Add a policy: one entry in `data/ar/policies.ts` and `data/en/policies.ts`, one link in `policies` of `site.ts`. Remove `draft` when its text is final.
+- Nav entries in `site.ts` are a link, or a group with `children`. `href` is `#section` (home) or a page path without the language (`/sectors`).
+
+## Backend
+
+The checkout calls `createDonation` (`src/services/donations.ts`) and the contact form `sendContact` (`src/services/contact.ts`), both passed down as props. Shapes are in `src/types/api.ts`.
+
+- No API yet: it answers with a mock `paid` result.
+- With the API: set `VITE_API_URL` and it posts `DonationRequest` to `POST {VITE_API_URL}/donations`, expecting a `DonationResult` (`paid`, `redirect` to the gateway, or `failed`). The contact form posts `ContactRequest` to `POST {VITE_API_URL}/contact`.
+- Campaigns, details, sectors and policies are still files in `src/data/`. Moving them to the API means filling the same types in `App.tsx`; no page changes.
+- Rules for amounts (`MIN_DONATION`, presets) are in `src/lib/donation.ts`.
 
 ## Languages
 
@@ -83,3 +109,5 @@ Campaign cards: the liquid and the progress bar change colour with the level (`l
 - Styling is Tailwind only; tokens live in `@theme` in `src/styles/globals.css`.
 - Motion is CSS first. Respect reduced motion.
 - Comments in English, short.
+- Wording: contributions are `ساهم` / `ادعم` (contribute, support), never `تبرع`.
+- Campaign figures (raised, target, dates) are a snapshot of the giving platform; update them by hand until the API feeds them.
