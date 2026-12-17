@@ -23,23 +23,20 @@ export default function About({ about }: Props) {
           </h2>
           <p className="section-text mt-3">{about.text}</p>
 
-          <ul className="mt-6 flex flex-wrap gap-2 sm:gap-2.5">
+          {/* fields of work: four plain cells between hairlines */}
+          <ul className="mt-7 grid grid-cols-2 gap-px border-y border-line bg-line sm:grid-cols-4">
             {about.fields.map((f) => (
-              <li
-                key={f.label}
-                className="flex items-center gap-2.5 rounded-full bg-white py-1.5 ps-1.5 pe-4 text-sm font-semibold text-ink shadow-soft ring-1 ring-line"
-              >
-                <span className="grid size-8 place-items-center rounded-full bg-green-pale">
-                  <BrandIcon name={f.icon} className="size-[18px] text-green-ink" />
-                </span>
-                {f.label}
+              <li key={f.label} className="bg-page py-4 ps-4 max-sm:odd:ps-0 sm:first:ps-0">
+                <BrandIcon name={f.icon} className="size-[22px] text-green-ink" />
+                <span className="mt-2.5 block text-[14.5px] leading-snug font-bold text-ink">{f.label}</span>
               </li>
             ))}
           </ul>
 
-          <p className="mt-7 max-w-[36em] rounded-2xl border-s-[3px] border-green bg-green-pale/70 px-4 py-3.5 text-[13.5px] leading-relaxed text-muted sm:px-5 sm:text-[14.5px]">
-            <b className="font-bold text-ink">{about.serves.title}</b> {about.serves.text}
-          </p>
+          <div className="mt-6 max-w-[36em]">
+            <h3 className="text-[15px] font-bold text-ink">{about.serves.title}</h3>
+            <p className="mt-1 text-[14.5px] leading-relaxed text-muted">{about.serves.text}</p>
+          </div>
         </div>
 
         <Collage about={about} />
