@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+# checkout and thank-you pages: no value in search results
+Disallow: /campaigns/*/contribute
+Disallow: /en/campaigns/*/contribute
 
 Sitemap: https://tasharuky-landing.vercel.app/sitemap.xml

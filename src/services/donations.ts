@@ -7,7 +7,7 @@ export async function createDonation(req: DonationRequest): Promise<DonationResu
   if (API_URL) return post<DonationResult>('/donations', req)
 
   await new Promise((done) => setTimeout(done, 900)) // pretend to pay
-  return { status: 'paid', reference: `TSH-${Date.now().toString(36).toUpperCase().slice(-6)}` }
+  return { status: 'paid', reference: `GK-${Date.now().toString(36).toUpperCase().slice(-6)}` }
 }
 
 export type CreateDonation = typeof createDonation

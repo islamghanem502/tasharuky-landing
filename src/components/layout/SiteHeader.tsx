@@ -89,6 +89,13 @@ export default function SiteHeader({ site, current }: Props) {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-(--nav-top) z-50">
+      {/* first stop for keyboard users: jumps past the menu */}
+      <a
+        href="#main"
+        className="pointer-events-auto sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-2 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-ink focus:shadow-lift"
+      >
+        {t.skipToContent}
+      </a>
       <div
         className={cn(
           'wrap pointer-events-auto flex h-(--nav-h) items-center justify-between gap-3 rounded-2xl border border-line/80 ps-3 pe-2 backdrop-blur-[18px] backdrop-saturate-[1.6] transition-[box-shadow,background-color] duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:rounded-[20px] lg:ps-[18px] lg:pe-2.5',

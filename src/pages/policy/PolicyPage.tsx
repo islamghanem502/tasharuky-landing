@@ -27,7 +27,7 @@ function PolicyView({ site, policy, list }: { site: SiteContent; policy: Policy;
   return (
     <>
       <SiteHeader site={site} current={`/policies/${policy.slug}`} />
-      <main>
+      <main id="main">
         <PageHero crumbs={[{ label: t.policies }, { label: policy.title }]} title={policy.title} text={policy.summary} />
 
         <section aria-label={policy.title} className="pb-[calc(var(--section-y)+var(--sheet-r))]">

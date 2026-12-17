@@ -6,7 +6,7 @@ import { defineConfig, type Connect, type Plugin } from 'vite'
 const path = (p: string) => fileURLToPath(new URL(p, import.meta.url))
 
 // Pages with their own HTML file (own title and share card), besides the home page
-const pages = ['campaigns', 'stories', 'sectors', 'how-it-works', 'contact']
+const pages = ['campaigns', 'stories', 'sectors', 'how-it-works', 'news', 'videos', 'join', 'contact']
 
 // Each page's HTML at its clean address, as vercel.json does in production.
 // Other English addresses (campaign, policy pages) get the English home HTML, which the router fills.

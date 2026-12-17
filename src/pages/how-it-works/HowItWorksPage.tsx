@@ -4,6 +4,7 @@ import PageHero from '@/components/layout/PageHero'
 import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import Button from '@/components/shared/Button'
+import { useJsonLd } from '@/hooks/useJsonLd'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 
@@ -14,10 +15,17 @@ export default function HowItWorksPage({ site, page }: Props) {
   const { t } = useLocale()
   const paths = usePaths()
 
+  // lets search engines show the questions with their answers
+  useJsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: page.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  })
+
   return (
     <>
       <SiteHeader site={site} current="/how-it-works" />
-      <main>
+      <main id="main">
         <PageHero crumbs={[{ label: t.howItWorks }]} lead={page.lead} title={page.title} accent={page.accent} text={page.text} />
 
         <section aria-labelledby="steps-title" className="pb-[calc(var(--section-y)+var(--sheet-r))]">

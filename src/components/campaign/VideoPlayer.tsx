@@ -16,7 +16,6 @@ export default function VideoPlayer({ id, title, poster }: Props) {
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
           title={`${t.videoOf}: ${title}`}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
           className="absolute inset-0 size-full"
         />
       ) : (

@@ -46,7 +46,7 @@ function CampaignView({ site, c, list, d, story }: ViewProps) {
   return (
     <>
       <SiteHeader site={site} current={parent} />
-      <main>
+      <main id="main">
         <PageHero
           tone={story ? 'gold' : 'green'}
           crumbs={[story ? { label: t.stories, href: paths.stories } : { label: t.campaigns, href: paths.campaigns }, { label: c.title }]}

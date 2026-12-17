@@ -9,6 +9,8 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # type-check, then build to dist/
 npm run lint
+npm run test       # Vitest: amounts, checkout form, content in both languages
+npm run seo        # regenerate page shells, sitemap, rewrites, manifest (the build does it too)
 ```
 
 ## Structure
@@ -39,9 +41,15 @@ public/images/       brand, about, field, projects (cover of each campaign)
 | `/campaigns/:id/contribute` | Checkout and thanks | `campaigns`, `createDonation` (prop) |
 | `/sectors`                  | Sectors             | `sectors`                            |
 | `/how-it-works`             | How it works        | `howItWorks`                         |
+| `/stories`, `/stories/:id`  | Success stories     | `storiesPage`, `stories`             |
+| `/news`, `/news/:id`        | News, one story     | `newsPage`, `news`                   |
+| `/videos`                   | Field videos        | `videos`                             |
+| `/join`                     | Ways to take part   | `join`, `contact.topics`             |
+| `/contact`                  | Contact form        | `contact`, `sendContact` (prop)      |
 | `/policies/:slug`           | Policy              | `policies`                           |
 
-- `campaigns`, `sectors`, `how-it-works` and `contact` have their own HTML file (own title and share card); the rest share `index.html` and set their title with `usePageMeta`. A new page with its own HTML: add the folder (copy `sectors/index.html` and `en/sectors/index.html`), its name to `pages` in `vite.config.ts`, a rewrite in `vercel.json`, and the sitemap.
+- Pages with their own HTML (own title, share card, breadcrumb data) are listed in `scripts/pages.mjs`; the rest (campaign, story, news and policy pages) share `index.html` and set their title with `usePageMeta`. **A new page with its own HTML:** add it to `pages` in `scripts/pages.mjs` (titles and descriptions in both languages) and to `pages` in `vite.config.ts`, then run `npm run seo`. The script writes both HTML shells, `public/sitemap.xml` (static pages plus every campaign, story, news and policy page), the rewrites and headers in `vercel.json`, and `public/manifest.webmanifest`. Set the final domain in `ORIGIN` there at launch.
+- SEO beyond that: JSON-LD for the association (home HTML), breadcrumbs (every shell), `NewsArticle` (news pages), `VideoObject` (videos) and `FAQPage` (how it works); `robots.txt` keeps the checkout out of search and the checkout sets `noindex`; every page has a skip link and a `<main id="main">`.
 - Add a policy: one entry in `data/ar/policies.ts` and `data/en/policies.ts`, one link in `policies` of `site.ts`. Remove `draft` when its text is final.
 - Nav entries in `site.ts` are a link, or a group with `children`. `href` is `#section` (home) or a page path without the language (`/sectors`).
 

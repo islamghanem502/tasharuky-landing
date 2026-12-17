@@ -18,6 +18,7 @@ export const site: SiteContent = {
       children: [
         { label: 'عن الجمعية', href: '#about' },
         { label: 'رؤيتنا', href: '#vision' },
+        { label: 'انضم إلينا', href: '/join' },
       ],
     },
     { label: 'آلية العمل', children: [{ label: 'كيف نعمل؟', href: '/how-it-works' }, ...policies] },
@@ -28,6 +29,14 @@ export const site: SiteContent = {
         { label: 'الحملات', href: '/campaigns' },
         { label: 'قصص النجاح', href: '/stories' },
         { label: 'القطاعات', href: '/sectors' },
+      ],
+    },
+    {
+      label: 'المركز الإعلامي',
+      expand: true,
+      children: [
+        { label: 'الأخبار', href: '/news' },
+        { label: 'الفيديوهات', href: '/videos' },
       ],
     },
     { label: 'تواصل معنا', href: '/contact' },
