@@ -8,6 +8,7 @@ import PageHero from '@/components/layout/PageHero'
 import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import Button from '@/components/shared/Button'
+import { useStaticMeta } from '@/hooks/usePageMeta'
 import { useLocale } from '@/i18n/locale'
 import type { SendContact } from '@/services/contact'
 import { cn } from '@/lib/utils'
@@ -20,6 +21,7 @@ const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
 
 // Contact: a message form beside the association's details. The message goes through `onSend`.
 export default function ContactPage({ site, page, onSend }: Props) {
+  useStaticMeta('contact')
   const { t, locale } = useLocale()
   const { contact } = site
   // ?topic=volunteer opens the form with a first line already in the message

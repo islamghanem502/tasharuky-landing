@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import Link from '@/components/shared/Link'
 import { cn } from '@/lib/utils'
 
 type Variant = 'primary' | 'outline' | 'gold' | 'ghost'
@@ -62,9 +63,9 @@ export default function Button({ href, type = 'button', disabled, onClick, varia
   )
 
   return href ? (
-    <a href={href} className={classes}>
+    <Link href={href} className={classes}>
       {inner}
-    </a>
+    </Link>
   ) : (
     <button type={type} disabled={disabled} onClick={onClick} className={classes}>
       {inner}

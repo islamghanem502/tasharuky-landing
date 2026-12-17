@@ -6,6 +6,7 @@
 // Run with `npm run seo`; the build runs it first, so the files never drift from the data.
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { campaigns } from '../src/data/ar/campaigns.ts'
+import { pageMeta } from '../src/data/meta.ts'
 import { news } from '../src/data/ar/news.ts'
 import { policies } from '../src/data/ar/policies.ts'
 import { stories } from '../src/data/ar/stories.ts'
@@ -19,72 +20,16 @@ const lang = {
 }
 
 // path: its address; ar/en: [title, description]
-const pages = [
-  {
-    path: 'campaigns',
-    ar: [
-      'الحملات المفتوحة — غيث الخير',
-      'حملات غيث الخير المفتوحة في شمال قطاع غزة: اختر المجال أو ابحث باسم الحملة، وتابع ما جُمع لكل حملة وما بقي حتى تكتمل.',
-    ],
-    en: [
-      'Open campaigns — Gayth Alkhayre',
-      'Open Gayth Alkhayre campaigns in north Gaza: pick a field or search by name, and follow what each campaign has raised and what is left.',
-    ],
-  },
-  {
-    path: 'stories',
-    ar: ['قصص النجاح — غيث الخير', 'حملات اكتمل هدفها بفضل الله ثم بدعم المساهمين، فوصل الدفء والغذاء والماء والمأوى إلى الأسر النازحة في قطاع غزة.'],
-    en: [
-      'Success stories — Gayth Alkhayre',
-      'Campaigns that reached their goal, thanks to God and to our supporters, bringing warmth, food, water and shelter to displaced families in Gaza.',
-    ],
-  },
-  {
-    path: 'sectors',
-    ar: ['القطاعات — غيث الخير', 'قطاعات عمل غيث الخير: الأمن الغذائي والطوارئ والرعاية الصحية ودعم الأيتام والأسر وتمكين المرأة والطفل والتعليم.'],
-    en: [
-      'Sectors — Gayth Alkhayre',
-      'The fields Gayth Alkhayre works in: food security, emergency relief, healthcare, orphans and families, women and children, and education.',
-    ],
-  },
-  {
-    path: 'how-it-works',
-    ar: ['آلية العمل — غيث الخير', 'كيف يصل عطاؤك إلى الأسر في شمال غزة: خطوات الدعم، وما نلتزم به، وأجوبة عن الأسئلة الشائعة.'],
-    en: [
-      'How it works — Gayth Alkhayre',
-      'How your gift reaches families in north Gaza: the steps to support a campaign, what we commit to, and common questions.',
-    ],
-  },
-  {
-    path: 'news',
-    ar: ['الأخبار — غيث الخير', 'أخبار جمعية غيث الخير من قطاع غزة: ما نراه في الميدان، وما نقدّمه للأسر النازحة والمتضررة.'],
-    en: ['News — Gayth Alkhayre', 'News from Gayth Alkhayre in Gaza: what we see on the ground, and what we bring to displaced and affected families.'],
-  },
-  {
-    path: 'videos',
-    ar: ['الفيديوهات — غيث الخير', 'مقاطع من عمل جمعية غيث الخير في قطاع غزة، تُريك ما تفعله مساهمات الداعمين على الأرض.'],
-    en: ['Videos — Gayth Alkhayre', 'Clips of Gayth Alkhayre’s work in the Gaza Strip, showing what supporters’ contributions do on the ground.'],
-  },
-  {
-    path: 'join',
-    ar: ['انضم إلينا — غيث الخير', 'تطوّع مع غيث الخير، أو انشر حملاتها، أو ابدأ شراكة مع الجمعية: اختر ما يناسبك وسنتواصل معك.'],
-    en: [
-      'Join us — Gayth Alkhayre',
-      'Volunteer with Gayth Alkhayre, spread its campaigns or start a partnership: pick what suits you and we will get in touch.',
-    ],
-  },
-  {
-    path: 'contact',
-    ar: ['تواصل معنا — غيث الخير', 'تواصل مع جمعية غيث الخير: أرسل استفسارك أو راسلنا على واتساب، وسنرد عليك في أقرب وقت.'],
-    en: ['Contact us — Gayth Alkhayre', 'Contact Gayth Alkhayre: send your question, or message us on WhatsApp, and we will reply as soon as we can.'],
-  },
-]
+// Own-HTML pages: path = key in src/data/meta.ts
+const pages = Object.keys(pageMeta)
+  .filter((key) => key !== 'home')
+  .map((path) => ({ path, ar: pageMeta[path].ar, en: pageMeta[path].en }))
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 const url = (l, path) => `${ORIGIN}${lang[l].base}${path}`
 
 const shell = (page, l) => {
-  const [title, description] = page[l]
+  const { title, description } = page[l]
   const { html, locale, alt, name, home } = lang[l]
   const breadcrumb = {
     '@context': 'https://schema.org',

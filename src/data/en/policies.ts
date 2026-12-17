@@ -1,13 +1,12 @@
 import type { Policy } from '@/types/content'
 
-// Policy pages, English. Trial text (draft), same slugs and sections as ar/policies.ts.
+// Policy pages, English. Same slugs and sections as ar/policies.ts.
 export const policies: Policy[] = [
   {
     slug: 'refund',
     title: 'Refund policy',
     summary: 'When your contribution can be refunded and how to ask for it.',
     updated: '2026-12-18',
-    draft: true,
     sections: [
       {
         heading: 'General principle',
@@ -40,7 +39,6 @@ export const policies: Policy[] = [
     title: 'Privacy policy',
     summary: 'How we collect, use and protect your data when you visit the site or support a campaign.',
     updated: '2026-12-18',
-    draft: true,
     sections: [
       {
         heading: 'Scope',
@@ -81,7 +79,6 @@ export const policies: Policy[] = [
     title: 'Terms and conditions',
     summary: 'The terms that govern using the site and making contributions.',
     updated: '2026-12-18',
-    draft: true,
     sections: [
       {
         heading: 'Acceptance',
@@ -112,7 +109,6 @@ export const policies: Policy[] = [
     title: 'Anti-money laundering policy',
     summary: 'Our commitment to keep contributions from being used for money laundering or any unlawful activity.',
     updated: '2026-12-18',
-    draft: true,
     sections: [
       {
         heading: 'Our commitment',

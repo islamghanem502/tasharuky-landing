@@ -5,6 +5,7 @@ import ProgressBar from '@/components/campaign/ProgressBar'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { left, levelColor, pct, usd } from '@/lib/campaign'
+import Link from '@/components/shared/Link'
 
 type Props = { c: Campaign; amount: number | null; frequency: DonationFrequency; impact?: string }
 
@@ -22,9 +23,9 @@ export default function Summary({ c, amount, frequency, impact }: Props) {
     >
       <img src={c.image} alt="" className="aspect-[16/10] w-full rounded-2xl object-cover" />
       <h2 className="mt-4 text-[17px] leading-snug font-bold text-charcoal">
-        <a href={paths.campaign(c.id)} className="transition-colors hover:text-green-ink">
+        <Link href={paths.campaign(c.id)} className="transition-colors hover:text-green-ink">
           {c.title}
-        </a>
+        </Link>
       </h2>
       <ProgressBar value={v} label={t.raisedPct(v)} className="mt-3 h-2.5 bg-smoke" color={levelColor(v)} />
       <p className="mt-2 flex justify-between text-[13px] text-muted tabular-nums">
@@ -62,9 +63,9 @@ export default function Summary({ c, amount, frequency, impact }: Props) {
           {t.instantReceipt}
         </li>
       </ul>
-      <a href={paths.campaign(c.id)} className="mt-4 inline-block text-[14px] font-semibold text-green-ink underline underline-offset-4">
+      <Link href={paths.campaign(c.id)} className="mt-4 inline-block text-[14px] font-semibold text-green-ink underline underline-offset-4">
         {t.backToCampaign}
-      </a>
+      </Link>
     </aside>
   )
 }

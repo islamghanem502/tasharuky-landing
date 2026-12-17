@@ -7,6 +7,7 @@ import { useLocale } from '@/i18n/locale'
 import { usd } from '@/lib/campaign'
 import { number } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import Link from '@/components/shared/Link'
 
 type Props = { c: Campaign; heading?: 'h2' | 'h3'; featured?: boolean }
 
@@ -50,9 +51,9 @@ export default function StoryCard({ c, heading: Heading = 'h3', featured }: Prop
         <Heading
           className={cn('mt-1.5 line-clamp-2 text-lg leading-snug font-bold text-charcoal', featured && 'lg:line-clamp-none lg:text-3xl lg:leading-[1.4]')}
         >
-          <a href={to} className="transition-colors hover:text-green-ink">
+          <Link href={to} className="transition-colors hover:text-green-ink">
             {c.title}
-          </a>
+          </Link>
         </Heading>
         {c.impact && <p className={cn('mt-2 text-[14.5px] leading-relaxed text-muted', featured && 'lg:text-base')}>{c.impact}</p>}
 

@@ -7,6 +7,7 @@ import SiteFooter from '@/components/layout/SiteFooter'
 import PageHero from '@/components/layout/PageHero'
 import SiteHeader from '@/components/layout/SiteHeader'
 import BrandIcon from '@/components/shared/BrandIcon'
+import { useStaticMeta } from '@/hooks/usePageMeta'
 import { useLocale } from '@/i18n/locale'
 import { isOpen, left, pct, usd } from '@/lib/campaign'
 import { number } from '@/lib/format'
@@ -38,6 +39,7 @@ const fold = (s: string) =>
 
 // All campaigns, the open ones first, with field, search and sort kept in the address so a view can be shared
 export default function CampaignsPage({ site, page, list }: Props) {
+  useStaticMeta('campaigns')
   const { t } = useLocale()
   const [params, setParams] = useSearchParams()
   const fields = [...new Set(list.map((c) => c.category))]

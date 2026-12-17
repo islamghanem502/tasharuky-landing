@@ -5,6 +5,7 @@ import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { longDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import Link from '@/components/shared/Link'
 
 type Props = { post: NewsPost; heading?: 'h2' | 'h3'; featured?: boolean }
 
@@ -42,9 +43,9 @@ export default function NewsCard({ post, heading: Heading = 'h3', featured }: Pr
         <Heading
           className={cn('mt-1.5 line-clamp-3 text-lg leading-snug font-bold text-charcoal', featured && 'lg:line-clamp-none lg:text-3xl lg:leading-[1.4]')}
         >
-          <a href={to} className="transition-colors hover:text-green-ink">
+          <Link href={to} className="transition-colors hover:text-green-ink">
             {post.title}
-          </a>
+          </Link>
         </Heading>
         <p className={cn('mt-2 line-clamp-3 text-[14.5px] leading-relaxed text-muted', featured && 'lg:line-clamp-none lg:text-base')}>{post.excerpt}</p>
         <div className="mt-auto pt-4">

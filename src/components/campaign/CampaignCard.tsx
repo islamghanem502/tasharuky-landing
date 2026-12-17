@@ -9,6 +9,7 @@ import { useLocale } from '@/i18n/locale'
 import { daysLeft, isOpen, left, pct, usd } from '@/lib/campaign'
 import { number } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import Link from '@/components/shared/Link'
 
 type Props = { c: Campaign; heading?: 'h2' | 'h3' }
 
@@ -52,9 +53,9 @@ export default function CampaignCard({ c, heading: Heading = 'h3' }: Props) {
 
       <div className="flex flex-1 flex-col px-2.5 pt-4 pb-2">
         <Heading className="line-clamp-2 text-lg leading-snug font-bold text-charcoal">
-          <a href={to} className="transition-colors hover:text-green-ink">
+          <Link href={to} className="transition-colors hover:text-green-ink">
             {c.title}
-          </a>
+          </Link>
         </Heading>
 
         {/* panel and button pinned to the bottom so cards line up */}

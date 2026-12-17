@@ -125,7 +125,6 @@ const ar = {
   faq: 'أسئلة شائعة',
   policies: 'السياسات',
   lastUpdated: 'آخر تحديث',
-  draftNotice: 'نسخة تجريبية قيد المراجعة، وقد تتغير قبل الاعتماد.',
   onThisPage: 'في هذه الصفحة',
   notFoundTitle: 'الصفحة غير موجودة',
   // success stories
@@ -283,7 +282,6 @@ const en: Strings = {
   faq: 'Common questions',
   policies: 'Policies',
   lastUpdated: 'Last updated',
-  draftNotice: 'Trial text under review; it may change before it is final.',
   onThisPage: 'On this page',
   notFoundTitle: 'Page not found',
   // success stories

@@ -4,7 +4,7 @@ import PageHero from '@/components/layout/PageHero'
 import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import Button from '@/components/shared/Button'
-import { usePageMeta } from '@/hooks/usePageMeta'
+import { useStaticMeta } from '@/hooks/usePageMeta'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { cardShadow, usd } from '@/lib/campaign'
@@ -25,7 +25,7 @@ export default function StoriesPage({ site, page, list }: Props) {
   const { t } = useLocale()
   const paths = usePaths()
   const [first, ...rest] = list
-  usePageMeta(`${page.lead} — ${site.name}`, page.text)
+  useStaticMeta('stories')
 
   const figures = [
     { value: number(list.length), label: t.completedCampaigns },

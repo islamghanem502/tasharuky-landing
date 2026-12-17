@@ -13,6 +13,7 @@ import { cardShadow, daysLeft, levelColor, pct, usd } from '@/lib/campaign'
 import { number } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { HangingDrops } from '@/components/brand/Illustrations'
+import Link from '@/components/shared/Link'
 
 type Props = { campaigns: CampaignsContent; list: Campaign[] }
 
@@ -90,13 +91,13 @@ function Rail({ children }: { children: ReactNode[] }) {
     <div className="mt-10 sm:mt-12">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <h3 className="text-lg font-bold text-ink sm:text-xl">{t.otherCampaigns}</h3>
-        <a
+        <Link
           href={paths.campaigns}
           className="inline-flex items-center gap-2 text-[15px] font-semibold whitespace-nowrap text-ink underline decoration-ink/25 decoration-[1.5px] underline-offset-[8px] transition-colors hover:decoration-green"
         >
           {t.allCampaigns}
           <ArrowLeft aria-hidden="true" weight="bold" className="size-4 ltr:rotate-180" />
-        </a>
+        </Link>
       </div>
 
       <div className="relative">
@@ -210,9 +211,9 @@ function Featured({ c }: { c: Campaign }) {
           {t.category[c.category]}
         </p>
         <h3 className="mt-2 text-[clamp(1.25rem,2vw,1.65rem)] leading-snug font-bold">
-          <a href={to} className="transition-colors hover:text-white/80">
+          <Link href={to} className="transition-colors hover:text-white/80">
             {c.title}
-          </a>
+          </Link>
         </h3>
 
         <div className="mt-auto pt-6">
@@ -236,12 +237,12 @@ function Featured({ c }: { c: Campaign }) {
               {t.contributeNow}
               <span className="sr-only">: {c.title}</span>
             </Button>
-            <a
+            <Link
               href={to}
               className="text-[15px] font-semibold underline decoration-white/35 decoration-[1.5px] underline-offset-[8px] transition-colors hover:decoration-white"
             >
               {t.details}
-            </a>
+            </Link>
           </div>
         </div>
       </div>

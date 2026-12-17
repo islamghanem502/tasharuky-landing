@@ -48,7 +48,8 @@ function CampaignView({ site, c, list, d, story }: ViewProps) {
       <SiteHeader site={site} current={parent} />
       <main id="main">
         <PageHero
-          tone={story ? 'gold' : 'green'}
+          dark
+          tone={story ? 'gold' : isOpen(c) ? 'green' : 'rose'}
           crumbs={[story ? { label: t.stories, href: paths.stories } : { label: t.campaigns, href: paths.campaigns }, { label: c.title }]}
           lead={t.category[c.category]}
           title={c.title}
@@ -57,7 +58,7 @@ function CampaignView({ site, c, list, d, story }: ViewProps) {
 
         <section aria-label={t.campaign} className="pb-[calc(var(--section-y)+var(--sheet-r)+4.5rem)] lg:pb-[calc(var(--section-y)+var(--sheet-r))]">
           {/* photo, the box and the story: on phones in this order; from desktop up the box sits beside both */}
-          <div className="wrap relative -mt-10 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-x-10">
+          <div className="wrap relative -mt-16 grid items-start gap-6 sm:-mt-20 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-x-10">
             <figure className={cn('group/card photo-sweep relative aspect-[3/2] overflow-hidden rounded-[24px] bg-smoke lg:col-start-1', cardShadow)}>
               <img
                 src={c.image}

@@ -170,7 +170,6 @@ export type Policy = {
   title: string
   summary: string // meta description
   updated: string // yyyy-mm-dd
-  draft?: true // trial text, not yet reviewed
   sections: { heading: string; paragraphs: string[] }[]
 }
 

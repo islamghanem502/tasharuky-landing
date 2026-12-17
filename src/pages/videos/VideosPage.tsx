@@ -5,7 +5,7 @@ import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import Button from '@/components/shared/Button'
 import { useJsonLd } from '@/hooks/useJsonLd'
-import { usePageMeta } from '@/hooks/usePageMeta'
+import { useStaticMeta } from '@/hooks/usePageMeta'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { cardShadow } from '@/lib/campaign'
@@ -18,7 +18,7 @@ export default function VideosPage({ site, page }: Props) {
   const { t } = useLocale()
   const paths = usePaths()
   const [first, ...rest] = page.videos
-  usePageMeta(`${page.lead} — ${site.name}`, page.text)
+  useStaticMeta('videos')
 
   useJsonLd(
     page.videos.map((v) => ({

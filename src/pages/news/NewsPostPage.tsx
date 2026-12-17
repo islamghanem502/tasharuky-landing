@@ -12,6 +12,7 @@ import { usePageMeta } from '@/hooks/usePageMeta'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { longDate } from '@/lib/format'
+import Link from '@/components/shared/Link'
 
 type Props = { site: SiteContent; list: NewsPost[] }
 
@@ -77,9 +78,9 @@ function PostView({ site, post, list }: { site: SiteContent; post: NewsPost; lis
                 <h2 id="more-title" className="section-title">
                   {t.relatedNews}
                 </h2>
-                <a href={paths.news} className="text-[15px] font-semibold text-green-ink underline underline-offset-4">
+                <Link href={paths.news} className="text-[15px] font-semibold text-green-ink underline underline-offset-4">
                   {t.allNews}
-                </a>
+                </Link>
               </div>
               <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
                 {others.map((p) => (
