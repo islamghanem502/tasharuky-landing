@@ -75,8 +75,8 @@ export const home: HomeContent = {
   vision: {
     text: 'To be a leading charity in Palestine, working to the highest standards of quality and making a real difference in the lives of people in need.',
     collage: {
-      src: '/images/field/rain-drop.webp',
-      alt: 'A raindrop made of photos of the Gayth Alkhayre team in the field: water, food baskets and meals, and a moment with a child',
+      src: '/images/field/field-collage.webp',
+      alt: 'A collage of the Gayth Alkhayre team in the field: a volunteer looks over the ruins of Beit Lahia with an olive sapling at his feet, around him water, food baskets and a moment with a child',
     },
     goalsTitle: 'Our goals',
     goals: [

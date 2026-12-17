@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 
 type Props = { vision: VisionContent }
 
-// Vision statement beside the raindrop of field photos, then the four goals in a row
+// Vision statement beside a collage of field photos, then the four goals in a row
 export default function Vision({ vision }: Props) {
   const { ref, seen } = useInView<HTMLOListElement>(0.3)
   const { t } = useLocale()
@@ -66,7 +66,7 @@ export default function Vision({ vision }: Props) {
   )
 }
 
-// Field photos in a raindrop. Its background is the section's stone colour, so it needs no frame.
+// A collage of field photos. Its background is the section's stone colour, so it needs no frame.
 // Once in view it rises in, then floats gently.
 function Collage({ image }: { image: VisionContent['collage'] }) {
   const { ref, seen } = useInView<HTMLDivElement>(0.3)
@@ -75,14 +75,14 @@ function Collage({ image }: { image: VisionContent['collage'] }) {
     <div
       ref={ref}
       className={cn(
-        'mx-auto w-full max-w-[460px] transition-[opacity,translate] duration-1000 ease-soft',
+        'mx-auto w-full max-w-[480px] transition-[opacity,translate] duration-1000 ease-soft',
         !seen && 'motion-safe:translate-y-6 motion-safe:opacity-0',
       )}
     >
       <img
         src={image.src}
         srcSet={`${image.src.replace(/\.webp$/, '-700.webp')} 700w, ${image.src} 1254w`}
-        sizes="(min-width: 1024px) 460px, 90vw"
+        sizes="(min-width: 1024px) 480px, 90vw"
         alt={image.alt}
         width={1254}
         height={1254}

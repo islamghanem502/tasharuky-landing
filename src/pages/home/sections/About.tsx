@@ -48,7 +48,8 @@ export default function About({ about }: Props) {
   )
 }
 
-// House in a deep green card cut at its base; only the tree rises above it, its shadow falls on the card.
+// House in a deep green card cut at its base; only the tree rises above it, with a soft shadow behind it,
+// and the house's shadow falls on the card.
 // Motion, once in view: the house and its shadow rise gently into place.
 function Collage({ about }: { about: AboutContent }) {
   const { ref, seen } = useInView<HTMLDivElement>(0.35)
@@ -70,7 +71,7 @@ function Collage({ about }: { about: AboutContent }) {
       </div>
 
       <div className="relative px-[7%] [clip-path:inset(-20%_0_0_0_round_0_0_var(--r)_var(--r))]">
-        <img {...img} alt={about.image.alt} className={rise} />
+        <img {...img} alt={about.image.alt} className={cn(rise, 'drop-shadow-[0_22px_26px_rgb(0_0_0/0.3)]')} />
       </div>
     </div>
   )

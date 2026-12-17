@@ -63,7 +63,7 @@ Hero: one rounded photo on a deep green card set behind it (`src/pages/home/sect
 
 About: the house stands in a deep green card, only the tree above it, its shadow on the card. Once in view, the house and its shadow rise gently into place.
 
-Vision: field photos in a raindrop (`public/images/field/rain-drop.webp`), generated from the site's photos. Its background was shifted to the section's stone colour, so it needs no frame.
+Vision: a collage of field photos (`public/images/field/field-collage.webp`), generated from the site's photos. Its background was shifted to the section's stone colour, so it needs no frame.
 
 Sections: each one after the hero is laid over the one before like a sheet (`sheet` in `globals.css`): rounded top, soft shadow cast up. Backgrounds alternate `page` and `stone`. `section-y` already adds the room the next sheet covers.
 

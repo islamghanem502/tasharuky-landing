@@ -61,7 +61,7 @@ export type Goal = { id: string; title: string; text: string; icon: IconName }
 
 export type Vision = {
   text: string // vision statement
-  collage: Image // beside the statement: field photos in a raindrop, on the section's stone colour
+  collage: Image // beside the statement: a collage of field photos, on the section's stone colour
   goalsTitle: string
   goals: Goal[]
 }
