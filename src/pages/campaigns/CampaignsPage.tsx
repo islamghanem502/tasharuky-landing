@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router'
 import { ArrowsDownUp, CaretDown, MagnifyingGlass } from '@phosphor-icons/react'
 import type { Campaign, CampaignsPage as PageContent, IconName, SiteContent } from '@/types/content'
 import CampaignCard from '@/components/campaign/CampaignCard'
+import SearchBox from '@/components/campaign/SearchBox'
 import SiteFooter from '@/components/layout/SiteFooter'
 import PageHero from '@/components/layout/PageHero'
 import SiteHeader from '@/components/layout/SiteHeader'
@@ -158,17 +159,7 @@ function Toolbar({ fields, total, field, q, onField, onSearch }: ToolbarProps) {
         ))}
       </fieldset>
 
-      <label className="relative lg:ms-auto lg:w-72">
-        <span className="sr-only">{t.search}</span>
-        <MagnifyingGlass aria-hidden="true" weight="bold" className="pointer-events-none absolute start-4 top-1/2 size-[18px] -translate-y-1/2 text-muted" />
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => onSearch(e.target.value)}
-          placeholder={t.search}
-          className={cn(box, 'w-full bg-paper ps-11 pe-4 placeholder:text-muted')}
-        />
-      </label>
+      <SearchBox value={q} onChange={onSearch} className="lg:ms-auto lg:w-72" />
     </div>
   )
 }
