@@ -304,8 +304,9 @@
   background: linear-gradient(175deg, #0f614d, var(--color-deep) 45%);
 }
 
-/* Photo hover: a diagonal band of light sweeps over the picture while it zooms softly (the card's hover
-   triggers it too). Put it on the photo's box with `overflow-hidden`; the image inside zooms with the card. */
+/* Photo hover, the same as tasharuky.com's project photo: a flat band of light (30% white), turned 45 degrees,
+   grows from the centre until it covers the picture and fades out as it does, over 600 ms. The picture zooms
+   softly (the card's hover triggers both). Put it on the photo's box with `overflow-hidden`; the image inside zooms with the card. */
 .photo-sweep {
   position: relative;
   overflow: hidden;
@@ -320,15 +321,15 @@
   height: 0;
   translate: -50% -50%;
   rotate: 45deg;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.42), transparent);
+  background-color: rgb(255 255 255 / 0.3);
   pointer-events: none;
 }
 :is(.photo-sweep:hover, .group\/card:hover .photo-sweep)::after {
   height: 250%;
-  background: transparent;
+  background-color: transparent;
   transition:
     height 600ms linear,
-    background 600ms linear;
+    background-color 600ms linear;
 }
 @media (prefers-reduced-motion: reduce) {
   .photo-sweep::after {
