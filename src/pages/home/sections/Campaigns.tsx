@@ -23,7 +23,7 @@ export default function Campaigns({ campaigns, list }: Props) {
   const rest = list.filter((c) => c !== lead)
 
   return (
-    <section id="campaigns" aria-labelledby="campaigns-title" className="section-y">
+    <section id="campaigns" aria-labelledby="campaigns-title" className="sheet section-y bg-stone">
       <div className="wrap">
         <p className="eyebrow">{campaigns.lead}</p>
         <h2 id="campaigns-title" className="section-title mt-2">
@@ -160,7 +160,7 @@ function Flip({ label, next, hidden, onClick, className }: FlipProps) {
       disabled={hidden}
       onClick={onClick}
       className={cn(
-        'absolute top-[calc(50%-1.25rem)] z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white text-charcoal shadow-lift ring-1 ring-black/5 transition-[opacity,scale] duration-300 hover:scale-105 active:scale-95 disabled:pointer-events-none disabled:opacity-0',
+        'absolute top-[calc(50%-1.25rem)] z-10 grid size-12 max-sm:hidden -translate-y-1/2 place-items-center rounded-full bg-white text-charcoal shadow-lift ring-1 ring-black/5 transition-[opacity,scale] duration-300 hover:scale-105 active:scale-95 disabled:pointer-events-none disabled:opacity-0',
         className,
       )}
     >
@@ -189,7 +189,7 @@ function Featured({ c }: { c: Campaign }) {
   return (
     <article
       className={cn(
-        'mt-8 grid overflow-hidden rounded-[28px] bg-deep text-white [&_:focus-visible]:outline-white sm:mt-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]',
+        'mt-8 grid overflow-hidden rounded-[28px] panel-deep text-white [&_:focus-visible]:outline-white sm:mt-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]',
         cardShadow,
       )}
     >

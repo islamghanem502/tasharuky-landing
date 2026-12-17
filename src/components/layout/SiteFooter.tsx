@@ -28,7 +28,7 @@ export default function SiteFooter({ site, current }: Props) {
     <footer
       id="contact"
       aria-labelledby="contact-title"
-      className="relative isolate overflow-hidden rounded-t-[28px] bg-forest text-[14.5px] text-white sm:rounded-t-[44px] [&_:focus-visible]:outline-green-light"
+      className="sheet overflow-hidden bg-forest text-[14.5px] text-white [&_:focus-visible]:outline-green-light"
     >
       {/* faint drops, a soft light from the top corner */}
       <span aria-hidden="true" className="absolute inset-0 -z-10 bg-drops-light [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />

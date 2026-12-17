@@ -49,8 +49,8 @@ Two greens from the dark green `#013c2a`, a gold touch, on a soft warm white (to
 | Role    | Token         | Value     | Use                                       |
 | ------- | ------------- | --------- | ----------------------------------------- |
 | text    | `ink`         | `#1d1f22` | all text (black, not green)               |
-| dark    | `forest`      | `#013c2a` | footer, the `bg-deep` gradient            |
-| deep    | `deep`        | `#0d5a47` | hero panel, featured card, About box      |
+| dark    | `forest`      | `#013c2a` | footer                                    |
+| deep    | `deep`        | `#0d5a47` | `panel-deep`: hero, featured card, About  |
 | main    | `green`       | `#039d6e` | buttons, icons                            |
 | light   | `green-light` | `#81cfb7` | marker and underlines                     |
 | touch   | `gold`        | `#e0a13a` | small bars, blobs, one heart. Never text. |
@@ -61,7 +61,11 @@ Type: Cairo everywhere. Section headings use the `eyebrow`, `section-title` and 
 
 Hero: three tilted capsule photos on a deep green panel with a gold blob (`src/pages/home/sections/Capsules.tsx`). Every 5 seconds each capsule wipes to the next photo, one after the other; it pauses on hover, focus or off screen, and the dots pick a photo. A hand-drawn arrow points from the contributors count to the photos.
 
-About: the house photo rises out of the deep green box as the section scrolls in (`scroll-lift`, `scroll-sink` in `globals.css`, scroll-driven CSS).
+About: once in view, the house starts inside the green card and comes up out of it; the card turns from green to deep green and the shadow under the house settles.
+
+Sections: each one after the hero is laid over the one before like a sheet (`sheet` in `globals.css`): rounded top, soft shadow cast up. Backgrounds alternate `page` and `stone`. `section-y` already adds the room the next sheet covers.
+
+Gradients: only the footer has one; green panels are nearly flat (`panel-deep`).
 
 Header: floating bar; a pale green pill slides under the hovered or active link.
 

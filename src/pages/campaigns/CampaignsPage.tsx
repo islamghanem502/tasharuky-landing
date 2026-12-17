@@ -67,7 +67,7 @@ export default function CampaignsPage({ site, page, list }: Props) {
       <main>
         <Intro page={page} list={list} />
 
-        <section id="campaigns" aria-label={t.campaigns} className="pb-(--section-y)">
+        <section id="campaigns" aria-label={t.campaigns} className="pb-[calc(var(--section-y)+var(--sheet-r))]">
           <div className="wrap">
             <Toolbar
               fields={fields.map((f) => ({ id: f, count: list.filter((c) => c.category === f).length }))}

@@ -21,7 +21,7 @@ export default function Hero({ hero, donateHref }: Props) {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative isolate overflow-x-clip pt-[calc(var(--nav-top)+var(--nav-h)+24px)] pb-4 lg:pt-[calc(var(--nav-top)+var(--nav-h)+28px)] lg:pb-6"
+      className="relative isolate overflow-x-clip pt-[calc(var(--nav-top)+var(--nav-h)+24px)] pb-[calc(16px+var(--sheet-r))] lg:pt-[calc(var(--nav-top)+var(--nav-h)+28px)] lg:pb-[calc(24px+var(--sheet-r))]"
     >
       <div className="wrap grid grid-cols-1 items-center gap-9 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
         {/* words */}

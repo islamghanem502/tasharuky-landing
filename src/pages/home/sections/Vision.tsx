@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { Quotes } from '@phosphor-icons/react'
 import type { Vision as VisionContent } from '@/types/content'
 import { RainHand } from '@/components/brand/Illustrations'
 import BrandIcon from '@/components/shared/BrandIcon'
@@ -14,7 +15,7 @@ export default function Vision({ vision }: Props) {
   const { t } = useLocale()
 
   return (
-    <section id="vision" aria-labelledby="vision-title" className="relative isolate overflow-hidden section-y bg-stone">
+    <section id="vision" aria-labelledby="vision-title" className="sheet section-y overflow-hidden bg-stone">
       {/* rain on the Ghaith hand, rising from the bottom edge behind the first goals */}
       <RainHand className="pointer-events-none absolute start-[max(1rem,calc(50%-640px))] -bottom-2 -z-10 w-[200px] text-ink/15 sm:w-[240px]" />
       <div className="wrap">
@@ -23,7 +24,12 @@ export default function Vision({ vision }: Props) {
             <h2 id="vision-title" className="eyebrow">
               {t.vision}
             </h2>
-            <p className="mt-3 text-[clamp(1.45rem,2.7vw,2.25rem)] leading-[1.6] font-extrabold text-balance text-ink en:leading-[1.35]">{vision.text}</p>
+            {/* the statement as a quote: a big gold mark before it, a small one after it */}
+            <p className="mt-4 text-[clamp(1.45rem,2.7vw,2.25rem)] leading-[1.6] font-extrabold text-balance text-ink en:leading-[1.35]">
+              <Quotes aria-hidden="true" weight="fill" className="mb-1 block size-12 text-gold sm:size-14 rtl:-scale-x-100" />
+              {vision.text}
+              <Quotes aria-hidden="true" weight="fill" className="ms-2 inline size-[.8em] -translate-y-2 rotate-180 text-gold/70 rtl:-scale-x-100" />
+            </p>
           </div>
           <Photos photos={vision.photos} />
         </div>

@@ -22,7 +22,7 @@ export default function Impact({ impact }: Props) {
   const parts = impact.sentence.split(/\{(\d)\}/)
 
   return (
-    <section id="impact" aria-labelledby="impact-title" className="section-y">
+    <section id="impact" aria-labelledby="impact-title" className="sheet section-y bg-page">
       <div className="wrap">
         <h2 id="impact-title" className="section-title text-center">
           {impact.title} <DrawnHeart className="ms-1 -rotate-12 ltr:rotate-12" />

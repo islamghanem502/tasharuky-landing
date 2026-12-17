@@ -71,7 +71,7 @@ export default function Capsules({ slides, className }: Props) {
   return (
     <section ref={ref} aria-roledescription="carousel" aria-label={t.fromField} className={cn('relative aspect-square w-full', className)}>
       {/* deep green panel, drops hanging behind the photos */}
-      <div aria-hidden="true" className="absolute inset-x-[3%] top-[17%] bottom-0 overflow-hidden rounded-[36px] bg-deep shadow-lift sm:rounded-[44px]">
+      <div aria-hidden="true" className="absolute inset-x-[3%] top-[17%] bottom-0 overflow-hidden rounded-[36px] panel-deep shadow-lift sm:rounded-[44px]">
         <span className="absolute inset-0 bg-drops-light opacity-70" />
         <HangingDrops className="absolute end-[6%] top-0 w-[34%] text-white/[.08]" />
       </div>

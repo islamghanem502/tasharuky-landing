@@ -134,6 +134,7 @@
     --gutter: 20px; /* screen edge space */
     --section-y: 40px; /* regular section */
     --section-y-lg: 56px; /* statement section */
+    --sheet-r: 28px; /* top corners of a section laid over the one before */
     --nav-h: 58px; /* floating header */
     --nav-top: 10px; /* space above it */
   }
@@ -142,6 +143,7 @@
       --gutter: 40px;
       --section-y: 56px;
       --section-y-lg: 72px;
+      --sheet-r: 44px;
       --nav-h: 64px;
       --nav-top: 16px;
     }
@@ -254,18 +256,29 @@
 }
 
 /* Vertical section padding */
+/* Bottom padding leaves room for the next section, which is laid over it as a sheet */
 @utility section-y {
-  padding-block: var(--section-y);
+  padding-block: var(--section-y) calc(var(--section-y) + var(--sheet-r));
 }
 @utility section-y-lg {
-  padding-block: var(--section-y-lg);
+  padding-block: var(--section-y-lg) calc(var(--section-y-lg) + var(--sheet-r));
 }
 
-/* Rich green panel: deep green with light from the top corner */
-@utility bg-deep {
-  background:
-    radial-gradient(90% 70% at 20% 0%, rgb(255 255 255 / 0.1), transparent 60%),
-    linear-gradient(160deg, var(--color-deep) 0%, #0a4a3a 55%, var(--color-forest) 100%);
+/* A section laid over the one before it like a sheet of paper:
+   rounded top, a soft shadow cast up onto the section behind */
+@utility sheet {
+  position: relative;
+  isolation: isolate;
+  margin-top: calc(var(--sheet-r) * -1);
+  border-radius: var(--sheet-r) var(--sheet-r) 0 0;
+  box-shadow:
+    0 -1px 0 rgb(255 255 255 / 0.7),
+    0 -18px 44px -14px rgb(29 31 34 / 0.16);
+}
+
+/* Deep green panel, nearly flat: a faint light from the top */
+@utility panel-deep {
+  background: linear-gradient(175deg, #0f614d, var(--color-deep) 45%);
 }
 
 /* Faint water drops on light sections */
@@ -285,42 +298,5 @@
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
-  }
-}
-
-/* Scroll-linked motion on the About collage (needs view-timeline-name: --collage on an ancestor).
-   Browsers without scroll timelines simply show the end state. */
-@keyframes lift {
-  from {
-    translate: 0 16%;
-  }
-  to {
-    translate: 0 0;
-  }
-}
-@keyframes sink {
-  from {
-    translate: 0 -6%;
-  }
-  to {
-    translate: 0 2%;
-  }
-}
-@utility scroll-lift {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: lift linear both;
-      animation-timeline: --collage;
-      animation-range: entry 10% cover 50%;
-    }
-  }
-}
-@utility scroll-sink {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: sink linear both;
-      animation-timeline: --collage;
-      animation-range: entry 10% cover 50%;
-    }
   }
 }
