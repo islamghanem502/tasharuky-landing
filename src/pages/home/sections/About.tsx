@@ -49,7 +49,7 @@ export default function About({ about }: Props) {
 }
 
 // House in a green card cut at its base; only the tree rises above it.
-// Depth: a light texture in the card, and the house's shadow cast on it.
+// Depth: two soft sweeps in the card, and the house's shadow cast on it.
 // Motion, once in view: the house starts inside the card and comes up out of it, the card turns from
 // green to deep green behind it, then the shadow falls. Reduced motion shows the end.
 function Collage({ about }: { about: AboutContent }) {
@@ -74,11 +74,10 @@ function Collage({ about }: { about: AboutContent }) {
           inCard && 'motion-safe:bg-green',
         )}
       >
-        {/* light texture in the back: a faint lattice and two soft sweeps */}
-        <span className="absolute inset-0 bg-lattice" />
+        {/* two soft sweeps in the back, nothing more */}
         <svg viewBox="0 0 400 220" preserveAspectRatio="none" className="absolute inset-0 size-full fill-none stroke-white">
-          <path d="M-20 200C80 120 170 210 260 130S380 60 430 90" strokeWidth="34" strokeOpacity=".035" />
-          <path d="M-20 240C90 170 200 250 300 180S400 130 440 150" strokeWidth="18" strokeOpacity=".03" />
+          <path d="M-20 200C80 120 170 210 260 130S380 60 430 90" strokeWidth="34" strokeOpacity=".05" />
+          <path d="M-20 240C90 170 200 250 300 180S400 130 440 150" strokeWidth="18" strokeOpacity=".04" />
         </svg>
       </div>
 

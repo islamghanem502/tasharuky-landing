@@ -287,13 +287,6 @@
   background-size: 240px;
 }
 
-/* Faint diagonal lattice on green panels, a light texture in the back */
-@utility bg-lattice {
-  background-image:
-    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 30px),
-    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 30px);
-}
-
 /* Same drops, white, on the dark green footer */
 @utility bg-drops-light {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%23fff' stroke-opacity='.06' stroke-width='1.5'%3E%3Cpath id='d' d='M12 2.5C9 6.5 5.5 10.6 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.6 15 6.5 12 2.5Z' transform='translate(26 30)'/%3E%3Cuse href='%23d' transform='translate(118 64) rotate(14 12 14) scale(.72)'/%3E%3Cuse href='%23d' transform='translate(58 138) rotate(-10 12 14) scale(.9)'/%3E%3Cuse href='%23d' transform='translate(176 168) scale(.6)'/%3E%3C/svg%3E");
