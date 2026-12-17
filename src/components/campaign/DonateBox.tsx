@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Heart } from '@phosphor-icons/react'
 import type { Campaign, CampaignDetails } from '@/types/content'
 import type { DonationFrequency } from '@/types/api'
 import AmountPicker from '@/components/campaign/AmountPicker'
@@ -33,9 +34,9 @@ export default function DonateBox({ c, gifts }: { c: Campaign; gifts?: CampaignD
   return (
     <section id="support" aria-labelledby="support-title" className="rounded-[24px] bg-white p-5 shadow-lift ring-1 ring-forest/5 sm:p-6">
       <h2 id="support-title" className="text-xl font-extrabold text-ink">
-        {t.supportCampaign}
+        {ended ? t.endedShort : t.supportCampaign}
       </h2>
-      <p className="mt-1 text-sm text-muted">{t.supportHint}</p>
+      <p className="mt-1 text-sm text-muted">{ended ? t.endedThanks : t.supportHint}</p>
 
       <div className="mt-5">
         <p className="flex items-baseline justify-between gap-3">
@@ -59,7 +60,15 @@ export default function DonateBox({ c, gifts }: { c: Campaign; gifts?: CampaignD
       </div>
 
       {ended ? (
-        <p className="mt-5 rounded-xl bg-smoke px-4 py-3 text-center text-sm font-semibold text-muted">{t.campaignEnded}</p>
+        <div className="mt-5 rounded-2xl bg-rose-pale p-4 text-center ring-1 ring-rose/30">
+          <span aria-hidden="true" className="mx-auto grid size-12 place-items-center rounded-full bg-white text-rose-ink ring-4 ring-rose/25">
+            <Heart weight="fill" className="size-6" />
+          </span>
+          <p className="mt-3 font-extrabold text-ink">{t.campaignEnded}</p>
+          <Button href={paths.campaigns} className="mt-4 w-full justify-between">
+            {t.joinNext}
+          </Button>
+        </div>
       ) : (
         <div className="mt-5 grid gap-4">
           <FrequencyToggle value={frequency} onChange={setFrequency} />

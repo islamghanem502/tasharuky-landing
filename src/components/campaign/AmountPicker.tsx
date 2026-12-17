@@ -23,7 +23,9 @@ export default function AmountPicker({ value, onChange }: Props) {
             onClick={() => onChange(String(a))}
             className={cn(
               'h-12 min-w-0 rounded-xl text-[15px] font-bold tabular-nums transition-colors',
-              Number(value) === a ? 'bg-forest text-white' : 'bg-white text-ink ring-1 ring-forest/15 ring-inset hover:bg-green-pale',
+              Number(value) === a
+                ? 'bg-forest text-white'
+                : 'bg-white text-ink ring-1 ring-forest/15 ring-inset hover:bg-green-ink hover:text-white hover:ring-green-ink',
             )}
           >
             {usd(a)}

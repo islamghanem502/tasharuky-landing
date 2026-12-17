@@ -1,4 +1,4 @@
-import { CheckCircle, Users } from '@phosphor-icons/react'
+import { SealCheck, Users } from '@phosphor-icons/react'
 import type { Campaign } from '@/types/content'
 import BrandIcon from '@/components/shared/BrandIcon'
 import Button from '@/components/shared/Button'
@@ -20,7 +20,7 @@ export default function StoryCard({ c, heading: Heading = 'h3', featured }: Prop
   return (
     <article
       className={cn(
-        'group/card flex h-full flex-col rounded-[22px] bg-white p-2 shadow-card ring-1 ring-forest/[.04] transition-shadow duration-300 hover:shadow-card-hover',
+        'group/card flex h-full flex-col rounded-[22px] bg-white p-2 shadow-card ring-1 ring-gold/40 transition-shadow duration-300 hover:shadow-card-hover',
         featured && 'lg:flex-row lg:items-stretch lg:p-3',
       )}
     >
@@ -36,15 +36,15 @@ export default function StoryCard({ c, heading: Heading = 'h3', featured }: Prop
           loading={featured ? undefined : 'lazy'}
           className="size-full object-cover transition-[scale] duration-700 ease-soft group-hover/card:scale-[1.04] motion-reduce:transition-none"
         />
-        <span className="absolute start-3 top-3 flex items-center gap-1.5 rounded-lg bg-green-ink px-2.5 py-1 text-xs font-bold text-white shadow-soft">
-          <CheckCircle aria-hidden="true" weight="fill" className="size-4" />
+        <span className="absolute start-3 top-3 z-[2] flex items-center gap-1.5 rounded-lg bg-gold-ink px-2.5 py-1 text-xs font-bold text-white shadow-soft">
+          <SealCheck aria-hidden="true" weight="fill" className="size-4" />
           {t.completed} · 100%
         </span>
       </div>
 
       <div className={cn('flex flex-1 flex-col px-2.5 pt-4 pb-2', featured && 'lg:justify-center lg:px-8 lg:py-6')}>
-        <p className="flex items-center gap-1.5 text-[13px] font-semibold text-green-ink">
-          <BrandIcon name={c.icon} size={16} className="text-green" />
+        <p className="flex items-center gap-1.5 text-[13px] font-semibold text-gold-ink">
+          <BrandIcon name={c.icon} size={16} className="text-gold-ink [&_[opacity]]:fill-gold" />
           {t.category[c.category]}
         </p>
         <Heading
@@ -57,14 +57,14 @@ export default function StoryCard({ c, heading: Heading = 'h3', featured }: Prop
         {c.impact && <p className={cn('mt-2 text-[14.5px] leading-relaxed text-muted', featured && 'lg:text-base')}>{c.impact}</p>}
 
         <div className="mt-auto pt-4">
-          <div className="flex items-end justify-between gap-3 rounded-2xl bg-green-pale p-3.5">
+          <div className="flex items-end justify-between gap-3 rounded-2xl bg-cream p-3.5">
             <div>
               <p className="text-[13px] font-semibold text-gray">{t.raised}</p>
-              <p className={cn('text-[24px] leading-[1.3] font-extrabold text-forest tabular-nums', featured && 'lg:text-4xl')}>{usd(c.raised)}</p>
+              <p className={cn('text-[24px] leading-[1.3] font-extrabold text-gold-ink tabular-nums', featured && 'lg:text-4xl')}>{usd(c.raised)}</p>
             </div>
             {c.donors !== undefined && (
               <p className="flex items-center gap-1.5 text-[13.5px] font-semibold text-charcoal tabular-nums">
-                <Users aria-hidden="true" weight="duotone" className="size-5 text-green-ink" />
+                <Users aria-hidden="true" weight="duotone" className="size-5 text-gold-ink" />
                 {t.backers(number(c.donors))}
               </p>
             )}

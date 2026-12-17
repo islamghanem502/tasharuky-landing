@@ -28,7 +28,7 @@ export default function App({ locale }: Props) {
       <BrowserRouter basename={locales[locale].base}>
         <Suspense>
           <Routes>
-            <Route path="/" element={<HomePage site={site} content={home} campaigns={campaigns} stories={stories} storiesPage={storiesPage} />} />
+            <Route path="/" element={<HomePage site={site} content={home} campaigns={campaigns} />} />
             <Route path="/campaigns" element={<CampaignsPage site={site} page={campaignsPage} list={campaigns} />} />
             <Route path="/campaigns/:id" element={<CampaignPage site={site} list={campaigns} details={campaignDetails} />} />
             <Route
