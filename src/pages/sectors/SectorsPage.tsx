@@ -19,7 +19,7 @@ export default function SectorsPage({ site, page }: Props) {
   return (
     <>
       <SiteHeader site={site} current="/sectors" />
-      <main>
+      <main id="main">
         <PageHero crumbs={[{ label: t.sectors }]} lead={page.lead} title={page.title} accent={page.accent} text={page.text} />
 
         <section aria-label={t.sectors} className="pb-[calc(var(--section-y)+var(--sheet-r))]">

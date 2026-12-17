@@ -3,7 +3,7 @@ import { Check, ShareNetwork } from '@phosphor-icons/react'
 import { useLocale } from '@/i18n/locale'
 
 // Share the page with the phone's share sheet, or copy its link
-export default function ShareButton({ title }: { title: string }) {
+export default function ShareButton({ title, label }: { title: string; label?: string }) {
   const { t } = useLocale()
   const [copied, setCopied] = useState(false)
 
@@ -26,7 +26,7 @@ export default function ShareButton({ title }: { title: string }) {
       ) : (
         <ShareNetwork aria-hidden="true" weight="bold" className="size-[18px]" />
       )}
-      {t.share}
+      {label ?? t.share}
       <output className="sr-only">{copied ? t.copied : ''}</output>
     </button>
   )

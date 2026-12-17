@@ -1,21 +1,24 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useState, type FormEvent } from 'react'
 import { Navigate, useParams, useSearchParams } from 'react-router'
-import type { DonationFrequency, DonationRequest } from '@/types/api'
 import type { Campaign, CampaignDetails, SiteContent } from '@/types/content'
 import AmountPicker from '@/components/campaign/AmountPicker'
 import FrequencyToggle from '@/components/campaign/FrequencyToggle'
 import { Gift, ShieldCheck } from '@phosphor-icons/react'
+import Checkbox from '@/components/form/Checkbox'
 import Field, { inputClass } from '@/components/form/Field'
+import StepTitle from '@/components/form/StepTitle'
 import PageHero from '@/components/layout/PageHero'
 import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import Button from '@/components/shared/Button'
+import { useNoIndex } from '@/hooks/useNoIndex'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { giftFor, isOpen, usd } from '@/lib/campaign'
 import { DEFAULT_COUNTRY, dialCodes } from '@/lib/countries'
-import { MIN_DONATION, parseAmount, parseFrequency } from '@/lib/donation'
+import { toRequest, validate, type Errors, type Form } from '@/lib/checkout'
+import { parseAmount, parseFrequency } from '@/lib/donation'
 import type { CreateDonation } from '@/services/donations'
 import { cn } from '@/lib/utils'
 import Summary from './Summary'
@@ -30,31 +33,6 @@ export default function ContributePage({ site, list, details, onDonate }: Props)
   const c = list.find((x) => String(x.id) === id)
   if (!c) return <Navigate to="/campaigns" replace />
   return isOpen(c) ? <Checkout site={site} c={c} gifts={details[c.id]?.gifts} onDonate={onDonate} /> : <Navigate to={`/campaigns/${c.id}`} replace />
-}
-
-type Form = {
-  amount: string
-  frequency: DonationFrequency
-  name: string
-  anonymous: boolean
-  email: string
-  country: string // picks the calling code
-  phone: string
-  note: string
-  gift: boolean
-  giftName: string
-  giftEmail: string
-  giftPhone: string
-  agree: boolean
-}
-type Errors = Partial<Record<'amount' | 'name' | 'email' | 'giftName' | 'giftEmail' | 'agree', string>>
-
-const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
-
-// Calling code and number as one value, or nothing when no number was typed
-const fullPhone = (number: string, dial: string) => {
-  const digits = number.replace(/\D/g, '').replace(/^0+/, '')
-  return digits ? `${dial}${digits}` : undefined
 }
 
 type CheckoutProps = { site: SiteContent; c: Campaign; gifts: CampaignDetails['gifts']; onDonate: CreateDonation }
@@ -92,33 +70,15 @@ function Checkout({ site, c, gifts, onDonate }: CheckoutProps) {
   const codes = dialCodes(locale)
   const dial = codes.find((o) => o.code === form.country)?.dial ?? ''
   usePageMeta(`${t.checkout}: ${c.title} — ${site.name}`)
+  useNoIndex()
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
-    const found: Errors = {}
-    if (amount === null) found.amount = t.minAmount(usd(MIN_DONATION))
-    if (!form.name.trim()) found.name = t.required
-    if (!form.email.trim()) found.email = t.required
-    else if (!emailOk(form.email.trim())) found.email = t.invalidEmail
-    if (form.gift) {
-      if (!form.giftName.trim()) found.giftName = t.required
-      if (!form.giftEmail.trim()) found.giftEmail = t.required
-      else if (!emailOk(form.giftEmail.trim())) found.giftEmail = t.invalidEmail
-    }
-    if (!form.agree) found.agree = t.mustAgree
+    const found = validate(form, t)
     setErrors(found)
-    if (Object.keys(found).length || amount === null) return
+    if (Object.keys(found).length) return
 
-    const request: DonationRequest = {
-      campaignId: c.id,
-      amount,
-      currency: 'USD',
-      frequency: form.frequency,
-      donor: { name: form.name.trim(), email: form.email.trim(), phone: fullPhone(form.phone, dial), anonymous: form.anonymous },
-      gift: form.gift ? { name: form.giftName.trim(), email: form.giftEmail.trim(), phone: form.giftPhone.trim() || undefined } : undefined,
-      note: form.note.trim() || undefined,
-      locale,
-    }
+    const request = toRequest(form, c.id, dial, locale)
     setState('sending')
     try {
       const result = await onDonate(request)
@@ -135,7 +95,7 @@ function Checkout({ site, c, gifts, onDonate }: CheckoutProps) {
   return (
     <>
       <SiteHeader site={site} current="/campaigns" />
-      <main>
+      <main id="main">
         <PageHero crumbs={crumbs} lead={t.checkoutLead} title={reference ? t.thanksTitle : t.checkoutTitle} text={reference ? undefined : t.checkoutText} />
 
         <section aria-label={t.checkout} className="pb-[calc(var(--section-y)+var(--sheet-r))]">
@@ -188,9 +148,9 @@ function Checkout({ site, c, gifts, onDonate }: CheckoutProps) {
                         />
                       </Field>
                     </div>
-                    <Check checked={form.anonymous} onChange={(v) => set('anonymous', v)}>
+                    <Checkbox checked={form.anonymous} onChange={(v) => set('anonymous', v)}>
                       {t.anonymous}
-                    </Check>
+                    </Checkbox>
                     <Field id="phone" label={t.phone}>
                       <div dir="ltr" className="flex gap-2">
                         <select
@@ -235,13 +195,13 @@ function Checkout({ site, c, gifts, onDonate }: CheckoutProps) {
                         form.gift ? 'bg-green-pale ring-green-ink/30' : 'bg-smoke ring-transparent',
                       )}
                     >
-                      <Check checked={form.gift} onChange={(v) => set('gift', v)}>
+                      <Checkbox checked={form.gift} onChange={(v) => set('gift', v)}>
                         <span className="flex items-center gap-2 font-bold">
                           <Gift aria-hidden="true" weight="duotone" className="size-5 text-green-ink" />
                           {t.giftTitle}
                         </span>
                         <span className="mt-0.5 block text-[13px] font-normal text-muted">{t.giftHint}</span>
-                      </Check>
+                      </Checkbox>
                       {form.gift && (
                         <div className="mt-4 grid gap-4 sm:grid-cols-2">
                           <Field id="gift-name" label={t.giftName} error={errors.giftName}>
@@ -333,27 +293,5 @@ function Checkout({ site, c, gifts, onDonate }: CheckoutProps) {
       </main>
       <SiteFooter site={site} current="/campaigns" />
     </>
-  )
-}
-
-// Numbered heading of a form step
-function StepTitle({ id, n, children }: { id: string; n: number; children: string }) {
-  return (
-    <h2 id={id} className="flex items-center gap-3 text-lg font-extrabold text-ink">
-      <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-green-ink text-sm text-white tabular-nums">
-        {n}
-      </span>
-      {children}
-    </h2>
-  )
-}
-
-// Checkbox with a label that may hold more than text
-function Check({ checked, onChange, children }: { checked: boolean; onChange: (checked: boolean) => void; children: ReactNode }) {
-  return (
-    <label className="flex cursor-pointer items-start gap-3 text-[14.5px] text-ink">
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-green-ink" />
-      <span>{children}</span>
-    </label>
   )
 }

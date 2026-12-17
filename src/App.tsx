@@ -12,16 +12,21 @@ const CampaignPage = lazy(() => import('@/pages/campaign/CampaignPage'))
 const CampaignsPage = lazy(() => import('@/pages/campaigns/CampaignsPage'))
 const ContactPage = lazy(() => import('@/pages/contact/ContactPage'))
 const ContributePage = lazy(() => import('@/pages/contribute/ContributePage'))
+const JoinPage = lazy(() => import('@/pages/join/JoinPage'))
+const NewsPage = lazy(() => import('@/pages/news/NewsPage'))
+const NewsPostPage = lazy(() => import('@/pages/news/NewsPostPage'))
 const HowItWorksPage = lazy(() => import('@/pages/how-it-works/HowItWorksPage'))
 const PolicyPage = lazy(() => import('@/pages/policy/PolicyPage'))
 const SectorsPage = lazy(() => import('@/pages/sectors/SectorsPage'))
 const StoriesPage = lazy(() => import('@/pages/stories/StoriesPage'))
+const VideosPage = lazy(() => import('@/pages/videos/VideosPage'))
 
 type Props = { locale: Locale }
 
 // Routes. Pages get data as props; the checkout and contact pages also get the function that sends their data.
 export default function App({ locale }: Props) {
-  const { site, home, campaigns, campaignsPage, campaignDetails, stories, storiesPage, sectors, howItWorks, policies, contact } = content[locale]
+  const { site, home, campaigns, campaignsPage, campaignDetails, stories, storiesPage, sectors, howItWorks, policies, contact, news, newsPage, videos, join } =
+    content[locale]
 
   return (
     <LocaleContext value={locale}>
@@ -39,6 +44,10 @@ export default function App({ locale }: Props) {
             <Route path="/stories/:id" element={<CampaignPage site={site} list={stories} details={campaignDetails} kind="story" />} />
             <Route path="/sectors" element={<SectorsPage site={site} page={sectors} />} />
             <Route path="/how-it-works" element={<HowItWorksPage site={site} page={howItWorks} />} />
+            <Route path="/news" element={<NewsPage site={site} page={newsPage} list={news} />} />
+            <Route path="/news/:id" element={<NewsPostPage site={site} list={news} />} />
+            <Route path="/videos" element={<VideosPage site={site} page={videos} />} />
+            <Route path="/join" element={<JoinPage site={site} page={join} />} />
             <Route path="/contact" element={<ContactPage site={site} page={contact} onSend={sendContact} />} />
             <Route path="/policies/:slug" element={<PolicyPage site={site} list={policies} />} />
             <Route path="*" element={<Navigate to="/" replace />} />

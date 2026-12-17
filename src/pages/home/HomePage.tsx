@@ -22,7 +22,7 @@ export default function HomePage({ site, content, campaigns }: Props) {
   return (
     <>
       <SiteHeader site={site} />
-      <main>
+      <main id="main">
         <Hero hero={content.hero} donateHref={site.donateHref} />
         <Campaigns campaigns={content.campaigns} list={campaigns.filter(isOpen)} />
         <About about={content.about} />

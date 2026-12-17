@@ -18,6 +18,7 @@ export const site: SiteContent = {
       children: [
         { label: 'Who we are', href: '#about' },
         { label: 'Our vision', href: '#vision' },
+        { label: 'Join us', href: '/join' },
       ],
     },
     { label: 'How it works', children: [{ label: 'How we work', href: '/how-it-works' }, ...policies] },
@@ -28,6 +29,14 @@ export const site: SiteContent = {
         { label: 'Campaigns', href: '/campaigns' },
         { label: 'Success stories', href: '/stories' },
         { label: 'Sectors', href: '/sectors' },
+      ],
+    },
+    {
+      label: 'Media',
+      expand: true,
+      children: [
+        { label: 'News', href: '/news' },
+        { label: 'Videos', href: '/videos' },
       ],
     },
     { label: 'Contact', href: '/contact' },

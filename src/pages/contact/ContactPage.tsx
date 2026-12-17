@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { CheckCircle, Clock, EnvelopeSimple, MapPin, Phone } from '@phosphor-icons/react'
+import { useSearchParams } from 'react-router'
 import type { ContactPage as PageContent, SiteContent } from '@/types/content'
 import WhatsappIcon from '@/components/brand/WhatsappIcon'
 import Field, { inputClass } from '@/components/form/Field'
@@ -21,7 +22,10 @@ const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
 export default function ContactPage({ site, page, onSend }: Props) {
   const { t, locale } = useLocale()
   const { contact } = site
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  // ?topic=volunteer opens the form with a first line already in the message
+  const topic = useSearchParams()[0].get('topic')
+  const start = (topic && page.topics?.[topic]) || ''
+  const [form, setForm] = useState({ name: '', email: '', message: start })
   const [errors, setErrors] = useState<Errors>({})
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
   const set = (key: keyof typeof form, value: string) => setForm((f) => ({ ...f, [key]: value }))
@@ -55,7 +59,7 @@ export default function ContactPage({ site, page, onSend }: Props) {
   return (
     <>
       <SiteHeader site={site} current="/contact" />
-      <main>
+      <main id="main">
         <PageHero crumbs={[{ label: t.contactPage }]} lead={page.lead} title={page.title} accent={page.accent} text={page.text} />
 
         <section aria-label={t.contactPage} className="pb-[calc(var(--section-y)+var(--sheet-r))]">
@@ -70,7 +74,7 @@ export default function ContactPage({ site, page, onSend }: Props) {
                 <button
                   type="button"
                   onClick={() => {
-                    setForm({ name: '', email: '', message: '' })
+                    setForm({ name: '', email: '', message: start })
                     setState('idle')
                   }}
                   className="mt-6 text-[15px] font-semibold text-green-ink underline underline-offset-4"

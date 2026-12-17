@@ -180,6 +180,7 @@ export type ContactPage = {
   title: string
   accent: string // last words, underlined
   text: string // also the page's meta description
+  topics?: Record<string, string> // ?topic=<key> opens the form with this text in the message (from the join page)
 }
 
 // Success stories page: the completed campaigns, with a call to join the next one
@@ -189,4 +190,47 @@ export type StoriesPage = {
   accent: string // last words, underlined
   text: string // also the page's meta description
   cta: { title: string; text: string }
+}
+
+// News: short reports from the field, newest first
+export type NewsPost = {
+  id: number // its page is built from it
+  title: string
+  date: string // yyyy-mm-dd
+  excerpt: string // on the card, also the page's meta description
+  image: Image
+  body: string[] // paragraphs
+}
+
+export type NewsPage = {
+  lead: string
+  title: string
+  accent: string // last words, underlined
+  text: string // also the page's meta description
+}
+
+// A field video from YouTube
+export type Video = { id: string; title: string; poster: string }
+
+// Videos page: the association's field videos, with a call to back a campaign
+export type VideosPage = {
+  lead: string
+  title: string
+  accent: string // last words, underlined
+  text: string // also the page's meta description
+  videos: Video[]
+  cta: { title: string; text: string }
+}
+
+// Join page: ways to take part. `topic` is a key of the contact page's `topics`, which opens the form with that text; without it the way leads to the campaigns.
+export type JoinWay = { id: 'volunteer' | 'share' | 'partner'; title: string; text: string; action: string; topic?: 'volunteer' | 'partner' }
+
+export type JoinPage = {
+  lead: string
+  title: string
+  accent: string // last words, underlined
+  text: string // also the page's meta description
+  ways: JoinWay[]
+  stepsTitle: string
+  steps: Step[] // what happens after a message is sent
 }

@@ -64,7 +64,7 @@ export default function CampaignsPage({ site, page, list }: Props) {
   return (
     <>
       <SiteHeader site={site} current="/campaigns" />
-      <main>
+      <main id="main">
         <Intro page={page} list={list} />
 
         <section id="campaigns" aria-label={t.campaigns} className="pb-[calc(var(--section-y)+var(--sheet-r))]">

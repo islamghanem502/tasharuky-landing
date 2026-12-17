@@ -36,7 +36,7 @@ export default function StoriesPage({ site, page, list }: Props) {
   return (
     <>
       <SiteHeader site={site} current="/stories" />
-      <main>
+      <main id="main">
         <PageHero
           tone="gold"
           crumbs={[{ label: t.stories }]}

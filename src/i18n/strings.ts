@@ -4,6 +4,7 @@ export type Locale = 'ar' | 'en'
 
 const ar = {
   // header
+  skipToContent: 'تخطَّ إلى المحتوى',
   menu: 'القائمة',
   closeMenu: 'إغلاق القائمة',
   home: 'الصفحة الرئيسية',
@@ -143,6 +144,19 @@ const ar = {
   playVideo: 'تشغيل الفيديو',
   videoOf: 'فيديو الحملة',
   viewDetails: 'عرض التفاصيل',
+  // news, videos, join
+  news: 'الأخبار',
+  allNews: 'كل الأخبار',
+  readNews: 'اقرأ الخبر',
+  relatedNews: 'أخبار أخرى',
+  backToNews: 'العودة إلى الأخبار',
+  videos: 'الفيديوهات',
+  joinUs: 'انضم إلينا',
+  // Arabic counts: 1 and 2 are single words, 3 to 10 take the plural
+  videoCount: (n: number) => (n === 1 ? 'فيديو واحد' : n === 2 ? 'فيديوهان' : n <= 10 ? `${n} فيديوهات` : `${n} فيديو`),
+  newsCount: (n: number) => (n === 1 ? 'خبر واحد' : n === 2 ? 'خبران' : n <= 10 ? `${n} أخبار` : `${n} خبرًا`),
+  shareNews: 'شارك الخبر',
+  watchOnYoutube: 'شاهد على يوتيوب',
   // contact page
   contactPage: 'تواصل معنا',
   yourMessage: 'رسالتك',
@@ -157,6 +171,7 @@ const ar = {
 export type Strings = typeof ar
 
 const en: Strings = {
+  skipToContent: 'Skip to content',
   menu: 'Menu',
   closeMenu: 'Close menu',
   home: 'Home page',
@@ -287,6 +302,18 @@ const en: Strings = {
   playVideo: 'Play video',
   videoOf: 'Campaign video',
   viewDetails: 'View details',
+  // news, videos, join
+  news: 'News',
+  allNews: 'All news',
+  readNews: 'Read the story',
+  relatedNews: 'More news',
+  backToNews: 'Back to news',
+  videos: 'Videos',
+  joinUs: 'Join us',
+  videoCount: (n: number) => (n === 1 ? '1 video' : `${n} videos`),
+  newsCount: (n: number) => (n === 1 ? '1 story' : `${n} stories`),
+  shareNews: 'Share this story',
+  watchOnYoutube: 'Watch on YouTube',
   contactPage: 'Contact us',
   yourMessage: 'Your message',
   sendMessage: 'Send message',
