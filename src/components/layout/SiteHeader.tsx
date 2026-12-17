@@ -13,10 +13,10 @@ type Props = { site: SiteContent; current?: string }
 
 // each link lights in place; the current section stays lit
 const link =
-  'block rounded-full px-4 py-1.5 text-[15px] font-medium text-white/75 transition-colors duration-200 hover:bg-white/[.07] hover:text-white aria-[current]:bg-white/10 aria-[current]:font-semibold aria-[current]:text-white xl:px-5'
-const ring = 'ring-1 ring-white/20 transition-colors duration-200 hover:bg-white/10 hover:ring-white/40'
+  'block rounded-full px-4 py-1.5 text-[15px] font-medium text-forest/75 transition-colors duration-200 hover:bg-forest/[.05] hover:text-forest aria-[current]:bg-green-pale aria-[current]:font-semibold aria-[current]:text-green-ink xl:px-5'
+const ring = 'ring-1 ring-forest/15 transition-colors duration-200 hover:bg-green-pale hover:ring-forest/30'
 
-// Header over the hero: clear at the top, dark green once the page scrolls; always dark green on other pages.
+// Header over the white hero: clear at the top, white with a shadow once the page scrolls; always white on other pages.
 // Phones get a drop-down menu.
 export default function SiteHeader({ site, current }: Props) {
   const [open, setOpen] = useState(false)
@@ -49,18 +49,18 @@ export default function SiteHeader({ site, current }: Props) {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 [&_:focus-visible]:outline-orange',
-        solid ? 'bg-forest/95 shadow-[0_12px_32px_-20px_rgb(1_34_25/0.9)] backdrop-blur-md' : 'bg-transparent',
+        'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300',
+        solid ? 'bg-white/95 shadow-[0_12px_32px_-22px_rgb(1_34_25/0.45)] backdrop-blur-md' : 'bg-transparent',
       )}
     >
       <div
         className={cn(
           'wrap flex h-(--nav-h) items-center justify-between gap-3 border-b transition-colors duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr]',
-          solid ? 'border-transparent' : 'border-white/10',
+          solid ? 'border-transparent' : 'border-forest/10',
         )}
       >
         <a href={current ? paths.home : '#top'} className="justify-self-start py-1" onClick={close}>
-          <img src="/images/brand/mark-white-sm.webp" alt={site.name} width={150} height={128} className="h-10 w-auto sm:h-11" />
+          <img src="/images/brand/mark-green-sm.webp" alt={site.name} width={150} height={128} className="h-10 w-auto sm:h-11" />
         </a>
 
         <nav aria-label={t.menu} className="hidden lg:block">
@@ -85,7 +85,7 @@ export default function SiteHeader({ site, current }: Props) {
           >
             <WhatsappIcon className="size-[22px] text-whatsapp" />
           </a>
-          <LanguageLink short className={cn('grid h-10 min-w-10 place-items-center rounded-full px-3 text-[14px] font-semibold text-white', ring)} />
+          <LanguageLink short className={cn('grid h-10 min-w-10 place-items-center rounded-full px-3 text-[14px] font-semibold text-forest', ring)} />
           <Button href={to(site.donateHref)} small className="lg:h-10 lg:text-[14px]">
             {t.contribute}
           </Button>
@@ -97,25 +97,25 @@ export default function SiteHeader({ site, current }: Props) {
             aria-label={open ? t.closeMenu : t.menu}
             onClick={() => setOpen(!open)}
           >
-            <span className="absolute inset-x-[12px] top-[15px] h-0.5 rounded-sm bg-white transition-transform duration-250 group-aria-expanded:translate-y-[3.5px] group-aria-expanded:rotate-45" />
-            <span className="absolute inset-x-[12px] top-[22px] h-0.5 rounded-sm bg-white transition-transform duration-250 group-aria-expanded:-translate-y-[3.5px] group-aria-expanded:-rotate-45" />
+            <span className="absolute inset-x-[12px] top-[15px] h-0.5 rounded-sm bg-forest transition-transform duration-250 group-aria-expanded:translate-y-[3.5px] group-aria-expanded:rotate-45" />
+            <span className="absolute inset-x-[12px] top-[22px] h-0.5 rounded-sm bg-forest transition-transform duration-250 group-aria-expanded:-translate-y-[3.5px] group-aria-expanded:-rotate-45" />
           </button>
         </div>
       </div>
 
       {open && (
         <nav id="site-menu" aria-label={t.menu} className="wrap origin-top pt-1 pb-5 motion-safe:animate-drop lg:hidden">
-          <ul className="divide-y divide-white/10">
+          <ul className="divide-y divide-forest/10">
             {site.nav.map((l) => (
               <li key={l.href}>
                 <a
                   href={to(l.href)}
                   onClick={close}
                   aria-current={mark(l.href)}
-                  className="flex items-center justify-between py-3.5 text-[17px] font-medium text-white/85 aria-[current]:font-semibold aria-[current]:text-white"
+                  className="flex items-center justify-between py-3.5 text-[17px] font-medium text-forest/80 aria-[current]:font-semibold aria-[current]:text-green-ink"
                 >
                   {l.label}
-                  <span aria-hidden="true" className="size-1.5 rounded-full bg-orange opacity-0 [[aria-current]>&]:opacity-100" />
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-green opacity-0 [[aria-current]>&]:opacity-100" />
                 </a>
               </li>
             ))}
@@ -124,7 +124,7 @@ export default function SiteHeader({ site, current }: Props) {
             href={site.contact.whatsapp}
             target="_blank"
             rel="noreferrer"
-            className="mt-3 flex items-center justify-between rounded-2xl bg-white/10 px-4 py-3.5 text-[15px] font-semibold text-white"
+            className="mt-3 flex items-center justify-between rounded-2xl bg-green-pale px-4 py-3.5 text-[15px] font-semibold text-forest"
           >
             {t.chatWhatsapp}
             <WhatsappIcon className="size-[22px] text-whatsapp" />

@@ -1,17 +1,15 @@
-import { Users } from '@phosphor-icons/react'
 import type { Campaign } from '@/types/content'
-import ProgressBar from '@/components/campaign/ProgressBar'
+import Liquid from '@/components/campaign/Liquid'
 import BrandIcon from '@/components/shared/BrandIcon'
 import Button from '@/components/shared/Button'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
-import { cardShadow, daysLeft, pct, tone, usd } from '@/lib/campaign'
+import { daysLeft, left, pct, usd } from '@/lib/campaign'
 import { number } from '@/lib/format'
-import { cn } from '@/lib/utils'
 
 type Props = { c: Campaign; heading?: 'h2' | 'h3' }
 
-// Open campaign card: photo to the edges, thick bar, the same contribute button as everywhere
+// Open campaign card: inset photo, a panel with the filling circle, then the contribute button and what is still needed
 export default function CampaignCard({ c, heading: Heading = 'h3' }: Props) {
   const { t } = useLocale()
   const paths = usePaths()
@@ -20,55 +18,53 @@ export default function CampaignCard({ c, heading: Heading = 'h3' }: Props) {
   const to = paths.campaign(c.id)
 
   return (
-    <article
-      className={cn(
-        'flex h-full flex-col overflow-hidden rounded-[28px] bg-white ring-1 ring-forest/[.05] transition-[translate,box-shadow] duration-300 ease-soft hover:-translate-y-1',
-        cardShadow,
-      )}
-    >
-      <div className="relative">
-        <img src={c.image} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" />
-        {days > 0 && <span className="absolute start-4 top-4 rounded-full bg-white px-3 py-1 text-xs font-bold text-forest shadow-sm">{t.daysLeft(days)}</span>}
+    <article className="group/card flex h-full flex-col rounded-[22px] bg-white p-2 shadow-card ring-1 ring-forest/[.04] transition-shadow duration-300 hover:shadow-card-hover">
+      {/* photo inset 8px: inner radius 22 - 8 */}
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-green-pale">
+        <img
+          src={c.image}
+          alt=""
+          loading="lazy"
+          className="size-full object-cover transition-[scale] duration-700 ease-soft group-hover/card:scale-[1.04] motion-reduce:transition-none"
+        />
+        <span className="absolute start-3 top-3 flex items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-bold text-green-ink">
+          <BrandIcon name={c.icon} size={16} />
+          {t.category[c.category]}
+        </span>
+        {days > 0 && <span className="absolute end-3 top-3 rounded-lg bg-forest/85 px-2.5 py-1 text-xs font-bold text-white">{t.daysLeft(days)}</span>}
       </div>
 
-      <div className="flex flex-1 flex-col px-5 pt-5 sm:px-6">
-        <p className="flex items-center gap-1.5 text-[13px] font-bold text-green-ink">
-          <BrandIcon name={c.icon} size={18} />
-          {t.category[c.category]}
-        </p>
-        <Heading className="mt-1.5 line-clamp-2 text-lg leading-snug font-bold text-forest">
+      <div className="flex flex-1 flex-col px-2.5 pt-4 pb-2">
+        <Heading className="line-clamp-2 text-lg leading-snug font-bold text-forest">
           <a href={to} className="transition-colors hover:text-green-ink">
             {c.title}
           </a>
         </Heading>
 
-        <div className="mt-auto pt-5">
-          <ProgressBar value={v} label={t.raisedFor(c.title)} className="h-7 bg-forest/[.07]" fill={tone(c)}>
-            <span dir="ltr">{v}%</span>
-          </ProgressBar>
-          <p className="mt-3 flex justify-between gap-3 text-[13px] text-muted">
-            <span>
-              {t.raised} <b className="text-forest">{usd(c.raised)}</b>
-            </span>
-            <span>
-              {t.goal} <b className="text-forest">{usd(c.target)}</b>
-            </span>
-          </p>
-        </div>
-      </div>
+        {/* panel and button pinned to the bottom so cards line up */}
+        <div className="mt-auto pt-4">
+          <div className="flex items-center gap-3.5 rounded-2xl bg-green-pale p-3">
+            <Liquid value={v} label={t.raisedPct(v)} />
+            <div className="min-w-0">
+              <p className="text-[13px] font-bold text-green-ink">{t.raised}</p>
+              <p className="text-[22px] leading-[1.3] font-extrabold text-forest tabular-nums">{usd(c.raised)}</p>
+              <p className="text-[13px] text-muted tabular-nums">
+                {t.of} {usd(c.target)}
+                {c.donors !== undefined && <> · {t.backers(number(c.donors))}</>}
+              </p>
+            </div>
+          </div>
 
-      {/* wraps on narrow cards: the button then sits under the count */}
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-3 px-5 pb-5 sm:px-6 sm:pb-6">
-        {c.donors !== undefined && (
-          <p className="flex items-center gap-1.5 text-[13px] text-muted">
-            <Users aria-hidden="true" className="size-4 shrink-0" />
-            {t.contributors(number(c.donors))}
-          </p>
-        )}
-        <Button href={paths.contribute(c.id)} className="ms-auto">
-          {t.contributeNow}
-          <span className="sr-only">: {c.title}</span>
-        </Button>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <Button href={paths.contribute(c.id)} small>
+              {t.contributeNow}
+              <span className="sr-only">: {c.title}</span>
+            </Button>
+            <p className="text-[13px] text-muted tabular-nums">
+              {t.stillNeeded} <b className="text-base font-extrabold text-forest">{usd(left(c))}</b>
+            </p>
+          </div>
+        </div>
       </div>
     </article>
   )

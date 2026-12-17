@@ -21,5 +21,5 @@ const icons: Record<IconName, PhosphorIcon> = {
 // Duotone icon in brand colors
 export default function BrandIcon({ name, className, ...rest }: { name: IconName } & IconProps) {
   const Icon = icons[name]
-  return <Icon aria-hidden="true" weight="duotone" className={cn('[&_[opacity]]:fill-orange [&_[opacity]]:opacity-90', className)} {...rest} />
+  return <Icon aria-hidden="true" weight="duotone" className={cn('[&_[opacity]]:fill-green-light [&_[opacity]]:opacity-60', className)} {...rest} />
 }

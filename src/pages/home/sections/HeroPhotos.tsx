@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { Slide } from '@/types/content'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useLocale } from '@/i18n/locale'
@@ -16,10 +16,11 @@ const stand =
 const small = (src: string) => src.replace(/\.webp$/, '-800.webp')
 const thumb = (src: string) => src.replace(/\.webp$/, '-thumb.webp')
 
-// Field photos in a round frame on a white stand, with a dotted orbit behind.
+// Field photos in a round frame on a pale green stand, with a dotted orbit behind.
 // The side photos switch slides; the middle button pauses, its ring shows the time left.
 export default function HeroPhotos({ slides, className }: Props) {
   const reduced = useReducedMotion()
+  const fade = useId()
   const { t } = useLocale()
   const ref = useRef<HTMLElement>(null)
   const [active, setActive] = useState(0)
@@ -62,11 +63,17 @@ export default function HeroPhotos({ slides, className }: Props) {
 
   return (
     <section ref={ref} aria-roledescription={t.gallery} aria-label={t.fromField} className={cn('group/photos @container relative aspect-[560/640]', className)}>
-      {/* behind: a dotted orbit, a green crescent and the white stand */}
+      {/* behind: a dotted orbit, a green crescent and the stand, which fades into the white below */}
       <svg aria-hidden="true" viewBox="0 0 560 640" className="absolute inset-0 size-full overflow-visible ltr:-scale-x-100">
-        <circle cx="280" cy="262" r="258" fill="none" strokeWidth="1.5" strokeDasharray="1 9" strokeLinecap="round" className="stroke-white/35" />
+        <circle cx="280" cy="262" r="258" fill="none" strokeWidth="1.5" strokeDasharray="1 9" strokeLinecap="round" className="stroke-forest/25" />
         <circle cx="258" cy="244" r="230" className="fill-green" />
-        <path d={stand} className="fill-white" />
+        <defs>
+          <linearGradient id={fade} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0.45" className="[stop-color:var(--color-green-pale)]" />
+            <stop offset="1" className="[stop-color:var(--color-white)]" />
+          </linearGradient>
+        </defs>
+        <path d={stand} fill={`url(#${fade})`} />
       </svg>
 
       {/* photos in the circle, crossfading */}
@@ -123,7 +130,7 @@ export default function HeroPhotos({ slides, className }: Props) {
 
         {reduced ? (
           // no autoplay: the middle shows the count
-          <span className="order-2 grid size-[clamp(50px,12cqw,66px)] place-items-center rounded-full bg-orange text-[13px] font-bold text-forest-deep tabular-nums">
+          <span className="order-2 grid size-[clamp(50px,12cqw,66px)] place-items-center rounded-full bg-green-ink text-[13px] font-bold text-white tabular-nums">
             {active + 1}/{n}
           </span>
         ) : (
@@ -131,7 +138,7 @@ export default function HeroPhotos({ slides, className }: Props) {
             type="button"
             aria-label={paused ? t.play : t.pause}
             onClick={() => setPaused(!paused)}
-            className="order-2 relative grid size-[clamp(50px,12cqw,66px)] place-items-center rounded-full bg-orange text-white shadow-[0_10px_22px_-8px_color-mix(in_oklab,var(--color-orange)_90%,transparent)] transition-transform duration-300 ease-soft hover:scale-105"
+            className="order-2 relative grid size-[clamp(50px,12cqw,66px)] place-items-center rounded-full bg-green-ink text-white shadow-[0_10px_22px_-8px_color-mix(in_oklab,var(--color-green-ink)_90%,transparent)] transition-transform duration-300 ease-soft hover:scale-105"
           >
             {/* ring fills until the next photo; restarts with each photo */}
             <svg aria-hidden="true" viewBox="0 0 40 40" className="absolute inset-[3px] -rotate-90">

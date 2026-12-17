@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-type Variant = 'accent' | 'outline'
+type Variant = 'primary' | 'outline'
 
 type Props = {
   href: string
@@ -14,26 +14,26 @@ type Props = {
 
 // Colors per variant; --sweep is the hover fill
 const variants: Record<Variant, string> = {
-  accent:
-    'bg-orange text-forest-deep ring-orange [--sweep:var(--color-white)] hover:text-forest shadow-[0_14px_30px_-16px_color-mix(in_oklab,var(--color-orange)_85%,transparent)]',
-  outline: 'bg-white text-forest ring-forest/20 [--sweep:var(--color-green-pale)] hover:ring-forest/40',
+  primary:
+    'border-transparent bg-green-ink text-white [--sweep:var(--color-forest)] shadow-[0_10px_24px_-14px_rgb(2_126_88/0.55)] hover:shadow-[0_16px_30px_-14px_rgb(2_126_88/0.6)]',
+  outline: 'border-line bg-white text-forest [--sweep:var(--color-green-pale)] shadow-soft hover:border-green/40',
 }
-const circles: Record<Variant, string> = {
-  accent: 'bg-white text-forest-deep group-hover:bg-orange',
-  outline: 'bg-forest text-white',
+const boxes: Record<Variant, string> = {
+  primary: 'bg-white text-green-ink',
+  outline: 'bg-green-pale text-green-ink group-hover:bg-green-ink group-hover:text-white',
 }
 
-// Pill button with a label and an arrow in a circle
-export default function Button({ href, variant = 'accent', arrow = true, small, children, className }: Props) {
+// Button with a label and an arrow in a small square box
+export default function Button({ href, variant = 'primary', arrow = true, small, children, className }: Props) {
   return (
     <a
       href={href}
       className={cn(
-        'group relative isolate inline-flex shrink-0 items-center justify-center gap-3 overflow-hidden rounded-full leading-none font-bold whitespace-nowrap ring-2 ring-inset',
-        'transition-[box-shadow,color,scale] duration-300 active:scale-[0.98]',
+        'group relative isolate inline-flex shrink-0 items-center justify-center gap-3.5 overflow-hidden rounded-xl border-[1.5px] leading-none font-bold whitespace-nowrap',
+        'transition-[border-color,box-shadow,color,scale] duration-300 active:scale-[0.98]',
         'before:absolute before:inset-0 before:-z-10 before:origin-right before:scale-x-0 ltr:before:origin-left before:bg-(--sweep) before:transition-transform before:duration-500 before:ease-swing hover:before:scale-x-100 motion-reduce:before:transition-none',
-        small ? 'h-10 text-[14px] lg:h-11 lg:text-[15px]' : 'h-12 text-[15px] sm:h-14 sm:text-[17px]',
-        arrow ? (small ? 'ps-4 pe-1 lg:ps-5 lg:pe-1.5' : 'ps-5 pe-1.5 sm:ps-7 sm:pe-2') : small ? 'px-5' : 'px-6 sm:px-8',
+        small ? 'h-10 text-[14px] lg:h-11 lg:text-[15px]' : 'h-12 text-[15px] sm:h-[52px] sm:text-base',
+        arrow ? (small ? 'ps-4 pe-[5px] lg:ps-[18px]' : 'ps-5 pe-1.5 sm:ps-[22px]') : small ? 'px-5' : 'px-6 sm:px-[26px]',
         variants[variant],
         className,
       )}
@@ -42,7 +42,11 @@ export default function Button({ href, variant = 'accent', arrow = true, small, 
       {arrow && (
         <span
           aria-hidden="true"
-          className={cn('grid place-items-center rounded-full transition-colors duration-300', small ? 'size-8' : 'size-9 sm:size-10', circles[variant])}
+          className={cn(
+            'grid place-items-center transition-colors duration-300',
+            small ? 'size-[30px] rounded-lg lg:size-[34px]' : 'size-9 rounded-[9px] sm:size-10',
+            boxes[variant],
+          )}
         >
           <Arrow />
         </span>
@@ -51,22 +55,22 @@ export default function Button({ href, variant = 'accent', arrow = true, small, 
   )
 }
 
-// Arrow leaves forward on hover, a new one comes in behind it
+// Diagonal arrow (up and forward): it flies out on hover and a copy slides in
 function Arrow() {
   return (
     <span className="grid size-[18px] overflow-hidden ltr:-scale-x-100">
-      {['group-hover:-translate-x-[150%]', 'translate-x-[150%] group-hover:translate-x-0'].map((motion) => (
+      {['group-hover:-translate-[160%]', 'translate-[160%] group-hover:translate-0'].map((motion) => (
         <svg
           key={motion}
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth={2.4}
+          strokeWidth={2.2}
           strokeLinecap="round"
           strokeLinejoin="round"
           className={cn('size-full [grid-area:1/1] transition-transform duration-500 ease-swing motion-reduce:transition-none', motion)}
         >
-          <path d="M19 12H5m6-6-6 6 6 6" />
+          <path d="M17 17 7 7M7 16V7h9" />
         </svg>
       ))}
     </span>

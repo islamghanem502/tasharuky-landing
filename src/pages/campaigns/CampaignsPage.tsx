@@ -146,12 +146,12 @@ function Intro({ page, list }: { page: PageContent; list: Campaign[] }) {
 
         <div className="mt-6 grid items-end gap-8 sm:mt-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12">
           <div>
-            <p className="flex items-center gap-2 text-[13px] font-bold text-clay sm:text-sm">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-orange" />
+            <p className="flex items-center gap-2 text-[13px] font-bold text-green-ink sm:text-sm">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-green" />
               {page.lead}
             </p>
             <h1 id="page-title" className="mt-2 text-[clamp(1.9rem,4vw,3rem)] leading-tight font-bold text-balance text-forest">
-              {page.title} <Underline className="fill-orange">{page.accent}</Underline>
+              {page.title} <Underline className="fill-green-light">{page.accent}</Underline>
             </h1>
             <p className="mt-4 max-w-[36em] text-[15px] text-muted sm:text-base">{page.text}</p>
           </div>

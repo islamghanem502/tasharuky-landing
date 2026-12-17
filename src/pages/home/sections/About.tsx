@@ -21,15 +21,15 @@ export default function About({ about }: Props) {
 
   return (
     <section id="about" aria-labelledby="about-title" className="bg-[linear-gradient(to_bottom,var(--color-white)_50%,var(--color-green-pale)_50%)]">
-      <div className="bg-forest text-white [&_:focus-visible]:outline-orange" style={{ clipPath: tear }}>
+      <div className="bg-forest text-white [&_:focus-visible]:outline-green-light" style={{ clipPath: tear }}>
         <div className="wrap grid items-center gap-x-14 gap-y-10 py-[calc(var(--section-y)+8px)] lg:grid-cols-[1fr_400px] xl:grid-cols-[1fr_440px] xl:gap-x-20">
           <div>
             <p className="flex items-center gap-2 text-[13px] font-bold text-green-light sm:text-sm">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-orange" />
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-green-light" />
               {about.area} · {t.since} {about.since}
             </p>
             <h2 id="about-title" className="mt-2 text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold">
-              {about.title} <Underline className="fill-orange">{about.accent}</Underline>
+              {about.title} <Underline className="fill-green-light">{about.accent}</Underline>
             </h2>
             <p className="mt-4 max-w-[36em] text-[15px] text-white/80 sm:text-base">{about.text}</p>
 
@@ -50,7 +50,7 @@ export default function About({ about }: Props) {
             {/* counters from the site, counting up when seen */}
             <ul ref={ref} className="mt-7 flex gap-8 sm:gap-12">
               {about.figures.map((f, i) => (
-                <li key={f.label} className="border-s-2 border-orange ps-4">
+                <li key={f.label} className="border-s-2 border-green-light ps-4">
                   <b className="block text-[clamp(1.8rem,3vw,2.4rem)] leading-none text-green-light tabular-nums">{number(values[i])}</b>
                   <span className="mt-2 block text-sm text-white/70">{f.label}</span>
                 </li>

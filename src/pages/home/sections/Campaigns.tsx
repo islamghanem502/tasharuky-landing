@@ -24,12 +24,12 @@ export default function Campaigns({ campaigns, list }: Props) {
   return (
     <section id="campaigns" aria-labelledby="campaigns-title" className="section-y bg-white">
       <div className="wrap">
-        <p className="flex items-center gap-2 text-[13px] font-bold text-clay sm:text-sm">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-orange" />
+        <p className="flex items-center gap-2 text-[13px] font-bold text-green-ink sm:text-sm">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-green" />
           {campaigns.lead}
         </p>
         <h2 id="campaigns-title" className="mt-2 text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold text-forest">
-          {campaigns.title} <Underline className="fill-orange">{campaigns.accent}</Underline>
+          {campaigns.title} <Underline className="fill-green-light">{campaigns.accent}</Underline>
         </h2>
         <p className="mt-4 max-w-[36em] text-[15px] text-muted sm:text-base">{campaigns.text}</p>
 
@@ -81,7 +81,7 @@ function Rail({ children }: { children: ReactNode[] }) {
         <div className="flex items-center gap-4">
           <a
             href={paths.campaigns}
-            className="inline-flex items-center gap-2 text-[15px] font-semibold whitespace-nowrap text-forest underline decoration-forest/25 decoration-[1.5px] underline-offset-[8px] transition-colors hover:decoration-orange"
+            className="inline-flex items-center gap-2 text-[15px] font-semibold whitespace-nowrap text-forest underline decoration-forest/25 decoration-[1.5px] underline-offset-[8px] transition-colors hover:decoration-green"
           >
             {t.allCampaigns}
             <ArrowLeft aria-hidden="true" weight="bold" className="size-4 ltr:rotate-180" />
@@ -149,13 +149,13 @@ function Featured({ c }: { c: Campaign }) {
   return (
     <article
       className={cn(
-        'mt-8 grid overflow-hidden rounded-[32px] bg-forest text-white [&_:focus-visible]:outline-orange sm:mt-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]',
+        'mt-8 grid overflow-hidden rounded-[32px] bg-forest text-white [&_:focus-visible]:outline-green-light sm:mt-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]',
         cardShadow,
       )}
     >
       <div className="relative min-h-[240px] sm:min-h-[300px]">
         <img src={c.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
-        {days > 0 && <span className="absolute start-4 top-4 rounded-full bg-orange px-3 py-1 text-xs font-bold text-forest-deep">{t.daysLeft(days)}</span>}
+        {days > 0 && <span className="absolute start-4 top-4 rounded-lg bg-white px-3 py-1 text-xs font-bold text-forest">{t.daysLeft(days)}</span>}
       </div>
 
       <div className="flex flex-col p-6 sm:p-8 lg:p-10">
@@ -178,7 +178,7 @@ function Featured({ c }: { c: Campaign }) {
               <b className="text-white">{usd(c.raised)}</b> {t.of} {usd(c.target)}
             </span>
           </p>
-          <ProgressBar value={v} label={t.raisedFor(c.title)} className="mt-3 h-4 bg-white/15" fill="bg-orange" />
+          <ProgressBar value={v} label={t.raisedFor(c.title)} className="mt-3 h-4 bg-white/15" fill="bg-green-light" />
           {c.donors !== undefined && (
             <p className="mt-3 flex items-center gap-1.5 text-[13px] text-white/70">
               <Users aria-hidden="true" className="size-4" />
@@ -192,7 +192,7 @@ function Featured({ c }: { c: Campaign }) {
             </Button>
             <a
               href={to}
-              className="text-[15px] font-semibold underline decoration-white/35 decoration-[1.5px] underline-offset-[8px] transition-colors hover:decoration-orange"
+              className="text-[15px] font-semibold underline decoration-white/35 decoration-[1.5px] underline-offset-[8px] transition-colors hover:decoration-green-light"
             >
               {t.details}
             </a>

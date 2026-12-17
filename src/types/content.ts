@@ -87,7 +87,6 @@ export type Hero = {
   accent: string // second line, in light green
   text: string
   slides: Slide[] // field photos in the round frame
-  backdrop: string // gray field photo under the green shade
   donateLabel: string
   secondary: NavLink // the quieter second action
 }

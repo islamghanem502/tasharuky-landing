@@ -33,7 +33,6 @@ export const home: HomeContent = {
         focus: '55% 50%',
       },
     ],
-    backdrop: '/images/field/aid-ruins-backdrop.webp',
     donateLabel: 'Contribute now',
     secondary: { label: 'Browse campaigns', href: '#campaigns' },
   },
