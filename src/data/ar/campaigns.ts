@@ -13,7 +13,6 @@ export const campaigns: Campaign[] = [
     target: 15000,
     donors: 78,
     ends: '2026-12-24',
-    virtue: { text: 'أَوْ إِطْعَامٌ فِي يَوْمٍ ذِي مَسْغَبَةٍ', source: 'سورة البلد، 14' },
   },
   {
     id: 8911,

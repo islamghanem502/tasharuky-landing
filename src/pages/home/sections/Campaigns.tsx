@@ -168,12 +168,6 @@ function Featured({ c }: { c: Campaign }) {
             {c.title}
           </a>
         </h3>
-        {c.virtue && (
-          <p className="mt-3">
-            <span className="font-naskh text-lg font-bold text-green-light">{t.quote(c.virtue.text)}</span>
-            <span className="mt-1 block text-xs text-white/55">{c.virtue.source}</span>
-          </p>
-        )}
 
         <div className="mt-auto pt-7">
           <p className="flex items-baseline justify-between gap-3">

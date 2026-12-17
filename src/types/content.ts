@@ -24,8 +24,6 @@ export type SiteContent = {
   socials: Social[]
 }
 
-export type Quote = { text: string; source: string }
-
 // Brand icon keys
 export type IconName = 'family' | 'water' | 'food' | 'veg' | 'cash' | 'support' | 'health' | 'empower' | 'education' | 'people' | 'parcel' | 'place'
 
@@ -40,7 +38,6 @@ export type Campaign = {
   target: number // USD
   donors?: number
   ends?: string // last day, yyyy-mm-dd
-  virtue?: Quote // verse or hadith, featured card only
   sample?: true // made up to fill the row: replace with a real campaign
 }
 
@@ -66,16 +63,6 @@ export type Vision = {
   text: string // vision statement
   goalsTitle: string
   goals: Goal[]
-}
-
-export type Partner = { name: string; logo?: string; icon?: IconName; place: string; href?: string } // icon until the logo comes
-
-export type Partners = {
-  lead: string // small line above the title
-  title: string
-  accent: string // last words, underlined
-  items: Partner[]
-  invite: { text: string; link: NavLink } // for groups that want to join
 }
 
 export type About = {
@@ -105,16 +92,10 @@ export type Hero = {
   secondary: NavLink // the quieter second action
 }
 
-export type Dua = {
-  label: string // small heading above it
-  text: string // always the Arabic words
-  meaning?: string // English page: the meaning under the Arabic
-  source: string
-}
-
 export type Stat = {
   value: number
   label: string
+  text: string // one line under the label
   icon: IconName
   plus?: boolean // shown as 1,250+
   money?: boolean // shown as $1,250
@@ -123,24 +104,13 @@ export type Stat = {
 export type Impact = {
   title: string
   note: string // short line under the title
-  stats: Stat[] // three, one per card color
-}
-
-export type Closing = {
-  lead: string // small line above the title
-  title: string
-  accent: string // underlined
-  text: string
-  cta: string // button label; it goes to site.donateHref
+  stats: Stat[] // three
 }
 
 export type HomeContent = {
   hero: Hero
   impact: Impact
-  dua: Dua
   about: About
   vision: Vision
   campaigns: Campaigns
-  partners: Partners
-  closing: Closing
 }
