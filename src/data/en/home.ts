@@ -33,6 +33,7 @@ export const home: HomeContent = {
         focus: '55% 50%',
       },
     ],
+    supporters: { value: 1530, label: 'contributors who trust us' }, // as in about.figures
     donateLabel: 'Contribute now',
     secondary: { label: 'Browse campaigns', href: '#campaigns' },
   },

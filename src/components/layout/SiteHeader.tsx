@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { SiteContent } from '@/types/content'
 import WhatsappIcon from '@/components/brand/WhatsappIcon'
 import LanguageLink from '@/components/layout/LanguageLink'
@@ -11,25 +11,31 @@ import { cn } from '@/lib/utils'
 // current: the nav link this page stands for, off the home page
 type Props = { site: SiteContent; current?: string }
 
-// each link lights in place; the current section stays lit
 const link =
-  'block rounded-full px-4 py-1.5 text-[15px] font-medium text-forest/75 transition-colors duration-200 hover:bg-forest/[.05] hover:text-forest aria-[current]:bg-green-pale aria-[current]:font-semibold aria-[current]:text-green-ink xl:px-5'
-const ring = 'ring-1 ring-forest/15 transition-colors duration-200 hover:bg-green-pale hover:ring-forest/30'
+  'relative z-[1] block rounded-xl px-4 py-[9px] text-[15px] font-semibold text-muted transition-colors duration-200 hover:text-green-ink aria-[current]:text-green-ink xl:px-[18px]'
+const square = 'border border-line bg-white transition-colors duration-200 hover:border-green/40 hover:bg-green-pale'
 
-// Header over the white hero: clear at the top, white with a shadow once the page scrolls; always white on other pages.
-// Phones get a drop-down menu.
+// where the pill sits under a link; glide: move there, or appear in place
+type Pill = { x: number; w: number; on: boolean; glide: boolean }
+
+// Floating navbar. The active link follows the section on screen (home) or the current page.
+// A pill slides under the hovered or active link; phones get a drop-down menu.
 export default function SiteHeader({ site, current }: Props) {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [hovered, setHovered] = useState<string | null>(null)
   const { t } = useLocale()
   const paths = usePaths()
-  const [scrolled, setScrolled] = useState(false)
   const spy = useActiveSection(current ? [] : site.nav.map((l) => l.href.slice(1)))
   const active = current ?? `#${spy}`
   const to = (href: string) => paths.section(href, current)
   const mark = (href: string) => (href === active ? (current ? 'page' : 'location') : undefined)
+  const navRef = useRef<HTMLElement>(null)
+  const [pill, setPill] = useState<Pill>({ x: 0, w: 0, on: false, glide: false })
 
+  // stronger shadow after scrolling
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -43,31 +49,62 @@ export default function SiteHeader({ site, current }: Props) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
+  // back to the active link when the pointer leaves the links
+  useEffect(() => {
+    const nav = navRef.current
+    const leave = () => setHovered(null)
+    nav?.addEventListener('mouseleave', leave)
+    return () => nav?.removeEventListener('mouseleave', leave)
+  }, [])
+
+  // move the pill under the hovered or active link
+  const target = hovered ?? active
+  useLayoutEffect(() => {
+    const nav = navRef.current
+    if (!nav) return
+    const place = (glide: boolean) => {
+      const a = nav.querySelector<HTMLElement>(`[data-href="${target}"]`)
+      setPill((p) => (a ? { x: a.offsetLeft, w: a.offsetWidth, on: true, glide: glide && p.on } : { ...p, on: false, glide: false }))
+    }
+    place(true)
+    // widths change with fonts and screen size; skip the first call, which comes right away
+    let first = true
+    const watch = new ResizeObserver(() => (first ? (first = false) : place(false)))
+    watch.observe(nav)
+    return () => watch.disconnect()
+  }, [target])
+
   const close = () => setOpen(false)
-  const solid = scrolled || open || !!current
 
   return (
-    <header
-      className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300',
-        solid ? 'bg-white/95 shadow-[0_12px_32px_-22px_rgb(1_34_25/0.45)] backdrop-blur-md' : 'bg-transparent',
-      )}
-    >
+    <header className="pointer-events-none fixed inset-x-0 top-(--nav-top) z-50">
       <div
         className={cn(
-          'wrap flex h-(--nav-h) items-center justify-between gap-3 border-b transition-colors duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr]',
-          solid ? 'border-transparent' : 'border-forest/10',
+          'wrap pointer-events-auto flex h-(--nav-h) items-center justify-between gap-3 rounded-2xl border border-line/80 ps-3 pe-2 backdrop-blur-[18px] backdrop-saturate-[1.6] transition-[box-shadow,background-color] duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:rounded-[20px] lg:ps-[18px] lg:pe-2.5',
+          scrolled || open ? 'bg-white/92 shadow-lift' : 'bg-white/85 shadow-soft',
         )}
       >
-        <a href={current ? paths.home : '#top'} className="justify-self-start py-1" onClick={close}>
-          <img src="/images/brand/mark-green-sm.webp" alt={site.name} width={150} height={128} className="h-10 w-auto sm:h-11" />
+        <a href={current ? paths.home : '#top'} className="justify-self-start" onClick={close}>
+          <img src="/images/brand/mark-green-sm.webp" alt={site.name} width={150} height={128} className="h-9 w-auto lg:h-10" />
         </a>
 
-        <nav aria-label={t.menu} className="hidden lg:block">
+        <nav ref={navRef} aria-label={t.menu} className="relative hidden lg:block">
+          <span
+            aria-hidden="true"
+            className="absolute inset-y-0 left-0 rounded-xl bg-green-pale"
+            style={{
+              width: pill.w,
+              transform: `translateX(${pill.x}px)`,
+              opacity: pill.on ? 1 : 0,
+              transition: pill.glide
+                ? 'transform 450ms cubic-bezier(0.16, 1, 0.3, 1), width 450ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms'
+                : 'opacity 200ms',
+            }}
+          />
           <ul className="flex gap-1">
             {site.nav.map((l) => (
               <li key={l.href}>
-                <a href={to(l.href)} className={link} aria-current={mark(l.href)}>
+                <a href={to(l.href)} data-href={l.href} className={link} aria-current={mark(l.href)} onMouseEnter={() => setHovered(l.href)}>
                   {l.label}
                 </a>
               </li>
@@ -75,56 +112,57 @@ export default function SiteHeader({ site, current }: Props) {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2 justify-self-end sm:gap-2.5">
+        <div className="flex items-center gap-2 justify-self-end">
           <a
             href={site.contact.whatsapp}
             target="_blank"
             rel="noreferrer"
             aria-label={t.chatWhatsapp}
-            className={cn('hidden size-10 place-items-center rounded-full lg:grid', ring)}
+            className={cn('hidden size-[42px] place-items-center rounded-xl lg:grid', square)}
           >
             <WhatsappIcon className="size-[22px] text-whatsapp" />
           </a>
-          <LanguageLink short className={cn('grid h-10 min-w-10 place-items-center rounded-full px-3 text-[14px] font-semibold text-forest', ring)} />
-          <Button href={to(site.donateHref)} small className="lg:h-10 lg:text-[14px]">
+          <LanguageLink short className={cn('grid h-[42px] min-w-[42px] place-items-center rounded-xl px-3 text-[14px] font-bold text-forest', square)} />
+          <Button href={to(site.donateHref)} small>
             {t.contribute}
           </Button>
           <button
             type="button"
-            className={cn('group relative size-10 rounded-full lg:hidden', ring)}
+            className={cn('group relative size-[42px] rounded-xl lg:hidden', square)}
             aria-expanded={open}
             aria-controls="site-menu"
             aria-label={open ? t.closeMenu : t.menu}
             onClick={() => setOpen(!open)}
           >
-            <span className="absolute inset-x-[12px] top-[15px] h-0.5 rounded-sm bg-forest transition-transform duration-250 group-aria-expanded:translate-y-[3.5px] group-aria-expanded:rotate-45" />
-            <span className="absolute inset-x-[12px] top-[22px] h-0.5 rounded-sm bg-forest transition-transform duration-250 group-aria-expanded:-translate-y-[3.5px] group-aria-expanded:-rotate-45" />
+            <span className="absolute inset-x-3 top-4 h-0.5 rounded-sm bg-forest transition-transform duration-250 group-aria-expanded:translate-y-[3.5px] group-aria-expanded:rotate-45" />
+            <span className="absolute inset-x-3 top-[23px] h-0.5 rounded-sm bg-forest transition-transform duration-250 group-aria-expanded:-translate-y-[3.5px] group-aria-expanded:-rotate-45" />
           </button>
         </div>
       </div>
 
       {open && (
-        <nav id="site-menu" aria-label={t.menu} className="wrap origin-top pt-1 pb-5 motion-safe:animate-drop lg:hidden">
-          <ul className="divide-y divide-forest/10">
-            {site.nav.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={to(l.href)}
-                  onClick={close}
-                  aria-current={mark(l.href)}
-                  className="flex items-center justify-between py-3.5 text-[17px] font-medium text-forest/80 aria-[current]:font-semibold aria-[current]:text-green-ink"
-                >
-                  {l.label}
-                  <span aria-hidden="true" className="size-1.5 rounded-full bg-green opacity-0 [[aria-current]>&]:opacity-100" />
-                </a>
-              </li>
-            ))}
-          </ul>
+        <nav
+          id="site-menu"
+          aria-label={t.menu}
+          className="wrap pointer-events-auto mt-2 grid origin-top gap-0.5 rounded-[18px] border border-line/80 bg-white p-2 shadow-lift motion-safe:animate-drop lg:hidden"
+        >
+          {site.nav.map((l) => (
+            <a
+              key={l.href}
+              href={to(l.href)}
+              onClick={close}
+              aria-current={mark(l.href)}
+              className="rounded-xl px-3.5 py-[13px] text-base font-semibold text-forest active:bg-green-pale active:text-green-ink aria-[current]:bg-green-pale aria-[current]:text-green-ink"
+            >
+              {l.label}
+            </a>
+          ))}
           <a
             href={site.contact.whatsapp}
             target="_blank"
             rel="noreferrer"
-            className="mt-3 flex items-center justify-between rounded-2xl bg-green-pale px-4 py-3.5 text-[15px] font-semibold text-forest"
+            onClick={close}
+            className="mt-1 flex items-center justify-between rounded-xl border border-line px-3.5 py-3 text-[15px] font-semibold text-forest"
           >
             {t.chatWhatsapp}
             <WhatsappIcon className="size-[22px] text-whatsapp" />

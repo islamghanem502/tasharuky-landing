@@ -118,7 +118,7 @@ function Intro({ page, list }: { page: PageContent; list: Campaign[] }) {
     <section
       id="top"
       aria-labelledby="page-title"
-      className="relative isolate overflow-hidden bg-paper pt-[calc(var(--nav-h)+28px)] pb-20 sm:pt-[calc(var(--nav-h)+40px)] sm:pb-24"
+      className="relative isolate overflow-hidden bg-paper pt-[calc(var(--nav-top)+var(--nav-h)+28px)] pb-20 sm:pt-[calc(var(--nav-top)+var(--nav-h)+40px)] sm:pb-24"
     >
       {/* faint drops, a soft green light from the end corner */}
       <span aria-hidden="true" className="absolute inset-0 -z-10 bg-drops [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />

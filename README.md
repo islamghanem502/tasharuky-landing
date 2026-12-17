@@ -55,9 +55,11 @@ Four colors by the golden ratio from the dark green `#013c2a` (tokens in `global
 
 Orange is for calls to action. The footer uses `clay`, the accent at brightness × 0.618, so it stands apart from the pages.
 
-Type: Readex Pro for everything; Amiri (`font-naskh`) for verses and hadith only.
+Type: Cairo for everything, as on Tasharuky.
 
-Hero shapes (round photo frame, paper stand, dotted orbit) are inline SVG in `src/pages/home/sections/HeroPhotos.tsx`.
+Hero: field photos orbit a pale green disc (`src/pages/home/sections/Orbit.tsx`); the middle one turns from grey to colour. A hand-drawn arrow points from the contributors count to the photos.
+
+Header: floating bar; a pale green pill slides under the hovered or active link.
 
 ## Rules
 

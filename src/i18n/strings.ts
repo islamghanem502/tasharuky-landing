@@ -22,13 +22,6 @@ const ar = {
   // about
   since: 'منذ',
   vision: 'رؤيتنا',
-  // hero photos
-  gallery: 'معرض صور',
-  fromField: 'من الميدان',
-  prevPhoto: (caption: string) => `الصورة السابقة: ${caption}`,
-  nextPhoto: (caption: string) => `الصورة التالية: ${caption}`,
-  play: 'تشغيل',
-  pause: 'إيقاف',
   // campaigns
   category: { food: 'توفير الطعام', health: 'صحة وطوارئ' },
   of: 'من',
@@ -82,12 +75,6 @@ const en: Strings = {
   backToTop: 'Back to top',
   since: 'Since',
   vision: 'Our vision',
-  gallery: 'Photo gallery',
-  fromField: 'From the field',
-  prevPhoto: (caption: string) => `Previous photo: ${caption}`,
-  nextPhoto: (caption: string) => `Next photo: ${caption}`,
-  play: 'Play',
-  pause: 'Pause',
   category: { food: 'Food', health: 'Health and emergency' },
   of: 'of',
   raisedFor: (title: string) => `Raised for ${title}`,

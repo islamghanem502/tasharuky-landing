@@ -24,6 +24,7 @@ export const home: HomeContent = {
         focus: '55% 50%',
       },
     ],
+    supporters: { value: 1530, label: 'مساهمًا وثقوا بنا' }, // as in about.figures
     donateLabel: 'ساهم الآن',
     secondary: { label: 'تصفح الحملات', href: '#campaigns' },
   },

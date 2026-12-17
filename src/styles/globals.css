@@ -31,7 +31,7 @@
   --color-muted: #566b62;
   --color-line: #e1eae7;
 
-  --font-sans: 'Readex Pro Variable', system-ui, sans-serif;
+  --font-sans: 'Cairo Variable', system-ui, sans-serif;
 
   --shadow-soft: 0 1px 2px rgb(7 58 47 / 0.06), 0 10px 28px -14px rgb(7 58 47 / 0.3);
   --shadow-card: 0 1px 2px rgb(7 58 47 / 0.04), 0 14px 38px -16px rgb(7 58 47 / 0.2);
@@ -43,14 +43,11 @@
 
   /* motion */
   --animate-drop: drop 0.3s var(--ease-soft) both;
-  --animate-timer: timer 6s linear both; /* hero photo timer ring */
-  --animate-fill: fill 6s linear both; /* slide timer bar */
-  --animate-zoom: zoom 7s linear both; /* slow push-in on the shown photo */
-  --animate-reveal: reveal 1.3s var(--ease-swing) both; /* next photo opens from the bottom */
-  --animate-sunrise: sunrise 1s var(--ease-soft) 0.3s both; /* hero sun comes up */
-  --animate-rise: rise 0.8s var(--ease-soft) 0.6s both; /* hero photo controls */
+  --animate-rise: rise 0.8s var(--ease-soft) both; /* hero words, in turn: set animation-delay */
   --animate-draw: draw 1.1s var(--ease-swing) 0.35s both; /* brush underline, from the start side */
   --animate-draw-ltr: draw-ltr 1.1s var(--ease-swing) 0.35s both;
+  --animate-pop: pop 1.1s var(--ease-soft) 0.15s both; /* hero photos come in */
+  --animate-arrow: arrow 0.7s ease-out both; /* hand-drawn arrow by the hero note */
   --animate-rain: rain 3.6s var(--ease-soft) infinite both; /* drops over the sapling in the figures card */
   --animate-wave: wave 2.6s linear infinite; /* surface of the liquid in campaign cards */
   @keyframes wave {
@@ -92,36 +89,18 @@
       clip-path: inset(0);
     }
   }
-  @keyframes fill {
+  @keyframes pop {
     from {
-      transform: scaleX(0);
+      opacity: 0;
+      scale: 0.96;
     }
   }
-  @keyframes zoom {
-    from {
-      scale: 1.1;
-    }
-  }
-  @keyframes reveal {
-    from {
-      clip-path: circle(0% at 50% 100%);
-    }
-    to {
-      clip-path: circle(150% at 50% 100%);
-    }
-  }
-  @keyframes timer {
+  @keyframes arrow {
     from {
       stroke-dashoffset: 1;
     }
     to {
       stroke-dashoffset: 0;
-    }
-  }
-  @keyframes sunrise {
-    from {
-      transform: translateY(40%);
-      opacity: 0;
     }
   }
   @keyframes rise {
@@ -144,13 +123,16 @@
     --gutter: 20px; /* screen edge space */
     --section-y: 48px; /* regular section */
     --section-y-lg: 64px; /* statement section */
-    --nav-h: 64px; /* header */
+    --nav-h: 58px; /* floating header */
+    --nav-top: 10px; /* space above it */
   }
   @media (min-width: 48rem) {
     :root {
       --gutter: 40px;
       --section-y: 72px;
       --section-y-lg: 96px;
+      --nav-h: 64px;
+      --nav-top: 16px;
     }
   }
   @media (min-width: 80rem) {
@@ -160,7 +142,7 @@
   }
 
   html {
-    scroll-padding-top: calc(var(--nav-h) + 12px); /* clear the header */
+    scroll-padding-top: calc(var(--nav-top) + var(--nav-h) + 12px); /* clear the header */
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
@@ -244,9 +226,4 @@
   &::-webkit-scrollbar {
     display: none;
   }
-}
-
-/* Hold a running animation */
-@utility pause {
-  animation-play-state: paused;
 }
