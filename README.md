@@ -59,9 +59,11 @@ Two greens from the dark green `#013c2a`, a gold touch, on a soft warm white (to
 
 Type: Cairo everywhere. Section headings use the `eyebrow`, `section-title` and `section-text` utilities, so every section looks the same.
 
-Hero: three tilted capsule photos on a deep green panel with a gold blob (`src/pages/home/sections/Capsules.tsx`). Every 5 seconds each capsule wipes to the next photo, one after the other; it pauses on hover, focus or off screen, and the dots pick a photo. A hand-drawn arrow points from the contributors count to the photos.
+Hero: one rounded photo on a deep green card set behind it (`src/pages/home/sections/Slider.tsx`). Photos crossfade every 5.5 seconds; the current dot fills while it waits. It holds on hover, focus or off screen. A hand-drawn arrow points from the contributors count to the photo.
 
-About: once in view, the house starts inside the green card and comes up out of it; the card turns from green to deep green and the shadow under the house settles.
+About: the house stands in a deep green card, only the tree above it, its shadow on the card. Once in view, the house and its shadow rise gently into place.
+
+Vision: field photos in a raindrop (`public/images/field/rain-drop.webp`), generated from the site's photos. Its background was shifted to the section's stone colour, so it needs no frame.
 
 Sections: each one after the hero is laid over the one before like a sheet (`sheet` in `globals.css`): rounded top, soft shadow cast up. Backgrounds alternate `page` and `stone`. `section-y` already adds the room the next sheet covers.
 

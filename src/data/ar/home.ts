@@ -26,7 +26,7 @@ export const home: HomeContent = {
     ],
     supporters: { value: 1530, label: 'مساهمًا وثقوا بنا' }, // from the site's counters
     donateLabel: 'ساهم الآن',
-    secondary: { label: 'تصفح الحملات', href: '#campaigns' },
+    secondary: { label: 'اكتشف المشاريع', href: '#campaigns' },
   },
 
   // real totals: the site's counters and the giving platform
@@ -67,9 +67,9 @@ export const home: HomeContent = {
 
   vision: {
     text: 'أن نكون جمعية خيرية رائدة في فلسطين، نعمل بمعايير الجودة الشاملة ونُحدث فرقًا حقيقيًا في حياة المحتاجين.',
-    photos: {
-      main: { src: '/images/field/team-overlook.webp', alt: 'اثنان من فريق غيث الخير يطلّان على شارع مدمّر في بيت لاهيا' },
-      arch: { src: '/images/field/water-fill.webp', alt: 'متطوع من غيث الخير يملأ المياه من صهريج' },
+    collage: {
+      src: '/images/field/rain-drop.webp',
+      alt: 'قطرة مطر من صور فريق غيث الخير في الميدان: سقيا الماء، توزيع السلال والوجبات، ولحظة مع طفل',
     },
     goalsTitle: 'أهدافنا',
     goals: [

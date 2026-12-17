@@ -48,77 +48,29 @@ export default function About({ about }: Props) {
   )
 }
 
-// House in a green card cut at its base; only the tree rises above it.
-// Depth: two soft sweeps in the card, and the house's shadow cast on it.
-// Motion, once in view: the house starts inside the card and comes up out of it, the card turns from
-// green to deep green behind it, then the shadow falls. Reduced motion shows the end.
+// House in a deep green card cut at its base; only the tree rises above it, its shadow falls on the card.
+// Motion, once in view: the house and its shadow rise gently into place.
 function Collage({ about }: { about: AboutContent }) {
   const { ref, seen } = useInView<HTMLDivElement>(0.35)
-  const inCard = !seen
-  const move = 'duration-[1.6s] ease-[cubic-bezier(.5,0,.15,1)] delay-200'
+  const rise = cn('w-full transition-[translate] duration-[1.4s] ease-soft', !seen && 'motion-safe:translate-y-[9%]')
   const img = { src: about.image.src, width: 900, height: 972, loading: 'lazy' } as const
 
   return (
-    <div
-      ref={ref}
-      className={cn(
-        'relative mx-auto w-full max-w-[360px] transition-opacity duration-500 [--r:22px] [--top:41.7%] sm:max-w-[420px] sm:[--r:28px] lg:max-w-none',
-        inCard && 'motion-safe:opacity-0',
-      )}
-    >
+    <div ref={ref} className="relative mx-auto w-full max-w-[360px] [--r:22px] sm:max-w-[420px] sm:[--r:28px] lg:max-w-none">
       <div
         aria-hidden="true"
-        className={cn(
-          'absolute inset-x-0 top-(--top) bottom-0 overflow-hidden rounded-(--r) bg-deep shadow-[0_2px_4px_rgb(13_90_71/0.12),0_30px_50px_-26px_rgb(13_90_71/0.75)] transition-[background-color]',
-          move,
-          inCard && 'motion-safe:bg-green',
-        )}
-      >
-        {/* two soft sweeps in the back, nothing more */}
-        <svg viewBox="0 0 400 220" preserveAspectRatio="none" className="absolute inset-0 size-full fill-none stroke-white">
-          <path d="M-20 200C80 120 170 210 260 130S380 60 430 90" strokeWidth="34" strokeOpacity=".05" />
-          <path d="M-20 240C90 170 200 250 300 180S400 130 440 150" strokeWidth="18" strokeOpacity=".04" />
-        </svg>
+        className="absolute inset-x-0 top-[41.7%] bottom-0 overflow-hidden rounded-(--r) bg-deep shadow-[0_30px_56px_-28px_rgb(13_90_71/0.8)]"
+      />
+
+      {/* the house's shadow, on the card only */}
+      <div aria-hidden="true" className="absolute inset-0 px-[7%] [clip-path:inset(41.7%_0_0_0_round_var(--r))]">
+        <div className="origin-bottom scale-x-[1.07] opacity-40 blur-[8px] brightness-0 [mask-image:linear-gradient(to_top,black_10%,transparent_75%)]">
+          <img {...img} alt="" className={rise} />
+        </div>
       </div>
 
-      {/* the house's shadow cast on the card, leaning away; it falls once the house stands up */}
-      <div aria-hidden="true" className="absolute inset-0 px-[7%] [clip-path:inset(var(--top)_0_0_0_round_var(--r))]">
-        <img
-          {...img}
-          alt=""
-          className={cn(
-            'w-full origin-bottom translate-x-[9%] skew-x-[-14deg] opacity-55 blur-[4px] brightness-0 transition-opacity [mask-image:linear-gradient(to_top,black_10%,transparent_65%)]',
-            'delay-[1.2s] duration-1000 ease-soft',
-            inCard && 'motion-safe:opacity-0',
-          )}
-        />
-        {/* contact shadow at the base */}
-        <span
-          className={cn(
-            'absolute inset-x-[20%] bottom-[2%] h-[8%] rounded-full bg-black/45 blur-lg transition-[opacity,scale]',
-            move,
-            inCard && 'motion-safe:scale-x-50 motion-safe:opacity-0',
-          )}
-        />
-      </div>
-
-      {/* clipped to the card while inside it, then open above it */}
-      <div
-        className={cn(
-          'relative px-[7%] transition-[clip-path] [clip-path:inset(-20%_0_0_0_round_0_0_var(--r)_var(--r))]',
-          move,
-          inCard && 'motion-safe:[clip-path:inset(var(--top)_0_0_0_round_var(--r))]',
-        )}
-      >
-        <img
-          {...img}
-          alt={about.image.alt}
-          className={cn(
-            'w-full origin-bottom drop-shadow-[0_12px_12px_rgb(0_0_0/0.25)] transition-[translate,scale]',
-            move,
-            inCard && 'motion-safe:translate-y-[24%] motion-safe:scale-[.9]',
-          )}
-        />
+      <div className="relative px-[7%] [clip-path:inset(-20%_0_0_0_round_0_0_var(--r)_var(--r))]">
+        <img {...img} alt={about.image.alt} className={rise} />
       </div>
     </div>
   )

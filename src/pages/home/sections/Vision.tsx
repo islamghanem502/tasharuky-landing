@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 
 type Props = { vision: VisionContent }
 
-// Vision statement beside two field photos, then the four goals in a row
+// Vision statement beside the raindrop of field photos, then the four goals in a row
 export default function Vision({ vision }: Props) {
   const { ref, seen } = useInView<HTMLOListElement>(0.3)
   const { t } = useLocale()
@@ -31,32 +31,32 @@ export default function Vision({ vision }: Props) {
               <Quotes aria-hidden="true" weight="fill" className="ms-2 inline size-[.8em] -translate-y-2 rotate-180 text-gold/70 rtl:-scale-x-100" />
             </p>
           </div>
-          <Photos photos={vision.photos} />
+          <Collage image={vision.collage} />
         </div>
 
         <h3 className="mt-14 text-lg font-extrabold text-ink sm:mt-16 sm:text-xl">{vision.goalsTitle}</h3>
-        <ol ref={ref} className="mt-4 grid gap-3 sm:mt-5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+        <ol ref={ref} className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {vision.goals.map((g, i) => (
             <li
               key={g.id}
               style={{ '--d': `${i * 0.1}s` } as CSSProperties}
               className={cn(
-                'relative flex items-start gap-4 rounded-[22px] bg-white p-5 shadow-card transition-[opacity,translate] delay-(--d) duration-700 ease-soft sm:block sm:p-6',
+                'relative flex items-start gap-3.5 rounded-[18px] bg-white p-4 shadow-card transition-[opacity,translate] delay-(--d) duration-700 ease-soft sm:block sm:p-5',
                 !seen && 'motion-safe:translate-y-4 motion-safe:opacity-0',
               )}
             >
-              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-green-pale text-green-ink sm:size-14">
-                <BrandIcon name={g.icon} className="size-6 sm:size-7" />
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-green-pale text-green-ink sm:size-11">
+                <BrandIcon name={g.icon} className="size-5 sm:size-[22px]" />
               </span>
               <span
                 aria-hidden="true"
-                className="absolute end-5 top-5 text-[22px] leading-none font-bold text-transparent [-webkit-text-stroke:1.2px_var(--color-gold)] sm:end-6 sm:top-6 sm:text-[28px]"
+                className="absolute end-4 top-4 text-[18px] leading-none font-bold text-transparent [-webkit-text-stroke:1px_var(--color-gold)] sm:end-5 sm:top-5 sm:text-[22px]"
               >
                 {String(i + 1).padStart(2, '0')}
               </span>
               <div className="max-sm:pe-8">
-                <h4 className="text-[17px] font-bold text-ink sm:mt-4 sm:text-lg">{g.title}</h4>
-                <p className="mt-1 text-[13.5px] leading-relaxed text-muted sm:mt-1.5 sm:text-sm">{g.text}</p>
+                <h4 className="text-base font-bold text-ink sm:mt-3">{g.title}</h4>
+                <p className="mt-1 text-[13px] leading-relaxed text-muted">{g.text}</p>
               </div>
             </li>
           ))}
@@ -66,51 +66,29 @@ export default function Vision({ vision }: Props) {
   )
 }
 
-// A large rounded photo, and a small one in an arch over its corner with a gold arch line behind it.
-// The arch is 3:4, so a vertical radius of 37.5% makes its top a half circle.
-function Photos({ photos }: { photos: VisionContent['photos'] }) {
+// Field photos in a raindrop. Its background is the section's stone colour, so it needs no frame.
+// Once in view it rises in, then floats gently.
+function Collage({ image }: { image: VisionContent['collage'] }) {
   const { ref, seen } = useInView<HTMLDivElement>(0.3)
-  const enter = 'transition-[opacity,translate] ease-soft'
-  const hidden = !seen && 'motion-safe:opacity-0'
 
   return (
-    <div ref={ref} className="relative mx-auto aspect-[10/9] w-full max-w-[480px]">
-      <div
-        className={cn(
-          'absolute start-0 top-0 h-[86%] w-[80%] overflow-hidden rounded-[28px] bg-line shadow-lift duration-1000',
-          enter,
-          hidden,
-          !seen && 'motion-safe:translate-y-6',
-        )}
-      >
-        <img
-          src={photos.main.src}
-          srcSet={`${photos.main.src.replace(/\.webp$/, '-800.webp')} 800w, ${photos.main.src} 1600w`}
-          sizes="(min-width: 1024px) 384px, 80vw"
-          alt={photos.main.alt}
-          loading="lazy"
-          className="size-full object-cover"
-        />
-      </div>
-
-      <span
-        aria-hidden="true"
-        className={cn(
-          'absolute end-0 bottom-0 aspect-[3/4] w-[38%] -translate-y-4 rounded-[50%_50%_0_0/37.5%_37.5%_0_0] border-2 border-gold/80 delay-500 duration-1000 ltr:translate-x-4 rtl:-translate-x-4',
-          'transition-opacity ease-soft',
-          hidden,
-        )}
+    <div
+      ref={ref}
+      className={cn(
+        'mx-auto w-full max-w-[460px] transition-[opacity,translate] duration-1000 ease-soft',
+        !seen && 'motion-safe:translate-y-6 motion-safe:opacity-0',
+      )}
+    >
+      <img
+        src={image.src}
+        srcSet={`${image.src.replace(/\.webp$/, '-700.webp')} 700w, ${image.src} 1254w`}
+        sizes="(min-width: 1024px) 460px, 90vw"
+        alt={image.alt}
+        width={1254}
+        height={1254}
+        loading="lazy"
+        className="w-full motion-safe:animate-float"
       />
-      <div
-        className={cn(
-          'absolute end-0 bottom-0 aspect-[3/4] w-[38%] overflow-hidden rounded-[50%_50%_22px_22px/37.5%_37.5%_22px_22px] border-[6px] border-white bg-line shadow-lift delay-300 duration-1000',
-          enter,
-          hidden,
-          !seen && 'motion-safe:translate-y-10',
-        )}
-      >
-        <img src={photos.arch.src} alt={photos.arch.alt} loading="lazy" className="size-full object-cover" />
-      </div>
     </div>
   )
 }

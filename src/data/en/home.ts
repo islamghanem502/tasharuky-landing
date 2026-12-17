@@ -35,7 +35,7 @@ export const home: HomeContent = {
     ],
     supporters: { value: 1530, label: 'contributors who trust us' }, // from the site's counters
     donateLabel: 'Contribute now',
-    secondary: { label: 'Browse campaigns', href: '#campaigns' },
+    secondary: { label: 'Discover projects', href: '#campaigns' },
   },
 
   // real totals: the site's counters and the giving platform
@@ -74,9 +74,9 @@ export const home: HomeContent = {
 
   vision: {
     text: 'To be a leading charity in Palestine, working to the highest standards of quality and making a real difference in the lives of people in need.',
-    photos: {
-      main: { src: '/images/field/team-overlook.webp', alt: 'Two Gayth Alkhayre team members look over a destroyed street in Beit Lahia' },
-      arch: { src: '/images/field/water-fill.webp', alt: 'A Gayth Alkhayre volunteer fills water from a tanker' },
+    collage: {
+      src: '/images/field/rain-drop.webp',
+      alt: 'A raindrop made of photos of the Gayth Alkhayre team in the field: water, food baskets and meals, and a moment with a child',
     },
     goalsTitle: 'Our goals',
     goals: [

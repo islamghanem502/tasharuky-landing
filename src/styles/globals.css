@@ -52,7 +52,18 @@
   --animate-arrow: arrow 0.7s ease-out both; /* hand-drawn arrow by the hero note */
   --animate-sway: sway 5s ease-in-out infinite alternate; /* hanging drops */
   --animate-rain: rain 3.6s var(--ease-soft) infinite both; /* drops over the sapling in the figures card */
+  --animate-float: float 6s ease-in-out infinite alternate; /* the vision raindrop */
   --animate-wave: wave 2.6s linear infinite; /* surface of the liquid in campaign cards */
+  @keyframes float {
+    to {
+      translate: 0 -10px;
+    }
+  }
+  @keyframes fill {
+    from {
+      scale: 0 1;
+    }
+  }
   @keyframes wave {
     to {
       translate: -50% 0;

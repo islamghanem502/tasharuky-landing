@@ -160,7 +160,7 @@ function Flip({ label, next, hidden, onClick, className }: FlipProps) {
       disabled={hidden}
       onClick={onClick}
       className={cn(
-        'absolute top-[calc(50%-1.25rem)] z-10 grid size-12 max-sm:hidden -translate-y-1/2 place-items-center rounded-full bg-white text-charcoal shadow-lift ring-1 ring-black/5 transition-[opacity,scale] duration-300 hover:scale-105 active:scale-95 disabled:pointer-events-none disabled:opacity-0',
+        'absolute top-[calc(50%-1.25rem)] z-10 grid size-12 max-sm:hidden -translate-y-1/2 place-items-center rounded-full bg-green text-white shadow-lift ring-4 ring-white transition-[opacity,scale,background-color] duration-300 hover:scale-105 hover:bg-green-ink active:scale-95 disabled:pointer-events-none disabled:opacity-0',
         className,
       )}
     >

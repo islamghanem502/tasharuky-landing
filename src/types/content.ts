@@ -61,7 +61,7 @@ export type Goal = { id: string; title: string; text: string; icon: IconName }
 
 export type Vision = {
   text: string // vision statement
-  photos: { main: Image; arch: Image } // beside the statement: a large photo and a small one in an arch
+  collage: Image // beside the statement: field photos in a raindrop, on the section's stone colour
   goalsTitle: string
   goals: Goal[]
 }
@@ -86,7 +86,7 @@ export type Hero = {
   lead: string // first headline line
   accent: string // second line, in light green
   text: string
-  slides: Slide[] // field photos in the orbit
+  slides: Slide[] // field photos in the hero slider
   supporters: { value: number; label: string } // hand-drawn note under the photos
   donateLabel: string
   secondary: NavLink // the quieter second action

@@ -29,7 +29,7 @@ export default function Button({ href, variant = 'primary', arrow = true, small,
     <a
       href={href}
       className={cn(
-        'group relative isolate inline-flex shrink-0 items-center justify-center gap-3.5 overflow-hidden rounded-xl border-[1.5px] leading-none font-bold whitespace-nowrap',
+        'group relative isolate inline-flex shrink-0 items-center justify-center gap-3.5 overflow-hidden rounded-[9px] border-[1.5px] leading-none font-bold whitespace-nowrap',
         'transition-[border-color,box-shadow,color,scale] duration-300 active:scale-[0.98]',
         'before:absolute before:inset-0 before:-z-10 before:origin-right before:scale-x-0 ltr:before:origin-left before:bg-(--sweep) before:transition-transform before:duration-500 before:ease-swing hover:before:scale-x-100 motion-reduce:before:transition-none',
         small ? 'h-10 text-[14px] lg:h-11 lg:text-[15px]' : 'h-12 text-[15px] sm:h-[52px] sm:text-base',
@@ -44,7 +44,7 @@ export default function Button({ href, variant = 'primary', arrow = true, small,
           aria-hidden="true"
           className={cn(
             'grid place-items-center transition-colors duration-300',
-            small ? 'size-[30px] rounded-lg lg:size-[34px]' : 'size-9 rounded-[9px] sm:size-10',
+            small ? 'size-[30px] rounded-[6px] lg:size-[34px]' : 'size-9 rounded-[6px] sm:size-10',
             boxes[variant],
           )}
         >
