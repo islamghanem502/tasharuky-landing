@@ -1,7 +1,6 @@
 import type { About as AboutContent } from '@/types/content'
 import Underline from '@/components/brand/Underline'
 import BrandIcon from '@/components/shared/BrandIcon'
-import { HangingDrops } from '@/components/brand/Illustrations'
 import { useInView } from '@/hooks/useInView'
 import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
@@ -50,8 +49,9 @@ export default function About({ about }: Props) {
 }
 
 // House in a green card cut at its base; only the tree rises above it.
+// Depth: a blurred ghost of the house in the card, and the house's shadow cast on it.
 // Motion, once in view: the house starts inside the card and comes up out of it, the card turns from
-// green to deep green behind it and the shadow under the house settles. Reduced motion shows the end.
+// green to deep green behind it, then the shadow falls. Reduced motion shows the end.
 function Collage({ about }: { about: AboutContent }) {
   const { ref, seen } = useInView<HTMLDivElement>(0.35)
   const inCard = !seen
@@ -74,14 +74,26 @@ function Collage({ about }: { about: AboutContent }) {
           inCard && 'motion-safe:bg-green',
         )}
       >
+        {/* ghost of the house, large and blurred, gives the card depth */}
+        <img {...img} alt="" className="absolute inset-x-0 bottom-0 w-full origin-bottom scale-[1.45] opacity-40 mix-blend-luminosity blur-[7px]" />
         <span className="absolute inset-0 bg-drops-light" />
-        {/* light behind the house */}
-        <span className="absolute inset-x-[12%] -top-[35%] h-[100%] rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.14),transparent)]" />
-        <HangingDrops className="absolute start-[5%] top-0 w-[30%] origin-top text-white/[.1] motion-safe:animate-sway" />
-        {/* contact shadow: grows and darkens as the house stands up */}
+      </div>
+
+      {/* the house's shadow cast on the card, leaning away; it falls once the house stands up */}
+      <div aria-hidden="true" className="absolute inset-0 px-[7%] [clip-path:inset(var(--top)_0_0_0_round_var(--r))]">
+        <img
+          {...img}
+          alt=""
+          className={cn(
+            'w-full origin-bottom translate-x-[9%] skew-x-[-14deg] opacity-55 blur-[4px] brightness-0 transition-opacity [mask-image:linear-gradient(to_top,black_10%,transparent_65%)]',
+            'delay-[1.2s] duration-1000 ease-soft',
+            inCard && 'motion-safe:opacity-0',
+          )}
+        />
+        {/* contact shadow at the base */}
         <span
           className={cn(
-            'absolute inset-x-[20%] bottom-[3%] h-[9%] rounded-full bg-black/45 blur-lg transition-[opacity,scale]',
+            'absolute inset-x-[20%] bottom-[2%] h-[8%] rounded-full bg-black/45 blur-lg transition-[opacity,scale]',
             move,
             inCard && 'motion-safe:scale-x-50 motion-safe:opacity-0',
           )}
