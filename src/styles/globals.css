@@ -316,15 +316,15 @@
   height: 0;
   translate: -50% -50%;
   rotate: 45deg;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.38), transparent);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.42), transparent);
   pointer-events: none;
 }
 :is(.photo-sweep:hover, .group\/card:hover .photo-sweep)::after {
   height: 250%;
   background: transparent;
   transition:
-    height 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    background 700ms linear;
+    height 600ms linear,
+    background 600ms linear;
 }
 @media (prefers-reduced-motion: reduce) {
   .photo-sweep::after {
