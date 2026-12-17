@@ -43,7 +43,7 @@ export default function Button({ href, variant = 'primary', arrow = true, small,
         <span
           aria-hidden="true"
           className={cn(
-            'grid place-items-center transition-colors duration-300',
+            'grid shrink-0 place-items-center transition-colors duration-300',
             small ? 'size-[30px] rounded-[6px] lg:size-[34px]' : 'size-9 rounded-[6px] sm:size-10',
             boxes[variant],
           )}

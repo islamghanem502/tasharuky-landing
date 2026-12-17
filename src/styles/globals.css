@@ -277,8 +277,8 @@
   margin-top: calc(var(--sheet-r) * -1);
   border-radius: var(--sheet-r) var(--sheet-r) 0 0;
   box-shadow:
-    0 -1px 0 rgb(255 255 255 / 0.7),
-    0 -18px 44px -14px rgb(29 31 34 / 0.16);
+    0 -1px 0 rgb(255 255 255 / 0.6),
+    0 -12px 32px -16px rgb(29 31 34 / 0.1);
 }
 
 /* Deep green panel, nearly flat: a faint light from the top */

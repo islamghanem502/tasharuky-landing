@@ -59,7 +59,9 @@ Two greens from the dark green `#013c2a`, a gold touch, on a soft warm white (to
 
 Type: Cairo everywhere. Section headings use the `eyebrow`, `section-title` and `section-text` utilities, so every section looks the same.
 
-Hero: one rounded photo on a deep green card set behind it (`src/pages/home/sections/Slider.tsx`). Photos crossfade every 5.5 seconds; the current dot fills while it waits. It holds on hover, focus or off screen. A hand-drawn arrow points from the contributors count to the photo.
+Hero: one rounded photo with a thin gold frame set off behind it (`src/pages/home/sections/Slider.tsx`). Photos crossfade every 5.5 seconds; the caption and dots sit under it, and the current dot fills while it waits. It holds on hover, focus or off screen.
+
+Impact: the one dark band before the footer (`bg-deep`), a white card inside with one sentence and the figures large in it.
 
 About: the house stands in a deep green card, only the tree above it, its shadow on the card. Once in view, the house and its shadow rise gently into place.
 
