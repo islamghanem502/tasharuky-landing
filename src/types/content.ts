@@ -61,6 +61,7 @@ export type Goal = { id: string; title: string; text: string; icon: IconName }
 
 export type Vision = {
   text: string // vision statement
+  photos: { main: Image; arch: Image } // beside the statement: a large photo and a small one in an arch
   goalsTitle: string
   goals: Goal[]
 }
@@ -73,7 +74,6 @@ export type About = {
   since: number
   serves: { title: string; text: string } // who we serve
   fields: { icon: IconName; label: string }[] // what we work in
-  figures: { value: number; label: string }[] // from the site's counters
   image: Image
 }
 

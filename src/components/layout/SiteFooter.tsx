@@ -41,11 +41,8 @@ export default function SiteFooter({ site, current }: Props) {
         {/* contact strip */}
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-7 border-b border-white/12 pt-12 pb-10 sm:pt-14 lg:pt-16 lg:pb-12">
           <div>
-            <p className="flex items-center gap-2 text-[13px] font-bold text-green-light sm:text-sm">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-green-light" />
-              {t.contactUs}
-            </p>
-            <h2 id="contact-title" className="mt-2 text-[clamp(1.6rem,3.2vw,2.5rem)] leading-[1.35] font-bold text-balance">
+            <p className="eyebrow [--eyebrow:var(--color-green-light)]">{t.contactUs}</p>
+            <h2 id="contact-title" className="section-title mt-2 [--title:var(--color-white)]">
               {contact.title} <Underline className="fill-green-light">{contact.accent}</Underline>
             </h2>
           </div>

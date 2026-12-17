@@ -12,6 +12,7 @@ import { useLocale } from '@/i18n/locale'
 import { cardShadow, daysLeft, pct, usd } from '@/lib/campaign'
 import { number } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import { HangingDrops } from '@/components/brand/Illustrations'
 
 type Props = { campaigns: CampaignsContent; list: Campaign[] }
 
@@ -22,16 +23,15 @@ export default function Campaigns({ campaigns, list }: Props) {
   const rest = list.filter((c) => c !== lead)
 
   return (
-    <section id="campaigns" aria-labelledby="campaigns-title" className="section-y bg-white">
+    <section id="campaigns" aria-labelledby="campaigns-title" className="relative section-y">
+      {/* rain drops hanging from the section's top edge, beside the heading */}
+      <HangingDrops className="pointer-events-none absolute end-[max(var(--gutter),calc(50%-600px))] top-0 w-[170px] text-forest/[.08] max-lg:hidden xl:w-[200px]" />
       <div className="wrap">
-        <p className="flex items-center gap-2 text-[13px] font-bold text-green-ink sm:text-sm">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-green" />
-          {campaigns.lead}
-        </p>
-        <h2 id="campaigns-title" className="mt-2 text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold text-forest">
+        <p className="eyebrow">{campaigns.lead}</p>
+        <h2 id="campaigns-title" className="section-title mt-2">
           {campaigns.title} <Underline className="fill-green-light">{campaigns.accent}</Underline>
         </h2>
-        <p className="mt-4 max-w-[36em] text-[15px] text-muted sm:text-base">{campaigns.text}</p>
+        <p className="section-text mt-3">{campaigns.text}</p>
 
         <Featured c={lead} />
 

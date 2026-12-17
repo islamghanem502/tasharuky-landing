@@ -21,15 +21,12 @@ export default function Hero({ hero, donateHref }: Props) {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative isolate bg-white pt-[calc(var(--nav-top)+var(--nav-h)+28px)] pb-[84px] lg:pt-[calc(var(--nav-top)+var(--nav-h)+48px)] lg:pb-24"
+      className="relative isolate pt-[calc(var(--nav-top)+var(--nav-h)+28px)] pb-[84px] lg:pt-[calc(var(--nav-top)+var(--nav-h)+48px)] lg:pb-24"
     >
       <div className="wrap grid grid-cols-1 items-center gap-9 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
         {/* words */}
         <div>
-          <p
-            style={rise(0)}
-            className={`${enter} flex items-center gap-3 text-base font-bold text-green-ink before:h-0.5 before:w-7 before:shrink-0 before:rounded-sm before:bg-orange`}
-          >
+          <p style={rise(0)} className={`${enter} eyebrow`}>
             {hero.tag}
           </p>
           <h1
@@ -39,7 +36,7 @@ export default function Hero({ hero, donateHref }: Props) {
           >
             {hero.lead} <Highlight>{hero.accent}</Highlight>
           </h1>
-          <p style={rise(0.2)} className={`${enter} mt-[18px] max-w-[30em] text-base text-muted lg:text-lg`}>
+          <p style={rise(0.2)} className={`${enter} section-text mt-[18px] max-w-[30em]`}>
             {hero.text}
           </p>
           <div style={rise(0.3)} className={`${enter} mt-6 flex flex-wrap gap-3 max-lg:*:flex-1 lg:mt-[34px]`}>

@@ -33,7 +33,7 @@ export const home: HomeContent = {
         focus: '55% 50%',
       },
     ],
-    supporters: { value: 1530, label: 'contributors who trust us' }, // as in about.figures
+    supporters: { value: 1530, label: 'contributors who trust us' }, // from the site's counters
     donateLabel: 'Contribute now',
     secondary: { label: 'Browse campaigns', href: '#campaigns' },
   },
@@ -71,10 +71,6 @@ export const home: HomeContent = {
       { icon: 'empower', label: 'Psychosocial support' },
       { icon: 'education', label: 'Education' },
     ],
-    figures: [
-      { value: 122, label: 'volunteers with us' },
-      { value: 1530, label: 'contributors who trust us' },
-    ],
     image: { src: '/images/about/olive-rubble.webp', alt: 'An olive tree growing from a destroyed house, as a volunteer carries a water jug toward it' },
   },
 
@@ -87,6 +83,10 @@ export const home: HomeContent = {
 
   vision: {
     text: 'To be a leading charity in Palestine, working to the highest standards of quality and making a real difference in the lives of people in need.',
+    photos: {
+      main: { src: '/images/field/team-overlook.webp', alt: 'Two Gayth Alkhayre team members look over a destroyed street in Beit Lahia' },
+      arch: { src: '/images/field/water-fill.webp', alt: 'A Gayth Alkhayre volunteer fills water from a tanker' },
+    },
     goalsTitle: 'Our goals',
     goals: [
       { id: 'support', icon: 'support', title: 'Support', text: 'We stand with orphans and families in need and help them live with dignity.' },

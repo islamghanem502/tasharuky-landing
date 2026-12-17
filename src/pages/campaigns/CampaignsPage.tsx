@@ -67,7 +67,7 @@ export default function CampaignsPage({ site, page, list }: Props) {
       <main>
         <Intro page={page} list={list} />
 
-        <section id="campaigns" aria-label={t.campaigns} className="bg-white pb-(--section-y)">
+        <section id="campaigns" aria-label={t.campaigns} className="pb-(--section-y)">
           <div className="wrap">
             <Toolbar
               fields={fields.map((f) => ({ id: f, count: list.filter((c) => c.category === f).length }))}
@@ -146,14 +146,11 @@ function Intro({ page, list }: { page: PageContent; list: Campaign[] }) {
 
         <div className="mt-6 grid items-end gap-8 sm:mt-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12">
           <div>
-            <p className="flex items-center gap-2 text-[13px] font-bold text-green-ink sm:text-sm">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-green" />
-              {page.lead}
-            </p>
-            <h1 id="page-title" className="mt-2 text-[clamp(1.9rem,4vw,3rem)] leading-tight font-bold text-balance text-forest">
+            <p className="eyebrow">{page.lead}</p>
+            <h1 id="page-title" className="mt-2 text-[clamp(1.9rem,4vw,3rem)] leading-[1.3] font-extrabold text-balance text-forest">
               {page.title} <Underline className="fill-green-light">{page.accent}</Underline>
             </h1>
-            <p className="mt-4 max-w-[36em] text-[15px] text-muted sm:text-base">{page.text}</p>
+            <p className="section-text mt-3">{page.text}</p>
           </div>
 
           <dl className="grid grid-cols-3 rounded-[22px] bg-white py-4 shadow-soft ring-1 ring-forest/5 sm:py-5">

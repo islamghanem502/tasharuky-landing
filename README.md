@@ -44,22 +44,23 @@ Each language is its own HTML page, so search engines and link previews get the 
 
 ## Colors and type
 
-Four colors by the golden ratio from the dark green `#013c2a` (tokens in `globals.css`):
+Two greens from the dark green `#013c2a`, a gold touch, on a soft warm white (tokens in `globals.css`):
 
-| Role   | Token         | Value     | Rule                               |
-| ------ | ------------- | --------- | ---------------------------------- |
-| dark   | `forest`      | `#013c2a` | the chosen green: main × 0.382     |
-| main   | `green`       | `#039d6e` | same hue, brightness 61.8%         |
-| accent | `orange`      | `#f26404` | hue − 137.5°, brightness 95%       |
-| light  | `green-light` | `#81cfb7` | saturation × 0.382, brightness 81% |
+| Role  | Token         | Value     | Use                                         |
+| ----- | ------------- | --------- | ------------------------------------------- |
+| dark  | `forest`      | `#013c2a` | headings, footer                            |
+| main  | `green`       | `#039d6e` | buttons, icons, the About box               |
+| light | `green-light` | `#81cfb7` | marker and underlines                       |
+| touch | `gold`        | `#e0a13a` | small bars, the sun, one heart. Never text. |
+| page  | `page`        | `#f8f7f3` | page background; cards stay white on it     |
 
-Orange is for calls to action. The footer uses `clay`, the accent at brightness × 0.618, so it stands apart from the pages.
-
-Type: Cairo for everything, as on Tasharuky.
+Type: Cairo everywhere. Section headings use the `eyebrow`, `section-title` and `section-text` utilities, so every section looks the same.
 
 Hero: field photos orbit a pale green disc (`src/pages/home/sections/Orbit.tsx`); the middle one turns from grey to colour. A hand-drawn arrow points from the contributors count to the photos.
 
 Header: floating bar; a pale green pill slides under the hovered or active link.
+
+Drawings: `src/components/brand/Illustrations.tsx` (rain drops with hearts on strings, rain on a sapling). Faint, colour from `text-*`.
 
 ## Rules
 

@@ -4,6 +4,7 @@ import { useCountUp } from '@/hooks/useCountUp'
 import { useInView } from '@/hooks/useInView'
 import { useLocale } from '@/i18n/locale'
 import { money, number, plus } from '@/lib/format'
+import { RainSapling } from '@/components/brand/Illustrations'
 import Sapling from './Sapling'
 
 type Props = { impact: ImpactContent }
@@ -20,18 +21,20 @@ export default function Impact({ impact }: Props) {
   const shown = (s: Stat, i: number) => (s.money ? money(values[i]) : s.plus ? plus(values[i], dir) : number(values[i]))
 
   return (
-    <section id="impact" aria-labelledby="impact-title" className="section-y bg-white">
-      <div className="wrap">
+    <section id="impact" aria-labelledby="impact-title" className="relative section-y">
+      <div className="wrap relative">
+        {/* rain on a sapling beside the heading */}
+        <RainSapling className="pointer-events-none absolute -top-8 start-0 w-[110px] text-forest/15 max-lg:hidden" />
         <div className="mx-auto max-w-[40em] text-center">
-          <h2 id="impact-title" className="text-[clamp(1.6rem,3vw,2.5rem)] leading-tight font-bold text-balance text-forest">
+          <h2 id="impact-title" className="section-title">
             {impact.title}
           </h2>
-          <p className="mt-3 text-[15px] text-balance text-muted sm:text-[17px]">{impact.note}</p>
+          <p className="section-text mx-auto mt-3 text-balance">{impact.note}</p>
         </div>
 
         <div
           ref={ref}
-          className="relative mt-8 flex overflow-hidden rounded-[24px] border border-line bg-paper text-forest shadow-lift sm:mt-10 sm:rounded-[32px] lg:min-h-[296px]"
+          className="relative mt-8 flex overflow-hidden rounded-[24px] border border-line bg-white text-forest shadow-lift sm:mt-10 sm:rounded-[32px] lg:min-h-[296px]"
         >
           {/* phones and tablets: compact rows; desktop: three columns */}
           <ul

@@ -24,7 +24,7 @@ export const home: HomeContent = {
         focus: '55% 50%',
       },
     ],
-    supporters: { value: 1530, label: 'مساهمًا وثقوا بنا' }, // as in about.figures
+    supporters: { value: 1530, label: 'مساهمًا وثقوا بنا' }, // from the site's counters
     donateLabel: 'ساهم الآن',
     secondary: { label: 'تصفح الحملات', href: '#campaigns' },
   },
@@ -57,10 +57,6 @@ export const home: HomeContent = {
       { icon: 'empower', label: 'الدعم النفسي والاجتماعي' },
       { icon: 'education', label: 'التعليم' },
     ],
-    figures: [
-      { value: 122, label: 'متطوعًا معنا' },
-      { value: 1530, label: 'مساهمًا وثقوا بنا' },
-    ],
     // collage, background removed
     image: { src: '/images/about/olive-rubble.webp', alt: 'شجرة زيتون تنمو فوق بيت مهدّم، ومتطوع يحمل جالون ماء نحوه' },
   },
@@ -74,6 +70,10 @@ export const home: HomeContent = {
 
   vision: {
     text: 'أن نكون جمعية خيرية رائدة في فلسطين، نعمل بمعايير الجودة الشاملة ونُحدث فرقًا حقيقيًا في حياة المحتاجين.',
+    photos: {
+      main: { src: '/images/field/team-overlook.webp', alt: 'اثنان من فريق غيث الخير يطلّان على شارع مدمّر في بيت لاهيا' },
+      arch: { src: '/images/field/water-fill.webp', alt: 'متطوع من غيث الخير يملأ المياه من صهريج' },
+    },
     goalsTitle: 'أهدافنا',
     goals: [
       { id: 'support', icon: 'support', title: 'الدعم', text: 'نمدّ يد العون للأيتام والأسر المتعففة، ونكفل لهم حياة كريمة.' },

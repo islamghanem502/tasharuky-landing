@@ -5,24 +5,19 @@
 
 /* Design tokens */
 @theme {
-  /* Palette: golden ratio from the dark green #013c2a (hue 162, saturation 98%).
-     dark: main brightness x0.382. main: brightness 61.8%.
-     accent: hue -137.5, brightness 95%. light: saturation x0.382, brightness 81%. */
+  /* Palette: two greens from the dark green #013c2a, a gold touch, on a soft warm white.
+     dark: main brightness x0.382. main: brightness 61.8%. light: saturation x0.382, brightness 81%. */
   --color-green: #039d6e; /* main */
-  --color-orange: #f26404; /* accent: calls to action */
   --color-green-light: #81cfb7; /* light shade */
-  --color-forest: #013c2a; /* dark shade: hero, header, headings */
+  --color-forest: #013c2a; /* dark shade: headings, footer */
+  --color-gold: #e0a13a; /* touch only: small bars, the sun, a heart; never text */
 
-  /* tints of the four */
-  --color-forest-deep: #012219; /* text on orange */
+  /* tints */
+  --color-forest-deep: #012219;
   --color-green-pale: #e8f5f0; /* quiet section background */
-  --color-paper: #f7f5ef; /* warm light background under the hero */
-  /* figure cards; dark green text on each passes AA */
-  --color-mint: #4fbf91;
-  --color-coral: #ef7e72;
-  --color-mustard: #f2b450;
-  --color-green-ink: #027e58; /* green text on white */
-  --color-clay: #963e02; /* accent at brightness x0.618: orange text on white */
+  --color-green-ink: #027e58; /* green text on light backgrounds */
+  --color-page: #f8f7f3; /* page background: a soft warm white, cards stay white on it */
+  --color-paper: #f1efe7; /* a deeper warm band: campaigns page intro, search field */
 
   --color-whatsapp: #25d366; /* WhatsApp icon only */
 
@@ -148,7 +143,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white font-sans text-base/[1.8] text-ink antialiased en:leading-[1.65];
+    @apply bg-page font-sans text-base/[1.8] text-ink antialiased en:leading-[1.65];
   }
   ::selection {
     @apply bg-green-light text-forest-deep;
@@ -198,6 +193,48 @@
 @utility wrap {
   width: min(1200px, 100% - 2 * var(--gutter));
   margin-inline: auto;
+}
+
+/* Section headings, the same on every section.
+   On dark backgrounds set --eyebrow and --title. */
+@utility eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--eyebrow, var(--color-green-ink));
+  &::before {
+    content: '';
+    flex-shrink: 0;
+    width: 28px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-gold);
+  }
+}
+@utility section-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+  line-height: 1.35;
+  font-weight: 800;
+  text-wrap: balance;
+  color: var(--title, var(--color-forest));
+  &:lang(en) {
+    line-height: 1.2;
+  }
+}
+/* body text under a heading */
+@utility section-text {
+  max-width: 36em;
+  font-size: 15px;
+  color: var(--text, var(--color-muted));
+  @media (min-width: 40rem) {
+    font-size: 1rem;
+  }
+  @media (min-width: 64rem) {
+    font-size: 1.0625rem;
+  }
 }
 
 /* Vertical section padding */
