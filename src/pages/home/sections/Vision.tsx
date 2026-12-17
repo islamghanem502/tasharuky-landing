@@ -14,7 +14,7 @@ export default function Vision({ vision }: Props) {
   const { t } = useLocale()
 
   return (
-    <section id="vision" aria-labelledby="vision-title" className="section-y bg-green-pale">
+    <section id="vision" aria-labelledby="vision-title" className="section-y bg-white">
       <div className="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-center xl:gap-x-20">
         <div>
           <Quotes aria-hidden="true" weight="fill" className="size-10 text-green ltr:rotate-180 sm:size-12" />

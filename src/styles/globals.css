@@ -5,38 +5,31 @@
 
 /* Design tokens */
 @theme {
-  /* Palette: golden ratio from the dark green #013c2a (hue 162, saturation 98%).
-     dark: main brightness x0.382. main: brightness 61.8%.
-     accent: hue -137.5, brightness 95%. light: saturation x0.382, brightness 81%. */
-  --color-green: #039d6e; /* main */
-  --color-orange: #f26404; /* accent: calls to action */
-  --color-green-light: #81cfb7; /* light shade */
-  --color-forest: #013c2a; /* dark shade: hero, header, headings */
-
-  /* tints of the four */
-  --color-forest-deep: #012219; /* text on orange */
-  --color-green-pale: #e8f5f0; /* quiet section background */
-  --color-paper: #f7f5ef; /* warm light background under the hero */
-  /* figure cards; dark green text on each passes AA */
-  --color-mint: #4fbf91;
-  --color-coral: #ef7e72;
-  --color-mustard: #f2b450;
-  --color-green-ink: #027e58; /* green text on white */
-  --color-clay: #963e02; /* accent at brightness x0.618: orange text on white */
+  /* Palette: one natural leaf green, close to the logo printed on the team's vests (hue ~145, low saturation),
+     on white and warm neutrals. Green marks actions and accents only; text and surfaces stay neutral. */
+  --color-green: #3d8b5a; /* main: accents, icons */
+  --color-green-ink: #2b6e47; /* buttons, green text on white (6.1:1) */
+  --color-green-light: #a7d3b4; /* green on the dark green */
+  --color-green-pale: #eef4ef; /* light tint behind icons and panels */
+  --color-forest: #1e3b2c; /* dark green: footer, featured card, headings */
+  --color-forest-deep: #142a1f;
+  --color-paper: #f7f5ef; /* warm neutral section background */
+  --color-mint: #7fbf95; /* illustrations only */
+  --color-sun: #f2b450; /* illustrations only: the sun */
 
   --color-whatsapp: #25d366; /* WhatsApp icon only */
 
   /* text */
-  --color-ink: #1b2b27;
-  --color-muted: #566b62;
-  --color-line: #e1eae7;
+  --color-ink: #1e2622;
+  --color-muted: #5d6761;
+  --color-line: #e5e8e3;
 
   --font-sans: 'Readex Pro Variable', system-ui, sans-serif;
 
-  --shadow-soft: 0 1px 2px rgb(7 58 47 / 0.06), 0 10px 28px -14px rgb(7 58 47 / 0.3);
-  --shadow-card: 0 1px 2px rgb(7 58 47 / 0.04), 0 14px 38px -16px rgb(7 58 47 / 0.2);
-  --shadow-card-hover: 0 1px 2px rgb(7 58 47 / 0.04), 0 20px 44px -18px rgb(7 58 47 / 0.34);
-  --shadow-lift: 0 1px 2px rgb(7 58 47 / 0.06), 0 24px 56px -22px rgb(7 58 47 / 0.4);
+  --shadow-soft: 0 1px 2px rgb(30 59 44 / 0.06), 0 10px 28px -14px rgb(30 59 44 / 0.3);
+  --shadow-card: 0 1px 2px rgb(30 59 44 / 0.04), 0 14px 38px -16px rgb(30 59 44 / 0.2);
+  --shadow-card-hover: 0 1px 2px rgb(30 59 44 / 0.04), 0 20px 44px -18px rgb(30 59 44 / 0.34);
+  --shadow-lift: 0 1px 2px rgb(30 59 44 / 0.06), 0 24px 56px -22px rgb(30 59 44 / 0.4);
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-swing: cubic-bezier(0.65, 0, 0.35, 1);

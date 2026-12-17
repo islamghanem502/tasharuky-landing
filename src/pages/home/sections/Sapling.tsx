@@ -8,7 +8,7 @@ const LEAF = 'M0 0C10 -9 28 -13 44 -6C30 3 12 4 0 0Z'
 const RIB = 'M3 -1C15 -5 28 -7 39 -6'
 const DROP = 'M0 -8C-2.6 -4.2 -5 -1.2 -5 2a5 5 0 0 0 10 0C5 -1.2 2.6 -4.2 0 -8Z'
 
-const tones = { ink: '#027e58', green: '#039d6e', mint: '#4fbf91', light: '#81cfb7' }
+const tones = { ink: '#2b6e47', green: '#3d8b5a', mint: '#7fbf95', light: '#a7d3b4' }
 
 // x, y: stalk; r: rotation; s: scale; flip: points to the left
 const LEAVES: { x: number; y: number; r: number; s: number; tone: keyof typeof tones; flip?: true }[] = [
@@ -29,10 +29,10 @@ const LEAVES: { x: number; y: number; r: number; s: number; tone: keyof typeof t
 ]
 
 const OLIVES = [
-  { x: 117, y: 174, tone: '#013c2a' },
-  { x: 127, y: 171, tone: '#027e58' },
-  { x: 70, y: 137, tone: '#013c2a' },
-  { x: 108, y: 82, tone: '#027e58' },
+  { x: 117, y: 174, tone: '#1e3b2c' },
+  { x: 127, y: 171, tone: '#2b6e47' },
+  { x: 70, y: 137, tone: '#1e3b2c' },
+  { x: 108, y: 82, tone: '#2b6e47' },
 ]
 
 const DROPS = [
@@ -74,7 +74,7 @@ export default function Sapling({ seen, className }: Props) {
           key={d.x}
           d={DROP}
           transform={`translate(${d.x} ${d.y})`}
-          fill="#039d6e"
+          fill="#3d8b5a"
           fillOpacity=".55"
           className={cn(seen ? 'motion-safe:animate-rain' : 'opacity-0')}
           style={{ animationDelay: `${d.delay}s` }}
@@ -82,7 +82,7 @@ export default function Sapling({ seen, className }: Props) {
       ))}
 
       {/* stem and branches */}
-      <g fill="none" stroke="#013c2a" strokeLinecap="round">
+      <g fill="none" stroke="#1e3b2c" strokeLinecap="round">
         <path pathLength={1} strokeWidth="4.6" d="M90 262C88 230 95 204 91 176C88 150 92 122 97 92C99 80 100 72 100 64" {...draw(0)} />
         <path pathLength={1} strokeWidth="3" d="M91 182C102 170 116 162 134 158" {...draw(0.5)} />
         <path pathLength={1} strokeWidth="2.8" d="M92 142C80 132 68 126 52 124" {...draw(0.7)} />
@@ -110,7 +110,7 @@ export default function Sapling({ seen, className }: Props) {
       <path
         d="M68 262c2-8 6-14 12-18M78 262c0-7 2-12 6-15M104 262c-1-8-4-13-9-17M113 262c1-6 4-10 8-12"
         fill="none"
-        stroke="#81cfb7"
+        stroke="#a7d3b4"
         strokeWidth="2.4"
         strokeLinecap="round"
       />

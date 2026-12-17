@@ -17,4 +17,4 @@ export function daysLeft(ends?: string) {
 }
 
 // Card shadow, shared by the home row and the campaigns page
-export const cardShadow = 'shadow-[0_2px_6px_rgb(7_58_47/0.05),0_30px_60px_-32px_rgb(7_58_47/0.55)]'
+export const cardShadow = 'shadow-[0_2px_6px_rgb(30_59_44/0.05),0_30px_60px_-32px_rgb(30_59_44/0.55)]'

@@ -50,7 +50,7 @@ export default function SiteHeader({ site, current }: Props) {
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300',
-        solid ? 'bg-white/95 shadow-[0_12px_32px_-22px_rgb(1_34_25/0.45)] backdrop-blur-md' : 'bg-transparent',
+        solid ? 'bg-white/95 shadow-[0_12px_32px_-22px_rgb(20_42_31/0.45)] backdrop-blur-md' : 'bg-transparent',
       )}
     >
       <div

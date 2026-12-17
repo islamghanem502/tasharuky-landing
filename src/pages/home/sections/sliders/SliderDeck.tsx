@@ -54,7 +54,7 @@ export default function SliderDeck({ slides, className }: Props) {
               <div
                 className={cn(
                   'absolute inset-0 transition-colors duration-700',
-                  d === 0 ? 'bg-[linear-gradient(to_bottom,rgb(1_34_25/0.45),transparent_22%,transparent_50%,rgb(1_34_25/0.85))]' : 'bg-forest/45',
+                  d === 0 ? 'bg-[linear-gradient(to_bottom,rgb(20_42_31/0.45),transparent_22%,transparent_50%,rgb(20_42_31/0.85))]' : 'bg-forest/45',
                 )}
               />
             </div>

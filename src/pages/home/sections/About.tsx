@@ -6,64 +6,58 @@ import { useCountUp } from '@/hooks/useCountUp'
 import { useInView } from '@/hooks/useInView'
 import { useLocale } from '@/i18n/locale'
 import { number } from '@/lib/format'
-import { torn } from '@/lib/torn'
 import { cn } from '@/lib/utils'
 
 type Props = { about: AboutContent }
 
-const tear = torn({ seed: 11 })
-
-// About: who we are, what we work in and whom we serve, on a green band torn at both edges.
-// The page behind the tears is white above and the next section's tint below.
+// About: who we are, what we work in and whom we serve, on a warm neutral band.
 export default function About({ about }: Props) {
   const { t } = useLocale()
   const { ref, values } = useCountUp<HTMLUListElement>(about.figures.map((f) => f.value))
 
   return (
-    <section id="about" aria-labelledby="about-title" className="bg-[linear-gradient(to_bottom,var(--color-white)_50%,var(--color-green-pale)_50%)]">
-      <div className="bg-forest text-white [&_:focus-visible]:outline-green-light" style={{ clipPath: tear }}>
-        <div className="wrap grid items-center gap-x-14 gap-y-10 py-[calc(var(--section-y)+8px)] lg:grid-cols-[1fr_400px] xl:grid-cols-[1fr_440px] xl:gap-x-20">
-          <div>
-            <p className="flex items-center gap-2 text-[13px] font-bold text-green-light sm:text-sm">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-green-light" />
-              {about.area} · {t.since} {about.since}
-            </p>
-            <h2 id="about-title" className="mt-2 text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold">
-              {about.title} <Underline className="fill-green-light">{about.accent}</Underline>
-            </h2>
-            <p className="mt-4 max-w-[36em] text-[15px] text-white/80 sm:text-base">{about.text}</p>
+    <section id="about" aria-labelledby="about-title" className="section-y bg-paper">
+      <div className="wrap grid items-center gap-x-14 gap-y-10 lg:grid-cols-[1fr_400px] xl:grid-cols-[1fr_440px] xl:gap-x-20">
+        <div>
+          <p className="flex items-center gap-2 text-[13px] font-bold text-green-ink sm:text-sm">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-green" />
+            {about.area} · {t.since} {about.since}
+          </p>
+          <h2 id="about-title" className="mt-2 text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold text-forest">
+            {about.title} <Underline className="fill-green-light">{about.accent}</Underline>
+          </h2>
+          <p className="mt-4 max-w-[36em] text-[15px] text-muted sm:text-base">{about.text}</p>
 
-            <ul className="mt-6 flex flex-wrap gap-2 sm:gap-2.5">
-              {about.fields.map((f) => (
-                <li
-                  key={f.label}
-                  className="flex items-center gap-2.5 rounded-full bg-white/[.07] py-1.5 ps-1.5 pe-4 text-sm font-semibold ring-1 ring-white/10"
-                >
-                  <span className="grid size-8 place-items-center rounded-full bg-paper">
-                    <BrandIcon name={f.icon} className="size-[18px] text-forest" />
-                  </span>
-                  {f.label}
-                </li>
-              ))}
-            </ul>
+          <ul className="mt-6 flex flex-wrap gap-2 sm:gap-2.5">
+            {about.fields.map((f) => (
+              <li
+                key={f.label}
+                className="flex items-center gap-2.5 rounded-full bg-white py-1.5 ps-1.5 pe-4 text-sm font-semibold text-forest ring-1 ring-line"
+              >
+                <span className="grid size-8 place-items-center rounded-full bg-green-pale">
+                  <BrandIcon name={f.icon} className="size-[18px] text-green-ink" />
+                </span>
+                {f.label}
+              </li>
+            ))}
+          </ul>
 
-            {/* counters from the site, counting up when seen */}
-            <ul ref={ref} className="mt-7 flex gap-8 sm:gap-12">
-              {about.figures.map((f, i) => (
-                <li key={f.label} className="border-s-2 border-green-light ps-4">
-                  <b className="block text-[clamp(1.8rem,3vw,2.4rem)] leading-none text-green-light tabular-nums">{number(values[i])}</b>
-                  <span className="mt-2 block text-sm text-white/70">{f.label}</span>
-                </li>
-              ))}
-            </ul>
+          {/* counters from the site, counting up when seen */}
+          <ul ref={ref} className="mt-7 flex gap-8 sm:gap-12">
+            {about.figures.map((f, i) => (
+              <li key={f.label} className="border-s-2 border-green ps-4">
+                <b className="block text-[clamp(1.8rem,3vw,2.4rem)] leading-none text-green-ink tabular-nums">{number(values[i])}</b>
+                <span className="mt-2 block text-sm text-muted">{f.label}</span>
+              </li>
+            ))}
+          </ul>
 
-            <p className="mt-7 max-w-[36em] rounded-2xl bg-white/[.07] px-4 py-3.5 text-[13.5px] leading-relaxed text-white/80 ring-1 ring-white/10 sm:px-5 sm:text-[14.5px]">
-              <b className="font-bold text-white">{about.serves.title}</b> {about.serves.text}
-            </p>
-          </div>
-
-          <Collage about={about} />
+          <p className="mt-7 max-w-[36em] rounded-2xl bg-white px-4 py-3.5 text-[13.5px] leading-relaxed text-muted ring-1 ring-line sm:px-5 sm:text-[14.5px]">
+            <b className="font-bold text-forest">{about.serves.title}</b> {about.serves.text}
+          </p>
         </div>
+
+        <Collage about={about} />
       </div>
     </section>
   )
@@ -79,7 +73,7 @@ function Collage({ about }: { about: AboutContent }) {
     <div ref={ref} className="relative mx-auto w-full max-w-[360px] [--r:22px] sm:max-w-[420px] sm:[--r:28px] lg:max-w-none">
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-[41.7%] bottom-0 overflow-hidden rounded-(--r) bg-paper shadow-[0_34px_60px_-28px_rgb(0_0_0/0.75)]"
+        className="absolute inset-x-0 top-[41.7%] bottom-0 overflow-hidden rounded-(--r) bg-white shadow-[0_34px_60px_-28px_rgb(30_59_44/0.45)]"
       >
         <Scene />
         <Birds className="absolute top-[9%] right-[6%] w-[24%] text-forest/40" />
@@ -104,12 +98,12 @@ function Scene() {
   const rays = Array.from({ length: 12 }, (_, i) => (i * 360) / 12)
   return (
     <svg viewBox="0 0 400 216" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 size-full">
-      <g className="stroke-orange" strokeWidth="2" strokeLinecap="round" opacity="0.7">
+      <g className="stroke-sun" strokeWidth="2" strokeLinecap="round" opacity="0.7">
         {rays.map((deg) => (
           <line key={deg} x1="62" y1="44" x2="62" y2="12" transform={`rotate(${deg} 62 44)`} strokeDasharray="0.1 6" />
         ))}
       </g>
-      <circle cx="62" cy="44" r="15" className="fill-orange" />
+      <circle cx="62" cy="44" r="15" className="fill-sun" />
       <path
         d="M66 70a9 9 0 0 1 2-17.6a13 13 0 0 1 24.6-5.2a10 10 0 0 1 14.4 10.4a6.4 6.4 0 0 1-1 12.4Z"
         className="fill-white stroke-forest/15"

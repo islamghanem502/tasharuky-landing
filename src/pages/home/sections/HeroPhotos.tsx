@@ -111,7 +111,7 @@ export default function HeroPhotos({ slides, className }: Props) {
               aria-label={label(s.caption)}
               onClick={() => show(at(step))}
               className={cn(
-                'size-[clamp(40px,9.6cqw,54px)] overflow-hidden rounded-full ring-[3px] ring-white shadow-[0_8px_18px_-8px_rgb(1_34_25/0.6)] transition-transform duration-300 ease-soft hover:scale-110',
+                'size-[clamp(40px,9.6cqw,54px)] overflow-hidden rounded-full ring-[3px] ring-white shadow-[0_8px_18px_-8px_rgb(20_42_31/0.6)] transition-transform duration-300 ease-soft hover:scale-110',
                 step === 1 ? 'order-3' : 'order-1',
               )}
             >
