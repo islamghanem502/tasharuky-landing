@@ -70,7 +70,7 @@ export default function Slider({ slides, className }: Props) {
               aria-hidden={i !== active}
               width={800}
               height={600}
-              loading={i === 0 ? 'eager' : 'lazy'}
+              loading="eager"
               fetchPriority={i === 0 ? 'high' : 'low'}
               style={{ objectPosition: s.focus }}
               className={cn(
@@ -83,10 +83,10 @@ export default function Slider({ slides, className }: Props) {
       </div>
 
       {/* caption, and a thin segment per photo: past ones full, the current one filling, like stories */}
-      <div className="mt-8 flex items-center justify-between gap-4 sm:mt-10">
+      <div className="mt-8 flex flex-col items-start gap-2 sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <p aria-live="polite" className="flex min-w-0 items-center gap-2 text-[13px] font-semibold text-white/90 sm:text-sm">
           <Drop aria-hidden="true" weight="fill" className="size-4 shrink-0 text-gold" />
-          <span className="truncate">{slides[active].caption}</span>
+          <span className="sm:truncate">{slides[active].caption}</span>
         </p>
         <div className="flex shrink-0 items-center gap-1.5">
           {slides.map((s, i) => (

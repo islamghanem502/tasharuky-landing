@@ -55,7 +55,7 @@ Two greens from the dark green `#013c2a`, a gold touch, on a soft warm white (to
 | light   | `green-light` | `#81cfb7` | marker and underlines                     |
 | touch   | `gold`        | `#e0a13a` | small bars, blobs, one heart. Never text. |
 | figures | `gold-ink`    | `#a8650f` | numbers inside text (4.6:1 on white)      |
-| page    | `page`        | `#f8f7f3` | page background; cards stay white on it   |
+| page    | `page`        | `#fdfcfb` | page background; cards stay white on it   |
 
 Type: Cairo everywhere. Section headings use the `eyebrow`, `section-title` and `section-text` utilities, so every section looks the same.
 

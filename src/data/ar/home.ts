@@ -26,7 +26,7 @@ export const home: HomeContent = {
       },
     ],
     donateLabel: 'ساهم الآن',
-    secondary: { label: 'اكتشف المشاريع', href: '#campaigns' },
+    secondary: { label: 'تصفح الحملات', href: '#campaigns' },
   },
 
   // real totals: the site's counters and the giving platform

@@ -223,7 +223,7 @@ function Featured({ c }: { c: Campaign }) {
           {c.donors !== undefined && (
             <p className="mt-3 flex items-center gap-1.5 text-[13px] text-white/70">
               <Users aria-hidden="true" className="size-4" />
-              {t.contributors(number(c.donors))}
+              {t.backers(number(c.donors))}
             </p>
           )}
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">

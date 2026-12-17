@@ -35,7 +35,7 @@ export const home: HomeContent = {
       },
     ],
     donateLabel: 'Contribute now',
-    secondary: { label: 'Discover projects', href: '#campaigns' },
+    secondary: { label: 'Browse campaigns', href: '#campaigns' },
   },
 
   // real totals: the site's counters and the giving platform
