@@ -4,7 +4,8 @@
 export type NavLink = { label: string; href: string }
 
 // A top-level nav entry: a link, or a drop-down group of links
-export type NavItem = { label: string; href?: string; children?: NavLink[] }
+// `expand`: the footer lists the group's links one by one instead of the group's name
+export type NavItem = { label: string; href?: string; children?: NavLink[]; expand?: boolean }
 
 export type SocialId = 'facebook' | 'instagram' | 'telegram' | 'whatsapp' | 'x' | 'tiktok'
 export type Social = { id: SocialId; label: string; href: string }

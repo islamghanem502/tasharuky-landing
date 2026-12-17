@@ -77,6 +77,8 @@ const ar = {
   copied: 'تم نسخ الرابط',
   moreCampaigns: 'حملات أخرى قد تهمك',
   campaignEnded: 'انتهت مدة الحملة',
+  endedThanks: 'شكرًا لكل من ساهم',
+  endedShort: 'انتهت الحملة',
   // checkout
   checkout: 'إتمام المساهمة',
   checkoutLead: 'خطوة أخيرة',
@@ -222,6 +224,8 @@ const en: Strings = {
   copied: 'Link copied',
   moreCampaigns: 'More campaigns you may like',
   campaignEnded: 'This campaign has ended',
+  endedThanks: 'Thank you to everyone who gave',
+  endedShort: 'Campaign ended',
   checkout: 'Checkout',
   checkoutLead: 'One last step',
   checkoutTitle: 'Complete your contribution',

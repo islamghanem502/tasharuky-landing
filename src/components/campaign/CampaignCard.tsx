@@ -1,4 +1,6 @@
+import { Heart } from '@phosphor-icons/react'
 import type { Campaign } from '@/types/content'
+import EndedBand from '@/components/campaign/EndedBand'
 import Liquid from '@/components/campaign/Liquid'
 import BrandIcon from '@/components/shared/BrandIcon'
 import Button from '@/components/shared/Button'
@@ -6,6 +8,7 @@ import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { daysLeft, isOpen, left, pct, usd } from '@/lib/campaign'
 import { number } from '@/lib/format'
+import { cn } from '@/lib/utils'
 
 type Props = { c: Campaign; heading?: 'h2' | 'h3' }
 
@@ -20,14 +23,22 @@ export default function CampaignCard({ c, heading: Heading = 'h3' }: Props) {
   const to = paths.campaign(c.id)
 
   return (
-    <article className="group/card flex h-full flex-col rounded-[22px] bg-white p-2 shadow-card ring-1 ring-forest/[.04] transition-shadow duration-300 hover:shadow-card-hover">
+    <article
+      className={cn(
+        'group/card flex h-full flex-col rounded-[22px] bg-white p-2 shadow-card ring-1 transition-shadow duration-300 hover:shadow-card-hover',
+        open ? 'ring-forest/[.04]' : 'ring-gold/40',
+      )}
+    >
       {/* photo inset 8px: inner radius 22 - 8 */}
       <div className="photo-sweep relative aspect-[16/10] overflow-hidden rounded-[14px] bg-smoke">
         <img
           src={c.image}
           alt=""
           loading="lazy"
-          className="size-full object-cover transition-[scale] duration-700 ease-soft group-hover/card:scale-[1.04] motion-reduce:transition-none"
+          className={cn(
+            'size-full object-cover transition-[scale] duration-700 ease-soft group-hover/card:scale-[1.04] motion-reduce:transition-none',
+            !open && 'saturate-[.6]',
+          )}
         />
         <span className="absolute start-3 top-3 flex items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-bold text-charcoal">
           <BrandIcon name={c.icon} size={16} className="text-green" />
@@ -36,9 +47,7 @@ export default function CampaignCard({ c, heading: Heading = 'h3' }: Props) {
         {open && days > 0 && (
           <span className="absolute end-3 top-3 rounded-lg bg-charcoal/80 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm">{t.daysLeft(days)}</span>
         )}
-        {!open && (
-          <span className="absolute end-3 top-3 rounded-lg bg-charcoal/80 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm">{t.campaignEnded}</span>
-        )}
+        {!open && <EndedBand />}
       </div>
 
       <div className="flex flex-1 flex-col px-2.5 pt-4 pb-2">
@@ -50,8 +59,14 @@ export default function CampaignCard({ c, heading: Heading = 'h3' }: Props) {
 
         {/* panel and button pinned to the bottom so cards line up */}
         <div className="mt-auto pt-4">
-          <div className="flex items-center gap-3.5 rounded-2xl bg-smoke p-3">
-            <Liquid value={v} label={t.raisedPct(v)} />
+          <div className={cn('flex items-center gap-3.5 rounded-2xl p-3', open ? 'bg-smoke' : 'bg-[#fbf3e4]')}>
+            {open ? (
+              <Liquid value={v} label={t.raisedPct(v)} />
+            ) : (
+              <span aria-hidden="true" className="grid size-[84px] shrink-0 place-items-center rounded-full bg-white text-gold-ink ring-4 ring-gold/25">
+                <Heart weight="fill" className="size-9" />
+              </span>
+            )}
             <div className="min-w-0">
               <p className="text-[13px] font-semibold text-gray">{t.raised}</p>
               <p className="text-[22px] leading-[1.3] font-extrabold text-charcoal tabular-nums">{usd(c.raised)}</p>

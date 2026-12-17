@@ -1,6 +1,7 @@
 import { Navigate, useParams } from 'react-router'
 import type { Campaign, CampaignDetails, SiteContent } from '@/types/content'
 import CampaignCard from '@/components/campaign/CampaignCard'
+import EndedBand from '@/components/campaign/EndedBand'
 import DonateBox from '@/components/campaign/DonateBox'
 import StickyCta from '@/components/campaign/StickyCta'
 import StoryBox from '@/components/campaign/StoryBox'
@@ -67,6 +68,7 @@ function CampaignView({ site, c, list, d, story }: ViewProps) {
                 <BrandIcon name={c.icon} size={18} className="text-green" />
                 {t.category[c.category]}
               </span>
+              {!story && !isOpen(c) && <EndedBand />}
             </figure>
 
             <div className="lg:sticky lg:top-[calc(var(--nav-top)+var(--nav-h)+20px)] lg:col-start-2 lg:row-span-2 lg:row-start-1">
