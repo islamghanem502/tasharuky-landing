@@ -1,7 +1,9 @@
 {
   "rewrites": [
-    { "source": "/old", "destination": "/old/index.html" },
-    { "source": "/old/(.*)", "destination": "/old/index.html" },
+    { "source": "/en/campaigns", "destination": "/en/campaigns/index.html" },
+    { "source": "/campaigns", "destination": "/campaigns/index.html" },
+    { "source": "/en", "destination": "/en/index.html" },
+    { "source": "/en/(.*)", "destination": "/en/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
