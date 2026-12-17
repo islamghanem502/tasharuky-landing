@@ -60,7 +60,9 @@ Hero: field photos orbit a pale green disc (`src/pages/home/sections/Orbit.tsx`)
 
 Header: floating bar; a pale green pill slides under the hovered or active link.
 
-Drawings: `src/components/brand/Illustrations.tsx` (rain drops with hearts on strings, rain on a sapling). Faint, colour from `text-*`.
+Drawings: `src/components/brand/Illustrations.tsx`: rain drops with hearts on strings, and rain on the Ghaith hand (traced from the logo) with a sapling in its palm. Faint, colour from `text-*`.
+
+Campaign cards: the liquid and the progress bar change colour with the level (`levelColor` in `src/lib/campaign.ts`), from red-orange to amber to green. Card text is neutral (`charcoal`, `gray`), not green. With a mouse, the row of cards can be dragged sideways.
 
 ## Rules
 
