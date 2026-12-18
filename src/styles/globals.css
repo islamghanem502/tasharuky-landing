@@ -49,6 +49,7 @@
 
   /* motion */
   --animate-drop: drop 0.3s var(--ease-soft) both;
+  --animate-fade: fade 0.25s ease-out both; /* menu backdrop */
   --animate-rise: rise 0.8s var(--ease-soft) both; /* hero words, in turn: set animation-delay */
   --animate-draw: draw 1.1s var(--ease-swing) 0.35s both; /* brush underline, from the start side */
   --animate-draw-ltr: draw-ltr 1.1s var(--ease-swing) 0.35s both;
@@ -126,6 +127,11 @@
   @keyframes rise {
     from {
       transform: translateY(14px);
+      opacity: 0;
+    }
+  }
+  @keyframes fade {
+    from {
       opacity: 0;
     }
   }

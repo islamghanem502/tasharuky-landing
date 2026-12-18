@@ -9,6 +9,7 @@ import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 import Link from '@/components/shared/Link'
+import MobileMenu from '@/components/layout/MobileMenu'
 
 // current: the nav link this page stands for, off the home page
 type Props = { site: SiteContent; current?: string }
@@ -51,12 +52,23 @@ export default function SiteHeader({ site, current }: Props) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Escape closes the menu
+  // While the menu is open: Escape closes it, the page behind it does not scroll,
+  // and widening to desktop closes it
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const onWide = () => desktop.matches && setOpen(false)
+    const root = document.documentElement
+    const before = root.style.overflow
+    root.style.overflow = 'hidden'
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    desktop.addEventListener('change', onWide)
+    return () => {
+      root.style.overflow = before
+      window.removeEventListener('keydown', onKey)
+      desktop.removeEventListener('change', onWide)
+    }
   }, [open])
 
   // back to the active link when the pointer leaves the links
@@ -202,55 +214,15 @@ export default function SiteHeader({ site, current }: Props) {
       </div>
 
       {open && (
-        <nav
-          id="site-menu"
-          aria-label={t.menu}
-          className="wrap pointer-events-auto mt-2 grid max-h-[calc(100dvh-var(--nav-top)-var(--nav-h)-24px)] origin-top gap-0.5 overflow-y-auto rounded-[18px] border border-line/80 bg-white p-2 shadow-lift motion-safe:animate-drop lg:hidden"
-        >
-          {site.nav.map((item) =>
-            item.children ? (
-              <details key={keyOf(item)} open={inItem(item)} className="group/group">
-                <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-3.5 py-[13px] text-base font-semibold text-ink active:bg-green-pale [&::-webkit-details-marker]:hidden">
-                  {item.label}
-                  <CaretDown aria-hidden="true" weight="bold" className="size-4 transition-transform group-open/group:rotate-180" />
-                </summary>
-                <div className="grid gap-0.5 ps-3 pb-1">
-                  {item.children.map((c) => (
-                    <Link
-                      key={c.href}
-                      href={to(c.href)}
-                      onClick={close}
-                      aria-current={mark(c.href)}
-                      className="rounded-xl px-3.5 py-3 text-[15px] font-medium text-muted active:bg-green-pale aria-[current]:bg-green-pale aria-[current]:text-ink"
-                    >
-                      {c.label}
-                    </Link>
-                  ))}
-                </div>
-              </details>
-            ) : (
-              <Link
-                key={keyOf(item)}
-                href={to(item.href!)}
-                onClick={close}
-                aria-current={mark(item.href!)}
-                className="rounded-xl px-3.5 py-[13px] text-base font-semibold text-ink active:bg-green-pale active:text-ink aria-[current]:bg-green-pale aria-[current]:text-ink"
-              >
-                {item.label}
-              </Link>
-            ),
-          )}
-          <a
-            href={site.contact.whatsapp}
-            target="_blank"
-            rel="noreferrer"
+        <>
+          {/* dims the page; a tap outside the menu closes it */}
+          <div
+            aria-hidden="true"
             onClick={close}
-            className="mt-1 flex items-center justify-between rounded-xl border border-line px-3.5 py-3 text-[15px] font-semibold text-ink"
-          >
-            {t.chatWhatsapp}
-            <WhatsappIcon className="size-[22px] text-whatsapp" />
-          </a>
-        </nav>
+            className="pointer-events-auto fixed inset-0 -z-10 bg-ink/45 backdrop-blur-[2px] motion-safe:animate-fade lg:hidden"
+          />
+          <MobileMenu site={site} to={to} mark={mark} inItem={inItem} onClose={close} />
+        </>
       )}
     </header>
   )
