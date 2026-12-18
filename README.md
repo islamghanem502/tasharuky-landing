@@ -52,6 +52,7 @@ public/images/       brand, about, field, projects (cover of each campaign)
 - SEO beyond that: JSON-LD for the association (home HTML), breadcrumbs (every shell), `NewsArticle` (news pages), `VideoObject` (videos) and `FAQPage` (how it works); `robots.txt` keeps the checkout out of search and the checkout sets `noindex`; every page has a skip link and a `<main id="main">`.
 - Add a policy: one entry in `data/ar/policies.ts` and `data/en/policies.ts`, one link in `policies` of `site.ts`.
 - **Navigation does not reload the site.** Links to our own pages use `components/shared/Link` (a router link; other addresses stay plain links), `Button` with `href` does too. The page files are fetched once the browser is idle (`pages/loaders.ts`), `ScrollManager` scrolls to the top, to a `#section`, or back to the old spot on Back. Every page sets its title, description and canonical address with `usePageMeta` / `useStaticMeta` (titles in `data/meta.ts`), since the HTML only carries them for the page it was opened on.
+- **Phone menu** (`components/layout/MobileMenu.tsx`): groups with `lead: true` in the nav data ("Our work") are listed first as plain links, so Campaigns is one tap away; other groups fold open. The page behind is dimmed and does not scroll, a tap outside or Escape closes it, and it closes when the window grows to desktop width.
 - Nav entries in `site.ts` are a link, or a group with `children`. `href` is `#section` (home) or a page path without the language (`/sectors`).
 
 ## Backend

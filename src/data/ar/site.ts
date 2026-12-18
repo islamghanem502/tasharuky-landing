@@ -25,6 +25,7 @@ export const site: SiteContent = {
     {
       label: 'أعمالنا',
       expand: true,
+      lead: true,
       children: [
         { label: 'الحملات', href: '/campaigns' },
         { label: 'قصص النجاح', href: '/stories' },
