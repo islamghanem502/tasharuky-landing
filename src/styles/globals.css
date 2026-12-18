@@ -363,6 +363,22 @@
   }
 }
 
+/* Slim, rounded scrollbar for panels on white: soft thumb, no dark track */
+@utility thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #c3d2cc transparent;
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #c3d2cc;
+  }
+}
+
 /* Fine rain, slanting, on the deep green About card. Falls slowly unless motion is reduced. */
 @keyframes rainfall {
   to {

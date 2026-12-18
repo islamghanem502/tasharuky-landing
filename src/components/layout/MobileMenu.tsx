@@ -27,7 +27,7 @@ export default function MobileMenu({ site, to, mark, inItem, onClose }: Props) {
     <nav
       id="site-menu"
       aria-label={t.menu}
-      className="wrap pointer-events-auto mt-2 grid max-h-[calc(100dvh-var(--nav-top)-var(--nav-h)-24px)] origin-top gap-0.5 overflow-y-auto overscroll-contain rounded-[18px] border border-line/80 bg-white p-2 shadow-lift motion-safe:animate-drop lg:hidden"
+      className="wrap pointer-events-auto mt-2 grid max-h-[calc(100dvh-var(--nav-top)-var(--nav-h)-24px)] origin-top gap-0.5 overflow-y-auto thin-scrollbar overscroll-contain rounded-[18px] border border-line/80 bg-white p-2 shadow-lift motion-safe:animate-drop lg:hidden"
     >
       {lead.map((l) => (
         <Link key={l.href} href={to(l.href)} onClick={onClose} aria-current={mark(l.href)} className={row}>
