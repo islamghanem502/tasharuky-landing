@@ -7,7 +7,8 @@ import Wall from './Wall'
 type Props = { photos: HeroPhoto[] }
 
 // Colours of a photo's turn, and how its people stand in the arch, in % of it.
-// heads: the part allowed to come out of the arch (none when the photo itself cuts the head)
+// heads: the part allowed to come out of the arch (none when the photo itself cuts the head:
+// those people appear in place instead of rising)
 type Turn = { ground: string; arch: string; size: number; drop: number; shift: number; heads?: string }
 
 const turns: Record<HeroPhoto['id'], Turn> = {
@@ -59,7 +60,10 @@ export default function RippleArch({ photos }: Props) {
             <img
               src={photo.cut}
               alt=""
-              className={cn('absolute max-w-none transition-[translate]', on ? 'duration-1300 ease-soft' : 'translate-y-[104%] duration-650 ease-in')}
+              className={cn(
+                'absolute max-w-none origin-bottom transition-[translate,scale,opacity]',
+                on ? 'duration-1300 ease-soft' : heads ? 'translate-y-[104%] duration-650 ease-in' : 'scale-108 opacity-0 duration-500 ease-in',
+              )}
               style={{ width: `${size}%`, left: `${(100 - size) / 2 + shift}%`, bottom: `${-drop}%` }}
             />
           )
