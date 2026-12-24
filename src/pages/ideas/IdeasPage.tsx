@@ -9,9 +9,11 @@ type Props = { site: SiteContent; content: HomeContent }
 const ideas: Record<string, HeroArt> = {
   print: lazy(() => import('@/pages/home/sections/art/PrintSlides')),
   touch: lazy(() => import('@/pages/home/sections/art/TouchPrint')),
+  stamp: lazy(() => import('@/pages/home/sections/art/StampPrint')),
 }
 
-// For review only: the print of the guide and the whole print, at /ideas/print and /ideas/touch. Goes away once one is chosen.
+// For review only: the print of the guide, the whole print, and the print stamped on the corner, at /ideas/print, /ideas/touch
+// and /ideas/stamp. Goes away once one is chosen.
 export default function IdeasPage({ site, content }: Props) {
   const { id = '' } = useParams()
   if (!ideas[id]) return <Navigate to="/ideas/print" replace />

@@ -57,9 +57,12 @@ From the brand guide. The symbol is a fingerprint (human dignity) inside the let
 ## Home page
 
 - **Hero** (`Hero` with one of `sections/art/`): plain crimson, and everything runs by itself: nothing to press. With reduced motion it is a still picture.
-  - `TouchPrint` (on the home page now, shader in `touch.glsl`): a whole fingerprint pressed on the page. It spreads from the point of touch; pressing harder widens the ridges until they meet and the photo is whole; it lifts, and a new touch brings the next photo. `public/images/hero/print.webp` is the print as soft waves: the shader thins or widens the ridges by moving a threshold. The print was generated for the site and is not a drawing from the guide: to approve with the organization.
+  - `PressedPrint` (shader in `pressed.glsl`): a whole fingerprint pressed on the page. The ink spreads from its ridges until they meet and the photo is whole; then it draws back, and a new touch brings the next photo. Each version below gives it a `look`: timing, lean and place.
+    - `TouchPrint` (on the home page now): the whole print, beside the words.
+    - `StampPrint`: large, in the bottom corner, cut by the edges of the hero, as if someone pressed a thumb on it. A finger's shadow comes with every touch.
+    - `public/images/hero/print.webp` stores, for each point, the distance to the nearest ridge (middle grey is the edge, lighter is outside), so it must stay lossless. The print was generated for the site and is not a drawing from the guide: to approve with the organization.
   - `PrintSlides` (drawn by `PrintPhoto`): the guide's large print, bleeding off the corner, with the same rhythm.
-  - Review them at `/ideas/touch` and `/ideas/print` (`pages/ideas`). Once one is chosen, delete that page, its route and the other one.
+  - Review them at `/ideas/print`, `/ideas/touch` and `/ideas/stamp` (`pages/ideas`). Once one is chosen, delete that page, its route and the others.
   - Photos (`hero.photos`, files in `public/images/hero/`) are square. They are generated pictures, not the organization's work.
 - **Name**: the three words of the name in pills, one open at a time.
 - **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.
