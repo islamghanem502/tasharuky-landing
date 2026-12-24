@@ -26,7 +26,7 @@ src/
   pages/<page>/      one folder per page, sections in <page>/sections/
   components/        layout/, brand/, shared/
   hooks/             paths, page meta, in-view, active section
-  lib/               cn()
+  lib/               cn(), WebGL helpers
   styles/globals.css design tokens and utilities
 public/images/brand/ icons and the share card
 ```
@@ -57,9 +57,9 @@ From the brand guide. The symbol is a fingerprint (human dignity) inside the let
 ## Home page
 
 - **Hero** (`Hero` with one of `sections/art/`): plain crimson, and everything runs by itself: nothing to press. With reduced motion it is a still picture.
-  - `PrintSlides` (on the home page now, drawn by `PrintPhoto`): people inside the ridges of the large print. The ridges spread until the photo is whole, draw back, and the next photo comes in ridge by ridge.
-  - `PillWindows`: the guide's dots stretch into pills that open onto the photo.
-  - Review them at `/ideas/print` and `/ideas/pills` (`pages/ideas`). Once one is chosen, delete that page, its route and the other one.
+  - `TouchPrint` (on the home page now, shader in `touch.glsl`): a whole fingerprint pressed on the page. It spreads from the point of touch; pressing harder widens the ridges until they meet and the photo is whole; it lifts, and a new touch brings the next photo. `public/images/hero/print.webp` is the print as soft waves: the shader thins or widens the ridges by moving a threshold. The print was generated for the site and is not a drawing from the guide: to approve with the organization.
+  - `PrintSlides` (drawn by `PrintPhoto`): the guide's large print, bleeding off the corner, with the same rhythm.
+  - Review them at `/ideas/touch` and `/ideas/print` (`pages/ideas`). Once one is chosen, delete that page, its route and the other one.
   - Photos (`hero.photos`, files in `public/images/hero/`) are square. They are generated pictures, not the organization's work.
 - **Name**: the three words of the name in pills, one open at a time.
 - **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.

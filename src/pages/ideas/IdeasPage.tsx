@@ -8,10 +8,10 @@ type Props = { site: SiteContent; content: HomeContent }
 
 const ideas: Record<string, HeroArt> = {
   print: lazy(() => import('@/pages/home/sections/art/PrintSlides')),
-  pills: lazy(() => import('@/pages/home/sections/art/PillWindows')),
+  touch: lazy(() => import('@/pages/home/sections/art/TouchPrint')),
 }
 
-// For review only: the two hero ideas, at /ideas/print and /ideas/pills. Goes away once one is chosen.
+// For review only: the print of the guide and the whole print, at /ideas/print and /ideas/touch. Goes away once one is chosen.
 export default function IdeasPage({ site, content }: Props) {
   const { id = '' } = useParams()
   if (!ideas[id]) return <Navigate to="/ideas/print" replace />
