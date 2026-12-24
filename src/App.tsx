@@ -19,7 +19,7 @@ export default function App({ locale }: Props) {
         <Routes>
           <Route path="/" element={<HomePage site={site} content={home} />} />
           <Route
-            path="/ideas/:id"
+            path="/ideas/:id?"
             element={
               <Suspense>
                 <IdeasPage site={site} content={home} />

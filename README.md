@@ -1,5 +1,16 @@
 # Athar UI
 
+> **Branch `hero`: the hero ideas, kept for later.** The site itself goes on in the other branches. All of them run at `/ideas` (`/en/ideas` in English), files in `src/pages/home/sections/art/`:
+>
+> | Address        | File                            | What it is                                                               |
+> | -------------- | ------------------------------- | ------------------------------------------------------------------------ |
+> | `/ideas/pills` | `PillWindows`                   | the guide's pills open onto one photo, then close to dots                |
+> | `/ideas/print` | `PrintSlides`, `PrintPhoto`     | the guide's large print, bleeding off the corner                         |
+> | `/ideas/touch` | `TouchPrint`, on `PressedPrint` | the whole print beside the words: the one chosen for the site            |
+> | `/ideas/stamp` | `StampPrint`, on `PressedPrint` | a thumb pressed on the corner of the hero, with the shadow of the finger |
+>
+> Two earlier ideas, the line portrait and the arch, are in this branch's history at commit `684786f`.
+
 Front end of the Humanitarian Impact Organization (منظمة أثر الإنسانية) website, in Arabic (right to left) and English.
 
 **Stack:** React 19 · TypeScript · Vite · Tailwind CSS 4
@@ -62,7 +73,7 @@ From the brand guide. The symbol is a fingerprint (human dignity) inside the let
     - `StampPrint`: large, in the bottom corner, cut by the edges of the hero, as if someone pressed a thumb on it. A finger's shadow comes with every touch.
     - `public/images/hero/print.webp` stores, for each point, the distance to the nearest ridge (middle grey is the edge, lighter is outside), so it must stay lossless. The print was generated for the site and is not a drawing from the guide: to approve with the organization.
   - `PrintSlides` (drawn by `PrintPhoto`): the guide's large print, bleeding off the corner, with the same rhythm.
-  - Review them at `/ideas/print`, `/ideas/touch` and `/ideas/stamp` (`pages/ideas`). Once one is chosen, delete that page, its route and the others.
+  - `PillWindows`: the guide's pattern of pills and dots; the pills open onto one photo.
   - Photos (`hero.photos`, files in `public/images/hero/`) are square. They are generated pictures, not the organization's work.
 - **Name**: the three words of the name in pills, one open at a time.
 - **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.
