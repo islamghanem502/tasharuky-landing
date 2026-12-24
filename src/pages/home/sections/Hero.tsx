@@ -20,19 +20,22 @@ export default function Hero({ hero, slogan, art: Art }: Props) {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden bg-crimson text-ivory [--focus:var(--color-gold)] flex min-h-svh flex-col lg:min-h-[min(100svh,940px)] lg:flex-row lg:items-center"
+      className="relative isolate overflow-hidden bg-crimson text-ivory [--focus:var(--color-gold)] flex min-h-svh flex-col side:min-h-[min(100svh,940px)] side:flex-row side:items-center"
     >
-      <div className="pointer-events-none relative z-10 wrap max-lg:mb-auto pt-[calc(var(--nav-h)+36px)] lg:pt-[calc(var(--nav-h)+16px)] lg:pb-(--nav-h) [&_a]:pointer-events-auto">
-        <div className="lg:max-w-[640px]">
+      <div className="pointer-events-none relative z-10 wrap mb-auto pt-[calc(var(--nav-h)+36px)] side:mb-0 side:pt-[calc(var(--nav-h)+12px)] side:pb-10 [&_a]:pointer-events-auto">
+        <div className="side:max-w-[47vw] xl:max-w-[640px]">
           <h1 id="hero-title" className="font-bold">
-            <span style={rise(0)} className={`${enter} block text-[clamp(4rem,10vw,8.5rem)] leading-[1.55] text-gold en:leading-none`}>
+            <span style={rise(0)} className={`${enter} block text-[clamp(4rem,min(10vw,17svh),8.5rem)] leading-[1.55] text-gold en:leading-none`}>
               {slogan.lead}
             </span>{' '}
-            <span style={rise(0.12)} className={`${enter} block text-[clamp(1.75rem,4.4vw,3.75rem)] leading-[1.6] text-balance en:mt-3 en:leading-[1.1]`}>
+            <span
+              style={rise(0.12)}
+              className={`${enter} block text-[clamp(1.75rem,min(4.4vw,7.6svh),3.75rem)] leading-[1.6] text-balance en:mt-3 en:leading-[1.1]`}
+            >
               {slogan.rest}
             </span>
           </h1>
-          <p style={rise(0.24)} className={`${enter} mt-5 max-w-[30em] text-base text-ivory/90 sm:text-lg/[1.85]`}>
+          <p style={rise(0.24)} className={`${enter} mt-5 max-w-[30em] text-base text-ivory/90 lg:text-lg/[1.85]`}>
             {hero.text}
           </p>
           <div style={rise(0.36)} className={`${enter} mt-7 flex flex-wrap gap-2.5 sm:gap-3 lg:mt-8`}>

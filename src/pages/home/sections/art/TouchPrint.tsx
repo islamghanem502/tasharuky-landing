@@ -122,7 +122,7 @@ export default function TouchPrint({ photos }: Props) {
   }, [photos, reduced])
 
   return (
-    <figure className="relative mx-auto mt-2 aspect-[1/1.2] w-[min(96%,440px)] lg:absolute lg:bottom-[-2%] lg:left-[4.5vw] lg:mt-0 lg:h-[min(94svh,900px)] lg:w-auto ltr:lg:right-[4.5vw] ltr:lg:left-auto">
+    <figure className="relative mx-auto mt-2 aspect-[1/1.2] w-[min(96%,48svh)] side:absolute side:bottom-[-2%] side:left-[4.5vw] side:mt-0 side:w-[min(44vw,78svh,750px)] ltr:side:right-[4.5vw] ltr:side:left-auto">
       {plain ? (
         <img src={photos[0].src} alt="" className="absolute inset-[7%] h-[86%] w-[86%] rounded-[48%] object-cover" />
       ) : (

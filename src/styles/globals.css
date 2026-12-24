@@ -3,6 +3,19 @@
 /* English page only: en:... */
 @custom-variant en (&:lang(en));
 
+/* Room for words and picture side by side: wider than tall, and not a small phone: side:... */
+@custom-variant side (@media (min-width: 40rem) and (min-aspect-ratio: 1/1));
+
+/* Two buttons in a narrow column: a very small phone, or half of a small window: tight:... */
+@custom-variant tight {
+  @media (max-width: 379px) {
+    @slot;
+  }
+  @media (min-width: 40rem) and (max-width: 47.99rem) and (min-aspect-ratio: 1/1) {
+    @slot;
+  }
+}
+
 /* Design tokens. Colours are the HEX values printed in the brand guide. */
 @theme {
   /* main */
