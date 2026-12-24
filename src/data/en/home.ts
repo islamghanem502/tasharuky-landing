@@ -1,94 +1,55 @@
 import type { HomeContent } from '@/types/content'
 
-// Home page content, English. Numbers, images and links match ar/home.ts.
+// Home page content, English. Same sections, order and links as ar/home.ts.
 export const home: HomeContent = {
   hero: {
-    tag: 'A drop from you, rain for them',
-    lead: 'Your kindness,',
-    accent: 'reaches North Gaza',
-    text: 'Clean water, food baskets and cash aid reach families in Beit Lahia, and we show you where your gift went.',
-    backdrop: '/images/field/aid-ruins-backdrop.webp',
-    slides: [
+    text: 'We go beyond handing out aid and answering the need of the moment, to real and lasting change in people’s lives.',
+    primary: { label: 'See our values', href: '#values' },
+    secondary: { label: 'Our name', href: '#name' },
+    press: { hint: 'Press and hold to leave your print', done: 'This is how impact starts: one touch, then it spreads' },
+  },
+  name: {
+    lead: 'Our name',
+    title: 'Three words,',
+    accent: 'one promise',
+    text: 'We did not choose our name only to introduce ourselves. Each word in it is a commitment we answer for.',
+    words: [
+      { id: 'impact', tone: 'gold', word: 'Impact', text: 'The tangible results and positive change that humanitarian work sets out to achieve.' },
+      { id: 'humanity', tone: 'blue', word: 'Humanitarian', text: 'The values and ethics we stand on, with dignity, mercy and solidarity first.' },
       {
-        src: '/images/field/child-gift.webp',
-        alt: 'A Gayth Alkhayre volunteer sits with a child and hands him a gift',
-        caption: 'A moment with a child from one of our families',
-        focus: '62% 55%',
-      },
-      {
-        src: '/images/field/water-truck.webp',
-        alt: 'Our team fills water from a tanker among destroyed homes',
-        caption: 'Water from the tanker to families',
-        focus: '45% 45%',
-      },
-      {
-        src: '/images/field/team-walk.webp',
-        alt: 'Three Gayth Alkhayre team members carry meals between tents',
-        caption: 'Meals carried to the tents',
-        focus: '50% 50%',
-      },
-      {
-        src: '/images/field/team-overlook.webp',
-        alt: 'Two Gayth Alkhayre team members look over a destroyed street in Beit Lahia',
-        caption: 'On our rounds in Beit Lahia',
-        focus: '55% 50%',
+        id: 'organization',
+        tone: 'crimson',
+        word: 'Organization',
+        text: 'The institution that turns values into professional, organized work that can be measured and sustained.',
       },
     ],
-    donateLabel: 'Contribute now',
-    secondary: { label: 'Browse campaigns', href: '#campaigns' },
+    promise: 'People at the centre of the work, and impact as the measure of its success.',
   },
-
-  // real totals: the site's counters and the giving platform
-  impact: {
-    title: 'Thank you for all we’ve achieved together',
-    note: 'Behind every number, a family',
-    sentence: 'We have served {0} people in North Gaza and carried out {1} charity projects, all thanks to the {2} you have given.',
-    stats: [{ value: 101507, plus: true }, { value: 78 }, { value: 222942, money: true }],
-  },
-
-  about: {
-    title: 'About',
-    accent: 'Gayth Alkhayre',
-    text: 'A charity from Beit Lahia providing relief and development across the Gaza Strip, with a focus on those most in need: emergency relief, health, psychosocial support and education. Our aim is a capable, empowered Palestinian community.',
-    area: 'Beit Lahia, North Gaza',
-    since: 2023,
-    serves: {
-      title: 'Who we serve:',
-      text: 'individuals and families across North Gaza facing economic hardship, displacement or other circumstances that call for support. We work to ease their burden and improve their quality of life.',
-    },
-    fields: [
-      { icon: 'support', label: 'Relief' },
-      { icon: 'health', label: 'Health' },
-      { icon: 'empower', label: 'Psychosocial support' },
-      { icon: 'education', label: 'Education' },
+  values: {
+    lead: 'Our values',
+    title: 'Seven ridges',
+    accent: 'in one fingerprint',
+    text: 'No two people share a fingerprint. That is why we chose it as our symbol of human dignity, and each ridge carries a value we work by.',
+    list: [
+      { id: 'dignity', title: 'Dignity', text: 'We help in a way that protects a person’s dignity before anything else.' },
+      { id: 'mercy', title: 'Mercy', text: 'We see the person before we see the need.' },
+      { id: 'solidarity', title: 'Solidarity', text: 'We carry for one another, and the load gets lighter for everyone.' },
+      { id: 'professionalism', title: 'Professionalism', text: 'We turn good intentions into organized work with clear steps.' },
+      { id: 'integration', title: 'Integration', text: 'We bring efforts together. What we complete jointly is bigger than what we do alone.' },
+      { id: 'measurement', title: 'Measurement', text: 'Impact is how we judge success, so we measure it rather than just describe it.' },
+      { id: 'sustainability', title: 'Sustainability', text: 'We look for the change that stays after the work is done.' },
     ],
-    image: { src: '/images/about/olive-rubble.webp', alt: 'An olive tree growing from a destroyed house, as a volunteer carries a water jug toward it' },
   },
-
-  campaigns: {
-    lead: 'Campaigns that need you now',
-    title: 'Choose where your',
-    accent: 'kindness goes',
-    text: 'Campaigns open now in Gaza. Contribute to the one you choose; payment is secure, with an instant receipt.',
-  },
-
-  vision: {
-    text: 'To be a leading charity in Palestine, working to the highest standards of quality and making a real difference in the lives of people in need.',
-    collage: {
-      src: '/images/field/field-collage.webp',
-      alt: 'A collage of the Gayth Alkhayre team in the field: a volunteer looks over the ruins of Beit Lahia with an olive sapling at his feet, around him water, food baskets and a moment with a child',
-    },
-    goalsTitle: 'Our goals',
-    goals: [
-      { id: 'support', icon: 'support', title: 'Support', text: 'We stand with orphans and families in need and help them live with dignity.' },
-      { id: 'health', icon: 'health', title: 'Healthcare', text: 'We care for people with disabilities and help them take an active part in society.' },
-      { id: 'empower', icon: 'empower', title: 'Empowerment', text: 'We empower women and children, opening the way to hope and self-reliance.' },
-      {
-        id: 'education',
-        icon: 'education',
-        title: 'Education',
-        text: 'We promote learning and cultural awareness to unlock the potential of a new generation.',
-      },
+  journey: {
+    lead: 'The journey',
+    title: 'From kindness',
+    accent: 'to humankind',
+    text: 'Impact starts small and grows with every step.',
+    steps: [
+      { id: 'kindness', title: 'Kindness', text: 'A value we believe in and an honest intention to start from.' },
+      { id: 'action', title: 'Action', text: 'Professional, organized work that answers a real need.' },
+      { id: 'proof', title: 'Result', text: 'A tangible change we can see and measure.' },
+      { id: 'human', title: 'People', text: 'Lasting change that they live every day.' },
     ],
   },
 }

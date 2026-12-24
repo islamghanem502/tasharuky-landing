@@ -1,6 +1,6 @@
-# Gayth Alkhayre UI
+# Athar UI
 
-Front end of the Gayth Alkhayre (غيث الخير) website, in Arabic (right to left) and English.
+Front end of the Humanitarian Impact Organization (منظمة أثر الإنسانية) website, in Arabic (right to left) and English.
 
 **Stack:** React 19 · TypeScript · Vite · Tailwind CSS 4
 
@@ -9,109 +9,63 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # type-check, then build to dist/
 npm run lint
-npm run test       # Vitest: amounts, checkout form, content in both languages
-npm run seo        # regenerate page shells, sitemap, rewrites, manifest (the build does it too)
+npm run test       # Vitest: both languages match, links, page titles
 ```
+
+This repo is for previews on Vercel. The previous project (Gayth Alkhayre) is on `archive/gayth-alkhayre`.
 
 ## Structure
 
 ```
 src/
-  App.tsx            routes; passes data (and the donation function) to pages
+  App.tsx            routes; passes data to pages
   main.tsx           entry point; reads the language from <html lang>
-  types/             content.ts (page content) and api.ts (backend contract)
-  data/              mock content per language: ar/, en/ (site, home, campaigns, sectors, how-it-works, policies)
+  types/content.ts   content types
+  data/              content per language: ar/, en/ (site, home), and page titles (meta.ts)
   i18n/              UI labels per language, useLocale()
-  services/          backend calls: donations.ts, http.ts (mock until VITE_API_URL is set)
   pages/<page>/      one folder per page, sections in <page>/sections/
-  components/        layout/, brand/, campaign/, form/, shared/
-  hooks/             paths, page meta, in-view, count-up, active section, reduced motion
-  lib/               cn(), formatting, campaign maths, donation rules, countries
+  components/        layout/, brand/, shared/
+  hooks/             paths, page meta, in-view, active section
+  lib/               cn()
   styles/globals.css design tokens and utilities
-public/images/       brand, about, field, projects (cover of each campaign)
+public/images/brand/ icons and the share card
 ```
-
-## Pages
-
-| Route (`/en/` for English)  | Page                | Data                                 |
-| --------------------------- | ------------------- | ------------------------------------ |
-| `/`                         | Home                | `home`, `campaigns`                  |
-| `/campaigns`                | All campaigns       | `campaignsPage`, `campaigns`         |
-| `/campaigns/:id`            | Campaign            | `campaigns`, `campaignDetails[id]`   |
-| `/campaigns/:id/contribute` | Checkout and thanks | `campaigns`, `createDonation` (prop) |
-| `/sectors`                  | Sectors             | `sectors`                            |
-| `/how-it-works`             | How it works        | `howItWorks`                         |
-| `/stories`, `/stories/:id`  | Success stories     | `storiesPage`, `stories`             |
-| `/news`, `/news/:id`        | News, one story     | `newsPage`, `news`                   |
-| `/videos`                   | Field videos        | `videos`                             |
-| `/join`                     | Ways to take part   | `join`, `contact.topics`             |
-| `/contact`                  | Contact form        | `contact`, `sendContact` (prop)      |
-| `/policies/:slug`           | Policy              | `policies`                           |
-
-- Pages with their own HTML (own title, share card, breadcrumb data) are listed in `scripts/pages.mjs`; the rest (campaign, story, news and policy pages) share `index.html` and set their title with `usePageMeta`. **A new page with its own HTML:** add it to `pages` in `scripts/pages.mjs` (titles and descriptions in both languages) and to `pages` in `vite.config.ts`, then run `npm run seo`. The script writes both HTML shells (and one per campaign, story, news post and policy, from the data, with that page's own title and a 1200x630 share card in `public/og/`; these are not committed), `public/sitemap.xml` (static pages plus every campaign, story, news and policy page), the rewrites and headers in `vercel.json`, and `public/manifest.webmanifest`. Set the final domain in `ORIGIN` there at launch.
-- SEO beyond that: JSON-LD for the association (home HTML), breadcrumbs (every shell), `NewsArticle` (news pages), `VideoObject` (videos) and `FAQPage` (how it works); `robots.txt` keeps the checkout out of search and the checkout sets `noindex`; every page has a skip link and a `<main id="main">`.
-- Add a policy: one entry in `data/ar/policies.ts` and `data/en/policies.ts`, one link in `policies` of `site.ts`.
-- **Navigation does not reload the site.** Links to our own pages use `components/shared/Link` (a router link; other addresses stay plain links), `Button` with `href` does too. The page files are fetched once the browser is idle (`pages/loaders.ts`), `ScrollManager` scrolls to the top, to a `#section`, or back to the old spot on Back. Every page sets its title, description and canonical address with `usePageMeta` / `useStaticMeta` (titles in `data/meta.ts`), since the HTML only carries them for the page it was opened on.
-- **Phone menu** (`components/layout/MobileMenu.tsx`): groups with `lead: true` in the nav data ("Our work") are listed first as plain links, so Campaigns is one tap away; other groups fold open. The page behind is dimmed and does not scroll, a tap outside or Escape closes it, and it closes when the window grows to desktop width.
-- Nav entries in `site.ts` are a link, or a group with `children`. `href` is `#section` (home) or a page path without the language (`/sectors`).
-
-## Backend
-
-The checkout calls `createDonation` (`src/services/donations.ts`) and the contact form `sendContact` (`src/services/contact.ts`), both passed down as props. Shapes are in `src/types/api.ts`.
-
-- No API yet: it answers with a mock `paid` result.
-- With the API: set `VITE_API_URL` and it posts `DonationRequest` to `POST {VITE_API_URL}/donations`, expecting a `DonationResult` (`paid`, `redirect` to the gateway, or `failed`). The contact form posts `ContactRequest` to `POST {VITE_API_URL}/contact`.
-- Campaigns, details, sectors and policies are still files in `src/data/`. Moving them to the API means filling the same types in `App.tsx`; no page changes.
-- Rules for amounts (`MIN_DONATION`, presets) are in `src/lib/donation.ts`.
 
 ## Languages
 
-Each language is its own HTML page, so search engines and link previews get the right language:
+`/` is `index.html` with `data/ar/`, `/en/` is `en/index.html` with `data/en/`. Keep ids, order and links the same in both (tested). Use logical classes (`ms-`, `ps-`, `start-`, `end-`); where they can't flip the layout, add an `ltr:` class.
 
-| URL    | Page            | Content    |
-| ------ | --------------- | ---------- |
-| `/`    | `index.html`    | `data/ar/` |
-| `/en/` | `en/index.html` | `data/en/` |
+## Identity
 
-- Page text lives in `src/data/<lang>/`; keep numbers, images and links the same in both.
-- Short UI labels (buttons, aria labels) live in `src/i18n/strings.ts`.
-- Use logical classes (`ms-`, `ps-`, `start-`, `end-`) so the layout flips by itself. Where it can't, add an `ltr:` class.
-- `en:` styles the English page only (line height, a few type sizes).
+From the brand guide. The symbol is a fingerprint (human dignity) inside the letter O of Organization.
 
-## Colors and type
+| Token       | Value     | Meaning                        | Use                            |
+| ----------- | --------- | ------------------------------ | ------------------------------ |
+| `crimson`   | `#ac1f47` | development and sustainability | hero, accents in headings      |
+| `blue`      | `#024d81` | responsibility and integration | headings, values, footer       |
+| `charcoal`  | `#414042` | balance and neutrality         | body text                      |
+| `gold`      | `#f3b120` | hope and optimism              | active state; never light text |
+| `turquoise` | `#009bdf` | vitality and renewal           | small touches (not used yet)   |
+| `ivory`     | `#faf6ee` | warmth and simplicity          | quiet sections, print on dark  |
+| `page`      | `#fcfcf8` | clarity and transparency       | page background                |
 
-Two greens from the dark green `#013c2a`, a gold touch, on a soft warm white (tokens in `globals.css`):
+- **Logo** (`components/brand/Logo`): the official lockup, traced from the guide. Never mirrored or recoloured: crimson and blue on light, one ivory on dark.
+- **Large print** (`LargePrint`): always bleeds off a bottom corner, as in the guide.
+- **Pills and dots** (`PillPattern`): the guide's pattern. The site's shapes follow it: buttons, name pills, journey steps.
+- **Font:** the guide asks for Shamel Family Sans, which needs its licensed files. Until then Alexandria stands in. To switch: add the files to `public/fonts/` and their `@font-face` rules (`font-family: 'Shamel Family Sans'`) to `globals.css`; it is already first in `--font-sans`.
 
-| Role    | Token         | Value     | Use                                       |
-| ------- | ------------- | --------- | ----------------------------------------- |
-| text    | `ink`         | `#1d1f22` | all text (black, not green)               |
-| dark    | `forest`      | `#013c2a` | hero, About band, footer                  |
-| deep    | `deep`        | `#0d5a47` | `panel-deep`: featured card               |
-| main    | `green`       | `#039d6e` | buttons, icons                            |
-| light   | `green-light` | `#81cfb7` | marker and underlines                     |
-| touch   | `gold`        | `#e0a13a` | small bars, blobs, one heart. Never text. |
-| figures | `gold-ink`    | `#a8650f` | numbers inside text (4.6:1 on white)      |
-| page    | `page`        | `#fdfcfb` | page background; cards stay white on it   |
+## Home page
 
-Type: Cairo everywhere. Section headings use the `eyebrow`, `section-title` and `section-text` utilities, so every section looks the same.
+- **Hero** (`Hero`, `Imprint`): press and hold the print and gold spreads through its ridges; let go early and it draws back. A key press fills it without holding.
+- **Name**: the three words of the name in pills, one open at a time.
+- **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.
+- **Journey**: four steps that grow, from kindness to people.
 
-Hero: dark green, over a grey field photo (`hero.backdrop`, `public/images/field/aid-ruins-backdrop.webp`) shaded by `bg-forest/90`. Beside the words, one rounded photo with a thin gold frame set off behind it (`src/pages/home/sections/Slider.tsx`). Photos crossfade every 5.5 seconds, with no pause button: under the photo sit the caption and short story bars, one per photo, and the current bar fills in gold while it waits. It holds on hover, focus or off screen. Buttons use the `gold` and `ghost` variants of `Button`.
+## Before launch
 
-About: a dark green band (`bg-forest`) laid straight over the section before it (`band` in `globals.css`: no rounded top, no shadow). The house stands in a light card with fine green rain and two pale hills, only the tree above it, its shadow on the card. Once in view, the house and its shadow rise gently into place.
-
-Impact: light, like the rest: a white card with one sentence and the figures inside it, beside the olive sapling.
-
-Vision: a collage of field photos (`public/images/field/field-collage.webp`), generated from the site's photos, with the logo on the vests. Its background was shifted to the section's stone colour, so it needs no frame.
-
-Sections: after the hero, each one is laid over the one before like a sheet (`sheet` in `globals.css`): rounded top, soft shadow cast up. About and Vision, around the dark band, use `band` instead, with a straight edge. Backgrounds alternate `page` and `stone`. `section-y` already adds the room the next section covers.
-
-Gradients: only the footer has one; green panels are nearly flat (`panel-deep`).
-
-Header: floating bar; a pale green pill slides under the hovered or active link.
-
-Drawings: `src/components/brand/Illustrations.tsx`: rain drops with hearts on strings, and rain on the Ghaith hand (traced from the logo) with a sapling in its palm. Faint, colour from `text-*`. Use them only behind something (a card, a panel), never on their own.
-
-Campaign cards: the liquid and the progress bar change colour with the level (`levelColor` in `src/lib/campaign.ts`), from red-orange to amber to green. Card text is neutral (`charcoal`, `gray`), not green. The row scrolls with arrows on its edges and dots below.
+- Confirm the texts, the English slogan ("from kindness to humankind") and which HEX values are final.
+- Contact details, social links, projects and field photos: not received yet, so the site shows none.
+- Set the final domain in both HTML files, drop `noindex` there and open `public/robots.txt`.
 
 ## Rules
 
@@ -119,5 +73,3 @@ Campaign cards: the liquid and the progress bar change colour with the level (`l
 - Styling is Tailwind only; tokens live in `@theme` in `src/styles/globals.css`.
 - Motion is CSS first. Respect reduced motion.
 - Comments in English, short.
-- Wording: contributions are `ساهم` / `ادعم` (contribute, support), never `تبرع`.
-- Campaign figures (raised, target, dates) are a snapshot of the giving platform; update them by hand until the API feeds them.

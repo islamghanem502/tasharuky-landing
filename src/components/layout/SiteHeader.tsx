@@ -1,59 +1,34 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { CaretDown } from '@phosphor-icons/react'
-import type { NavItem, NavLink, SiteContent } from '@/types/content'
-import WhatsappIcon from '@/components/brand/WhatsappIcon'
+import { useEffect, useState } from 'react'
+import type { SiteContent } from '@/types/content'
+import Logo from '@/components/brand/Logo'
 import LanguageLink from '@/components/layout/LanguageLink'
-import Button from '@/components/shared/Button'
+import MobileMenu from '@/components/layout/MobileMenu'
+import Link from '@/components/shared/Link'
 import { useActiveSection } from '@/hooks/useActiveSection'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
-import Link from '@/components/shared/Link'
-import MobileMenu from '@/components/layout/MobileMenu'
 
-// current: the nav link this page stands for, off the home page
-type Props = { site: SiteContent; current?: string }
+type Props = { site: SiteContent }
 
-const link =
-  'relative z-[1] block rounded-xl px-4 py-[9px] text-[15px] font-semibold text-muted transition-colors duration-200 hover:text-ink aria-[current]:text-ink xl:px-[18px]'
-const square = 'border border-line bg-white transition-colors duration-200 hover:border-green/40 hover:bg-green-pale'
-
-// where the pill sits under a link; glide: move there, or appear in place
-type Pill = { x: number; w: number; on: boolean; glide: boolean }
-
-// A group is keyed by its label, a link by its href
-const keyOf = (item: NavItem) => item.href ?? item.label
-const linksOf = (item: NavItem): NavLink[] => item.children ?? (item.href ? [{ label: item.label, href: item.href }] : [])
-
-// Floating navbar. The active link follows the section on screen (home) or the current page.
-// A pill slides under the hovered or active link; groups open a drop-down; phones get a menu.
-export default function SiteHeader({ site, current }: Props) {
+// Header over the hero with the white logo; a light bar with the coloured logo once the page scrolls.
+// The nav marks the section on screen; phones get a full screen menu.
+export default function SiteHeader({ site }: Props) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [hovered, setHovered] = useState<string | null>(null)
   const { t } = useLocale()
   const paths = usePaths()
-  const hashes = site.nav.flatMap(linksOf).filter((l) => l.href.startsWith('#'))
-  const spy = useActiveSection(current ? [] : hashes.map((l) => l.href.slice(1)))
-  const active = current ?? (spy ? `#${spy}` : undefined)
-  const to = (href: string) => paths.link(href, current)
-  const mark = (href: string) => (href === active ? (current ? 'page' : 'location') : undefined)
-  const inItem = (item: NavItem) => linksOf(item).some((l) => l.href === active)
-  const markItem = (item: NavItem) => (inItem(item) ? (current ? 'page' : 'location') : undefined)
-  const activeItem = site.nav.find(inItem)
-  const navRef = useRef<HTMLElement>(null)
-  const [pill, setPill] = useState<Pill>({ x: 0, w: 0, on: false, glide: false })
+  const active = useActiveSection(site.nav.filter((l) => l.href.startsWith('#')).map((l) => l.href.slice(1)))
+  const light = open || !scrolled // white on the hero and on the open menu
 
-  // stronger shadow after scrolling
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // While the menu is open: Escape closes it, the page behind it does not scroll,
-  // and widening to desktop closes it
+  // While the menu is open: Escape or widening to desktop closes it, and the page behind does not scroll
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
@@ -71,159 +46,68 @@ export default function SiteHeader({ site, current }: Props) {
     }
   }, [open])
 
-  // back to the active link when the pointer leaves the links
-  useEffect(() => {
-    const nav = navRef.current
-    const leave = () => setHovered(null)
-    nav?.addEventListener('mouseleave', leave)
-    return () => nav?.removeEventListener('mouseleave', leave)
-  }, [])
-
-  // move the pill under the hovered or active link
-  const target = hovered ?? (activeItem && keyOf(activeItem))
-  useLayoutEffect(() => {
-    const nav = navRef.current
-    if (!nav) return
-    const place = (glide: boolean) => {
-      const el = [...nav.querySelectorAll<HTMLElement>('[data-key]')].find((e) => e.dataset.key === target)
-      const box = nav.getBoundingClientRect()
-      const at = el?.getBoundingClientRect()
-      setPill((p) => (at ? { x: at.left - box.left, w: at.width, on: true, glide: glide && p.on } : { ...p, on: false, glide: false }))
-    }
-    place(true)
-    // widths change with fonts and screen size; skip the first call, which comes right away
-    let first = true
-    const watch = new ResizeObserver(() => (first ? (first = false) : place(false)))
-    watch.observe(nav)
-    return () => watch.disconnect()
-  }, [target])
-
-  const close = () => setOpen(false)
-
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-(--nav-top) z-50">
-      {/* first stop for keyboard users: jumps past the menu */}
+    <header
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300',
+        light ? '[--focus:var(--color-gold)]' : 'bg-page/95 shadow-soft backdrop-blur-md',
+      )}
+    >
       <a
         href="#main"
-        className="pointer-events-auto sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-2 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-ink focus:shadow-lift"
+        className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-3 focus:z-10 focus:rounded-full focus:bg-ivory focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-ink"
       >
         {t.skipToContent}
       </a>
-      <div
-        className={cn(
-          'wrap pointer-events-auto flex h-(--nav-h) items-center justify-between gap-3 rounded-2xl border border-line/80 ps-3 pe-2 backdrop-blur-[18px] backdrop-saturate-[1.6] transition-[box-shadow,background-color] duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:rounded-[20px] lg:ps-[18px] lg:pe-2.5',
-          scrolled || open ? 'bg-white/92 shadow-lift' : 'bg-white/85 shadow-soft',
-        )}
-      >
-        <Link href={current ? paths.home : '#top'} className="justify-self-start" onClick={close}>
-          <img src="/images/brand/mark-green-sm.webp" alt={site.name} width={150} height={128} className="h-9 w-auto lg:h-10" />
+
+      {open && <MobileMenu site={site} onClose={() => setOpen(false)} />}
+
+      <div className="relative wrap flex h-(--nav-h) items-center justify-between gap-6">
+        <Link href="#top" onClick={() => setOpen(false)}>
+          <Logo title={site.name} light={light} className="sm:h-13" />
         </Link>
 
-        <nav ref={navRef} aria-label={t.menu} className="relative hidden lg:block">
-          <span
-            aria-hidden="true"
-            className="absolute inset-y-0 left-0 rounded-xl bg-green-pale"
-            style={{
-              width: pill.w,
-              transform: `translateX(${pill.x}px)`,
-              opacity: pill.on ? 1 : 0,
-              transition: pill.glide
-                ? 'transform 450ms cubic-bezier(0.16, 1, 0.3, 1), width 450ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms'
-                : 'opacity 200ms',
-            }}
-          />
-          <ul className="flex gap-1">
-            {site.nav.map((item) => (
-              <li key={keyOf(item)} className="group/menu relative">
-                {item.children ? (
-                  <>
-                    <button
-                      type="button"
-                      data-key={keyOf(item)}
-                      aria-haspopup="true"
-                      onMouseEnter={() => setHovered(keyOf(item))}
-                      aria-current={markItem(item)}
-                      className={cn(link, 'flex items-center gap-1.5')}
-                    >
-                      {item.label}
-                      <CaretDown
-                        aria-hidden="true"
-                        weight="bold"
-                        className="size-3 transition-transform duration-200 group-focus-within/menu:rotate-180 group-hover/menu:rotate-180"
-                      />
-                    </button>
-                    {/* pt-2 keeps the pointer inside the group on its way down */}
-                    <div className="invisible absolute start-0 top-full z-10 min-w-60 translate-y-1 pt-2 opacity-0 transition-[opacity,translate,visibility] duration-200 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100">
-                      <ul className="grid gap-0.5 rounded-2xl border border-line/80 bg-white p-1.5 shadow-lift">
-                        {item.children.map((c) => (
-                          <li key={c.href}>
-                            <Link
-                              href={to(c.href)}
-                              aria-current={mark(c.href)}
-                              className="block rounded-xl px-3.5 py-2.5 text-[14.5px] font-semibold text-muted transition-colors hover:bg-green-pale hover:text-ink aria-[current]:bg-green-pale aria-[current]:text-ink"
-                            >
-                              {c.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </>
-                ) : (
+        <div className="flex items-center gap-2 lg:gap-8">
+          <nav aria-label={t.menu} className="hidden lg:block">
+            <ul className="flex gap-1">
+              {site.nav.map((l) => (
+                <li key={l.href}>
                   <Link
-                    href={to(item.href!)}
-                    data-key={keyOf(item)}
-                    onMouseEnter={() => setHovered(keyOf(item))}
-                    className={link}
-                    aria-current={mark(item.href!)}
+                    href={paths.link(l.href)}
+                    aria-current={l.href === `#${active}` ? 'location' : undefined}
+                    className={cn(
+                      'block rounded-full px-5 py-2 text-[15px] font-medium ring-[1.5px] ring-transparent transition-shadow duration-300 ring-inset hover:ring-gold aria-[current]:ring-gold',
+                      light ? 'text-ivory' : 'text-blue',
+                    )}
                   >
-                    {item.label}
+                    {l.label}
                   </Link>
-                )}
-              </li>
-            ))}
-          </ul>
-        </nav>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-        <div className="flex items-center gap-2 justify-self-end">
-          <a
-            href={site.contact.whatsapp}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={t.chatWhatsapp}
-            className={cn('hidden size-[42px] place-items-center rounded-xl lg:grid', square)}
-          >
-            <WhatsappIcon className="size-[22px] text-whatsapp" />
-          </a>
-          <LanguageLink short className={cn('grid h-[42px] min-w-[42px] place-items-center rounded-xl px-3 text-[14px] font-bold text-ink', square)} />
-          <Button href={to(site.donateHref)} small>
-            {t.contribute}
-          </Button>
+          <LanguageLink
+            short
+            className={cn(
+              'grid size-11 place-items-center rounded-full text-sm font-semibold ring-[1.5px] transition-colors duration-300 ring-inset',
+              light ? 'text-ivory ring-ivory/40 hover:bg-ivory hover:text-crimson' : 'text-blue ring-line hover:bg-blue hover:text-ivory',
+            )}
+          />
+
           <button
             type="button"
-            className={cn('group relative size-[42px] rounded-xl lg:hidden', square)}
             aria-expanded={open}
             aria-controls="site-menu"
             aria-label={open ? t.closeMenu : t.menu}
             onClick={() => setOpen(!open)}
+            className={cn('group relative size-11 rounded-full lg:hidden', light ? 'bg-ivory text-crimson' : 'bg-crimson text-ivory')}
           >
-            <span className="absolute inset-x-3 top-4 h-0.5 rounded-sm bg-forest transition-transform duration-250 group-aria-expanded:translate-y-[3.5px] group-aria-expanded:rotate-45" />
-            <span className="absolute inset-x-3 top-[23px] h-0.5 rounded-sm bg-forest transition-transform duration-250 group-aria-expanded:-translate-y-[3.5px] group-aria-expanded:-rotate-45" />
+            <span className="absolute inset-x-3 top-[17px] h-0.5 rounded-full bg-current transition-transform duration-250 group-aria-expanded:translate-y-1 group-aria-expanded:rotate-45" />
+            <span className="absolute inset-x-3 top-[25px] h-0.5 rounded-full bg-current transition-transform duration-250 group-aria-expanded:-translate-y-1 group-aria-expanded:-rotate-45" />
           </button>
         </div>
       </div>
-
-      {open && (
-        <>
-          {/* dims the page; a tap outside the menu closes it */}
-          <div
-            aria-hidden="true"
-            onClick={close}
-            className="pointer-events-auto fixed inset-0 -z-10 bg-ink/45 backdrop-blur-[2px] motion-safe:animate-fade lg:hidden"
-          />
-          <MobileMenu site={site} to={to} mark={mark} inItem={inItem} onClose={close} />
-        </>
-      )}
     </header>
   )
 }

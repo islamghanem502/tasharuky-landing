@@ -1,4 +1,4 @@
-import '@fontsource-variable/cairo'
+import '@fontsource-variable/alexandria'
 import '@/styles/globals.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'

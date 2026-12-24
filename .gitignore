@@ -4,14 +4,3 @@ dist
 .env*
 .DS_Store
 *.log
-
-# written by scripts/pages.mjs at build time
-/campaigns/*/
-/stories/*/
-/news/*/
-/policies/
-/en/campaigns/*/
-/en/stories/*/
-/en/news/*/
-/en/policies/
-/public/og/

@@ -1,82 +1,50 @@
 import type { HomeContent } from '@/types/content'
 
-// Home page content, Arabic (mock until the API is ready)
+// Home page content, Arabic. Written from the brand guide (name and logo philosophy): to confirm with the organization.
 export const home: HomeContent = {
   hero: {
-    tag: 'قطرة منك، غيث لهم',
-    lead: 'معًا نصل بخيرك',
-    accent: 'إلى شمال غزة',
-    text: 'ماءٌ نقي وسلالُ غذاء ومساعدةٌ نقدية تصل إلى الأسر في بيت لاهيا، ونُريك أين وصلت مساهمتك.',
-    // captions to confirm with the team
-    backdrop: '/images/field/aid-ruins-backdrop.webp',
-    slides: [
-      { src: '/images/field/child-gift.webp', alt: 'متطوع من غيث الخير يجلس مع طفل ويعطيه هدية', caption: 'لحظة مع طفل من الأسر المستفيدة', focus: '62% 55%' },
-      {
-        src: '/images/field/water-truck.webp',
-        alt: 'فريق الجمعية يعبّئ المياه من صهريج بين البيوت المهدّمة',
-        caption: 'سقيا الماء من الصهريج إلى الأسر',
-        focus: '45% 45%',
-      },
-      { src: '/images/field/team-walk.webp', alt: 'ثلاثة من فريق غيث الخير يحملون وجبات بين الخيام', caption: 'وجبات تُحمل إلى الخيام', focus: '50% 50%' },
-      {
-        src: '/images/field/team-overlook.webp',
-        alt: 'اثنان من فريق غيث الخير يطلّان على شارع مدمّر في بيت لاهيا',
-        caption: 'جولة الفريق في أحياء بيت لاهيا',
-        focus: '55% 50%',
-      },
+    text: 'نتجاوز تقديم المساعدة والاستجابة للاحتياج الآني، إلى تغيير حقيقي ومستدام في حياة الإنسان.',
+    primary: { label: 'تعرّف على قيمنا', href: '#values' },
+    secondary: { label: 'معنى الاسم', href: '#name' },
+    press: { hint: 'اضغط مطوّلًا واترك أثرك', done: 'هكذا يبدأ الأثر: لمسة، ثم يتّسع' },
+  },
+  name: {
+    lead: 'معنى الاسم',
+    title: 'ثلاث كلمات،',
+    accent: 'وعدٌ واحد',
+    text: 'لم نختر اسمنا ليُعرّف بنا فقط. كل كلمة فيه التزام نُسأل عنه.',
+    words: [
+      { id: 'impact', tone: 'gold', word: 'أثر', text: 'النتائج الملموسة والتحوّل الإيجابي الذي يسعى العمل الإنساني إلى تحقيقه.' },
+      { id: 'humanity', tone: 'blue', word: 'الإنسانية', text: 'منظومة القيم والأخلاق التي نستند إليها، وفي مقدّمتها الكرامة والرحمة والتكافل.' },
+      { id: 'organization', tone: 'crimson', word: 'منظمة', text: 'الإطار المؤسسي الذي يحوّل القيم إلى تدخلات مهنية ومنظّمة، قابلة للقياس والاستدامة.' },
     ],
-    donateLabel: 'ساهم الآن',
-    secondary: { label: 'تصفح الحملات', href: '#campaigns' },
+    promise: 'أن يكون الإنسان محور العمل، وأن يكون الأثر معيار نجاحه.',
   },
-
-  // real totals: the site's counters and the giving platform
-  impact: {
-    title: 'شكرًا على ما حققناه معًا',
-    note: 'وراء كل رقم أسرة',
-    sentence: 'خدمنا {0} مستفيد في شمال غزة، ونفّذنا {1} مشروعًا خيريًا، وكل ذلك بفضل مساهماتكم البالغة {2}.',
-    stats: [{ value: 101507, plus: true }, { value: 78 }, { value: 222942, money: true }],
-  },
-
-  // from the live about page, shortened
-  about: {
-    title: 'عن',
-    accent: 'غيث الخير',
-    text: 'جمعية خيرية من بيت لاهيا، تقدّم الإغاثة والتنمية لأهل قطاع غزة وتخصّ الفئات الأشد حاجة، في الإغاثة والصحة والدعم النفسي والاجتماعي والتعليم. غايتنا مجتمع فلسطيني قادر ومتمكّن.',
-    area: 'شمال غزة، بيت لاهيا',
-    since: 2023,
-    serves: {
-      title: 'من نخدم؟',
-      text: 'الأفراد والأسر في شمال قطاع غزة ممن يواجهون ضيقًا اقتصاديًا أو نزوحًا أو ظروفًا أخرى تتطلب العون، نسعى لتحسين حياتهم وتخفيف معاناتهم.',
-    },
-    fields: [
-      { icon: 'support', label: 'الإغاثة' },
-      { icon: 'health', label: 'الصحة' },
-      { icon: 'empower', label: 'الدعم النفسي والاجتماعي' },
-      { icon: 'education', label: 'التعليم' },
+  values: {
+    lead: 'قيمنا',
+    title: 'سبعة خطوط',
+    accent: 'في بصمة واحدة',
+    text: 'لا تتكرر بصمة بين إنسانين. لذلك اخترناها رمزًا للكرامة الإنسانية، وفي كل خط منها قيمة نعمل بها.',
+    list: [
+      { id: 'dignity', title: 'الكرامة', text: 'نقدّم العون بما يصون كرامة الإنسان قبل أي شيء آخر.' },
+      { id: 'mercy', title: 'الرحمة', text: 'نرى الإنسان قبل أن نرى حاجته.' },
+      { id: 'solidarity', title: 'التكافل', text: 'يحمل بعضنا عن بعض، فيخفّ الحمل على الجميع.' },
+      { id: 'professionalism', title: 'المهنية', text: 'نحوّل النوايا الطيبة إلى عمل منظّم بخطوات واضحة.' },
+      { id: 'integration', title: 'التكامل', text: 'نجمع الجهود، فما يكتمل معًا أكبر مما يُنجز منفردًا.' },
+      { id: 'measurement', title: 'القياس', text: 'الأثر معيار نجاحنا، لذلك نقيسه ولا نكتفي بوصفه.' },
+      { id: 'sustainability', title: 'الاستدامة', text: 'نبحث عن التغيير الذي يبقى بعد أن ينتهي التدخل.' },
     ],
-    // collage, background removed
-    image: { src: '/images/about/olive-rubble.webp', alt: 'شجرة زيتون تنمو فوق بيت مهدّم، ومتطوع يحمل جالون ماء نحوه' },
   },
-
-  campaigns: {
-    lead: 'حملات تحتاج دعمك الآن',
-    title: 'اختر أين يصل',
-    accent: 'خيرك',
-    text: 'حملات مفتوحة الآن في قطاع غزة. ساهم في التي تختارها؛ الدفع آمن، ويصلك إيصال فوري.',
-  },
-
-  vision: {
-    text: 'أن نكون جمعية خيرية رائدة في فلسطين، نعمل بمعايير الجودة الشاملة ونُحدث فرقًا حقيقيًا في حياة المحتاجين.',
-    collage: {
-      src: '/images/field/field-collage.webp',
-      alt: 'كولاج من صور فريق غيث الخير في الميدان: متطوع يطلّ على ركام بيت لاهيا وشتلة زيتون تنمو عند قدميه، وحوله سقيا الماء وتوزيع السلال ولحظة مع طفل',
-    },
-    goalsTitle: 'أهدافنا',
-    goals: [
-      { id: 'support', icon: 'support', title: 'الدعم', text: 'نمدّ يد العون للأيتام والأسر المتعففة، ونكفل لهم حياة كريمة.' },
-      { id: 'health', icon: 'health', title: 'الرعاية الصحية', text: 'نرعى ذوي الإعاقة ونؤهّلهم ليكونوا جزءًا فاعلًا في المجتمع.' },
-      { id: 'empower', icon: 'empower', title: 'التمكين', text: 'نمكّن النساء والأطفال، ونفتح لهم أبواب الأمل والاعتماد على النفس.' },
-      { id: 'education', icon: 'education', title: 'التعليم', text: 'نعزّز التعليم والوعي الثقافي، لنُطلق طاقات الأجيال.' },
+  journey: {
+    lead: 'رحلة الأثر',
+    title: 'من الإحسان',
+    accent: 'إلى الإنسان',
+    text: 'يبدأ الأثر صغيرًا، ويكبر مع كل خطوة.',
+    steps: [
+      { id: 'kindness', title: 'الإحسان', text: 'قيمة نؤمن بها ونية صادقة نبدأ منها.' },
+      { id: 'action', title: 'التدخل', text: 'عمل مهني منظّم يستجيب لاحتياج حقيقي.' },
+      { id: 'proof', title: 'النتيجة', text: 'تحوّل ملموس نراه ونقيسه.' },
+      { id: 'human', title: 'الإنسان', text: 'تغيير مستدام يعيشه في حياته.' },
     ],
   },
 }

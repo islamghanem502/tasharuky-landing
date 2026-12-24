@@ -1,29 +1,26 @@
-import type { Campaign, HomeContent, SiteContent } from '@/types/content'
+import type { HomeContent, SiteContent } from '@/types/content'
 import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
-import { isOpen } from '@/lib/campaign'
-import About from './sections/About'
-import Campaigns from './sections/Campaigns'
-import Hero from './sections/Hero'
-import Impact from './sections/Impact'
-import Vision from './sections/Vision'
 import { useStaticMeta } from '@/hooks/usePageMeta'
+import Hero from './sections/Hero'
+import Journey from './sections/Journey'
+import Name from './sections/Name'
+import Values from './sections/Values'
 
-type Props = { site: SiteContent; content: HomeContent; campaigns: Campaign[] }
+type Props = { site: SiteContent; content: HomeContent }
 
 // Home page
-export default function HomePage({ site, content, campaigns }: Props) {
+export default function HomePage({ site, content }: Props) {
   useStaticMeta('home')
 
   return (
     <>
       <SiteHeader site={site} />
       <main id="main">
-        <Hero hero={content.hero} donateHref={site.donateHref} />
-        <Campaigns campaigns={content.campaigns} list={campaigns.filter(isOpen)} />
-        <About about={content.about} />
-        <Vision vision={content.vision} />
-        <Impact impact={content.impact} />
+        <Hero hero={content.hero} slogan={site.slogan} />
+        <Name name={content.name} />
+        <Values values={content.values} />
+        <Journey journey={content.journey} />
       </main>
       <SiteFooter site={site} />
     </>
