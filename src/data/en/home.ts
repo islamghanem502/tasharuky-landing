@@ -6,13 +6,22 @@ export const home: HomeContent = {
     text: 'We go beyond handing out aid and answering the need of the moment, to real and lasting change in people’s lives.',
     primary: { label: 'See our values', href: '#values' },
     secondary: { label: 'Our name', href: '#name' },
-    // trial photos, from another charity's site: replace before launch
+    // generated pictures, one per value of the guide: replace with the organization's own photos when they have them
     photos: [
-      { src: '/images/trial/child.webp', alt: 'A volunteer sits with a boy and hands him a gift' },
-      { src: '/images/trial/walk.webp', alt: 'Three volunteers carry meals between the tents' },
-      { src: '/images/trial/water.webp', alt: 'Volunteers fill water from a tanker' },
+      {
+        id: 'dignity',
+        src: '/images/hero/dignity.webp',
+        cut: '/images/hero/dignity-cut.webp',
+        alt: 'A grandfather and his granddaughter smile, heads together',
+      },
+      {
+        id: 'mercy',
+        src: '/images/hero/mercy.webp',
+        cut: '/images/hero/mercy-cut.webp',
+        alt: 'An old hand holds the hand of a little girl who looks up and smiles',
+      },
+      { id: 'growth', src: '/images/hero/growth.webp', cut: '/images/hero/growth-cut.webp', alt: 'A mother and her son plant an olive tree' },
     ],
-    press: { hint: 'Press and hold to leave your print', done: 'This is how impact starts: one touch, then it spreads' },
   },
   name: {
     lead: 'Our name',

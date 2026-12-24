@@ -13,7 +13,7 @@ const shape = (value: unknown, key = ''): unknown =>
     ? value.map((v) => shape(v))
     : value && typeof value === 'object'
       ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shape(v, k)]))
-      : ['id', 'href', 'tone', 'src'].includes(key)
+      : ['id', 'href', 'tone', 'src', 'cut'].includes(key)
         ? value
         : typeof value
 
@@ -36,7 +36,7 @@ describe.each(locales)('content (%s)', (locale) => {
   })
 
   it('has every hero photo on disk', () => {
-    expect(home.hero.photos.filter((p) => !existsSync(`public${p.src}`))).toEqual([])
+    expect(home.hero.photos.flatMap((p) => [p.src, p.cut]).filter((src) => !existsSync(`public${src}`))).toEqual([])
   })
 
   it('links only to sections that exist', () => {

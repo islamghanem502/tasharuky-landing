@@ -6,13 +6,12 @@ export const home: HomeContent = {
     text: 'نتجاوز تقديم المساعدات والاستجابة للاحتياجات الآنية، نحو إحداث تغيير حقيقي ومستدام في حياة الإنسان.',
     primary: { label: 'تعرّف على قيمنا', href: '#values' },
     secondary: { label: 'معنى الاسم', href: '#name' },
-    // trial photos, from another charity's site: replace before launch
+    // generated pictures, one per value of the guide: replace with the organization's own photos when they have them
     photos: [
-      { src: '/images/trial/child.webp', alt: 'متطوع يجلس مع طفل ويعطيه هدية' },
-      { src: '/images/trial/walk.webp', alt: 'ثلاثة متطوعين يحملون وجبات بين الخيام' },
-      { src: '/images/trial/water.webp', alt: 'متطوعون يعبّئون المياه من صهريج' },
+      { id: 'dignity', src: '/images/hero/dignity.webp', cut: '/images/hero/dignity-cut.webp', alt: 'جدّ وحفيدته يبتسمان ورأساهما متلاصقان' },
+      { id: 'mercy', src: '/images/hero/mercy.webp', cut: '/images/hero/mercy-cut.webp', alt: 'يد مسنّة تحتضن يد طفلة تنظر إلى أعلى مبتسمة' },
+      { id: 'growth', src: '/images/hero/growth.webp', cut: '/images/hero/growth-cut.webp', alt: 'أم وابنها يزرعان شتلة زيتون' },
     ],
-    press: { hint: 'اضغط مطوّلًا واترك أثرك', done: 'هكذا يبدأ الأثر: لمسة، ثم يتّسع' },
   },
   name: {
     lead: 'معنى الاسم',

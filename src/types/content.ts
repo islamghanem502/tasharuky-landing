@@ -9,14 +9,14 @@ export type SiteContent = {
   nav: NavLink[]
 }
 
-export type HeroPhoto = { src: string; alt: string }
+// The same picture twice, square: whole, and with only the people (transparent around them)
+export type HeroPhoto = { id: 'dignity' | 'mercy' | 'growth'; src: string; cut: string; alt: string }
 
 export type Hero = {
   text: string
   primary: NavLink
   secondary: NavLink
-  photos: HeroPhoto[] // square, seen through the ridges of the print
-  press: { hint: string; done: string } // the print you press and hold
+  photos: HeroPhoto[] // one after the other, by themselves
 }
 
 // Section heading: the last words carry the accent colour

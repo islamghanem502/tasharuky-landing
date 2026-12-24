@@ -1,25 +1,28 @@
-import type { Hero as HeroContent, SiteContent } from '@/types/content'
+import type { ComponentType } from 'react'
+import type { Hero as HeroContent, HeroPhoto, SiteContent } from '@/types/content'
 import Button from '@/components/shared/Button'
 import { usePaths } from '@/hooks/usePaths'
-import Imprint from './Imprint'
 
-type Props = { hero: HeroContent; slogan: SiteContent['slogan'] }
+// The moving picture beside the words. It runs by itself: nothing to press.
+export type HeroArt = ComponentType<{ photos: HeroPhoto[] }>
+
+type Props = { hero: HeroContent; slogan: SiteContent['slogan']; art: HeroArt }
 
 // entrance: the words rise in turn
 const rise = (delay: number) => ({ animationDelay: `${delay}s` })
 const enter = 'motion-safe:animate-rise'
 
-// Hero, like the cover of the guide: crimson, the slogan, and the large print growing out of the corner
-export default function Hero({ hero, slogan }: Props) {
+// Hero: the slogan on a crimson wall, and people beside it
+export default function Hero({ hero, slogan, art: Art }: Props) {
   const paths = usePaths()
 
   return (
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden bg-crimson text-ivory [--focus:var(--color-gold)] lg:flex lg:min-h-[min(100svh,940px)] lg:items-center"
+      className="relative isolate overflow-hidden bg-crimson text-ivory [--focus:var(--color-gold)] flex min-h-svh flex-col lg:min-h-[min(100svh,940px)] lg:flex-row lg:items-center"
     >
-      <div className="pointer-events-none relative z-10 wrap pt-[calc(var(--nav-h)+36px)] lg:pt-[calc(var(--nav-h)+16px)] lg:pb-(--nav-h) [&_a]:pointer-events-auto">
+      <div className="pointer-events-none relative z-10 wrap max-lg:mb-auto pt-[calc(var(--nav-h)+36px)] lg:pt-[calc(var(--nav-h)+16px)] lg:pb-(--nav-h) [&_a]:pointer-events-auto">
         <div className="lg:max-w-[640px]">
           <h1 id="hero-title" className="font-bold">
             <span style={rise(0)} className={`${enter} block text-[clamp(4rem,10vw,8.5rem)] leading-[1.55] text-gold en:leading-none`}>
@@ -41,7 +44,7 @@ export default function Hero({ hero, slogan }: Props) {
         </div>
       </div>
 
-      <Imprint photos={hero.photos} press={hero.press} />
+      <Art photos={hero.photos} />
     </section>
   )
 }

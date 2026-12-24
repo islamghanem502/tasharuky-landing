@@ -26,7 +26,7 @@ src/
   pages/<page>/      one folder per page, sections in <page>/sections/
   components/        layout/, brand/, shared/
   hooks/             paths, page meta, in-view, active section
-  lib/               cn()
+  lib/               cn(), WebGL helpers
   styles/globals.css design tokens and utilities
 public/images/brand/ icons and the share card
 ```
@@ -56,9 +56,13 @@ From the brand guide. The symbol is a fingerprint (human dignity) inside the let
 
 ## Home page
 
-- **Hero** (`Hero`, `Imprint`, `PrintPhoto`): people seen through the ridges of the print. Photos change ridge by ridge, from the centre out. Press and hold: the ridges grow until the photo is whole while a gold line runs around it; let go early and they draw back. A key press opens it without holding.
-  - Photos are square (1000 px or more) and listed in `hero.photos`. The top corner towards the text is cut away; keep faces off the gaps between the ridges by moving the crop.
-  - `public/images/trial/` holds trial photos from another charity's site: replace them before launch.
+- **Hero** (`Hero` with one of `sections/art/`): everything runs by itself, there is nothing to press. With reduced motion it is a still picture.
+  - `Wall`: the plastered wall in raking sunlight, with a giant print pressed into it. A shader draws only light and shade, once, at the screen's own resolution, so it stays sharp and takes any brand colour under it.
+  - `LinePortrait` (on the home page now): people drawn with the ridges of a print, opening into the photo and casting their shadow on the wall.
+  - `RippleArch`: people step out of an arch, and each photo sends a new brand colour through the ridges around it.
+  - `PillWindows`: the guide's dots stretch into pills that open onto the photo.
+  - Review them at `/ideas/1`, `/ideas/2` and `/ideas/3` (`pages/ideas`). Once one is chosen, delete that page, its route and the other two.
+  - Photos (`hero.photos`, files in `public/images/hero/`) are square, each as a whole picture and as a cut-out of the people. They are generated pictures, not the organization's work.
 - **Name**: the three words of the name in pills, one open at a time.
 - **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.
 - **Journey**: four steps that grow, from kindness to people.
