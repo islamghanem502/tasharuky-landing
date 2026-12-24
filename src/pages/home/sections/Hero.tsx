@@ -12,7 +12,7 @@ type Props = { hero: HeroContent; slogan: SiteContent['slogan']; art: HeroArt }
 const rise = (delay: number) => ({ animationDelay: `${delay}s` })
 const enter = 'motion-safe:animate-rise'
 
-// Hero: the slogan on a crimson wall, and people beside it
+// Hero: the slogan on plain crimson, and people beside it
 export default function Hero({ hero, slogan, art: Art }: Props) {
   const paths = usePaths()
 

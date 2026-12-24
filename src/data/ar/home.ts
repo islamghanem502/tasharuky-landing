@@ -8,9 +8,9 @@ export const home: HomeContent = {
     secondary: { label: 'معنى الاسم', href: '#name' },
     // generated pictures, one per value of the guide: replace with the organization's own photos when they have them
     photos: [
-      { id: 'dignity', src: '/images/hero/dignity.webp', cut: '/images/hero/dignity-cut.webp', alt: 'جدّ وحفيدته يبتسمان ورأساهما متلاصقان' },
-      { id: 'mercy', src: '/images/hero/mercy.webp', cut: '/images/hero/mercy-cut.webp', alt: 'يد مسنّة تحتضن يد طفلة تنظر إلى أعلى مبتسمة' },
-      { id: 'growth', src: '/images/hero/growth.webp', cut: '/images/hero/growth-cut.webp', alt: 'أم وابنها يزرعان شتلة زيتون' },
+      { id: 'dignity', src: '/images/hero/dignity.webp', alt: 'جدّ وحفيدته يبتسمان ورأساهما متلاصقان' },
+      { id: 'mercy', src: '/images/hero/mercy.webp', alt: 'يد مسنّة تحتضن يد طفلة تنظر إلى أعلى مبتسمة' },
+      { id: 'growth', src: '/images/hero/growth.webp', alt: 'أم وابنها يزرعان شتلة زيتون' },
     ],
   },
   name: {

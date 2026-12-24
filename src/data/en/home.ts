@@ -11,16 +11,16 @@ export const home: HomeContent = {
       {
         id: 'dignity',
         src: '/images/hero/dignity.webp',
-        cut: '/images/hero/dignity-cut.webp',
+
         alt: 'A grandfather and his granddaughter smile, heads together',
       },
       {
         id: 'mercy',
         src: '/images/hero/mercy.webp',
-        cut: '/images/hero/mercy-cut.webp',
+
         alt: 'An old hand holds the hand of a little girl who looks up and smiles',
       },
-      { id: 'growth', src: '/images/hero/growth.webp', cut: '/images/hero/growth-cut.webp', alt: 'A mother and her son plant an olive tree' },
+      { id: 'growth', src: '/images/hero/growth.webp', alt: 'A mother and her son plant an olive tree' },
     ],
   },
   name: {

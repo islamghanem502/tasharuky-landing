@@ -9,8 +9,8 @@ export type SiteContent = {
   nav: NavLink[]
 }
 
-// The same picture twice, square: whole, and with only the people (transparent around them)
-export type HeroPhoto = { id: 'dignity' | 'mercy' | 'growth'; src: string; cut: string; alt: string }
+// Square, 1000 px or more
+export type HeroPhoto = { id: 'dignity' | 'mercy' | 'growth'; src: string; alt: string }
 
 export type Hero = {
   text: string
