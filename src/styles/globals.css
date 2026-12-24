@@ -43,17 +43,11 @@
 
   /* motion */
   --animate-rise: rise 0.9s var(--ease-soft) both; /* words, in turn: set animation-delay */
-  --animate-reach: reach 2.2s var(--ease-soft) 0.15s both; /* a print spreads from its centre */
   --animate-drop: drop 0.3s var(--ease-soft) both; /* phone menu */
   @keyframes rise {
     from {
       transform: translateY(18px);
       opacity: 0;
-    }
-  }
-  @keyframes reach {
-    from {
-      --reach: 0%;
     }
   }
   @keyframes drop {
@@ -62,13 +56,6 @@
       transform: translateY(-8px);
     }
   }
-}
-
-/* How far a print has spread from its corner. Registered so it can animate. */
-@property --reach {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 150%;
 }
 
 @layer base {
@@ -129,9 +116,4 @@
 
 @utility section-y {
   padding-block: var(--section-y);
-}
-
-/* A print shown only as far as --reach from the bottom left corner */
-@utility print-reach {
-  mask-image: radial-gradient(circle at 0 100%, #000 calc(var(--reach) - 4%), transparent var(--reach));
 }

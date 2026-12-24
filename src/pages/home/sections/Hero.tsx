@@ -1,19 +1,16 @@
-import type { ComponentType } from 'react'
-import type { Hero as HeroContent, HeroPhoto, SiteContent } from '@/types/content'
+import type { Hero as HeroContent, SiteContent } from '@/types/content'
 import Button from '@/components/shared/Button'
 import { usePaths } from '@/hooks/usePaths'
+import TouchPrint from './art/TouchPrint'
 
-// The moving picture beside the words. It runs by itself: nothing to press.
-export type HeroArt = ComponentType<{ photos: HeroPhoto[] }>
-
-type Props = { hero: HeroContent; slogan: SiteContent['slogan']; art: HeroArt }
+type Props = { hero: HeroContent; slogan: SiteContent['slogan'] }
 
 // entrance: the words rise in turn
 const rise = (delay: number) => ({ animationDelay: `${delay}s` })
 const enter = 'motion-safe:animate-rise'
 
-// Hero: the slogan on plain crimson, and people beside it
-export default function Hero({ hero, slogan, art: Art }: Props) {
+// Hero: the slogan on plain crimson, and people inside a fingerprint beside it. Runs by itself: nothing to press
+export default function Hero({ hero, slogan }: Props) {
   const paths = usePaths()
 
   return (
@@ -47,7 +44,7 @@ export default function Hero({ hero, slogan, art: Art }: Props) {
         </div>
       </div>
 
-      <Art photos={hero.photos} />
+      <TouchPrint photos={hero.photos} />
     </section>
   )
 }
