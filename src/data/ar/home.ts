@@ -3,9 +3,15 @@ import type { HomeContent } from '@/types/content'
 // Home page content, Arabic. Written from the brand guide (name and logo philosophy): to confirm with the organization.
 export const home: HomeContent = {
   hero: {
-    text: 'نتجاوز تقديم المساعدة والاستجابة للاحتياج الآني، إلى تغيير حقيقي ومستدام في حياة الإنسان.',
+    text: 'نتجاوز تقديم المساعدات والاستجابة للاحتياجات الآنية، نحو إحداث تغيير حقيقي ومستدام في حياة الإنسان.',
     primary: { label: 'تعرّف على قيمنا', href: '#values' },
     secondary: { label: 'معنى الاسم', href: '#name' },
+    // trial photos, from another charity's site: replace before launch
+    photos: [
+      { src: '/images/trial/child.webp', alt: 'متطوع يجلس مع طفل ويعطيه هدية' },
+      { src: '/images/trial/walk.webp', alt: 'ثلاثة متطوعين يحملون وجبات بين الخيام' },
+      { src: '/images/trial/water.webp', alt: 'متطوعون يعبّئون المياه من صهريج' },
+    ],
     press: { hint: 'اضغط مطوّلًا واترك أثرك', done: 'هكذا يبدأ الأثر: لمسة، ثم يتّسع' },
   },
   name: {

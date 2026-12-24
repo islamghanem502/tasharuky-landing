@@ -17,7 +17,7 @@ export default function Hero({ hero, slogan }: Props) {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden bg-crimson text-ivory [--focus:var(--color-gold)] lg:flex lg:min-h-[min(100svh,860px)] lg:items-center"
+      className="relative isolate overflow-hidden bg-crimson text-ivory [--focus:var(--color-gold)] lg:flex lg:min-h-[min(100svh,940px)] lg:items-center"
     >
       <div className="pointer-events-none relative z-10 wrap pt-[calc(var(--nav-h)+36px)] lg:pt-[calc(var(--nav-h)+16px)] lg:pb-(--nav-h) [&_a]:pointer-events-auto">
         <div className="lg:max-w-[640px]">
@@ -32,7 +32,7 @@ export default function Hero({ hero, slogan }: Props) {
           <p style={rise(0.24)} className={`${enter} mt-5 max-w-[30em] text-base text-ivory/90 sm:text-lg/[1.85]`}>
             {hero.text}
           </p>
-          <div style={rise(0.36)} className={`${enter} mt-8 flex flex-wrap gap-3`}>
+          <div style={rise(0.36)} className={`${enter} mt-7 flex flex-wrap gap-2.5 sm:gap-3 lg:mt-8`}>
             <Button href={paths.link(hero.primary.href)}>{hero.primary.label}</Button>
             <Button href={paths.link(hero.secondary.href)} variant="ghost">
               {hero.secondary.label}
@@ -41,7 +41,7 @@ export default function Hero({ hero, slogan }: Props) {
         </div>
       </div>
 
-      <Imprint press={hero.press} />
+      <Imprint photos={hero.photos} press={hero.press} />
     </section>
   )
 }

@@ -9,10 +9,13 @@ export type SiteContent = {
   nav: NavLink[]
 }
 
+export type HeroPhoto = { src: string; alt: string }
+
 export type Hero = {
   text: string
   primary: NavLink
   secondary: NavLink
+  photos: HeroPhoto[] // square, seen through the ridges of the print
   press: { hint: string; done: string } // the print you press and hold
 }
 

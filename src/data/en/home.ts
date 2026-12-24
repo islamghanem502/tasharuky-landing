@@ -6,6 +6,12 @@ export const home: HomeContent = {
     text: 'We go beyond handing out aid and answering the need of the moment, to real and lasting change in people’s lives.',
     primary: { label: 'See our values', href: '#values' },
     secondary: { label: 'Our name', href: '#name' },
+    // trial photos, from another charity's site: replace before launch
+    photos: [
+      { src: '/images/trial/child.webp', alt: 'A volunteer sits with a boy and hands him a gift' },
+      { src: '/images/trial/walk.webp', alt: 'Three volunteers carry meals between the tents' },
+      { src: '/images/trial/water.webp', alt: 'Volunteers fill water from a tanker' },
+    ],
     press: { hint: 'Press and hold to leave your print', done: 'This is how impact starts: one touch, then it spreads' },
   },
   name: {

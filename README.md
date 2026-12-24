@@ -56,7 +56,9 @@ From the brand guide. The symbol is a fingerprint (human dignity) inside the let
 
 ## Home page
 
-- **Hero** (`Hero`, `Imprint`): press and hold the print and gold spreads through its ridges; let go early and it draws back. A key press fills it without holding.
+- **Hero** (`Hero`, `Imprint`, `PrintPhoto`): people seen through the ridges of the print. Photos change ridge by ridge, from the centre out. Press and hold: the ridges grow until the photo is whole while a gold line runs around it; let go early and they draw back. A key press opens it without holding.
+  - Photos are square (1000 px or more) and listed in `hero.photos`. The top corner towards the text is cut away; keep faces off the gaps between the ridges by moving the crop.
+  - `public/images/trial/` holds trial photos from another charity's site: replace them before launch.
 - **Name**: the three words of the name in pills, one open at a time.
 - **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.
 - **Journey**: four steps that grow, from kindness to people.

@@ -3,9 +3,9 @@ import type { SiteContent } from '@/types/content'
 import Logo from '@/components/brand/Logo'
 import LanguageLink from '@/components/layout/LanguageLink'
 import MobileMenu from '@/components/layout/MobileMenu'
+import NavLinks from '@/components/layout/NavLinks'
 import Link from '@/components/shared/Link'
 import { useActiveSection } from '@/hooks/useActiveSection'
-import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 
@@ -17,7 +17,6 @@ export default function SiteHeader({ site }: Props) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { t } = useLocale()
-  const paths = usePaths()
   const active = useActiveSection(site.nav.filter((l) => l.href.startsWith('#')).map((l) => l.href.slice(1)))
   const light = open || !scrolled // white on the hero and on the open menu
 
@@ -62,31 +61,14 @@ export default function SiteHeader({ site }: Props) {
 
       {open && <MobileMenu site={site} onClose={() => setOpen(false)} />}
 
-      <div className="relative wrap flex h-(--nav-h) items-center justify-between gap-6">
-        <Link href="#top" onClick={() => setOpen(false)}>
+      <div className="relative wrap flex h-(--nav-h) items-center justify-between gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <Link href="#top" className="justify-self-start" onClick={() => setOpen(false)}>
           <Logo title={site.name} light={light} className="sm:h-13" />
         </Link>
 
-        <div className="flex items-center gap-2 lg:gap-8">
-          <nav aria-label={t.menu} className="hidden lg:block">
-            <ul className="flex gap-1">
-              {site.nav.map((l) => (
-                <li key={l.href}>
-                  <Link
-                    href={paths.link(l.href)}
-                    aria-current={l.href === `#${active}` ? 'location' : undefined}
-                    className={cn(
-                      'block rounded-full px-5 py-2 text-[15px] font-medium ring-[1.5px] ring-transparent transition-shadow duration-300 ring-inset hover:ring-gold aria-[current]:ring-gold',
-                      light ? 'text-ivory' : 'text-blue',
-                    )}
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+        <NavLinks links={site.nav} active={active ? `#${active}` : undefined} light={light} />
 
+        <div className="flex items-center gap-2 lg:justify-self-end">
           <LanguageLink
             short
             className={cn(
