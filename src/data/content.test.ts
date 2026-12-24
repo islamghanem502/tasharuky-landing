@@ -13,7 +13,7 @@ const shape = (value: unknown, key = ''): unknown =>
     ? value.map((v) => shape(v))
     : value && typeof value === 'object'
       ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shape(v, k)]))
-      : ['id', 'href', 'tone', 'src'].includes(key)
+      : ['id', 'href', 'tone', 'src', 'at', 'raised', 'target'].includes(key)
         ? value
         : typeof value
 
@@ -35,12 +35,12 @@ describe.each(locales)('content (%s)', (locale) => {
     expect(home.values.list).toHaveLength(fingerprint.length)
   })
 
-  it('has every hero photo on disk', () => {
-    expect(home.hero.photos.filter((p) => !existsSync(`public${p.src}`))).toEqual([])
+  it('has every photo on disk', () => {
+    expect([...home.hero.photos, ...home.campaigns.list.map((c) => c.photo)].filter((p) => !existsSync(`public${p.src}`))).toEqual([])
   })
 
   it('links only to sections that exist', () => {
-    const sections = ['#name', '#values', '#journey']
+    const sections = ['#campaigns', '#name', '#values', '#journey']
     const links = [...site.nav, home.hero.primary, home.hero.secondary].map((l) => l.href)
     expect(links.filter((href) => !sections.includes(href))).toEqual([])
   })

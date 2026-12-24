@@ -26,6 +26,19 @@ export type WordTone = 'gold' | 'blue' | 'crimson'
 export type Word = { id: string; tone: WordTone; word: string; text: string }
 export type NameContent = Heading & { words: Word[]; promise: string }
 
+// photo.at: the part of the picture to keep, as CSS object-position
+export type Campaign = {
+  id: string
+  tone: WordTone // of the disc that holds its print
+  category: string
+  title: string
+  text: string
+  photo: { src: string; alt: string; at: string }
+  raised: number // USD
+  target: number // USD
+}
+export type CampaignsContent = Heading & { list: Campaign[]; note?: string }
+
 export type Value = { id: string; title: string; text: string }
 export type ValuesContent = Heading & { list: Value[] } // seven, one per ridge of the print
 
@@ -34,6 +47,7 @@ export type JourneyContent = Heading & { steps: Step[] }
 
 export type HomeContent = {
   hero: Hero
+  campaigns: CampaignsContent
   name: NameContent
   values: ValuesContent
   journey: JourneyContent

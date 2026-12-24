@@ -2,6 +2,7 @@ import type { HomeContent, SiteContent } from '@/types/content'
 import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import { useStaticMeta } from '@/hooks/usePageMeta'
+import Campaigns from './sections/Campaigns'
 import Hero from './sections/Hero'
 import Journey from './sections/Journey'
 import Name from './sections/Name'
@@ -18,6 +19,7 @@ export default function HomePage({ site, content }: Props) {
       <SiteHeader site={site} />
       <main id="main">
         <Hero hero={content.hero} slogan={site.slogan} />
+        <Campaigns campaigns={content.campaigns} />
         <Name name={content.name} />
         <Values values={content.values} />
         <Journey journey={content.journey} />

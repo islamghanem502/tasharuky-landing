@@ -5,6 +5,7 @@ export const site: SiteContent = {
   name: 'منظمة أثر الإنسانية',
   slogan: { lead: 'أَثَرٌ..', rest: 'مِنَ الإِحْسَانِ إِلَى الإِنْسَانِ' },
   nav: [
+    { label: 'حملاتنا', href: '#campaigns' },
     { label: 'معنى الاسم', href: '#name' },
     { label: 'قيمنا', href: '#values' },
     { label: 'رحلة الأثر', href: '#journey' },

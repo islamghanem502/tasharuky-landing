@@ -43,11 +43,21 @@
 
   /* motion */
   --animate-rise: rise 0.9s var(--ease-soft) both; /* words, in turn: set animation-delay */
+  --animate-next: next 2.4s ease-in-out infinite; /* the ridge whose turn it is */
   --animate-drop: drop 0.3s var(--ease-soft) both; /* phone menu */
   @keyframes rise {
     from {
       transform: translateY(18px);
       opacity: 0;
+    }
+  }
+  @keyframes next {
+    0%,
+    100% {
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 0.85;
     }
   }
   @keyframes drop {
@@ -116,4 +126,21 @@
 
 @utility section-y {
   padding-block: var(--section-y);
+}
+
+/* A long pill (--pill high) shut into the disc at one of its ends, at the start or the end of the line; it stretches to .pill-open */
+@utility pill-shut-start {
+  clip-path: inset(0 0 0 calc(100% - var(--pill)) round calc(var(--pill) / 2));
+  &:dir(ltr) {
+    clip-path: inset(0 calc(100% - var(--pill)) 0 0 round calc(var(--pill) / 2));
+  }
+}
+@utility pill-shut-end {
+  clip-path: inset(0 calc(100% - var(--pill)) 0 0 round calc(var(--pill) / 2));
+  &:dir(ltr) {
+    clip-path: inset(0 0 0 calc(100% - var(--pill)) round calc(var(--pill) / 2));
+  }
+}
+@utility pill-open {
+  clip-path: inset(0 0 0 0 round calc(var(--pill) / 2));
 }

@@ -5,6 +5,7 @@ export const site: SiteContent = {
   name: 'Humanitarian Impact Organization',
   slogan: { lead: 'Impact..', rest: 'from kindness to humankind' },
   nav: [
+    { label: 'Campaigns', href: '#campaigns' },
     { label: 'Our name', href: '#name' },
     { label: 'Our values', href: '#values' },
     { label: 'The journey', href: '#journey' },

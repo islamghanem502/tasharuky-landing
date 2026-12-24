@@ -24,9 +24,9 @@ src/
   data/              content per language: ar/, en/ (site, home), and page titles (meta.ts)
   i18n/              UI labels per language, useLocale()
   pages/<page>/      one folder per page, sections in <page>/sections/
-  components/        layout/, brand/, shared/
+  components/        layout/, brand/, campaign/, shared/
   hooks/             paths, page meta, in-view, active section
-  lib/               cn(), WebGL helpers
+  lib/               cn(), campaign sums, WebGL helpers
   styles/globals.css design tokens and utilities
 public/images/brand/ icons and the share card
 ```
@@ -60,6 +60,9 @@ From the brand guide. The symbol is a fingerprint (human dignity) inside the let
   - A whole fingerprint is pressed on the page. The ink spreads from its ridges until they meet and the photo is whole; then it draws back, and a new touch brings the next photo.
   - `public/images/hero/print.webp` stores, for each point, the distance to the nearest ridge (middle grey is the edge, lighter is outside), so it must stay lossless. The print was generated for the site and is not a drawing from the guide: to approve with the organization.
   - Photos (`hero.photos`, files in `public/images/hero/`) are square. They are generated pictures, not the organization's work.
+- **Campaigns** (`Campaigns`, one `components/campaign/CampaignPill` each): a long pill that stretches out of its print when it comes into view. `PrintGauge` is the progress: the logo's seven ridges, one lit for every seventh of the goal, from the core out; the ridge whose turn it is beats softly.
+  - Campaigns, sums and photos are samples to show the design (`campaigns.note` says so on the page). Replace the list and drop `note` when the organization sends its own; `photo.at` picks the part of the picture to keep.
+  - The buttons lead to the section itself until campaign pages or a donation link exist.
 - **Name**: the three words of the name in pills, one open at a time.
 - **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.
 - **Journey**: four steps that grow, from kindness to people.
