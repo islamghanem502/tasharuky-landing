@@ -7,22 +7,27 @@ import { left, money } from '@/lib/campaign'
 
 type Props = { campaign: Campaign; href: string }
 
-// A campaign card. Its progress is a print, stamped on the edge of the photo as the card comes into view.
+// A campaign card. Its progress is a print, stamped on the edge of the photo as the card comes into view: a quarter of the
+// card wide, so the photo stays first.
 export default function CampaignCard({ campaign, href }: Props) {
   const { t } = useLocale()
   const { ref, seen } = useInView<HTMLElement>(0.35)
   const { category, title, text, photo, raised, target, donors } = campaign
 
   return (
-    <article ref={ref} className="flex h-full flex-col rounded-[36px] bg-ivory p-2.5 ring-1 ring-line">
+    <article ref={ref} className="@container flex h-full flex-col rounded-[36px] bg-ivory p-2.5 ring-1 ring-line">
       <div className="relative">
         <img src={photo.src} alt={photo.alt} width={840} height={560} loading="lazy" className="aspect-3/2 w-full rounded-[27px] object-cover" />
-        <PrintGauge campaign={campaign} on={seen} className="absolute end-3 -bottom-16 size-34 ring-[7px] ring-ivory" />
+        <PrintGauge
+          campaign={campaign}
+          on={seen}
+          className="absolute end-3 -bottom-10 size-20 ring-6 ring-ivory @min-[340px]:-bottom-12 @min-[340px]:size-24"
+        />
       </div>
 
       <div className="flex flex-1 flex-col px-3.5 pt-4 pb-3.5">
         {/* beside the print */}
-        <div className="min-h-14 pe-36 text-[15px]/[1.7]">
+        <div className="min-h-13 pe-24 @min-[340px]:pe-28 text-[15px]/[1.7]">
           <p className="font-semibold text-crimson">{category}</p>
           <p className="tabular-nums">{t.donors(donors)}</p>
         </div>

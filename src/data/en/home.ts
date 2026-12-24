@@ -32,7 +32,6 @@ export const home: HomeContent = {
     list: [
       {
         id: 'water',
-        tone: 'blue',
         category: 'Clean water',
         title: 'Clean water for displaced families in shelters and tents',
         text: 'Clean drinking water delivered by truck to displaced families in shelters and tents.',
@@ -43,7 +42,6 @@ export const home: HomeContent = {
       },
       {
         id: 'food',
-        tone: 'crimson',
         category: 'Food baskets',
         title: 'Basket of goodness for families in need in Gaza',
         text: 'Complete food baskets for needy families in the Gaza Strip.',
@@ -54,7 +52,6 @@ export const home: HomeContent = {
       },
       {
         id: 'clothing',
-        tone: 'gold',
         category: 'Winter clothing',
         title: 'Winter clothing for 1,000 children of Gaza',
         text: 'Winter clothing to keep the children in the tents warm and bring joy to their families.',
@@ -65,7 +62,6 @@ export const home: HomeContent = {
       },
       {
         id: 'winter',
-        tone: 'blue',
         category: 'Winter aid',
         title: 'Winter aid, second round',
         text: 'Tents, tarpaulins, bedding and winter blankets to protect displaced families from cold and rain.',
@@ -76,7 +72,6 @@ export const home: HomeContent = {
       },
       {
         id: 'school',
-        tone: 'crimson',
         category: 'Education',
         title: 'School bags and stationery for displaced children in Gaza',
         text: 'Complete school bags with their supplies help displaced children keep learning.',

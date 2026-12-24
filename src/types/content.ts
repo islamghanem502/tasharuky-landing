@@ -29,7 +29,6 @@ export type NameContent = Heading & { words: Word[]; promise: string }
 // Photos are 3:2
 export type Campaign = {
   id: string
-  tone: WordTone // of the disc that holds its print
   category: string
   title: string
   text: string
