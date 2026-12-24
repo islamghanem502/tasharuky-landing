@@ -60,8 +60,9 @@ From the brand guide. The symbol is a fingerprint (human dignity) inside the let
   - A whole fingerprint is pressed on the page. The ink spreads from its ridges until they meet and the photo is whole; then it draws back, and a new touch brings the next photo.
   - `public/images/hero/print.webp` stores, for each point, the distance to the nearest ridge (middle grey is the edge, lighter is outside), so it must stay lossless. The print was generated for the site and is not a drawing from the guide: to approve with the organization.
   - Photos (`hero.photos`, files in `public/images/hero/`) are square. They are generated pictures, not the organization's work.
-- **Campaigns** (`Campaigns`, one `components/campaign/CampaignPill` each): a long pill that stretches out of its print when it comes into view. `PrintGauge` is the progress: the logo's seven ridges, one lit for every seventh of the goal, from the core out; the ridge whose turn it is beats softly.
-  - Campaigns, sums and photos are samples to show the design (`campaigns.note` says so on the page). Replace the list and drop `note` when the organization sends its own; `photo.at` picks the part of the picture to keep.
+- **Campaigns** (`Campaigns`): one `components/campaign/CampaignCard` each, in a row that scrolls sideways (`components/shared/Rail`: swipe, arrows or the marks under it). `PrintGauge` is the progress, stamped on the photo's edge: the logo's seven ridges, one lit for every seventh of the goal, from the core out; the ridge whose turn it is beats softly.
+  - Trial data: campaigns, sums and photos of the earlier project (`archive/gayth-alkhayre`), to test the cards (`campaigns.note` says so on the page). Replace the list and `public/images/campaigns/` and drop `note` when the organization sends its own.
+  - Photos are 3:2, at least 840 px wide. The trial ones are small parts of posters, cut free of the other organization's logo, so they are a little soft.
   - The buttons lead to the section itself until campaign pages or a donation link exist.
 - **Name**: the three words of the name in pills, one open at a time.
 - **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.

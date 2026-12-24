@@ -13,7 +13,7 @@ const shape = (value: unknown, key = ''): unknown =>
     ? value.map((v) => shape(v))
     : value && typeof value === 'object'
       ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shape(v, k)]))
-      : ['id', 'href', 'tone', 'src', 'at', 'raised', 'target'].includes(key)
+      : ['id', 'href', 'tone', 'src', 'raised', 'target', 'donors'].includes(key)
         ? value
         : typeof value
 

@@ -128,19 +128,16 @@
   padding-block: var(--section-y);
 }
 
-/* A long pill (--pill high) shut into the disc at one of its ends, at the start or the end of the line; it stretches to .pill-open */
-@utility pill-shut-start {
-  clip-path: inset(0 0 0 calc(100% - var(--pill)) round calc(var(--pill) / 2));
-  &:dir(ltr) {
-    clip-path: inset(0 calc(100% - var(--pill)) 0 0 round calc(var(--pill) / 2));
-  }
+/* A row that scrolls to the edges of the page, its first card in line with .wrap */
+@utility bleed {
+  --edge: max(var(--gutter), (100% - 1200px) / 2);
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
 }
-@utility pill-shut-end {
-  clip-path: inset(0 calc(100% - var(--pill)) 0 0 round calc(var(--pill) / 2));
-  &:dir(ltr) {
-    clip-path: inset(0 0 0 calc(100% - var(--pill)) round calc(var(--pill) / 2));
+
+@utility no-bar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
-}
-@utility pill-open {
-  clip-path: inset(0 0 0 0 round calc(var(--pill) / 2));
 }

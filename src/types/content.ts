@@ -26,16 +26,17 @@ export type WordTone = 'gold' | 'blue' | 'crimson'
 export type Word = { id: string; tone: WordTone; word: string; text: string }
 export type NameContent = Heading & { words: Word[]; promise: string }
 
-// photo.at: the part of the picture to keep, as CSS object-position
+// Photos are 3:2
 export type Campaign = {
   id: string
   tone: WordTone // of the disc that holds its print
   category: string
   title: string
   text: string
-  photo: { src: string; alt: string; at: string }
+  photo: { src: string; alt: string }
   raised: number // USD
   target: number // USD
+  donors: number
 }
 export type CampaignsContent = Heading & { list: Campaign[]; note?: string }
 

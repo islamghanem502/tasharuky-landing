@@ -2,6 +2,21 @@
 
 export type Locale = 'ar' | 'en'
 
+const arPlural = new Intl.PluralRules('ar')
+
+// How many people have given; nobody yet is an invitation
+const donorsAr = (n: number) =>
+  ({
+    zero: 'كن أول بصمة',
+    one: 'مساهم واحد',
+    two: 'مساهمان',
+    few: `${n} مساهمين`,
+    many: `${n} مساهمًا`,
+    other: `${n} مساهم`,
+  })[arPlural.select(n)]
+
+const donorsEn = (n: number) => (n === 0 ? 'Be the first' : `${n} ${n === 1 ? 'donor' : 'donors'}`)
+
 const ar = {
   skipToContent: 'تخطَّ إلى المحتوى',
   menu: 'القائمة',
@@ -11,6 +26,9 @@ const ar = {
   raised: 'جُمع',
   of: 'من',
   left: 'باقي',
+  donors: donorsAr,
+  previous: 'السابق',
+  next: 'التالي',
   siteLinks: 'روابط الموقع',
   backToTop: 'العودة للأعلى',
   rights: (name: string) => `${name}. جميع الحقوق محفوظة.`,
@@ -25,6 +43,9 @@ const en: typeof ar = {
   raised: 'Raised',
   of: 'of',
   left: 'Still needed:',
+  donors: donorsEn,
+  previous: 'Previous',
+  next: 'Next',
   siteLinks: 'Site links',
   backToTop: 'Back to top',
   rights: (name) => `${name}. All rights reserved.`,
