@@ -1,5 +1,6 @@
 import type { Campaign } from '@/types/content'
-import CampaignPhoto from '@/components/campaign/CampaignPhoto'
+import CutPhoto from '@/components/brand/CutPhoto'
+import PrintGauge from '@/components/campaign/PrintGauge'
 import Button from '@/components/shared/Button'
 import { useInView } from '@/hooks/useInView'
 import { useLocale } from '@/i18n/locale'
@@ -13,7 +14,7 @@ type Props = { campaign: Campaign; giveHref: string; detailsHref: string }
 export default function CampaignCard({ campaign, giveHref, detailsHref }: Props) {
   const { t } = useLocale()
   const { ref, seen } = useInView<HTMLElement>(0.35)
-  const { category, title, raised, target, donors } = campaign
+  const { category, title, photo, raised, target, donors } = campaign
 
   return (
     <article
@@ -21,7 +22,9 @@ export default function CampaignCard({ campaign, giveHref, detailsHref }: Props)
       className="@container h-full o-corners-36 border-[1.5px] border-gold/50 bg-ivory transition-[border-color] duration-300 hover:border-gold"
     >
       <div className="flex h-full flex-col p-2 @min-[318px]:p-2.5">
-        <CampaignPhoto campaign={campaign} on={seen} />
+        <CutPhoto photo={photo} className="aspect-5/3 o-corners-26" gapClassName="size-[90.7px] @min-[318px]:size-[102px]">
+          <PrintGauge campaign={campaign} on={seen} className="absolute end-0 bottom-0 size-16 @min-[318px]:size-18" />
+        </CutPhoto>
 
         <div className="flex flex-1 flex-col px-2 pt-3 pb-2 @min-[318px]:px-2.5 @min-[318px]:pt-3.5 @min-[318px]:pb-2.5">
           <p className="flex justify-between gap-3 text-sm/[1.5] tabular-nums">

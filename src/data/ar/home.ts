@@ -74,35 +74,19 @@ export const home: HomeContent = {
     ],
     note: 'الحملات والأرقام والصور هنا تجريبية، لعرض التصميم فقط.',
   },
+  // in the words of the guide's page on the name, made short
   about: {
     lead: 'من نحن',
-    title: 'ثلاث كلمات،',
-    accent: 'وعدٌ واحد',
-    text: 'وعدنا أن يكون الإنسان محور العمل، وأن يكون الأثر معيار نجاحه.',
-    // trial photos: two of the hero's, and part of a poster of the earlier project
-    words: [
-      {
-        id: 'impact',
-        tone: 'gold',
-        word: 'أثر',
-        text: 'النتائج الملموسة والتحوّل الإيجابي الذي يسعى العمل الإنساني إلى تحقيقه.',
-        photo: { src: '/images/hero/growth.webp', alt: 'أم وابنها يزرعان شتلة زيتون' },
-      },
-      {
-        id: 'humanity',
-        tone: 'blue',
-        word: 'الإنسانية',
-        text: 'منظومة القيم والأخلاق التي نستند إليها، وفي مقدّمتها الكرامة والرحمة والتكافل.',
-        photo: { src: '/images/hero/mercy.webp', alt: 'يد مسنّة تحتضن يد طفلة تنظر إلى أعلى مبتسمة' },
-      },
-      {
-        id: 'organization',
-        tone: 'crimson',
-        word: 'منظمة',
-        text: 'الإطار المؤسسي الذي يحوّل القيم إلى تدخلات مهنية ومنظّمة، قابلة للقياس والاستدامة.',
-        photo: { src: '/images/campaigns/food.webp', alt: 'متطوعون يرتّبون سلالًا غذائية في صفوف' },
-      },
+    title: 'الإنسان محور العمل،',
+    accent: 'والأثر معيار نجاحه',
+    text: 'نحوّل القيم الإنسانية إلى تدخلات مهنية ومنظّمة، قابلة للقياس والاستدامة.',
+    photo: { src: '/images/hero/mercy.webp', alt: 'يد مسنّة تحتضن يد طفلة تنظر إلى أعلى مبتسمة' },
+    points: [
+      { id: 'dignity', title: 'الكرامة أولًا', text: 'ومعها الرحمة والتكافل، في مقدّمة قيمنا.' },
+      { id: 'results', title: 'نتائج ملموسة', text: 'وتحوّل إيجابي نسعى إلى تحقيقه.' },
+      { id: 'lasting', title: 'تغيير مستدام', text: 'يتجاوز المساعدات والاحتياجات الآنية.' },
     ],
+    cta: { label: 'اترك أثرك', href: '#campaigns' },
   },
   values: {
     lead: 'قيمنا',

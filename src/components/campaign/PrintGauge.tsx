@@ -8,18 +8,12 @@ type Props = { campaign: Campaign; on: boolean; className?: string }
 
 // How far a campaign has come, as the logo's print, in the logo's crimson on every card. A ridge lights for every seventh
 // of the goal, from the core out, and the ridge whose turn it is beats softly until someone completes it.
-// `on` stamps it, then lights it.
+// The share is there to read from the start; `on` only lights the ridges.
 export default function PrintGauge({ campaign, on, className }: Props) {
   const lit = ridgesLit(campaign, fingerprint.length)
 
   return (
-    <div
-      className={cn(
-        'grid place-content-center justify-items-center o-corners-full bg-crimson text-ivory transition-[scale,opacity] duration-500 ease-soft',
-        !on && 'scale-125 opacity-0',
-        className,
-      )}
-    >
+    <div className={cn('grid place-content-center justify-items-center o-corners-full bg-crimson text-ivory', className)}>
       <svg aria-hidden="true" viewBox="0 0 100 102" className="w-[33px] @min-[318px]:w-[38px]">
         {fingerprint.map((d, i) => {
           const turn = fingerprint.length - 1 - i // the paths run from the outer ridge in

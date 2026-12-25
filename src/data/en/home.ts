@@ -85,32 +85,16 @@ export const home: HomeContent = {
   },
   about: {
     lead: 'Who we are',
-    title: 'Three words,',
-    accent: 'one promise',
-    text: 'Our promise: people at the centre of the work, and impact as the measure of its success.',
-    words: [
-      {
-        id: 'impact',
-        tone: 'gold',
-        word: 'Impact',
-        text: 'The tangible results and positive change that humanitarian work sets out to achieve.',
-        photo: { src: '/images/hero/growth.webp', alt: 'A mother and her son planting an olive sapling' },
-      },
-      {
-        id: 'humanity',
-        tone: 'blue',
-        word: 'Humanitarian',
-        text: 'The values and ethics we stand on, with dignity, mercy and solidarity first.',
-        photo: { src: '/images/hero/mercy.webp', alt: 'An old hand holding the hand of a girl who looks up, smiling' },
-      },
-      {
-        id: 'organization',
-        tone: 'crimson',
-        word: 'Organization',
-        text: 'The institution that turns values into professional, organized work that can be measured and sustained.',
-        photo: { src: '/images/campaigns/food.webp', alt: 'Volunteers arranging food baskets in rows' },
-      },
+    title: 'People at the centre,',
+    accent: 'impact as the measure',
+    text: 'We turn humanitarian values into professional, organized work that can be measured and sustained.',
+    photo: { src: '/images/hero/mercy.webp', alt: 'An old hand holding the hand of a girl who looks up, smiling' },
+    points: [
+      { id: 'dignity', title: 'Dignity first', text: 'With mercy and solidarity, at the head of our values.' },
+      { id: 'results', title: 'Tangible results', text: 'And the positive change we set out to achieve.' },
+      { id: 'lasting', title: 'Lasting change', text: 'Beyond aid and the need of the moment.' },
     ],
+    cta: { label: 'Leave your mark', href: '#campaigns' },
   },
   values: {
     lead: 'Our values',

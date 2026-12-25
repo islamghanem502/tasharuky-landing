@@ -74,11 +74,11 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
   - A whole fingerprint is pressed on the page. The ink spreads from its ridges until they meet and the photo is whole; then it draws back, and a new touch brings the next photo.
   - `public/images/hero/print.webp` stores, for each point, the distance to the nearest ridge (middle grey is the edge, lighter is outside), so it must stay lossless. The print was generated for the site and is not a drawing from the guide: to approve with the organization.
   - Photos (`hero.photos`, files in `public/images/hero/`) are square. They are generated pictures, not the organization's work.
-- **Campaigns** (`Campaigns`): one `components/campaign/CampaignCard` each, in a row that scrolls sideways (`components/shared/Rail`: swipe, arrows or the marks under it). The card says little: photo, print, category, donors, title, one line of sums and two buttons; the description waits for the details page. `PrintGauge` is the progress, stamped into a corner cut out of the photo (`CampaignPhoto`), in one colour on every card, less than a quarter of its width: the logo's seven ridges, one lit for every seventh of the goal, from the core out; the ridge whose turn it is beats softly.
+- **Campaigns** (`Campaigns`): one `components/campaign/CampaignCard` each, in a row that scrolls sideways (`components/shared/Rail`: swipe, arrows or the marks under it). The card says little: photo, print, category, donors, title, one line of sums and two buttons; the description waits for the details page. `PrintGauge` is the progress, set into a corner cut out of the photo (`CutPhoto`), in one colour on every card, less than a quarter of its width: the logo's seven ridges, one lit for every seventh of the goal, from the core out; the ridge whose turn it is beats softly.
   - Trial data: campaigns, sums and photos of the earlier project (`archive/gayth-alkhayre`), to test the cards (`campaigns.note` says so on the page). Replace the list and `public/images/campaigns/` and drop `note` when the organization sends its own.
   - Photos are 3:2, at least 840 px wide; the card shows them at 5:3, so nothing important should touch the top or bottom edge. The trial ones are small parts of posters, cut free of the other organization's logo, so they are a little soft.
   - The buttons lead to the section itself until campaign pages or a donation link exist.
-- **About** (`About`, turns from `useTurns`): who they are, in the three words of their name. The pills open one after the other by themselves while on screen; the pointer holds one, a click picks one and ends the turns. The open pill is always the same size, so the page never moves. Its photos are for trial: `منظمة` needs one of the organization's own team.
+- **About** (`About`): who they are, at a glance: one sentence, three short points, a photo in the identity's O with the symbol in its cut corner, and the way to give. The words are the guide's page on the name, made short; the headings are ours. The photo is one of the hero's, for trial.
   - Where they work, since when and whom they serve are not received yet, so the section does not say.
 - **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.
 - **Journey**: four steps that grow, from kindness to people.
@@ -93,5 +93,6 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
 
 - Pages and sections get their data as props. No fetching inside pages.
 - Styling is Tailwind only; tokens live in `@theme` in `src/styles/globals.css`.
+- Under the hero, everything reads at a glance: no words wait for an animation, a pointer or a tap. Giving comes first.
 - Motion is CSS first. Respect reduced motion.
 - Comments in English, short.
