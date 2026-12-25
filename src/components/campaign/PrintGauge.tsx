@@ -20,7 +20,7 @@ export default function PrintGauge({ campaign, on, className }: Props) {
         className,
       )}
     >
-      <svg aria-hidden="true" viewBox="0 0 100 102" className="w-[38px] @min-[340px]:w-[50px]">
+      <svg aria-hidden="true" viewBox="0 0 100 102" className="w-[38px] @min-[318px]:w-[42px]">
         {fingerprint.map((d, i) => {
           const turn = fingerprint.length - 1 - i // the paths run from the outer ridge in
           return (
@@ -37,7 +37,7 @@ export default function PrintGauge({ campaign, on, className }: Props) {
           )
         })}
       </svg>
-      <b dir="ltr" className="mt-1 text-sm leading-none font-bold tabular-nums @min-[340px]:text-[15px]">
+      <b dir="ltr" className="mt-1 text-sm leading-none font-bold tabular-nums">
         {pct(campaign)}%
       </b>
     </div>

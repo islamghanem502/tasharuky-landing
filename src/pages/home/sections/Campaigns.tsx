@@ -19,7 +19,7 @@ export default function Campaigns({ campaigns }: Props) {
         ))}
       </Rail>
 
-      {campaigns.note && <p className="wrap mt-5 text-center text-[15px]">{campaigns.note}</p>}
+      {campaigns.note && <p className="wrap mt-2 text-center text-sm">{campaigns.note}</p>}
     </section>
   )
 }

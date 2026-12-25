@@ -13,13 +13,11 @@ export default function SectionHeading({ id, heading, dark, className }: Props) 
       </p>
       <h2
         id={id}
-        className={cn('mt-4 text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.35] font-bold text-balance en:leading-[1.12]', dark ? 'text-ivory' : 'text-blue')}
+        className={cn('mt-2.5 text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.35] font-bold text-balance en:leading-[1.12]', dark ? 'text-ivory' : 'text-blue')}
       >
         {heading.title} <span className={dark ? 'text-gold' : 'text-crimson'}>{heading.accent}</span>
       </h2>
-      <p className={cn('mt-4 max-w-[34em] text-base/[1.85] sm:text-[17px]/[1.85] en:leading-[1.65]', dark ? 'text-ivory/80' : 'text-charcoal')}>
-        {heading.text}
-      </p>
+      <p className={cn('mt-3 max-w-[40em] text-base/[1.8] en:leading-[1.65]', dark ? 'text-ivory/80' : 'text-charcoal')}>{heading.text}</p>
     </div>
   )
 }

@@ -54,6 +54,18 @@ From the brand guide. The symbol is a fingerprint (human dignity) inside the let
 - **Pills and dots** (`PillPattern`): the guide's pattern. The site's shapes follow it: buttons, name pills, journey steps.
 - **Font:** the guide asks for Shamel Family Sans, which needs its licensed files. Until then Alexandria stands in. To switch: add the files to `public/fonts/` and their `@font-face` rules (`font-family: 'Shamel Family Sans'`) to `globals.css`; it is already first in `--font-sans`.
 
+## Sizes
+
+Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for every section. The aim: on a common laptop window (1536 x 730) a section's title and content show together.
+
+|                               | Phone | Computer |
+| ----------------------------- | ----- | -------- |
+| Bar                           | 64    | 72       |
+| Space above and below section | 56    | 80       |
+| Section title                 | 28    | 44       |
+| Heading to content            | 32    | 32       |
+| Campaign card, width          | 82%   | 336      |
+
 ## Home page
 
 - **Hero** (`Hero`, with `art/TouchPrint` and its shader in `touch.glsl`): plain crimson, and everything runs by itself: nothing to press. With reduced motion it is a still picture.
@@ -62,7 +74,7 @@ From the brand guide. The symbol is a fingerprint (human dignity) inside the let
   - Photos (`hero.photos`, files in `public/images/hero/`) are square. They are generated pictures, not the organization's work.
 - **Campaigns** (`Campaigns`): one `components/campaign/CampaignCard` each, in a row that scrolls sideways (`components/shared/Rail`: swipe, arrows or the marks under it). `PrintGauge` is the progress, stamped on the photo's edge in one colour on every card, about a quarter of its width: the logo's seven ridges, one lit for every seventh of the goal, from the core out; the ridge whose turn it is beats softly.
   - Trial data: campaigns, sums and photos of the earlier project (`archive/gayth-alkhayre`), to test the cards (`campaigns.note` says so on the page). Replace the list and `public/images/campaigns/` and drop `note` when the organization sends its own.
-  - Photos are 3:2, at least 840 px wide; the card shows them at 16:10, so nothing important should touch the top or bottom edge. The trial ones are small parts of posters, cut free of the other organization's logo, so they are a little soft.
+  - Photos are 3:2, at least 840 px wide; the card shows them at 5:3, so nothing important should touch the top or bottom edge. The trial ones are small parts of posters, cut free of the other organization's logo, so they are a little soft.
   - The buttons lead to the section itself until campaign pages or a donation link exist.
 - **Name**: the three words of the name in pills, one open at a time.
 - **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.

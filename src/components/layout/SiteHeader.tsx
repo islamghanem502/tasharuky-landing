@@ -63,7 +63,7 @@ export default function SiteHeader({ site }: Props) {
 
       <div className="relative wrap flex h-(--nav-h) items-center justify-between gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <Link href="#top" className="justify-self-start" onClick={() => setOpen(false)}>
-          <Logo title={site.name} light={light} className="sm:h-13" />
+          <Logo title={site.name} light={light} className="h-11 sm:h-12" />
         </Link>
 
         <NavLinks links={site.nav} active={active ? `#${active}` : undefined} light={light} />

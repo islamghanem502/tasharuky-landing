@@ -30,20 +30,16 @@ export default function Rail({ head, children }: Props) {
       </div>
 
       {/* relative: keeps the labels for screen readers inside the row, or they widen the page */}
-      <ul
-        ref={ref}
-        id={id}
-        className="relative no-bar bleed mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain py-2 sm:gap-5 lg:mt-12 lg:gap-6"
-      >
+      <ul ref={ref} id={id} className="relative no-bar bleed mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain py-2 sm:gap-5">
         {children.map((card, i) => (
-          <li key={i} className="w-[82%] max-w-[340px] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] sm:max-w-none lg:w-[calc((100%-3rem)/3)]">
+          <li key={i} className="w-[82%] max-w-[300px] shrink-0 snap-start sm:w-80 sm:max-w-none lg:w-84">
             {card}
           </li>
         ))}
       </ul>
 
       {pages > 1 && (
-        <div className="mt-6 flex justify-center">
+        <div className="mt-3 flex justify-center">
           {Array.from({ length: pages }, (_, i) => (
             <button
               key={i}
@@ -78,7 +74,7 @@ function Arrow({ label, controls, disabled, onClick, children }: ArrowProps) {
       aria-controls={controls}
       disabled={disabled}
       onClick={onClick}
-      className="grid size-14 cursor-pointer place-items-center rounded-full bg-blue text-ivory transition-[background-color,color,scale] duration-300 hover:bg-crimson active:scale-95 disabled:cursor-default disabled:bg-blue/10 disabled:text-blue/40"
+      className="grid size-12 cursor-pointer place-items-center rounded-full bg-blue text-ivory transition-[background-color,color,scale] duration-300 hover:bg-crimson active:scale-95 disabled:cursor-default disabled:bg-blue/10 disabled:text-blue/40"
     >
       {children}
     </button>

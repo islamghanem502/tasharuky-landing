@@ -71,14 +71,14 @@
 @layer base {
   :root {
     --gutter: 20px; /* screen edge space */
-    --section-y: 72px;
-    --nav-h: 72px;
+    --section-y: 56px;
+    --nav-h: 64px;
   }
   @media (min-width: 48rem) {
     :root {
       --gutter: 40px;
-      --section-y: 104px;
-      --nav-h: 88px;
+      --section-y: 80px;
+      --nav-h: 72px;
     }
   }
   @media (min-width: 80rem) {
@@ -88,7 +88,8 @@
   }
 
   html {
-    scroll-padding-top: calc(var(--nav-h) - 8px);
+    /* a link to a section stops with its title just under the bar, not its whole top padding */
+    scroll-padding-top: calc(var(--nav-h) - var(--section-y) * 0.7);
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
