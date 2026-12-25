@@ -82,7 +82,7 @@ export const home: HomeContent = {
     text: 'نحوّل القيم الإنسانية إلى تدخلات مهنية ومنظّمة، قابلة للقياس والاستدامة.',
     // from the print outwards
     art: {
-      alt: 'خيوط رمادية متشابكة تنفكّ شيئًا فشيئًا حتى تصير بصمة الشعار، والناس على الطريق يعود إليهم اللون كلما اقتربوا منها',
+      alt: 'بصمة الشعار تمتدّ خطوطها وتلتحم في موجة واحدة، يخرج منها الناس ومعهم القمح والماء والمأوى؛ رماديون في طرفها البعيد، ويعود إليهم اللون كلما اقتربوا من البصمة',
       photos: ['/images/about/growth.webp', '/images/about/dignity.webp', '/images/about/bread.webp', '/images/about/water.webp', '/images/about/family.webp'],
     },
     cta: { label: 'اترك أثرك', href: '#campaigns' },

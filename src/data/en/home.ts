@@ -90,7 +90,7 @@ export const home: HomeContent = {
     text: 'We turn humanitarian values into professional, organized work that can be measured and sustained.',
     // from the print outwards
     art: {
-      alt: 'A grey tangle of lines comes loose little by little and becomes the logo’s print, and colour returns to the people on the way as they come near it',
+      alt: 'The lines of the logo’s print run on and close into one wave. People rise from it, with wheat, water and shelter: grey at its far end, and in colour as they near the print',
       photos: ['/images/about/growth.webp', '/images/about/dignity.webp', '/images/about/bread.webp', '/images/about/water.webp', '/images/about/family.webp'],
     },
     cta: { label: 'Leave your mark', href: '#campaigns' },
