@@ -136,6 +136,20 @@
   scroll-padding-inline: var(--edge);
 }
 
+/* Corners in the curve of the identity's O, a little fuller than a circle's (measured on the dots of its pattern).
+   Browsers that cannot draw it keep round ones. o-corners-26, or o-corners-full for the O itself. */
+@utility o-corners-* {
+  border-radius: calc(--value(integer) * 1px);
+  @supports (corner-shape: superellipse(1.22)) {
+    border-radius: calc(--value(integer) * 1.15px);
+    corner-shape: superellipse(1.22);
+  }
+}
+@utility o-corners-full {
+  border-radius: 50%;
+  corner-shape: superellipse(1.22);
+}
+
 @utility no-bar {
   scrollbar-width: none;
   &::-webkit-scrollbar {

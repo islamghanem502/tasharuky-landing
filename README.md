@@ -52,6 +52,7 @@ From the brand guide. The symbol is a fingerprint (human dignity) inside the let
 - **Logo** (`components/brand/Logo`): the official lockup, traced from the guide. Never mirrored or recoloured: crimson and blue on light, one ivory on dark.
 - **Large print** (`LargePrint`): always bleeds off a bottom corner, as in the guide.
 - **Pills and dots** (`PillPattern`): the guide's pattern. The site's shapes follow it: buttons, name pills, journey steps.
+- **Corners** (`o-corners-26`, `o-corners-full`): the curve of the O the logo is built on, measured on the pattern's dots, a little fuller than a circle's. Drawn with CSS `corner-shape`; browsers without it get plain round corners. With the pattern's thin gold line it makes the edge of the campaign card.
 - **Font:** the guide asks for Shamel Family Sans, which needs its licensed files. Until then Alexandria stands in. To switch: add the files to `public/fonts/` and their `@font-face` rules (`font-family: 'Shamel Family Sans'`) to `globals.css`; it is already first in `--font-sans`.
 
 ## Sizes
@@ -72,7 +73,7 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
   - A whole fingerprint is pressed on the page. The ink spreads from its ridges until they meet and the photo is whole; then it draws back, and a new touch brings the next photo.
   - `public/images/hero/print.webp` stores, for each point, the distance to the nearest ridge (middle grey is the edge, lighter is outside), so it must stay lossless. The print was generated for the site and is not a drawing from the guide: to approve with the organization.
   - Photos (`hero.photos`, files in `public/images/hero/`) are square. They are generated pictures, not the organization's work.
-- **Campaigns** (`Campaigns`): one `components/campaign/CampaignCard` each, in a row that scrolls sideways (`components/shared/Rail`: swipe, arrows or the marks under it). `PrintGauge` is the progress, stamped on the photo's edge in one colour on every card, about a quarter of its width: the logo's seven ridges, one lit for every seventh of the goal, from the core out; the ridge whose turn it is beats softly.
+- **Campaigns** (`Campaigns`): one `components/campaign/CampaignCard` each, in a row that scrolls sideways (`components/shared/Rail`: swipe, arrows or the marks under it). The card says little: photo, print, category, donors, title, one line of sums and two buttons; the description waits for the details page. `PrintGauge` is the progress, stamped into a corner cut out of the photo (`CampaignPhoto`), in one colour on every card, less than a quarter of its width: the logo's seven ridges, one lit for every seventh of the goal, from the core out; the ridge whose turn it is beats softly.
   - Trial data: campaigns, sums and photos of the earlier project (`archive/gayth-alkhayre`), to test the cards (`campaigns.note` says so on the page). Replace the list and `public/images/campaigns/` and drop `note` when the organization sends its own.
   - Photos are 3:2, at least 840 px wide; the card shows them at 5:3, so nothing important should touch the top or bottom edge. The trial ones are small parts of posters, cut free of the other organization's logo, so they are a little soft.
   - The buttons lead to the section itself until campaign pages or a donation link exist.

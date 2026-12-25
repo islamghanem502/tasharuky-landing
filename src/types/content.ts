@@ -31,7 +31,7 @@ export type Campaign = {
   id: string
   category: string
   title: string
-  text: string
+  text: string // for its details, not shown on the card
   photo: { src: string; alt: string }
   raised: number // USD
   target: number // USD

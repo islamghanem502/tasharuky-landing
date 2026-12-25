@@ -14,8 +14,8 @@ export default function Campaigns({ campaigns }: Props) {
     <section id="campaigns" aria-labelledby="campaigns-title" className="section-y">
       <Rail head={<SectionHeading id="campaigns-title" heading={campaigns} className="max-w-3xl" />}>
         {campaigns.list.map((c) => (
-          // TODO: the campaign's own page, once there is one
-          <CampaignCard key={c.id} campaign={c} href={paths.link('#campaigns')} />
+          // TODO: the campaign's own page and its giving form, once there are any
+          <CampaignCard key={c.id} campaign={c} giveHref={paths.link('#campaigns')} detailsHref={paths.link('#campaigns')} />
         ))}
       </Rail>
 
