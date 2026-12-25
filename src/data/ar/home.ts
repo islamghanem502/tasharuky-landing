@@ -80,12 +80,11 @@ export const home: HomeContent = {
     title: 'الإنسان محور العمل،',
     accent: 'والأثر معيار نجاحه',
     text: 'نحوّل القيم الإنسانية إلى تدخلات مهنية ومنظّمة، قابلة للقياس والاستدامة.',
-    photo: { src: '/images/hero/mercy.webp', alt: 'يد مسنّة تحتضن يد طفلة تنظر إلى أعلى مبتسمة' },
-    points: [
-      { id: 'dignity', title: 'الكرامة أولًا', text: 'ومعها الرحمة والتكافل، في مقدّمة قيمنا.' },
-      { id: 'results', title: 'نتائج ملموسة', text: 'وتحوّل إيجابي نسعى إلى تحقيقه.' },
-      { id: 'lasting', title: 'تغيير مستدام', text: 'يتجاوز المساعدات والاحتياجات الآنية.' },
-    ],
+    // trial photos, from the print outwards: two of the hero's, then three of the earlier project's
+    art: {
+      alt: 'بصمة الشعار تمتد خطوطها موجةً: الناس قربها بألوانهم، ويبهت اللون كلما ابتعدت حتى الأبيض والأسود',
+      photos: ['/images/about/growth.webp', '/images/about/dignity.webp', '/images/about/child.webp', '/images/about/man.webp', '/images/about/walk.webp'],
+    },
     cta: { label: 'اترك أثرك', href: '#campaigns' },
   },
   values: {

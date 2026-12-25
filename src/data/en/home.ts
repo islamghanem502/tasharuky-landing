@@ -88,12 +88,11 @@ export const home: HomeContent = {
     title: 'People at the centre,',
     accent: 'impact as the measure',
     text: 'We turn humanitarian values into professional, organized work that can be measured and sustained.',
-    photo: { src: '/images/hero/mercy.webp', alt: 'An old hand holding the hand of a girl who looks up, smiling' },
-    points: [
-      { id: 'dignity', title: 'Dignity first', text: 'With mercy and solidarity, at the head of our values.' },
-      { id: 'results', title: 'Tangible results', text: 'And the positive change we set out to achieve.' },
-      { id: 'lasting', title: 'Lasting change', text: 'Beyond aid and the need of the moment.' },
-    ],
+    // trial photos, from the print outwards: two of the hero's, then three of the earlier project's
+    art: {
+      alt: 'The lines of the logo’s print run on as a wave: people near it are in full colour, and the colour fades to black and white as it goes',
+      photos: ['/images/about/growth.webp', '/images/about/dignity.webp', '/images/about/child.webp', '/images/about/man.webp', '/images/about/walk.webp'],
+    },
     cta: { label: 'Leave your mark', href: '#campaigns' },
   },
   values: {

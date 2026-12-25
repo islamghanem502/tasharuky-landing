@@ -23,8 +23,7 @@ export type Hero = {
 // Section heading: the last words carry the accent colour
 export type Heading = { lead: string; title: string; accent: string; text: string }
 
-export type Point = { id: 'dignity' | 'results' | 'lasting'; title: string; text: string }
-export type AboutContent = Heading & { photo: { src: string; alt: string }; points: Point[]; cta: NavLink }
+export type AboutContent = Heading & { art: { alt: string; photos: string[] }; cta: NavLink }
 
 // Photos are 3:2
 export type Campaign = {

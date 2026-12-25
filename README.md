@@ -78,7 +78,9 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
   - Trial data: campaigns, sums and photos of the earlier project (`archive/gayth-alkhayre`), to test the cards (`campaigns.note` says so on the page). Replace the list and `public/images/campaigns/` and drop `note` when the organization sends its own.
   - Photos are 3:2, at least 840 px wide; the card shows them at 5:3, so nothing important should touch the top or bottom edge. The trial ones are small parts of posters, cut free of the other organization's logo, so they are a little soft.
   - The buttons lead to the section itself until campaign pages or a donation link exist.
-- **About** (`About`): who they are, at a glance: one sentence, three short points, a photo in the identity's O with the symbol in its cut corner, and the way to give. The words are the guide's page on the name, made short and put in the first person; only "dignity first" and the button are worded by us. The photo is one of the hero's, for trial.
+- **About** (`About`, drawn by `art/PrintWave`): who they are, at a glance: a title, one sentence and the way to give, all still. The words are the guide's page on the name, made short.
+  - The picture: the logo's print, its lines running on as a wave. People near the print are in full colour, and the colour fades to black and white with the distance. Pointing at the button carries the colour to the end. In English it is mirrored, print included: to approve with the organization.
+  - Photos (`about.art.photos`, from the print outwards) are cut-outs in colour; the page makes them grey. Whole figures, plain light ground, no text, 500 px wide or more. Their places are in `PrintWave`. The last three are of the earlier project, for trial, and must be replaced.
   - Where they work, since when and whom they serve are not received yet, so the section does not say.
 - **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.
 - **Journey**: four steps that grow, from kindness to people.
