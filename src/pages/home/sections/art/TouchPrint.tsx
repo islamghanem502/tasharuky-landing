@@ -37,6 +37,7 @@ const load = (src: string) =>
 export default function TouchPrint({ photos }: Props) {
   const ref = useRef<HTMLCanvasElement>(null)
   const [plain, setPlain] = useState(false)
+  const [life, setLife] = useState(0) // counts up when the browser gives the canvas back
   const reduced = useReducedMotion()
 
   useEffect(() => {
@@ -54,6 +55,19 @@ export default function TouchPrint({ photos }: Props) {
     let start = 0
     let visible = true
     let gone = false
+    let taken = false
+
+    // phones may take the canvas away while the page is in the background: allow its return, and start again then
+    const lost = (e: Event) => {
+      e.preventDefault()
+      taken = true
+      cancelAnimationFrame(frame)
+      visible = false
+      watch.disconnect()
+    }
+    const back = () => setLife((n) => n + 1)
+    canvas.addEventListener('webglcontextlost', lost)
+    canvas.addEventListener('webglcontextrestored', back)
 
     const show = (unit: number, texture: WebGLTexture) => {
       gl.activeTexture(gl.TEXTURE0 + unit)
@@ -113,13 +127,16 @@ export default function TouchPrint({ photos }: Props) {
 
     return () => {
       gone = true
+      canvas.removeEventListener('webglcontextlost', lost)
+      canvas.removeEventListener('webglcontextrestored', back)
       cancelAnimationFrame(frame)
       size.disconnect()
       watch.disconnect()
+      if (taken) return // everything on it went with it
       textures.forEach((texture) => gl.deleteTexture(texture))
       dispose()
     }
-  }, [photos, reduced])
+  }, [photos, reduced, life])
 
   return (
     <figure className="relative mx-auto mt-2 aspect-[1/1.2] w-[min(96%,48svh)] side:absolute side:bottom-[-2%] side:left-[4.5vw] side:mt-0 side:w-[min(44vw,78svh,750px)] ltr:side:right-[4.5vw] ltr:side:left-auto">

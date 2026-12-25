@@ -4,8 +4,8 @@ import type { HomeContent } from '@/types/content'
 export const home: HomeContent = {
   hero: {
     text: 'We go beyond handing out aid and answering the need of the moment, to real and lasting change in people’s lives.',
-    primary: { label: 'See our values', href: '#values' },
-    secondary: { label: 'Our name', href: '#name' },
+    primary: { label: 'Leave your mark', href: '#campaigns' },
+    secondary: { label: 'Our values', href: '#values' },
     // generated pictures, one per value of the guide: replace with the organization's own photos when they have them
     photos: [
       {

@@ -48,7 +48,7 @@ export default function Rail({ head, children }: Props) {
               aria-current={i === page ? 'true' : undefined}
               aria-controls={id}
               onClick={() => goTo(i)}
-              className="group grid h-8 cursor-pointer place-items-center px-1"
+              className="group grid h-8 cursor-pointer place-items-center px-1.5"
             >
               <span
                 className={cn(

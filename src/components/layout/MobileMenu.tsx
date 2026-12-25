@@ -1,5 +1,6 @@
 import type { SiteContent } from '@/types/content'
 import LargePrint from '@/components/brand/LargePrint'
+import Button from '@/components/shared/Button'
 import Link from '@/components/shared/Link'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
@@ -26,6 +27,11 @@ export default function MobileMenu({ site, onClose }: Props) {
             </Link>
           </li>
         ))}
+        <li className="mt-4">
+          <Button href={paths.link(site.give.href)} onClick={onClose}>
+            {site.give.label}
+          </Button>
+        </li>
       </ul>
     </nav>
   )

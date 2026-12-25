@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 
 type Variant = 'gold' | 'ghost' | 'quiet'
 
-type Props = { href: string; variant?: Variant; children: ReactNode; className?: string; arrowClassName?: string }
+type Props = { href: string; onClick?: () => void; variant?: Variant; children: ReactNode; className?: string; arrowClassName?: string }
 
 const variants: Record<Variant, string> = {
   gold: 'bg-gold ps-5 pe-2 tight:ps-4 md:ps-6 text-ink hover:bg-ivory',
@@ -14,10 +14,11 @@ const variants: Record<Variant, string> = {
 }
 
 // Pill link, the shape of the brand pattern. The gold one ends in a round arrow; ghost is for dark grounds, quiet for light.
-export default function Button({ href, variant = 'gold', children, className, arrowClassName }: Props) {
+export default function Button({ href, onClick, variant = 'gold', children, className, arrowClassName }: Props) {
   return (
     <Link
       href={href}
+      onClick={onClick}
       className={cn(
         'group inline-flex h-14 items-center justify-center gap-3 rounded-full text-base tight:gap-2 tight:text-[15px] md:gap-4 font-semibold whitespace-nowrap transition-[background-color,box-shadow,scale] duration-300 active:scale-[0.98]',
         variants[variant],

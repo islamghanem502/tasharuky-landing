@@ -4,8 +4,8 @@ import type { HomeContent } from '@/types/content'
 export const home: HomeContent = {
   hero: {
     text: 'نتجاوز تقديم المساعدات والاستجابة للاحتياجات الآنية، نحو إحداث تغيير حقيقي ومستدام في حياة الإنسان.',
-    primary: { label: 'تعرّف على قيمنا', href: '#values' },
-    secondary: { label: 'معنى الاسم', href: '#name' },
+    primary: { label: 'اترك أثرك', href: '#campaigns' },
+    secondary: { label: 'تعرّف على قيمنا', href: '#values' },
     // generated pictures, one per value of the guide: replace with the organization's own photos when they have them
     photos: [
       { id: 'dignity', src: '/images/hero/dignity.webp', alt: 'جدّ وحفيدته يبتسمان ورأساهما متلاصقان' },

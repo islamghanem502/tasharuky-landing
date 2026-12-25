@@ -10,4 +10,5 @@ export const site: SiteContent = {
     { label: 'Our values', href: '#values' },
     { label: 'The journey', href: '#journey' },
   ],
+  give: { label: 'Give now', href: '#campaigns' },
 }

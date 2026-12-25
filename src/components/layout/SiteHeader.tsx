@@ -4,24 +4,32 @@ import Logo from '@/components/brand/Logo'
 import LanguageLink from '@/components/layout/LanguageLink'
 import MobileMenu from '@/components/layout/MobileMenu'
 import NavLinks from '@/components/layout/NavLinks'
+import Button from '@/components/shared/Button'
 import Link from '@/components/shared/Link'
 import { useActiveSection } from '@/hooks/useActiveSection'
+import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 
 type Props = { site: SiteContent }
 
 // Header over the hero with the white logo; a light bar with the coloured logo once the page scrolls.
-// The nav marks the section on screen; phones get a full screen menu.
+// The nav marks the section on screen; phones get a full screen menu. The button to give is always there on computers;
+// on phones it takes the language's place once the hero, which has its own, is behind.
 export default function SiteHeader({ site }: Props) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [past, setPast] = useState(false) // most of the hero is behind
   const { t } = useLocale()
+  const paths = usePaths()
   const active = useActiveSection(site.nav.filter((l) => l.href.startsWith('#')).map((l) => l.href.slice(1)))
   const light = open || !scrolled // white on the hero and on the open menu
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24)
+      setPast(window.scrollY > window.innerHeight * 0.6)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -61,7 +69,7 @@ export default function SiteHeader({ site }: Props) {
 
       {open && <MobileMenu site={site} onClose={() => setOpen(false)} />}
 
-      <div className="relative wrap flex h-(--nav-h) items-center justify-between gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+      <div className="relative wrap flex h-(--nav-h) items-center justify-between gap-2 lg:grid lg:gap-6 lg:grid-cols-[1fr_auto_1fr]">
         <Link href="#top" className="justify-self-start" onClick={() => setOpen(false)}>
           <Logo title={site.name} light={light} className="h-11 sm:h-12" />
         </Link>
@@ -74,8 +82,21 @@ export default function SiteHeader({ site }: Props) {
             className={cn(
               'grid size-11 place-items-center rounded-full text-sm font-semibold ring-[1.5px] transition-colors duration-300 ring-inset',
               light ? 'text-ivory ring-ivory/40 hover:bg-ivory hover:text-crimson' : 'text-blue ring-line hover:bg-blue hover:text-ivory',
+              past && !open && 'max-lg:hidden',
             )}
           />
+
+          <Button
+            href={paths.link(site.give.href)}
+            arrowClassName="hidden"
+            className={cn(
+              'h-11 px-3 text-sm tight:px-3 tight:text-sm md:px-5 md:text-[15px]',
+              light ? 'bg-ivory text-crimson hover:bg-gold hover:text-ink' : 'hover:bg-crimson hover:text-ivory',
+              (!past || open) && 'max-lg:hidden',
+            )}
+          >
+            {site.give.label}
+          </Button>
 
           <button
             type="button"

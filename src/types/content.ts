@@ -7,6 +7,7 @@ export type SiteContent = {
   name: string
   slogan: { lead: string; rest: string }
   nav: NavLink[]
+  give: NavLink // the header's button
 }
 
 // Square, 1000 px or more

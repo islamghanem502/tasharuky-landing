@@ -10,4 +10,5 @@ export const site: SiteContent = {
     { label: 'قيمنا', href: '#values' },
     { label: 'رحلة الأثر', href: '#journey' },
   ],
+  give: { label: 'اترك أثرك', href: '#campaigns' },
 }

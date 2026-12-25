@@ -41,7 +41,7 @@ describe.each(locales)('content (%s)', (locale) => {
 
   it('links only to sections that exist', () => {
     const sections = ['#campaigns', '#name', '#values', '#journey']
-    const links = [...site.nav, home.hero.primary, home.hero.secondary].map((l) => l.href)
+    const links = [...site.nav, site.give, home.hero.primary, home.hero.secondary].map((l) => l.href)
     expect(links.filter((href) => !sections.includes(href))).toEqual([])
   })
 
