@@ -24,8 +24,8 @@ export type Hero = {
 export type Heading = { lead: string; title: string; accent: string; text: string }
 
 export type WordTone = 'gold' | 'blue' | 'crimson'
-export type Word = { id: string; tone: WordTone; word: string; text: string }
-export type NameContent = Heading & { words: Word[]; promise: string }
+export type Word = { id: string; tone: WordTone; word: string; text: string; photo: { src: string; alt: string } }
+export type AboutContent = Heading & { words: Word[] }
 
 // Photos are 3:2
 export type Campaign = {
@@ -49,7 +49,7 @@ export type JourneyContent = Heading & { steps: Step[] }
 export type HomeContent = {
   hero: Hero
   campaigns: CampaignsContent
-  name: NameContent
+  about: AboutContent
   values: ValuesContent
   journey: JourneyContent
 }

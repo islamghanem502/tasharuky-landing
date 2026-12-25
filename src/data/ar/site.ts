@@ -6,7 +6,7 @@ export const site: SiteContent = {
   slogan: { lead: 'أَثَرٌ..', rest: 'مِنَ الإِحْسَانِ إِلَى الإِنْسَانِ' },
   nav: [
     { label: 'حملاتنا', href: '#campaigns' },
-    { label: 'معنى الاسم', href: '#name' },
+    { label: 'من نحن', href: '#about' },
     { label: 'قيمنا', href: '#values' },
     { label: 'رحلة الأثر', href: '#journey' },
   ],
