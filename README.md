@@ -7,7 +7,7 @@ Front end of the Humanitarian Impact Organization (منظمة أثر الإنس�
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # type-check, then build to dist/
+npm run build      # type-check, build to dist/, then write the home page into its HTML (scripts/prerender.mjs)
 npm run lint
 npm run test       # Vitest: both languages match, links, page titles
 ```
@@ -20,6 +20,7 @@ This repo is for previews on Vercel. The previous project (Gayth Alkhayre) is on
 src/
   App.tsx            routes; passes data to pages
   main.tsx           entry point; reads the language from <html lang>
+  prerender.tsx      the home page as HTML, at build time: same tree as main.tsx, so nothing may read window while rendering
   types/content.ts   content types
   data/              content per language: ar/, en/ (site, home), and page titles (meta.ts)
   i18n/              UI labels per language, useLocale()
@@ -33,7 +34,7 @@ public/images/brand/ icons and the share card
 
 ## Languages
 
-`/` is `index.html` with `data/ar/`, `/en/` is `en/index.html` with `data/en/`. Keep ids, order and links the same in both (tested). Use logical classes (`ms-`, `ps-`, `start-`, `end-`); where they can't flip the layout, add an `ltr:` class. The hero has two variants of its own in `globals.css`: `side:` (room for words and picture side by side) and `tight:` (two buttons in a narrow column).
+`/` is `index.html` with `data/ar/`, `/en/` is `en/index.html` with `data/en/`. Keep ids, order and links the same in both (tested). The header's button to give is `site.give`: it leads to the campaigns until there is a donation link. Use logical classes (`ms-`, `ps-`, `start-`, `end-`); where they can't flip the layout, add an `ltr:` class. The hero has two variants of its own in `globals.css`: `side:` (room for words and picture side by side) and `tight:` (two buttons in a narrow column).
 
 ## Identity
 
