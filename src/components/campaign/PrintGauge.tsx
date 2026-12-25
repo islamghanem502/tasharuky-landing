@@ -20,7 +20,7 @@ export default function PrintGauge({ campaign, on, className }: Props) {
         className,
       )}
     >
-      <svg aria-hidden="true" viewBox="0 0 100 102" className="w-[42px] @min-[340px]:w-[50px]">
+      <svg aria-hidden="true" viewBox="0 0 100 102" className="w-[38px] @min-[340px]:w-[50px]">
         {fingerprint.map((d, i) => {
           const turn = fingerprint.length - 1 - i // the paths run from the outer ridge in
           return (

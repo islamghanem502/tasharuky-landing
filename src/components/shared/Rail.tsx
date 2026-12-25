@@ -36,7 +36,7 @@ export default function Rail({ head, children }: Props) {
         className="relative no-bar bleed mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain py-2 sm:gap-5 lg:mt-12 lg:gap-6"
       >
         {children.map((card, i) => (
-          <li key={i} className="w-[86%] max-w-[360px] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] sm:max-w-none lg:w-[calc((100%-3rem)/3)]">
+          <li key={i} className="w-[82%] max-w-[340px] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] sm:max-w-none lg:w-[calc((100%-3rem)/3)]">
             {card}
           </li>
         ))}
