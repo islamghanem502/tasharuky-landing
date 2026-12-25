@@ -1,17 +1,12 @@
-import type { CSSProperties } from 'react'
 import type { Campaign } from '@/types/content'
-import { fingerprint } from '@/components/brand/paths'
-import { pct, ridgesLit } from '@/lib/campaign'
+import Ridges from '@/components/campaign/Ridges'
+import { pct } from '@/lib/campaign'
 import { cn } from '@/lib/utils'
 
 type Props = { campaign: Campaign; on: boolean; className?: string }
 
-// How far a campaign has come, as the logo's print, in the logo's crimson on every card. A ridge lights for every seventh
-// of the goal, from the core out, and the ridge whose turn it is beats softly until someone completes it.
-// `on` stamps it, then lights it.
+// How far a campaign has come, as the logo's print, in the logo's crimson on every card. `on` stamps it, then lights it.
 export default function PrintGauge({ campaign, on, className }: Props) {
-  const lit = ridgesLit(campaign, fingerprint.length)
-
   return (
     <div
       className={cn(
@@ -20,23 +15,7 @@ export default function PrintGauge({ campaign, on, className }: Props) {
         className,
       )}
     >
-      <svg aria-hidden="true" viewBox="0 0 100 102" className="w-[38px] @min-[318px]:w-[42px]">
-        {fingerprint.map((d, i) => {
-          const turn = fingerprint.length - 1 - i // the paths run from the outer ridge in
-          return (
-            <path
-              key={d}
-              d={d}
-              style={{ '--turn': turn } as CSSProperties}
-              className={cn(
-                'transition-[fill] delay-[calc(450ms+var(--turn)*160ms)] duration-500',
-                on && turn <= lit ? 'fill-gold' : 'fill-ivory/25',
-                on && turn === lit && 'opacity-50 motion-safe:animate-next',
-              )}
-            />
-          )
-        })}
-      </svg>
+      <Ridges campaign={campaign} on={on} lit="fill-gold" rest="fill-ivory/25" className="w-[38px] @min-[318px]:w-[42px]" />
       <b dir="ltr" className="mt-1 text-sm leading-none font-bold tabular-nums">
         {pct(campaign)}%
       </b>

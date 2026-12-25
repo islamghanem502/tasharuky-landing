@@ -4,11 +4,11 @@ import { useRail } from '@/hooks/useRail'
 import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 
-type Props = { head: ReactNode; children: ReactNode[] }
+type Props = { head: ReactNode; children: ReactNode[]; size?: string }
 
 // Cards in a row that scrolls sideways and runs off the edges of the page, so the next card always shows. By swipe or
 // wheel, by the arrows beside the heading, or by the marks under it: a dot for each stop, a pill for the current one.
-export default function Rail({ head, children }: Props) {
+export default function Rail({ head, children, size = 'w-[82%] max-w-[300px] sm:w-80 lg:w-84' }: Props) {
   const { t } = useLocale()
   const { ref, page, pages, goTo } = useRail<HTMLUListElement>()
   const id = useId()
@@ -32,7 +32,7 @@ export default function Rail({ head, children }: Props) {
       {/* relative: keeps the labels for screen readers inside the row, or they widen the page */}
       <ul ref={ref} id={id} className="relative no-bar bleed mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain py-2 sm:gap-5">
         {children.map((card, i) => (
-          <li key={i} className="w-[82%] max-w-[300px] shrink-0 snap-start sm:w-80 sm:max-w-none lg:w-84">
+          <li key={i} className={cn('shrink-0 snap-start sm:max-w-none', size)}>
             {card}
           </li>
         ))}
