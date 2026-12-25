@@ -3,10 +3,12 @@ import type { Campaign } from '@/types/content'
 import CampaignCard from '@/components/campaign/CampaignCard'
 import Rail from '@/components/shared/Rail'
 import Calm from './cards/Calm'
+import Gayth from './cards/Gayth'
 import Pill from './cards/Pill'
 import Poster from './cards/Poster'
 import Round from './cards/Round'
 import type { CardProps } from './cards/parts'
+import { cn } from '@/lib/utils'
 
 type Props = { list: Campaign[] }
 
@@ -21,7 +23,15 @@ const words: Record<string, { name: string; line: string }> = {
 
 const Now = ({ campaign }: CardProps) => <CampaignCard campaign={campaign} href="#now" />
 
-const ideas: { id: string; title: string; text: string; Card: ComponentType<CardProps>; size: string }[] = [
+const ideas: { id: string; title: string; text: string; Card: ComponentType<CardProps>; size: string; band?: string }[] = [
+  {
+    id: 'gayth',
+    title: 'كارت غيث، زي ما هو',
+    text: 'بألوانه وخطه وصوره من موقع غيث.',
+    Card: Gayth,
+    size: 'w-[84%] max-w-[340px] pb-7 sm:w-96',
+    band: 'bg-[#efeeea] py-10',
+  },
   { id: 'calm', title: '1. الهادي', text: 'من غير إطار، ومفيش حاجة فوق الصورة.', Card: Calm, size: 'w-[78%] max-w-[290px] sm:w-75' },
   { id: 'poster', title: '2. الصورة هي الكارت', text: 'أقل كلام وأقوى صورة.', Card: Poster, size: 'w-[78%] max-w-[290px] sm:w-75' },
   { id: 'round', title: '3. الدايرة', text: 'الصورة نقطة من نقش الهوية، والبصمة مختومة على طرفها.', Card: Round, size: 'w-[68%] max-w-[250px] sm:w-65' },
@@ -37,8 +47,8 @@ export default function CardIdeas({ list }: Props) {
         <h1 className="text-3xl font-bold text-crimson">تصميمات كارت الحملة</h1>
         <p className="mt-1 text-[15px]">الحملات والأرقام والصور تجريبية.</p>
       </div>
-      {ideas.map(({ id, title, text, Card, size }) => (
-        <section key={id} id={id} aria-labelledby={`${id}-title`} className="mt-12">
+      {ideas.map(({ id, title, text, Card, size, band }) => (
+        <section key={id} id={id} aria-labelledby={`${id}-title`} className={cn('mt-12', band)}>
           <Rail
             size={size}
             head={

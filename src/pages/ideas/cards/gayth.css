@@ -1,0 +1,30 @@
+/* The old card's own motion: the wave on the liquid, and the light that sweeps over the photo on hover */
+@keyframes gayth-wave {
+  to {
+    translate: -50% 0;
+  }
+}
+.photo-sweep::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 0;
+  translate: -50% -50%;
+  rotate: 45deg;
+  background-color: rgb(255 255 255 / 0.3);
+  pointer-events: none;
+}
+.group\/card:hover .photo-sweep::after {
+  height: 250%;
+  background-color: transparent;
+  transition:
+    height 600ms linear,
+    background-color 600ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-sweep::after {
+    display: none;
+  }
+}
