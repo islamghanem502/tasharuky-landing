@@ -78,7 +78,8 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
   - Trial data: campaigns, sums and photos of the earlier project (`archive/gayth-alkhayre`), to test the cards (`campaigns.note` says so on the page). Replace the list and `public/images/campaigns/` and drop `note` when the organization sends its own.
   - Photos are 3:2, at least 840 px wide; the card shows them at 5:3, so nothing important should touch the top or bottom edge. The trial ones are small parts of posters, cut free of the other organization's logo, so they are a little soft.
   - The buttons lead to the section itself until campaign pages or a donation link exist.
-- **Name**: the three words of the name in pills, one open at a time.
+- **About** (`About`, turns from `useTurns`): who they are, in the three words of their name. The pills open one after the other by themselves while on screen; the pointer holds one, a click picks one and ends the turns. The open pill is always the same size, so the page never moves. Its photos are for trial: `منظمة` needs one of the organization's own team.
+  - Where they work, since when and whom they serve are not received yet, so the section does not say.
 - **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.
 - **Journey**: four steps that grow, from kindness to people.
 

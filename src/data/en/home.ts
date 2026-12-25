@@ -83,22 +83,34 @@ export const home: HomeContent = {
     ],
     note: 'The campaigns, sums and photos here are samples, only to show the design.',
   },
-  name: {
-    lead: 'Our name',
+  about: {
+    lead: 'Who we are',
     title: 'Three words,',
     accent: 'one promise',
-    text: 'We did not choose our name only to introduce ourselves. Each word in it is a commitment we answer for.',
+    text: 'Our promise: people at the centre of the work, and impact as the measure of its success.',
     words: [
-      { id: 'impact', tone: 'gold', word: 'Impact', text: 'The tangible results and positive change that humanitarian work sets out to achieve.' },
-      { id: 'humanity', tone: 'blue', word: 'Humanitarian', text: 'The values and ethics we stand on, with dignity, mercy and solidarity first.' },
+      {
+        id: 'impact',
+        tone: 'gold',
+        word: 'Impact',
+        text: 'The tangible results and positive change that humanitarian work sets out to achieve.',
+        photo: { src: '/images/hero/growth.webp', alt: 'A mother and her son planting an olive sapling' },
+      },
+      {
+        id: 'humanity',
+        tone: 'blue',
+        word: 'Humanitarian',
+        text: 'The values and ethics we stand on, with dignity, mercy and solidarity first.',
+        photo: { src: '/images/hero/mercy.webp', alt: 'An old hand holding the hand of a girl who looks up, smiling' },
+      },
       {
         id: 'organization',
         tone: 'crimson',
         word: 'Organization',
         text: 'The institution that turns values into professional, organized work that can be measured and sustained.',
+        photo: { src: '/images/campaigns/food.webp', alt: 'Volunteers arranging food baskets in rows' },
       },
     ],
-    promise: 'People at the centre of the work, and impact as the measure of its success.',
   },
   values: {
     lead: 'Our values',
