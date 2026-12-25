@@ -88,10 +88,10 @@ export const home: HomeContent = {
     title: 'People at the centre,',
     accent: 'impact as the measure',
     text: 'We turn humanitarian values into professional, organized work that can be measured and sustained.',
-    // trial photos, from the print outwards: two of the hero's, then three of the earlier project's
+    // from the print outwards
     art: {
-      alt: 'The lines of the logo’s print run on as a wave: people near it are in full colour, and the colour fades to black and white as it goes',
-      photos: ['/images/about/growth.webp', '/images/about/dignity.webp', '/images/about/child.webp', '/images/about/man.webp', '/images/about/walk.webp'],
+      alt: 'A grey tangle of lines comes loose little by little and becomes the logo’s print, and colour returns to the people on the way as they come near it',
+      photos: ['/images/about/growth.webp', '/images/about/dignity.webp', '/images/about/bread.webp', '/images/about/water.webp', '/images/about/family.webp'],
     },
     cta: { label: 'Leave your mark', href: '#campaigns' },
   },

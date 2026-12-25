@@ -80,10 +80,10 @@ export const home: HomeContent = {
     title: 'الإنسان محور العمل،',
     accent: 'والأثر معيار نجاحه',
     text: 'نحوّل القيم الإنسانية إلى تدخلات مهنية ومنظّمة، قابلة للقياس والاستدامة.',
-    // trial photos, from the print outwards: two of the hero's, then three of the earlier project's
+    // from the print outwards
     art: {
-      alt: 'بصمة الشعار تمتد خطوطها موجةً: الناس قربها بألوانهم، ويبهت اللون كلما ابتعدت حتى الأبيض والأسود',
-      photos: ['/images/about/growth.webp', '/images/about/dignity.webp', '/images/about/child.webp', '/images/about/man.webp', '/images/about/walk.webp'],
+      alt: 'خيوط رمادية متشابكة تنفكّ شيئًا فشيئًا حتى تصير بصمة الشعار، والناس على الطريق يعود إليهم اللون كلما اقتربوا منها',
+      photos: ['/images/about/growth.webp', '/images/about/dignity.webp', '/images/about/bread.webp', '/images/about/water.webp', '/images/about/family.webp'],
     },
     cta: { label: 'اترك أثرك', href: '#campaigns' },
   },

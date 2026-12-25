@@ -79,8 +79,9 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
   - Photos are 3:2, at least 840 px wide; the card shows them at 5:3, so nothing important should touch the top or bottom edge. The trial ones are small parts of posters, cut free of the other organization's logo, so they are a little soft.
   - The buttons lead to the section itself until campaign pages or a donation link exist.
 - **About** (`About`, drawn by `art/PrintWave`): who they are, at a glance: a title, one sentence and the way to give, all still. The words are the guide's page on the name, made short.
-  - The picture: the logo's print, its lines running on as a wave. People near the print are in full colour, and the colour fades to black and white with the distance. Pointing at the button carries the colour to the end. In English it is mirrored, print included: to approve with the organization.
-  - Photos (`about.art.photos`, from the print outwards) are cut-outs in colour; the page makes them grey. Whole figures, plain light ground, no text, 500 px wide or more. Their places are in `PrintWave`. The last three are of the earlier project, for trial, and must be replaced.
+  - The picture is the way from hardship to ease: a grey tangle of lines comes loose and becomes the logo's print, the shapes behind it go from tilted squares to the O, and colour returns to the people as they near the print. Pointing at the button colours it all.
+  - The wave is in `public/images/about/wave*.svg`: as it is, in full colour, and for phones. It is drawn by a script from the logo's own lines, with the shapes of `art/journey.ts`. In English it is mirrored, print included: to approve with the organization.
+  - Photos (`about.art.photos`, from the print outwards) are cut-outs in colour; the page makes them grey. Whole figures, no text, about 500 px wide. Their places are in `PrintWave`. They were generated for the site: replace them with the organization's own when they come.
   - Where they work, since when and whom they serve are not received yet, so the section does not say.
 - **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.
 - **Journey**: four steps that grow, from kindness to people.

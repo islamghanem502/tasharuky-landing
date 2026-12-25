@@ -21,7 +21,7 @@ export default function About({ about }: Props) {
 
       <PrintWave
         {...about.art}
-        className="mt-2 sm:-mt-6 lg:absolute lg:end-0 lg:bottom-0 lg:-z-10 lg:mt-0 lg:w-[94%] lg:max-w-[1360px] min-[106rem]:max-w-[1640px]"
+        className="-mt-3 sm:-mt-6 lg:absolute lg:end-0 lg:bottom-0 lg:-z-10 lg:mt-0 lg:w-[94%] lg:max-w-[1360px] min-[106rem]:max-w-[1640px]"
       />
 
       <div className="wrap">
