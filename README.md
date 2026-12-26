@@ -14,7 +14,7 @@ npm run test       # Vitest: both languages match, links, page titles
 
 This repo is for previews on Vercel. The previous project (Gayth Alkhayre) is on `archive/gayth-alkhayre`.
 
-This branch also serves the earlier landing (Gayth Alkhayre) at `/old`, to compare the two: `public/old` is its built home page, from `archive/gayth-alkhayre` with `/old/` as the base. It is for previews only; do not merge it into `main`.
+The site also serves the earlier landing (Gayth Alkhayre) at `/old`, to compare the two: `public/old` is its built home page, from `archive/gayth-alkhayre` with `/old/` as the base. Search engines are told to skip it.
 
 ## Structure
 
@@ -90,6 +90,7 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
 
 ## Before launch
 
+- Remove `/old`: the folder `public/old`, its four lines in `vercel.json`, and its ignores in `globals.css`, `.oxlintrc.json` and `.prettierignore`.
 - Confirm the texts, the English slogan ("from kindness to humankind") and which HEX values are final.
 - Replace the footer's stand-ins (`site.ts`: tagline, policies, contact, registration number, socials) with the organization's own. Links to other sites, `tel:` and `mailto:` go in as they are.
 - Projects and field photos: not received yet.
