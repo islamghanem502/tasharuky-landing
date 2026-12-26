@@ -36,7 +36,9 @@ describe.each(locales)('content (%s)', (locale) => {
   })
 
   it('has every photo on disk', () => {
-    expect([...home.hero.photos, ...home.campaigns.list.map((c) => c.photo), home.about.photo].filter((p) => !existsSync(`public${p.src}`))).toEqual([])
+    expect(
+      [...home.hero.photos, ...home.campaigns.list.map((c) => c.photo), home.about.photo, home.fields.photo].filter((p) => !existsSync(`public${p.src}`)),
+    ).toEqual([])
   })
 
   it('links only to sections that exist', () => {

@@ -27,7 +27,7 @@ export type AboutContent = Heading & { points: { id: string; title: string; text
 
 // Pictures are cut out on a clear ground, 2:3: the figure stands on the bottom edge
 export type Field = { id: string; title: string; text: string }
-export type FieldsContent = Heading & { list: Field[]; cta: NavLink }
+export type FieldsContent = Heading & { list: Field[]; photo: { src: string; alt: string }; cta: NavLink }
 
 // Photos are 3:2
 export type Campaign = {

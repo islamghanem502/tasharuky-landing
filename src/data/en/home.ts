@@ -111,6 +111,11 @@ export const home: HomeContent = {
     title: 'Where there is need,',
     accent: 'there is impact',
     text: 'We stand with families in four fields, from today’s meal to a warm winter.',
+    // generated picture, not a photo of their work
+    photo: {
+      src: '/images/fields/crimson-land.webp',
+      alt: 'The logo’s print as a crimson land with people on it: a father wraps his child in his coat beside a basket of bread, a boy drinks at a tap, a volunteer puts a blanket around a mother and her baby by a tent, a young man carries an old woman and leads a girl to a lit house where a mother waits, a grandfather and his grandson plant an olive tree',
+    },
     cta: { label: 'Donate now', href: '#campaigns' },
     list: [
       {
