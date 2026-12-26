@@ -82,7 +82,7 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
   - `public/images/about/print-journey.webp` was generated over a 3D view of the logo's own ridges, then cut out for the section's ivory, shadows kept. It is not a photo of their work.
   - The words are to confirm with the organization. Where they work and since when are not received yet, so the section does not say.
 - **Fields**: what they do, on the row of coloured pills from the guide's contents page. A person rises out of the top of each one.
-  - Pictures (`fields.list[].photo`, files in `public/images/fields/`) are 640 x 960 cut-outs on a clear ground, standing on the bottom edge. The four there now are for trying the design; the fields themselves are to confirm with the organization.
+  - Pictures (`fields.list[].photo`, files in `public/images/fields/`) are 640 x 960 cut-outs on a clear ground, standing on the bottom edge. They are generated, with the logo on the vests, so they must give way to real photos before launch: they would read as proof of work. The fields themselves are to confirm with the organization.
 - **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.
 - **Journey**: four steps that grow, from kindness to people.
 

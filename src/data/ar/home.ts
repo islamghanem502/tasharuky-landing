@@ -104,13 +104,13 @@ export const home: HomeContent = {
         id: 'food',
         title: 'الأمن الغذائي',
         text: 'سلال غذائية ولحوم ووجبات جاهزة',
-        photo: { src: '/images/fields/food.webp', alt: 'طفل يتسلّم رغيفًا من يد متطوع' },
+        photo: { src: '/images/fields/food.webp', alt: 'مسنّة تمسك بيد متطوع يسلّمها كيس خبز وخضار، وتنظر إليه بعينين دامعتين' },
       },
       {
         id: 'relief',
         title: 'الإغاثة العاجلة',
         text: 'مواد أساسية ودعم فوري وقت الأزمات',
-        photo: { src: '/images/fields/relief.webp', alt: 'عائلة نازحة تمشي معًا' },
+        photo: { src: '/images/fields/relief.webp', alt: 'متطوع يحمل طفلة ملفوفة ببطانية، ورأسها على كتفه' },
       },
       {
         id: 'family',

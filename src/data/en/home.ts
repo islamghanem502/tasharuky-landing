@@ -117,13 +117,13 @@ export const home: HomeContent = {
         id: 'food',
         title: 'Food security',
         text: 'Food baskets, meat and ready meals',
-        photo: { src: '/images/fields/food.webp', alt: 'A boy receives a loaf from a volunteer’s hands' },
+        photo: { src: '/images/fields/food.webp', alt: 'An elderly woman holds the hand of a volunteer who brings her bread and vegetables, her eyes wet' },
       },
       {
         id: 'relief',
         title: 'Urgent relief',
         text: 'Essentials and quick support in a crisis',
-        photo: { src: '/images/fields/relief.webp', alt: 'A displaced family walks together' },
+        photo: { src: '/images/fields/relief.webp', alt: 'A volunteer carries a girl wrapped in a blanket, her head on his shoulder' },
       },
       {
         id: 'family',
