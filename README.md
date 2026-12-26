@@ -81,8 +81,7 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
 - **About**: who they are, in two halves: the words, vision, mission and the way to give, beside the logo's print as a land that people live on. One girl's journey runs along its ridges: a hug at the core, a shared loaf, the leap to school, and at the edge she is the one who gives a hand.
   - `public/images/about/print-journey.webp` was generated over a 3D view of the logo's own ridges, then cut out for the section's ivory, shadows kept. It is not a photo of their work.
   - The words are to confirm with the organization. Where they work and since when are not received yet, so the section does not say.
-- **Fields**: what they do, on the row of coloured pills from the guide's contents page. A person rises out of the top of each one.
-  - Pictures (`fields.list[].photo`, files in `public/images/fields/`) are 640 x 960 cut-outs on a clear ground, standing on the bottom edge. They are generated, with the logo on the vests, so they must give way to real photos before launch: they would read as proof of work. The fields themselves are to confirm with the organization.
+- **Fields**: what they do, as four fields under the way to give. Its picture is still to come: the logo's print as a crimson land with small people on it. The fields themselves are to confirm with the organization.
 - **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.
 - **Journey**: four steps that grow, from kindness to people.
 

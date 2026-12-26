@@ -105,7 +105,7 @@ export const home: HomeContent = {
     },
     cta: { label: 'Donate now', href: '#campaigns' },
   },
-  // TODO: confirm the four fields with the organization. The pictures are for trying the design
+  // TODO: confirm the four fields with the organization.
   fields: {
     lead: 'What we do',
     title: 'Where there is need,',
@@ -117,25 +117,21 @@ export const home: HomeContent = {
         id: 'food',
         title: 'Food security',
         text: 'Food baskets, meat and ready meals',
-        photo: { src: '/images/fields/food.webp', alt: 'An elderly woman holds the hand of a volunteer who brings her bread and vegetables, her eyes wet' },
       },
       {
         id: 'relief',
         title: 'Urgent relief',
         text: 'Essentials and quick support in a crisis',
-        photo: { src: '/images/fields/relief.webp', alt: 'A volunteer carries a girl wrapped in a blanket, her head on his shoulder' },
       },
       {
         id: 'family',
         title: 'Family support',
         text: 'For women, children and older people',
-        photo: { src: '/images/fields/family.webp', alt: 'A grandfather and granddaughter lean their heads together, smiling' },
       },
       {
         id: 'seasonal',
         title: 'Seasonal programs',
         text: 'Ramadan, Eid, Adahi and winter warmth',
-        photo: { src: '/images/fields/seasonal.webp', alt: 'A child’s red winter coat' },
       },
     ],
   },
