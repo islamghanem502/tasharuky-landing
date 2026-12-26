@@ -22,7 +22,8 @@ import Link from '@/components/shared/Link'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 
-type Props = { site: SiteContent }
+// current: the nav link this page stands for, off the home page
+type Props = { site: SiteContent; current?: string }
 
 const link = 'text-ivory/75 transition-colors hover:text-ivory'
 const pill = 'inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-5 font-semibold whitespace-nowrap transition-colors duration-300 max-sm:grow'
@@ -31,9 +32,13 @@ const year = new Date().getFullYear()
 
 // Footer, the darkest ground of the site: the slogan and the two quick ways to talk, then the brand, links, policies and contact details.
 // The print in the corner is the guide's closing page, a shade above the ground
-export default function SiteFooter({ site }: Props) {
+export default function SiteFooter({ site, current }: Props) {
   const { contact } = site
   const { t } = useLocale()
+  // a group lists its pages, or links to the first of them (`expand` in site.ts)
+  const pages = site.nav.flatMap((item): NavLink[] =>
+    item.expand && item.children ? item.children : [{ label: item.label, href: item.href ?? item.children![0].href }],
+  )
 
   return (
     <footer id="contact" className="relative isolate overflow-hidden bg-coal text-[15px] text-ivory [--focus:var(--color-gold)]">
@@ -82,8 +87,8 @@ export default function SiteFooter({ site }: Props) {
             </ul>
           </div>
 
-          <Links title={t.links} list={[...site.nav, site.give]} />
-          <Links title={t.policies} list={site.policies} />
+          <Links title={t.links} list={[...pages, site.give]} current={current} />
+          <Links title={t.policies} list={site.policies} current={current} />
 
           <div className="max-lg:col-span-2">
             <h2 className="font-bold">{t.contactUs}</h2>
@@ -117,7 +122,7 @@ export default function SiteFooter({ site }: Props) {
   )
 }
 
-function Links({ title, list }: { title: string; list: NavLink[] }) {
+function Links({ title, list, current }: { title: string; list: NavLink[]; current?: string }) {
   const paths = usePaths()
   return (
     <nav aria-label={title}>
@@ -125,7 +130,7 @@ function Links({ title, list }: { title: string; list: NavLink[] }) {
       <ul className="mt-3 grid gap-1">
         {list.map((l) => (
           <li key={l.label}>
-            <Link href={paths.link(l.href)} className={`inline-block py-1 ${link}`}>
+            <Link href={paths.link(l.href, current)} className={`inline-block py-1 ${link}`}>
               {l.label}
             </Link>
           </li>

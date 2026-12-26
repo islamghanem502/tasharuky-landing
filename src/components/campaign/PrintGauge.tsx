@@ -4,7 +4,7 @@ import { fingerprint } from '@/components/brand/paths'
 import { pct, ridgesLit } from '@/lib/campaign'
 import { cn } from '@/lib/utils'
 
-type Props = { campaign: Campaign; on: boolean; className?: string }
+type Props = { campaign: Pick<Campaign, 'raised' | 'target'>; on: boolean; className?: string }
 
 // How far a campaign has come, as the logo's print, in the logo's crimson on every card. A ridge lights for every seventh
 // of the goal, from the core out, and the ridge whose turn it is beats softly until someone completes it;

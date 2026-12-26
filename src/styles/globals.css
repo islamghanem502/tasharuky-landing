@@ -152,6 +152,19 @@
   corner-shape: superellipse(1.22);
 }
 
+/* A white sheet on the page: boxes, forms, lists */
+@utility panel {
+  @apply o-corners-26 border border-line bg-white shadow-soft;
+}
+
+/* Focus of a text box: its own edge turns the focus colour, with a soft glow against it, instead of a second line around it */
+@utility focus-edge {
+  &:focus-visible {
+    outline-offset: -2px;
+    --tw-shadow: 0 0 0 4px color-mix(in srgb, var(--focus, var(--color-blue)) 16%, transparent);
+  }
+}
+
 @utility no-bar {
   scrollbar-width: none;
   &::-webkit-scrollbar {

@@ -1,4 +1,5 @@
 import type { Heading } from '@/types/content'
+import Eyebrow from '@/components/shared/Eyebrow'
 import { cn } from '@/lib/utils'
 
 type Props = { id: string; heading: Heading; dark?: boolean; className?: string }
@@ -8,10 +9,7 @@ type Props = { id: string; heading: Heading; dark?: boolean; className?: string 
 export default function SectionHeading({ id, heading, dark, className }: Props) {
   return (
     <div className={className}>
-      <p className={cn('flex items-center gap-2.5 text-[15px] font-semibold', dark ? 'text-ivory/85' : 'text-blue')}>
-        <span aria-hidden="true" className="h-3 w-7 rounded-full border-2 border-gold" />
-        {heading.lead}
-      </p>
+      <Eyebrow dark={dark}>{heading.lead}</Eyebrow>
       <h2
         id={id}
         className={cn('mt-2.5 text-[clamp(1.5625rem,2.9vw,2.25rem)] leading-[1.35] font-bold text-balance en:leading-[1.12]', dark ? 'text-ivory' : 'text-ink')}

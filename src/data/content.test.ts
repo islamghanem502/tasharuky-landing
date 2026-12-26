@@ -6,15 +6,21 @@ import { strings, type Locale } from '@/i18n/strings'
 
 const locales: Locale[] = ['ar', 'en']
 
-// the shape of a value: its keys, list lengths, ids and links, without the text
+// what must be the same in both languages: everything but the text
+const fixed = ['id', 'slug', 'href', 'src', 'poster', 'video', 'category', 'status', 'topic', 'date', 'updated', 'ends', 'amount', 'raised', 'target', 'donors']
+
 const shape = (value: unknown, key = ''): unknown =>
   Array.isArray(value)
     ? value.map((v) => shape(v))
     : value && typeof value === 'object'
       ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shape(v, k)]))
-      : ['id', 'href', 'tone', 'src', 'raised', 'target', 'donors'].includes(key)
+      : fixed.includes(key)
         ? value
         : typeof value
+
+// every value under one of these keys, at any depth
+const pick = (value: unknown, keys: string[]): string[] =>
+  value && typeof value === 'object' ? Object.entries(value).flatMap(([k, v]) => (keys.includes(k) && typeof v === 'string' ? [v] : pick(v, keys))) : []
 
 const texts = (value: unknown): string[] =>
   typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(texts) : []
@@ -23,31 +29,53 @@ it('has the same structure in both languages', () => {
   expect(shape(content.en)).toEqual(shape(content.ar))
 })
 
+it('has an address in vercel.json for every page', () => {
+  const { rewrites } = JSON.parse(readFileSync('vercel.json', 'utf8')) as { rewrites: { source: string }[] }
+  const sources = rewrites.map((r) => r.source)
+  const c = content.ar
+  const paths = [
+    ...Object.keys(pageMeta).filter((k) => k !== 'home'),
+    ...c.campaigns.flatMap((x) => [`campaigns/${x.id}`, `campaigns/${x.id}/contribute`]),
+    ...c.stories.map((x) => `stories/${x.id}`),
+    ...c.news.map((x) => `news/${x.id}`),
+    ...c.policies.map((x) => `policies/${x.slug}`),
+  ]
+  expect(paths.flatMap((p) => [`/${p}`, `/en/${p}`]).filter((p) => !sources.includes(p))).toEqual([])
+})
+
 describe.each(locales)('content (%s)', (locale) => {
-  const { site, home } = content[locale]
+  const c = content[locale]
 
   it('has no empty text', () => {
-    expect(texts(content[locale]).filter((s) => !s.trim())).toEqual([])
+    expect(texts(c).filter((s) => !s.trim())).toEqual([])
   })
 
   it('has every photo on disk', () => {
-    expect([...home.hero.photos, ...home.campaigns.list.map((c) => c.photo), home.about.photo].filter((p) => !existsSync(`public${p.src}`))).toEqual([])
+    expect(pick(c, ['src', 'poster']).filter((src) => !existsSync(`public${src}`))).toEqual([])
   })
 
-  it('links only to sections that exist', () => {
-    const sections = ['#campaigns', '#about', '#fields', '#promise', '#contact']
-    const { whatsapp, phone, email } = site.contact
-    const footer = [...site.policies, ...site.socials, whatsapp, phone, email].filter((l) => l.href.startsWith('#'))
-    const links = [...site.nav, site.give, home.hero.primary, home.hero.secondary, home.about.cta, home.fields.cta, home.call.cta, ...footer].map((l) => l.href)
-    expect(links.filter((href) => !sections.includes(href))).toEqual([])
+  it('links only to sections and pages that exist', () => {
+    const known = [
+      ...['#campaigns', '#about', '#fields', '#promise', '#contact'],
+      ...Object.keys(pageMeta).map((k) => `/${k}`),
+      ...c.policies.map((p) => `/policies/${p.slug}`),
+    ]
+    const own = pick(c, ['href']).filter((href) => /^[#/]/.test(href))
+    expect(own.filter((href) => !known.includes(href))).toEqual([])
+  })
+
+  it('has the details of every campaign and story', () => {
+    expect(c.campaigns.filter((x) => !c.campaignDetails[x.id])).toEqual([])
+    expect(c.stories.filter((x) => !c.storyDetails[x.id])).toEqual([])
   })
 
   it('asks for an impact, never for a donation', () => {
-    const labels = Object.values(strings[locale]).map((s) => (typeof s === 'function' ? String(s(3 as never)) : s))
-    expect([...texts(content[locale]), ...labels].filter((s) => /تبر\u0651?ع|donat|donor/i.test(s))).toEqual([])
+    const labels = Object.values(strings[locale]).flatMap((s) => (typeof s === 'function' ? String(s(3 as never)) : texts(s)))
+    const meta = texts(Object.values(pageMeta).map((m) => m[locale]))
+    expect([...texts(c), ...labels, ...meta].filter((s) => /تبر\u0651?ع|donat|donor/i.test(s))).toEqual([])
   })
 
-  it('has the page title and description in its HTML', () => {
+  it('has the page title and description in the home HTML', () => {
     const html = readFileSync(locale === 'en' ? 'en/index.html' : 'index.html', 'utf8')
     expect(html).toContain(`<title>${pageMeta.home[locale].title}</title>`)
     expect(html).toContain(`content="${pageMeta.home[locale].description}"`)

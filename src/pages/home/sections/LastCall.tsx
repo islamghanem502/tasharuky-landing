@@ -25,7 +25,7 @@ export default function LastCall({ call }: Props) {
               {second}
             </h2>
             <p className="mt-1 text-[15px]/[1.65] text-pretty text-ivory/90">{call.text}</p>
-            <Button href={paths.link(call.cta.href)} className="mt-4 h-12 md:ps-5 md:pe-1.5" arrowClassName="size-9">
+            <Button href={paths.link(call.cta.href)} variant="bright" small className="mt-4">
               {call.cta.label}
             </Button>
           </div>

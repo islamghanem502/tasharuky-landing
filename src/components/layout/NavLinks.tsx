@@ -1,24 +1,30 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { NavLink } from '@/types/content'
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { CaretDown } from '@phosphor-icons/react'
+import type { NavItem } from '@/types/content'
 import Link from '@/components/shared/Link'
-import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 
-// active: href of the link that stands for the section on screen
-type Props = { links: NavLink[]; active?: string; light: boolean }
+type Props = {
+  nav: NavItem[]
+  to: (href: string) => string // nav href -> address
+  mark: (href: string) => 'page' | 'location' | undefined // aria-current of a link
+  inItem: (item: NavItem) => boolean // the page or section on screen is inside this item
+  light: boolean // over a dark ground
+}
 
 // where the pill sits; glide: move there, or appear in place
 type Pill = { x: number; w: number; on: boolean; glide: boolean }
 
-// Desktop nav. The outlined pill of the brand pattern slides under the hovered or active link.
-export default function NavLinks({ links, active, light }: Props) {
+const row = 'relative block rounded-full px-2 py-2 text-[15px] font-medium whitespace-nowrap transition-colors duration-300 xl:px-5'
+
+// Desktop nav. The outlined pill of the brand pattern slides under the hovered or active link; groups open a drop-down.
+export default function NavLinks({ nav, to, mark, inItem, light }: Props) {
   const [hovered, setHovered] = useState<string | null>(null)
   const [pill, setPill] = useState<Pill>({ x: 0, w: 0, on: false, glide: false })
   const listRef = useRef<HTMLUListElement>(null)
   const { t } = useLocale()
-  const paths = usePaths()
-  const target = hovered ?? active
+  const target = hovered ?? nav.find(inItem)?.label
 
   // back to the active link when the pointer leaves the links
   useEffect(() => {
@@ -43,6 +49,12 @@ export default function NavLinks({ links, active, light }: Props) {
     return () => watch.disconnect()
   }, [target])
 
+  // A drop-down is open while it is hovered or holds the focus: letting go of the focus closes it
+  const release = () => (document.activeElement as HTMLElement | null)?.blur()
+  const onKey = (e: KeyboardEvent) => e.key === 'Escape' && release()
+
+  const colour = (item: NavItem) => (item.label === target ? (light ? 'text-crimson' : 'text-ivory') : light ? 'text-ivory' : 'text-blue')
+
   return (
     <nav aria-label={t.menu} className="hidden lg:block">
       <ul
@@ -59,20 +71,56 @@ export default function NavLinks({ links, active, light }: Props) {
             transition: pill.glide ? 'transform 500ms var(--ease-soft), width 500ms var(--ease-soft), opacity 200ms' : 'opacity 200ms',
           }}
         />
-        {links.map((l) => (
-          <li key={l.href}>
-            <Link
-              href={paths.link(l.href)}
-              data-key={l.href}
-              aria-current={l.href === active ? 'location' : undefined}
-              onMouseEnter={() => setHovered(l.href)}
-              className={cn(
-                'relative block rounded-full px-2.5 whitespace-nowrap xl:px-6 py-2 text-[15px] font-medium transition-colors duration-300',
-                l.href === target ? (light ? 'text-crimson' : 'text-ivory') : light ? 'text-ivory' : 'text-blue',
-              )}
-            >
-              {l.label}
-            </Link>
+        {nav.map((item) => (
+          <li key={item.label} className="group/menu relative">
+            {item.children ? (
+              <>
+                <button
+                  type="button"
+                  data-key={item.label}
+                  aria-haspopup="true"
+                  aria-current={inItem(item) ? 'true' : undefined}
+                  onMouseEnter={() => setHovered(item.label)}
+                  onKeyDown={onKey}
+                  className={cn(row, 'flex cursor-pointer items-center gap-1.5', colour(item))}
+                >
+                  {item.label}
+                  <CaretDown
+                    aria-hidden="true"
+                    weight="bold"
+                    className="size-3 transition-transform duration-200 group-focus-within/menu:rotate-180 group-hover/menu:rotate-180"
+                  />
+                </button>
+                {/* pt-3 keeps the pointer inside the group on its way down */}
+                <div className="invisible absolute start-0 top-full z-10 min-w-56 translate-y-1 pt-3 opacity-0 transition-[opacity,translate,visibility] duration-200 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100">
+                  <ul className="grid gap-0.5 panel p-2 [--focus:var(--color-blue)]">
+                    {item.children.map((c) => (
+                      <li key={c.href}>
+                        <Link
+                          href={to(c.href)}
+                          onClick={release}
+                          onKeyDown={onKey}
+                          aria-current={mark(c.href)}
+                          className="block rounded-full px-4 py-2 text-[15px] font-medium whitespace-nowrap text-ink transition-colors hover:bg-ivory hover:text-crimson aria-[current]:font-semibold aria-[current]:text-crimson"
+                        >
+                          {c.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </>
+            ) : (
+              <Link
+                href={to(item.href!)}
+                data-key={item.label}
+                aria-current={mark(item.href!)}
+                onMouseEnter={() => setHovered(item.label)}
+                className={cn(row, colour(item))}
+              >
+                {item.label}
+              </Link>
+            )}
           </li>
         ))}
       </ul>

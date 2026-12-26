@@ -13,65 +13,12 @@ export const home: HomeContent = {
       { id: 'growth', src: '/images/hero/growth.webp', alt: 'أم وابنها يزرعان شتلة زيتون' },
     ],
   },
-  // Trial data: campaigns, sums and photos of the earlier project (archive/gayth-alkhayre), to test the cards.
-  // Replace all of it when the organization sends its own.
+  // the list is in campaigns.ts
   campaigns: {
     lead: 'حملاتنا',
     title: 'كل حملة بصمة،',
     accent: 'تكتمل بكم',
     text: 'مع كل مساهمة يقترب خط جديد من الاكتمال، حتى تكتمل البصمة ويصل أثرها إلى الإنسان.',
-    list: [
-      {
-        id: 'water',
-        category: 'سقيا الماء',
-        title: 'سقيا الخير للعائلات النازحة في مراكز الإيواء والخيام',
-        text: 'مياه شرب نقية تصل بالشاحنات إلى العائلات النازحة في مراكز الإيواء والخيام.',
-        photo: { src: '/images/campaigns/water.webp', alt: 'رجل يملأ عبوات الماء بين العائلات' },
-        raised: 1930,
-        target: 10000,
-        donors: 17,
-      },
-      {
-        id: 'food',
-        category: 'سلال غذائية',
-        title: 'مشروع سلة الخير للأسر المحتاجة في قطاع غزة',
-        text: 'سلال غذائية متكاملة تصل إلى الأسر المحتاجة والمتعففة في قطاع غزة.',
-        photo: { src: '/images/campaigns/food.webp', alt: 'تجهيز سلال غذائية من زيت ومعلبات وحليب' },
-        raised: 9650.12,
-        target: 15000,
-        donors: 84,
-      },
-      {
-        id: 'clothing',
-        category: 'كسوة الشتاء',
-        title: 'كسوة شتوية لـ 1000 طفل من أهل العزة',
-        text: 'كسوة شتوية تُدفئ أطفال الخيام وتدخل الفرحة إلى قلوب أسرهم.',
-        photo: { src: '/images/campaigns/clothing.webp', alt: 'معطف شتوي أحمر لطفل' },
-        raised: 0,
-        target: 50000,
-        donors: 0,
-      },
-      {
-        id: 'winter',
-        category: 'معونة الشتاء',
-        title: 'الدفعة الثانية من مشروع معونة الشتاء',
-        text: 'خيام وشوادر وفراش وأغطية شتوية تحمي الأسر النازحة من قسوة البرد والأمطار.',
-        photo: { src: '/images/campaigns/winter.webp', alt: 'أغطية وفراش أمام خيمة' },
-        raised: 35015.45,
-        target: 60000,
-        donors: 234,
-      },
-      {
-        id: 'school',
-        category: 'التعليم',
-        title: 'مشروع الحقيبة والقرطاسية للأطفال النازحين في قطاع غزة',
-        text: 'حقائب مدرسية متكاملة بأدواتها تعين الأطفال النازحين على مواصلة تعليمهم.',
-        photo: { src: '/images/campaigns/school.webp', alt: 'أيدي تلميذات يكتبن في دفاترهن' },
-        raised: 5419.94,
-        target: 10000,
-        donors: 55,
-      },
-    ],
   },
   // The words are ours, close to the guide and to the site we take to be theirs: to confirm with the organization.
   about: {

@@ -36,7 +36,9 @@ export default function Hero({ hero, slogan }: Props) {
             {hero.text}
           </p>
           <div style={rise(0.36)} className={`${enter} mt-7 flex flex-wrap gap-2.5 sm:gap-3 lg:mt-8`}>
-            <Button href={paths.link(hero.primary.href)}>{hero.primary.label}</Button>
+            <Button href={paths.link(hero.primary.href)} variant="bright">
+              {hero.primary.label}
+            </Button>
             <Button href={paths.link(hero.secondary.href)} variant="ghost">
               {hero.secondary.label}
             </Button>

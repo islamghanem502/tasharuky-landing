@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { SiteContent } from '@/types/content'
+import type { NavItem, NavLink, SiteContent } from '@/types/content'
 import Logo from '@/components/brand/Logo'
 import LanguageLink from '@/components/layout/LanguageLink'
 import MobileMenu from '@/components/layout/MobileMenu'
@@ -11,19 +11,32 @@ import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 
-type Props = { site: SiteContent }
+type Props = {
+  site: SiteContent
+  current?: string // the nav link this page stands for, off the home page
+  dark?: boolean // the ground at the top of the page is dark: white logo and links until the page scrolls
+  give?: boolean // false on the pages that have their own button to give
+}
 
-// Header over the hero with the white logo; a light bar with the coloured logo once the page scrolls.
-// The nav marks the section on screen; phones get a full screen menu. The button to give is always there on computers;
-// on phones it takes the language's place once the hero, which has its own, is behind.
-export default function SiteHeader({ site }: Props) {
+const linksOf = (item: NavItem): NavLink[] => item.children ?? (item.href ? [{ label: item.label, href: item.href }] : [])
+
+// Header over the top of the page; a light bar once the page scrolls. The nav marks the current page, or the section on screen
+// at home; phones get a full screen menu. The button to give is always there on computers; on phones it takes the
+// language's place once the top of the page is behind.
+export default function SiteHeader({ site, current, dark, give = true }: Props) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [past, setPast] = useState(false) // most of the hero is behind
   const { t } = useLocale()
   const paths = usePaths()
-  const active = useActiveSection(site.nav.filter((l) => l.href.startsWith('#')).map((l) => l.href.slice(1)))
-  const light = open || !scrolled // white on the hero and on the open menu
+  const sections = site.nav.flatMap(linksOf).filter((l) => l.href.startsWith('#'))
+  const spy = useActiveSection(current ? [] : sections.map((l) => l.href.slice(1)))
+  const active = current ?? (spy ? `#${spy}` : undefined)
+  const to = (href: string) => paths.link(href, current)
+  const mark = (href: string) => (href === active ? (current ? 'page' : 'location') : undefined)
+  const inItem = (item: NavItem) => linksOf(item).some((l) => l.href === active)
+  const swap = give && past && !open // on phones the button to give is in the bar
+  const light = open || (dark && !scrolled) || false // white on a dark top and on the open menu
 
   useEffect(() => {
     const onScroll = () => {
@@ -57,7 +70,8 @@ export default function SiteHeader({ site }: Props) {
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300',
-        light ? '[--focus:var(--color-gold)]' : 'bg-page/95 shadow-soft backdrop-blur-md',
+        light && '[--focus:var(--color-gold)]',
+        scrolled && !open && 'bg-page/95 shadow-soft backdrop-blur-md',
       )}
     >
       <a
@@ -67,14 +81,14 @@ export default function SiteHeader({ site }: Props) {
         {t.skipToContent}
       </a>
 
-      {open && <MobileMenu site={site} onClose={() => setOpen(false)} />}
+      {open && <MobileMenu site={site} to={to} mark={mark} inItem={inItem} onClose={() => setOpen(false)} />}
 
-      <div className="relative wrap flex h-(--nav-h) items-center justify-between gap-2 lg:grid lg:gap-6 lg:grid-cols-[1fr_auto_1fr]">
-        <Link href="#top" className="justify-self-start" onClick={() => setOpen(false)}>
-          <Logo title={site.name} light={light} className="h-11 sm:h-12" />
+      <div className="relative wrap flex h-(--nav-h) items-center justify-between gap-2 lg:grid lg:gap-3 xl:gap-6 lg:grid-cols-[1fr_auto_1fr]">
+        <Link href={current ? paths.home : '#top'} className="justify-self-start" onClick={() => setOpen(false)}>
+          <Logo title={site.name} light={light} className={cn('h-11 sm:h-12', swap && 'tight:h-9')} />
         </Link>
 
-        <NavLinks links={site.nav} active={active ? `#${active}` : undefined} light={light} />
+        <NavLinks nav={site.nav} to={to} mark={mark} inItem={inItem} light={light} />
 
         <div className="flex items-center gap-2 lg:justify-self-end">
           <LanguageLink
@@ -82,21 +96,24 @@ export default function SiteHeader({ site }: Props) {
             className={cn(
               'grid size-11 place-items-center rounded-full text-sm font-semibold ring-[1.5px] transition-colors duration-300 ring-inset',
               light ? 'text-ivory ring-ivory/40 hover:bg-ivory hover:text-crimson' : 'text-blue ring-line hover:bg-blue hover:text-ivory',
-              past && !open && 'max-lg:hidden',
+              swap && 'max-lg:hidden',
             )}
           />
 
-          <Button
-            href={paths.link(site.give.href)}
-            arrowClassName="hidden"
-            className={cn(
-              'h-11 px-3 text-sm tight:px-3 tight:text-sm md:px-5 md:text-[15px]',
-              light ? 'bg-ivory text-crimson hover:bg-gold hover:text-ink' : 'hover:bg-crimson hover:text-ivory',
-              (!past || open) && 'max-lg:hidden',
-            )}
-          >
-            {site.give.label}
-          </Button>
+          {give && (
+            <Button
+              href={to(site.give.href)}
+              arrowClassName="hidden"
+              className={cn(
+                'h-11 px-3 text-sm tight:px-3 tight:text-sm md:px-5 md:text-[15px]',
+                light && 'bg-ivory text-crimson hover:bg-gold hover:text-ink',
+                !swap && 'max-lg:hidden',
+              )}
+            >
+              <span className="lg:hidden">{site.give.short}</span>
+              <span className="max-lg:hidden">{site.give.label}</span>
+            </Button>
+          )}
 
           <button
             type="button"
