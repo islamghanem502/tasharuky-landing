@@ -14,7 +14,7 @@ export const home: HomeContent = {
     ],
   },
   // Trial data: campaigns, sums and photos of the earlier project (archive/gayth-alkhayre), to test the cards.
-  // Replace all of it, and drop `note`, when the organization sends its own.
+  // Replace all of it when the organization sends its own.
   campaigns: {
     lead: 'حملاتنا',
     title: 'كل حملة بصمة،',
@@ -72,7 +72,6 @@ export const home: HomeContent = {
         donors: 55,
       },
     ],
-    note: 'الحملات والأرقام والصور هنا تجريبية، لعرض التصميم فقط.',
   },
   // The words are ours, close to the guide and to the site we take to be theirs: to confirm with the organization.
   about: {

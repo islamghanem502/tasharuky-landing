@@ -158,3 +158,43 @@
     display: none;
   }
 }
+
+/* Hover of a campaign's photo: rings of light spread from the print in its corner, once, and fade as they go.
+   Goes on the photo's box; the card (`group/card`) sets it off. */
+.touch-light {
+  position: relative;
+}
+.touch-light::after {
+  content: '';
+  position: absolute;
+  inset-block-end: 2.25rem; /* the middle of the print */
+  inset-inline-end: 2.25rem;
+  width: 260%;
+  aspect-ratio: 1;
+  translate: 50% 50%;
+  scale: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    transparent 38%,
+    #fff6 40% 50%,
+    transparent 52% 60%,
+    #fff6 62% 74%,
+    transparent 76% 84%,
+    #fff6 86% 98%,
+    transparent
+  );
+  pointer-events: none;
+}
+[dir='rtl'] .touch-light::after {
+  translate: -50% 50%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .group\/card:hover .touch-light::after {
+    scale: 1;
+    opacity: 0;
+    transition:
+      scale 1000ms ease-out,
+      opacity 1000ms ease-in;
+  }
+}

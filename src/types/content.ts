@@ -47,7 +47,7 @@ export type Campaign = {
   target: number // USD
   donors: number
 }
-export type CampaignsContent = Heading & { list: Campaign[]; note?: string }
+export type CampaignsContent = Heading & { list: Campaign[] }
 
 export type Value = { id: string; title: string; text: string }
 export type Step = { id: string; title: string; text: string }

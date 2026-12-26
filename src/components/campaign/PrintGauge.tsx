@@ -7,7 +7,8 @@ import { cn } from '@/lib/utils'
 type Props = { campaign: Campaign; on: boolean; className?: string }
 
 // How far a campaign has come, as the logo's print, in the logo's crimson on every card. A ridge lights for every seventh
-// of the goal, from the core out, and the ridge whose turn it is beats softly until someone completes it.
+// of the goal, from the core out, and the ridge whose turn it is beats softly until someone completes it;
+// it lights up while the card is pointed at.
 // `on` stamps it, then lights it.
 export default function PrintGauge({ campaign, on, className }: Props) {
   const lit = ridgesLit(campaign, fingerprint.length)
@@ -31,7 +32,7 @@ export default function PrintGauge({ campaign, on, className }: Props) {
               className={cn(
                 'transition-[fill] delay-[calc(450ms+var(--turn)*160ms)] duration-500',
                 on && turn <= lit ? 'fill-gold' : 'fill-ivory/25',
-                on && turn === lit && 'opacity-50 motion-safe:animate-next',
+                on && turn === lit && 'opacity-50 group-hover/card:opacity-100 motion-safe:not-group-hover/card:animate-next',
               )}
             />
           )

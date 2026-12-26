@@ -10,7 +10,7 @@ type Props = { href: string; onClick?: () => void; variant?: Variant; children: 
 const variants: Record<Variant, string> = {
   gold: 'bg-gold ps-5 pe-2 tight:ps-4 md:ps-6 text-ink hover:bg-ivory',
   ghost: 'px-5 tight:px-3.5 md:px-6 text-ivory ring-[1.5px] ring-ivory/40 ring-inset hover:bg-ivory/10 hover:ring-ivory',
-  quiet: 'px-5 text-blue ring-[1.5px] ring-blue/25 ring-inset hover:bg-blue hover:text-ivory hover:ring-blue',
+  quiet: 'px-5 text-ink ring-[1.5px] ring-ink/20 ring-inset hover:bg-ink hover:text-ivory hover:ring-ink',
 }
 
 // Pill link, the shape of the brand pattern. The gold one ends in a round arrow; ghost is for dark grounds, quiet for light.

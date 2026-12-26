@@ -32,7 +32,7 @@ export default function About({ about }: Props) {
         <dl className="mt-4 grid gap-x-8 gap-y-4 border-t border-blue/15 pt-5 sm:grid-cols-2 lg:col-start-1 lg:row-start-3 lg:mt-5">
           {about.points.map((p) => (
             <div key={p.id}>
-              <dt className="font-bold text-blue">{p.title}</dt>
+              <dt className="font-bold text-ink">{p.title}</dt>
               <dd className="mt-1 text-[15px]/[1.8] text-pretty en:leading-[1.6]">{p.text}</dd>
             </div>
           ))}

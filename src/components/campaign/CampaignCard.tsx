@@ -18,18 +18,18 @@ export default function CampaignCard({ campaign, giveHref, detailsHref }: Props)
   return (
     <article
       ref={ref}
-      className="@container h-full o-corners-36 border-[1.5px] border-gold/50 bg-ivory transition-[border-color] duration-300 hover:border-gold"
+      className="group/card @container h-full o-corners-36 border-[1.5px] border-gold/50 bg-ivory transition-[border-color] duration-300 hover:border-gold"
     >
       <div className="flex h-full flex-col p-2 @min-[318px]:p-2.5">
         <CampaignPhoto campaign={campaign} on={seen} />
 
         <div className="flex flex-1 flex-col px-2 pt-3 pb-2 @min-[318px]:px-2.5 @min-[318px]:pt-3.5 @min-[318px]:pb-2.5">
           <p className="flex justify-between gap-3 text-sm/[1.5] tabular-nums">
-            <span className="font-semibold text-crimson">{category}</span>
+            <span className="font-semibold">{category}</span>
             {/* right under the print they left */}
             <span>{t.donors(donors)}</span>
           </p>
-          <h3 className="mt-1 line-clamp-3 text-[17px]/[1.45] font-bold text-blue @min-[318px]:text-xl/[1.4] en:@min-[318px]:text-lg/[1.4]">{title}</h3>
+          <h3 className="mt-1 line-clamp-3 text-base/[1.5] font-bold text-ink @min-[318px]:text-[17px]/[1.5]">{title}</h3>
 
           {/* at the foot, so the cards line up */}
           <div className="mt-auto pt-3 @min-[318px]:pt-4">

@@ -7,12 +7,22 @@ type Props = { campaign: Campaign; on: boolean }
 const notch = 'M-1 103V0H0C0 14.2 7.8 22 22 22H36C64.4 22 80 37.6 80 66V80C80 94.2 87.8 102 102 102V103Z'
 
 // A campaign's photo. Its lower corner is cut out, and the campaign's print is stamped into the gap.
+// Pointing at the card brings the photo closer, and light spreads over it from the print (`touch-light` in globals.css)
 export default function CampaignPhoto({ campaign, on }: Props) {
   const { src, alt } = campaign.photo
 
   return (
     <div className="relative">
-      <img src={src} alt={alt} width={840} height={560} loading="lazy" className="aspect-5/3 w-full o-corners-26 object-cover" />
+      <div className="touch-light overflow-hidden o-corners-26">
+        <img
+          src={src}
+          alt={alt}
+          width={840}
+          height={560}
+          loading="lazy"
+          className="aspect-5/3 w-full object-cover transition-[scale] duration-700 ease-soft group-hover/card:scale-[1.05] motion-reduce:transition-none"
+        />
+      </div>
       {/* the card's own colour, over the photo */}
       <svg
         aria-hidden="true"

@@ -14,7 +14,7 @@ export default function SectionHeading({ id, heading, dark, className }: Props) 
       </p>
       <h2
         id={id}
-        className={cn('mt-2.5 text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.35] font-bold text-balance en:leading-[1.12]', dark ? 'text-ivory' : 'text-blue')}
+        className={cn('mt-2.5 text-[clamp(1.5625rem,2.9vw,2.25rem)] leading-[1.35] font-bold text-balance en:leading-[1.12]', dark ? 'text-ivory' : 'text-ink')}
       >
         <span className="rtl:inline-block">{heading.title}</span>{' '}
         <span className={cn('inline-block', dark ? 'text-gold' : 'text-crimson')}>{heading.accent}</span>

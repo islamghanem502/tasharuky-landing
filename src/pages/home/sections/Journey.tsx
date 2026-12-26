@@ -40,7 +40,7 @@ export default function Journey({ journey }: Props) {
                   <span className="m-3 size-[42px] shrink-0 rounded-[45%] bg-gold lg:m-[13px] lg:size-[57px]" />
                 )}
               </span>
-              <h3 className={cn('mt-5 text-2xl font-bold', i === last ? 'text-crimson' : 'text-blue')}>{s.title}</h3>
+              <h3 className={cn('mt-5 text-lg font-bold lg:text-xl', i === last ? 'text-crimson' : 'text-ink')}>{s.title}</h3>
               <p className="mt-1.5 max-w-[22em] lg:min-h-[3.7em]">{s.text}</p>
             </li>
           ))}

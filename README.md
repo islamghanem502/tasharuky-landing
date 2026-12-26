@@ -66,7 +66,7 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
 | ----------------------------- | ----- | -------- |
 | Bar                           | 64    | 72       |
 | Space above and below section | 40    | 56       |
-| Section title                 | 28    | 44       |
+| Section title                 | 25    | 36       |
 | Heading to content            | 32    | 32       |
 | Campaign card, width          | 82%   | 336      |
 
@@ -76,8 +76,8 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
   - A whole fingerprint is pressed on the page. The ink spreads from its ridges until they meet and the photo is whole; then it draws back, and a new touch brings the next photo.
   - `public/images/hero/print.webp` stores, for each point, the distance to the nearest ridge (middle grey is the edge, lighter is outside), so it must stay lossless. The print was generated for the site and is not a drawing from the guide: to approve with the organization.
   - Photos (`hero.photos`, files in `public/images/hero/`) are square. They are generated pictures, not the organization's work.
-- **Campaigns** (`Campaigns`): one `components/campaign/CampaignCard` each, in a row that scrolls sideways (`components/shared/Rail`: swipe, arrows or the marks under it). The card says little: photo, print, category, donors, title, one line of sums and two buttons; the description waits for the details page. `PrintGauge` is the progress, stamped into a corner cut out of the photo (`CampaignPhoto`), in one colour on every card, less than a quarter of its width: the logo's seven ridges, one lit for every seventh of the goal, from the core out; the ridge whose turn it is beats softly.
-  - Trial data: campaigns, sums and photos of the earlier project (`archive/gayth-alkhayre`), to test the cards (`campaigns.note` says so on the page). Replace the list and `public/images/campaigns/` and drop `note` when the organization sends its own.
+- **Campaigns** (`Campaigns`): one `components/campaign/CampaignCard` each, in a row that scrolls sideways (`components/shared/Rail`: swipe, arrows or the marks under it, and a button that lays all the cards out until there is a page for them). The card says little: photo, print, category, donors, title, one line of sums and two buttons; the description waits for the details page. `PrintGauge` is the progress, stamped into a corner cut out of the photo (`CampaignPhoto`), in one colour on every card, less than a quarter of its width: the logo's seven ridges, one lit for every seventh of the goal, from the core out; the ridge whose turn it is beats softly. Pointing at a card brings its photo closer, sends rings of light over it from the print (`touch-light`), and lights that ridge.
+  - Trial data: campaigns, sums and photos of the earlier project (`archive/gayth-alkhayre`), to test the cards. Replace the list and `public/images/campaigns/` when the organization sends its own.
   - Photos are 3:2, at least 840 px wide; the card shows them at 5:3, so nothing important should touch the top or bottom edge. The trial ones are small parts of posters, cut free of the other organization's logo, so they are a little soft.
   - The buttons lead to the section itself until campaign pages or a donation link exist.
 - **About**: who they are, in two halves: the words, vision, mission and the way to give, beside the logo's print as a crimson land with small people on it.

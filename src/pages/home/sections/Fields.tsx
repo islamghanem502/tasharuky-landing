@@ -33,7 +33,7 @@ export default function Fields({ fields }: Props) {
                   <FieldIcon className="size-7 lg:size-8" />
                 </span>
                 <div className="lg:mt-4">
-                  <h3 className="text-lg font-bold text-blue lg:text-xl">{f.title}</h3>
+                  <h3 className="text-[17px] font-bold text-ink lg:text-lg">{f.title}</h3>
                   <p className="mt-0.5 text-[15px]/[1.7] text-pretty lg:mt-1.5 en:leading-[1.5]">{f.text}</p>
                 </div>
               </li>

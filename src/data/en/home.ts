@@ -81,7 +81,6 @@ export const home: HomeContent = {
         donors: 55,
       },
     ],
-    note: 'The campaigns, sums and photos here are samples, only to show the design.',
   },
   // The words are ours, close to the guide and to the site we take to be theirs: to confirm with the organization.
   about: {
