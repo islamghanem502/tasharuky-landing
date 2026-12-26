@@ -23,9 +23,7 @@ export type Hero = {
 // Section heading: the last words carry the accent colour
 export type Heading = { lead: string; title: string; accent: string; text: string }
 
-export type WordTone = 'gold' | 'blue' | 'crimson'
-export type Word = { id: string; tone: WordTone; word: string; text: string }
-export type NameContent = Heading & { words: Word[]; promise: string }
+export type AboutContent = Heading & { photo: { src: string; alt: string }; cta: NavLink }
 
 // Photos are 3:2
 export type Campaign = {
@@ -49,7 +47,7 @@ export type JourneyContent = Heading & { steps: Step[] }
 export type HomeContent = {
   hero: Hero
   campaigns: CampaignsContent
-  name: NameContent
+  about: AboutContent
   values: ValuesContent
   journey: JourneyContent
 }

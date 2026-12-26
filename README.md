@@ -78,7 +78,9 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
   - Trial data: campaigns, sums and photos of the earlier project (`archive/gayth-alkhayre`), to test the cards (`campaigns.note` says so on the page). Replace the list and `public/images/campaigns/` and drop `note` when the organization sends its own.
   - Photos are 3:2, at least 840 px wide; the card shows them at 5:3, so nothing important should touch the top or bottom edge. The trial ones are small parts of posters, cut free of the other organization's logo, so they are a little soft.
   - The buttons lead to the section itself until campaign pages or a donation link exist.
-- **Name**: the three words of the name in pills, one open at a time.
+- **About**: who they are, in two halves: the words with the way to give, beside the logo's print as a land that people live on, from a loaf of bread at its core to a home at its edge.
+  - `public/images/about/print-land.webp` was generated over a 3D view of the logo's own ridges, then cut out so its ground is the section's crimson. It is not a photo of their work.
+  - The words are to confirm with the organization. Where they work and since when are not received yet, so the section does not say.
 - **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.
 - **Journey**: four steps that grow, from kindness to people.
 

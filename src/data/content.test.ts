@@ -36,12 +36,12 @@ describe.each(locales)('content (%s)', (locale) => {
   })
 
   it('has every photo on disk', () => {
-    expect([...home.hero.photos, ...home.campaigns.list.map((c) => c.photo)].filter((p) => !existsSync(`public${p.src}`))).toEqual([])
+    expect([...home.hero.photos, ...home.campaigns.list.map((c) => c.photo), home.about.photo].filter((p) => !existsSync(`public${p.src}`))).toEqual([])
   })
 
   it('links only to sections that exist', () => {
-    const sections = ['#campaigns', '#name', '#values', '#journey']
-    const links = [...site.nav, site.give, home.hero.primary, home.hero.secondary].map((l) => l.href)
+    const sections = ['#campaigns', '#about', '#values', '#journey']
+    const links = [...site.nav, site.give, home.hero.primary, home.hero.secondary, home.about.cta].map((l) => l.href)
     expect(links.filter((href) => !sections.includes(href))).toEqual([])
   })
 

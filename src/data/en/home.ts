@@ -83,22 +83,18 @@ export const home: HomeContent = {
     ],
     note: 'The campaigns, sums and photos here are samples, only to show the design.',
   },
-  name: {
-    lead: 'Our name',
-    title: 'Three words,',
-    accent: 'one promise',
-    text: 'We did not choose our name only to introduce ourselves. Each word in it is a commitment we answer for.',
-    words: [
-      { id: 'impact', tone: 'gold', word: 'Impact', text: 'The tangible results and positive change that humanitarian work sets out to achieve.' },
-      { id: 'humanity', tone: 'blue', word: 'Humanitarian', text: 'The values and ethics we stand on, with dignity, mercy and solidarity first.' },
-      {
-        id: 'organization',
-        tone: 'crimson',
-        word: 'Organization',
-        text: 'The institution that turns values into professional, organized work that can be measured and sustained.',
-      },
-    ],
-    promise: 'People at the centre of the work, and impact as the measure of its success.',
+  // The words are ours, close to the guide and to the site we take to be theirs: to confirm with the organization.
+  about: {
+    lead: 'Who we are',
+    title: 'People at the centre,',
+    accent: 'impact as the measure',
+    text: 'We are a non-profit organization that brings aid to families in need, orphans and displaced people, through professional, organized work that protects their dignity.',
+    // generated picture, not a photo of their work
+    photo: {
+      src: '/images/about/print-land.webp',
+      alt: 'The logo’s print as terraced land that people live on: a volunteer gives a boy a loaf, an old man fills water, a mother and her baby sit in a tent, a family walks, and a tree is planted by a lit house',
+    },
+    cta: { label: 'Donate now', href: '#campaigns' },
   },
   values: {
     lead: 'Our values',
