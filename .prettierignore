@@ -1,3 +1,4 @@
 dist
 package-lock.json
 src/components/brand/paths.ts
+public/old

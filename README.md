@@ -14,6 +14,8 @@ npm run test       # Vitest: both languages match, links, page titles
 
 This repo is for previews on Vercel. The previous project (Gayth Alkhayre) is on `archive/gayth-alkhayre`.
 
+This branch also serves the earlier landing (Gayth Alkhayre) at `/old`, to compare the two: `public/old` is its built home page, from `archive/gayth-alkhayre` with `/old/` as the base. It is for previews only; do not merge it into `main`.
+
 ## Structure
 
 ```
