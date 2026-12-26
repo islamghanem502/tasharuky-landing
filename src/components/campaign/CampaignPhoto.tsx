@@ -9,7 +9,7 @@ type Props = { campaign: Campaign; on: boolean; className?: string; children?: R
 const notch = 'M-1 103V0H0C0 14.2 7.8 22 22 22H36C64.4 22 80 37.6 80 66V80C80 94.2 87.8 102 102 102V103Z'
 
 // A campaign's photo, and what goes over it (`children`). Its lower corner is cut out, and the campaign's print is stamped into the gap.
-// Pointing at the card brings the photo closer, and light spreads over it from the print (`touch-light` in globals.css)
+// Pointing at the card brings the photo a touch closer, and a soft light spreads over it from the print (`touch-light` in globals.css)
 export default function CampaignPhoto({ campaign, on, className, children }: Props) {
   const { src, alt } = campaign.photo
 
@@ -22,7 +22,7 @@ export default function CampaignPhoto({ campaign, on, className, children }: Pro
           width={840}
           height={560}
           loading="lazy"
-          className="aspect-5/3 w-full object-cover transition-[scale] duration-700 ease-soft group-hover/card:scale-[1.05] motion-reduce:transition-none"
+          className="aspect-5/3 w-full object-cover transition-[scale] duration-700 ease-soft group-hover/card:scale-[1.02] motion-reduce:transition-none"
         />
       </div>
       {children}

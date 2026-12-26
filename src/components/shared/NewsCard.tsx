@@ -26,7 +26,7 @@ export default function NewsCard({ post, heading: Title = 'h3', featured }: Prop
           height={800}
           loading={featured ? undefined : 'lazy'}
           className={cn(
-            'aspect-5/3 w-full object-cover transition-[scale] duration-700 ease-soft group-hover/card:scale-[1.05]',
+            'aspect-5/3 w-full object-cover transition-[scale] duration-700 ease-soft group-hover/card:scale-[1.02]',
             !featured && 'max-sm:aspect-square',
           )}
         />

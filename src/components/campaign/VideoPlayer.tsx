@@ -31,10 +31,10 @@ export default function VideoPlayer({ id, title, poster }: Props) {
             width={960}
             height={540}
             loading="lazy"
-            className="size-full object-cover transition-[scale] duration-700 ease-soft group-hover:scale-[1.04]"
+            className="size-full object-cover transition-[scale] duration-700 ease-soft group-hover:scale-[1.02]"
           />
           <span className="absolute inset-0 grid place-items-center bg-coal/20 transition-colors duration-300 group-hover:bg-coal/10">
-            <span className="grid size-14 place-items-center o-corners-full bg-gold text-ink transition-[scale] duration-300 group-hover:scale-110 sm:size-16">
+            <span className="grid size-14 place-items-center o-corners-full bg-gold text-ink transition-[scale] duration-300 group-hover:scale-105 sm:size-16">
               <Play aria-hidden="true" weight="fill" className="size-6 translate-x-0.5 sm:size-7" />
             </span>
           </span>
