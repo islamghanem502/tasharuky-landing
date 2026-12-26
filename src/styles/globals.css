@@ -71,13 +71,13 @@
 @layer base {
   :root {
     --gutter: 20px; /* screen edge space */
-    --section-y: 56px;
+    --section-y: 40px;
     --nav-h: 64px;
   }
   @media (min-width: 48rem) {
     :root {
       --gutter: 40px;
-      --section-y: 80px;
+      --section-y: 56px;
       --nav-h: 72px;
     }
   }

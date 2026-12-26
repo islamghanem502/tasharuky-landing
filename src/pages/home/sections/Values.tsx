@@ -13,11 +13,11 @@ export default function Values({ values }: Props) {
 
   return (
     <section id="values" aria-labelledby="values-title" className="bg-blue section-y text-ivory [--focus:var(--color-gold)]">
-      <div className="wrap grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+      <div className="wrap grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         <div>
           <SectionHeading id="values-title" heading={values} dark />
 
-          <ul className="mt-9 flex flex-wrap gap-2.5">
+          <ul className="mt-6 flex flex-wrap gap-2.5">
             {values.list.map((v, i) => (
               <li key={v.id}>
                 <button
@@ -34,12 +34,12 @@ export default function Values({ values }: Props) {
           </ul>
 
           {/* two lines of room, so the page does not jump */}
-          <p aria-live="polite" className="mt-7 min-h-[3.7em] max-w-[26em] text-xl leading-[1.85] font-medium sm:text-2xl/[1.85] en:leading-normal">
+          <p aria-live="polite" className="mt-5 min-h-[3.7em] max-w-[26em] text-xl leading-[1.85] font-medium sm:text-2xl/[1.85] en:leading-normal">
             {value.text}
           </p>
         </div>
 
-        <svg aria-hidden="true" viewBox="0 0 100 102" className="mx-auto w-full max-w-[300px] max-lg:order-first sm:max-w-[380px] lg:max-w-[480px]">
+        <svg aria-hidden="true" viewBox="0 0 100 102" className="mx-auto w-full max-w-[200px] max-lg:order-first sm:max-w-[320px] lg:max-w-[440px]">
           {fingerprint.map((d, i) => (
             <path
               key={d}

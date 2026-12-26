@@ -89,6 +89,15 @@ export const home: HomeContent = {
     title: 'People at the centre,',
     accent: 'impact as the measure',
     text: 'We are a non-profit organization that brings aid to families in need, orphans and displaced people, through professional, organized work that protects their dignity.',
+    // their vision and mission, shortened. TODO: confirm the wording with the organization
+    points: [
+      {
+        id: 'vision',
+        title: 'Our vision',
+        text: 'A complete humanitarian response that protects dignity, strengthens resilience and helps build a fairer, safer society.',
+      },
+      { id: 'mission', title: 'Our mission', text: 'Humanitarian work that starts from real need and makes sure aid reaches the people it is meant for.' },
+    ],
     // generated picture, not a photo of their work
     photo: {
       src: '/images/about/print-journey.webp',

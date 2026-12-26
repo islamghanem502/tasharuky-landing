@@ -80,6 +80,11 @@ export const home: HomeContent = {
     title: 'الإنسان محور العمل،',
     accent: 'والأثر معيار نجاحه',
     text: 'أثر الإنسانية منظمة غير ربحية، تصل بالعون إلى الأسر المحتاجة والأيتام والنازحين، بعمل مهني منظّم يحفظ كرامتهم.',
+    // their vision and mission, shortened. TODO: confirm the wording with the organization
+    points: [
+      { id: 'vision', title: 'رؤيتنا', text: 'استجابة إنسانية شاملة تحمي كرامة الإنسان، وتعزز صموده، وتساهم في بناء مجتمع أكثر عدلًا وأمانًا.' },
+      { id: 'mission', title: 'رسالتنا', text: 'تدخلات إنسانية تنطلق من الاحتياج الحقيقي، وتضمن وصول المساعدات إلى مستحقيها.' },
+    ],
     // generated picture, not a photo of their work
     photo: {
       src: '/images/about/print-journey.webp',

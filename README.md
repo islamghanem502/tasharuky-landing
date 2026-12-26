@@ -63,7 +63,7 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
 |                               | Phone | Computer |
 | ----------------------------- | ----- | -------- |
 | Bar                           | 64    | 72       |
-| Space above and below section | 56    | 80       |
+| Space above and below section | 40    | 56       |
 | Section title                 | 28    | 44       |
 | Heading to content            | 32    | 32       |
 | Campaign card, width          | 82%   | 336      |
@@ -78,7 +78,7 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
   - Trial data: campaigns, sums and photos of the earlier project (`archive/gayth-alkhayre`), to test the cards (`campaigns.note` says so on the page). Replace the list and `public/images/campaigns/` and drop `note` when the organization sends its own.
   - Photos are 3:2, at least 840 px wide; the card shows them at 5:3, so nothing important should touch the top or bottom edge. The trial ones are small parts of posters, cut free of the other organization's logo, so they are a little soft.
   - The buttons lead to the section itself until campaign pages or a donation link exist.
-- **About**: who they are, in two halves: the words with the way to give, beside the logo's print as a land that people live on. One girl's journey runs along its ridges: a hug at the core, a shared loaf, the leap to school, and at the edge she is the one who gives a hand.
+- **About**: who they are, in two halves: the words, vision, mission and the way to give, beside the logo's print as a land that people live on. One girl's journey runs along its ridges: a hug at the core, a shared loaf, the leap to school, and at the edge she is the one who gives a hand.
   - `public/images/about/print-journey.webp` was generated over a 3D view of the logo's own ridges, then cut out for the section's ivory, shadows kept. It is not a photo of their work.
   - The words are to confirm with the organization. Where they work and since when are not received yet, so the section does not say.
 - **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.

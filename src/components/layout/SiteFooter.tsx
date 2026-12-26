@@ -21,7 +21,7 @@ export default function SiteFooter({ site }: Props) {
     <footer className="relative isolate overflow-hidden bg-blue text-ivory [--focus:var(--color-gold)]">
       <LargePrint className="absolute right-0 bottom-0 -z-10 w-[78%] max-w-[520px] -scale-x-100 fill-blue-deep ltr:right-auto ltr:left-0 ltr:scale-x-100" />
 
-      <p className="wrap pt-24 pb-20 text-center text-[clamp(1.75rem,5vw,4rem)] leading-[1.6] font-bold text-balance md:pt-36 md:pb-32 en:leading-tight">
+      <p className="wrap pt-14 pb-12 text-center text-[clamp(1.75rem,5vw,4rem)] leading-[1.6] font-bold text-balance md:pt-20 md:pb-16 en:leading-tight">
         <span className="text-gold">{site.slogan.lead}</span> {site.slogan.rest}
       </p>
 

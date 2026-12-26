@@ -5,19 +5,19 @@ import { usePaths } from '@/hooks/usePaths'
 
 type Props = { about: AboutContent }
 
-// Who they are, in two halves: the words and the way to give, beside the logo's print as a land that people live on.
+// Who they are, in two halves: the words, their vision and mission and the way to give, beside the logo's print as a land that people live on.
 export default function About({ about }: Props) {
   const paths = usePaths()
 
   return (
-    <section id="about" aria-labelledby="about-title" className="overflow-hidden bg-ivory section-y max-lg:pb-8 lg:pb-12">
-      <div className="wrap grid items-center gap-x-4 gap-y-6 lg:grid-cols-[6fr_7fr]">
-        <div>
-          <SectionHeading id="about-title" heading={about} />
-          <Button href={paths.link(about.cta.href)} className="mt-6 lg:mt-8">
-            {about.cta.label}
-          </Button>
-        </div>
+    <section id="about" aria-labelledby="about-title" className="overflow-hidden bg-ivory section-y max-lg:pb-6 lg:pb-10">
+      {/* phones: words, button, picture, then the vision and mission, so the way to give stays on the first screen */}
+      <div className="wrap grid gap-x-4 lg:grid-cols-[6fr_7fr] lg:grid-rows-[1fr_auto_auto_auto_1fr]">
+        <SectionHeading id="about-title" heading={about} className="lg:row-start-2" />
+
+        <Button href={paths.link(about.cta.href)} className="mt-6 justify-self-start lg:col-start-1 lg:row-start-4">
+          {about.cta.label}
+        </Button>
 
         {/* cut out for the section's ivory, its soft shadows kept */}
         <img
@@ -26,8 +26,17 @@ export default function About({ about }: Props) {
           width={1228}
           height={1048}
           loading="lazy"
-          className="mx-auto h-auto w-full max-w-[560px] lg:max-w-none"
+          className="mx-auto mt-5 h-auto w-full max-w-[560px] lg:col-start-2 lg:row-span-5 lg:row-start-1 lg:mt-0 lg:max-w-none lg:self-center"
         />
+
+        <dl className="mt-4 grid gap-x-8 gap-y-4 border-t border-blue/15 pt-5 sm:grid-cols-2 lg:col-start-1 lg:row-start-3 lg:mt-5">
+          {about.points.map((p) => (
+            <div key={p.id}>
+              <dt className="font-bold text-blue">{p.title}</dt>
+              <dd className="mt-1 text-[15px]/[1.8] text-pretty en:leading-[1.6]">{p.text}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )
