@@ -91,8 +91,8 @@ export const home: HomeContent = {
     text: 'We are a non-profit organization that brings aid to families in need, orphans and displaced people, through professional, organized work that protects their dignity.',
     // generated picture, not a photo of their work
     photo: {
-      src: '/images/about/print-land.webp',
-      alt: 'The logo’s print as terraced land that people live on: a volunteer gives a boy a loaf, an old man fills water, a mother and her baby sit in a tent, a family walks, and a tree is planted by a lit house',
+      src: '/images/about/print-journey.webp',
+      alt: 'The logo’s print as a land people live on: a volunteer hugs a girl, a father and son play with running water, the girl shares a loaf with her grandfather and mother, then leaps with her school bag, and at the top a young volunteer gives her hand to a boy beside a lit house',
     },
     cta: { label: 'Donate now', href: '#campaigns' },
   },
