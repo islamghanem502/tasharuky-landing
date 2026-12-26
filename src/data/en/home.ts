@@ -5,7 +5,7 @@ export const home: HomeContent = {
   hero: {
     text: 'We go beyond handing out aid and answering the need of the moment, to real and lasting change in people’s lives.',
     primary: { label: 'Leave your mark', href: '#campaigns' },
-    secondary: { label: 'Our values', href: '#values' },
+    secondary: { label: 'Who we are', href: '#about' },
     // generated pictures, one per value of the guide: replace with the organization's own photos when they have them
     photos: [
       {
@@ -135,21 +135,6 @@ export const home: HomeContent = {
       },
     ],
   },
-  values: {
-    lead: 'Our values',
-    title: 'Seven ridges',
-    accent: 'in one fingerprint',
-    text: 'No two people share a fingerprint. That is why we chose it as our symbol of human dignity, and each ridge carries a value we work by.',
-    list: [
-      { id: 'dignity', title: 'Dignity', text: 'We help in a way that protects a person’s dignity before anything else.' },
-      { id: 'mercy', title: 'Mercy', text: 'We see the person before we see the need.' },
-      { id: 'solidarity', title: 'Solidarity', text: 'We carry for one another, and the load gets lighter for everyone.' },
-      { id: 'professionalism', title: 'Professionalism', text: 'We turn good intentions into organized work with clear steps.' },
-      { id: 'integration', title: 'Integration', text: 'We bring efforts together. What we complete jointly is bigger than what we do alone.' },
-      { id: 'measurement', title: 'Measurement', text: 'Impact is how we judge success, so we measure it rather than just describe it.' },
-      { id: 'sustainability', title: 'Sustainability', text: 'We look for the change that stays after the work is done.' },
-    ],
-  },
   journey: {
     lead: 'The journey',
     title: 'From kindness',
@@ -164,10 +149,10 @@ export const home: HomeContent = {
   },
   // our words, to confirm with the organization
   call: {
-    lead: 'The next step is yours',
+    lead: 'Your next impact',
     title: 'One mark from you',
-    accent: 'changes someone’s day',
-    text: 'A meal for a child, or a blanket for a family. Choose a campaign and start here.',
-    cta: { label: 'Leave your mark', href: '#campaigns' },
+    accent: 'lights up a whole home',
+    text: 'Choose a campaign, and bring warmth to a family that is waiting.',
+    cta: { label: 'Give now', href: '#campaigns' },
   },
 }

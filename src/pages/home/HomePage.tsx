@@ -8,7 +8,6 @@ import Fields from './sections/Fields'
 import Hero from './sections/Hero'
 import Journey from './sections/Journey'
 import LastCall from './sections/LastCall'
-import Values from './sections/Values'
 
 type Props = { site: SiteContent; content: HomeContent }
 
@@ -24,7 +23,6 @@ export default function HomePage({ site, content }: Props) {
         <Campaigns campaigns={content.campaigns} />
         <About about={content.about} />
         <Fields fields={content.fields} />
-        <Values values={content.values} />
         <Journey journey={content.journey} />
         <LastCall call={content.call} />
       </main>

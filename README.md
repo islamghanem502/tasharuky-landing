@@ -43,7 +43,7 @@ From the brand guide. The symbol is a fingerprint (human dignity) inside the let
 | Token       | Value     | Meaning                        | Use                            |
 | ----------- | --------- | ------------------------------ | ------------------------------ |
 | `crimson`   | `#ac1f47` | development and sustainability | hero, accents in headings      |
-| `blue`      | `#024d81` | responsibility and integration | headings, values               |
+| `blue`      | `#024d81` | responsibility and integration | headings, last call            |
 | `charcoal`  | `#414042` | balance and neutrality         | body text                      |
 | `gold`      | `#f3b120` | hope and optimism              | active state; never light text |
 | `turquoise` | `#009bdf` | vitality and renewal           | small touches (not used yet)   |
@@ -82,10 +82,9 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
   - `public/images/about/crimson-land.webp` is generated, on plain white, and is not a photo of their work. It multiplies onto the section, so it has no frame and was not cut out.
   - The words are to confirm with the organization. Where they work and since when are not received yet, so the section does not say.
 - **Fields**: what they do, in words only: four fields with an icon each. Rows on phones, columns on computers. To confirm with the organization.
-- **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.
 - **Journey**: four steps that grow, from kindness to people.
-- **Last call** (`LastCall`): the button is the core of a fingerprint (`public/images/brand/touch-ridges.webp`, drawn from the hero's print), whose ridges light up when it is about to be pressed.
-- **Footer** (`components/layout/SiteFooter`, `#contact`): the darkest ground (`night`). Everything in `site.ts` below `give` is a stand-in: zeros, an example address, and links that stay on the footer.
+- **Last call** (`LastCall`): one small card in one colour before the footer. The drawing beside the words is a home with a family in its window (`art/LitHome`, one colour, drawn in code).
+- **Footer** (`components/layout/SiteFooter`, `#contact`): the darkest ground (`night`, `#0e2548`: the dark end of the guide's blue gradient). Everything in `site.ts` below `give` is a stand-in: zeros, an example address, and links that stay on the footer.
 
 ## Before launch
 

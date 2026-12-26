@@ -8,7 +8,6 @@ export const site: SiteContent = {
     { label: 'حملاتنا', href: '#campaigns' },
     { label: 'من نحن', href: '#about' },
     { label: 'مجالاتنا', href: '#fields' },
-    { label: 'قيمنا', href: '#values' },
     { label: 'رحلة الأثر', href: '#journey' },
   ],
   give: { label: 'اترك أثرك', href: '#campaigns' },

@@ -50,8 +50,6 @@ export type Campaign = {
 export type CampaignsContent = Heading & { list: Campaign[]; note?: string }
 
 export type Value = { id: string; title: string; text: string }
-export type ValuesContent = Heading & { list: Value[] } // seven, one per ridge of the print
-
 export type Step = { id: string; title: string; text: string }
 export type JourneyContent = Heading & { steps: Step[] }
 
@@ -60,7 +58,6 @@ export type HomeContent = {
   campaigns: CampaignsContent
   about: AboutContent
   fields: FieldsContent
-  values: ValuesContent
   journey: JourneyContent
   call: LastCallContent
 }

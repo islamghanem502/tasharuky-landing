@@ -7,7 +7,7 @@ export function usePaths() {
   const base = locales[locale].base
   return {
     home: base,
-    // A nav link: a home section ('#values') or a page path ('/projects')
+    // A nav link: a home section ('#about') or a page path ('/projects')
     link: (href: string) => (href.startsWith('#') ? href : base + href.slice(1)),
   }
 }

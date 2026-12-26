@@ -1,6 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { fingerprint } from '@/components/brand/paths'
 import { content } from '@/data'
 import { pageMeta } from '@/data/meta'
 import { strings, type Locale } from '@/i18n/strings'
@@ -31,16 +30,12 @@ describe.each(locales)('content (%s)', (locale) => {
     expect(texts(content[locale]).filter((s) => !s.trim())).toEqual([])
   })
 
-  it('has one value per ridge of the fingerprint', () => {
-    expect(home.values.list).toHaveLength(fingerprint.length)
-  })
-
   it('has every photo on disk', () => {
     expect([...home.hero.photos, ...home.campaigns.list.map((c) => c.photo), home.about.photo].filter((p) => !existsSync(`public${p.src}`))).toEqual([])
   })
 
   it('links only to sections that exist', () => {
-    const sections = ['#campaigns', '#about', '#fields', '#values', '#journey', '#contact']
+    const sections = ['#campaigns', '#about', '#fields', '#journey', '#contact']
     const { whatsapp, phone, email } = site.contact
     const footer = [...site.policies, ...site.socials, whatsapp, phone, email].filter((l) => l.href.startsWith('#'))
     const links = [...site.nav, site.give, home.hero.primary, home.hero.secondary, home.about.cta, home.fields.cta, home.call.cta, ...footer].map((l) => l.href)

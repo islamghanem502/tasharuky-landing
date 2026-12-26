@@ -5,7 +5,7 @@ export const home: HomeContent = {
   hero: {
     text: 'نتجاوز تقديم المساعدات والاستجابة للاحتياجات الآنية، نحو إحداث تغيير حقيقي ومستدام في حياة الإنسان.',
     primary: { label: 'اترك أثرك', href: '#campaigns' },
-    secondary: { label: 'تعرّف على قيمنا', href: '#values' },
+    secondary: { label: 'تعرّف علينا', href: '#about' },
     // generated pictures, one per value of the guide: replace with the organization's own photos when they have them
     photos: [
       { id: 'dignity', src: '/images/hero/dignity.webp', alt: 'جدّ وحفيدته يبتسمان ورأساهما متلاصقان' },
@@ -122,21 +122,6 @@ export const home: HomeContent = {
       },
     ],
   },
-  values: {
-    lead: 'قيمنا',
-    title: 'سبعة خطوط',
-    accent: 'في بصمة واحدة',
-    text: 'لا تتكرر بصمة بين إنسانين. لذلك اخترناها رمزًا للكرامة الإنسانية، وفي كل خط منها قيمة نعمل بها.',
-    list: [
-      { id: 'dignity', title: 'الكرامة', text: 'نقدّم العون بما يصون كرامة الإنسان قبل أي شيء آخر.' },
-      { id: 'mercy', title: 'الرحمة', text: 'نرى الإنسان قبل أن نرى حاجته.' },
-      { id: 'solidarity', title: 'التكافل', text: 'يحمل بعضنا عن بعض، فيخفّ الحمل على الجميع.' },
-      { id: 'professionalism', title: 'المهنية', text: 'نحوّل النوايا الطيبة إلى عمل منظّم بخطوات واضحة.' },
-      { id: 'integration', title: 'التكامل', text: 'نجمع الجهود، فما يكتمل معًا أكبر مما يُنجز منفردًا.' },
-      { id: 'measurement', title: 'القياس', text: 'الأثر معيار نجاحنا، لذلك نقيسه ولا نكتفي بوصفه.' },
-      { id: 'sustainability', title: 'الاستدامة', text: 'نبحث عن التغيير الذي يبقى بعد أن ينتهي التدخل.' },
-    ],
-  },
   journey: {
     lead: 'رحلة الأثر',
     title: 'من الإحسان',
@@ -151,10 +136,10 @@ export const home: HomeContent = {
   },
   // our words, to confirm with the organization
   call: {
-    lead: 'الخطوة التالية لك',
-    title: 'بصمة واحدة منك،',
-    accent: 'تغيّر يوم إنسان',
-    text: 'لقمة تُشبع طفلًا، أو بطانية تُدفئ أسرة. اختر حملة، وابدأ الأثر من هنا.',
+    lead: 'أثرك القادم',
+    title: 'أثر واحد منك',
+    accent: 'يضيء بيتًا كاملًا',
+    text: 'اختر حملة، وكن سببًا في دفء أسرة تنتظر.',
     cta: { label: 'اترك أثرك', href: '#campaigns' },
   },
 }
