@@ -6,7 +6,7 @@ import About from './sections/About'
 import Campaigns from './sections/Campaigns'
 import Fields from './sections/Fields'
 import Hero from './sections/Hero'
-import Journey from './sections/Journey'
+import OurPromise from './sections/OurPromise'
 import LastCall from './sections/LastCall'
 
 type Props = { site: SiteContent; content: HomeContent }
@@ -23,7 +23,7 @@ export default function HomePage({ site, content }: Props) {
         <Campaigns campaigns={content.campaigns} />
         <About about={content.about} />
         <Fields fields={content.fields} />
-        <Journey journey={content.journey} />
+        <OurPromise promise={content.promise} />
         <LastCall call={content.call} />
       </main>
       <SiteFooter site={site} />

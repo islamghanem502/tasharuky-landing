@@ -35,7 +35,7 @@ describe.each(locales)('content (%s)', (locale) => {
   })
 
   it('links only to sections that exist', () => {
-    const sections = ['#campaigns', '#about', '#fields', '#journey', '#contact']
+    const sections = ['#campaigns', '#about', '#fields', '#promise', '#contact']
     const { whatsapp, phone, email } = site.contact
     const footer = [...site.policies, ...site.socials, whatsapp, phone, email].filter((l) => l.href.startsWith('#'))
     const links = [...site.nav, site.give, home.hero.primary, home.hero.secondary, home.about.cta, home.fields.cta, home.call.cta, ...footer].map((l) => l.href)

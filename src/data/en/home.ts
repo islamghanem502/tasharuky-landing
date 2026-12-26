@@ -134,24 +134,22 @@ export const home: HomeContent = {
       },
     ],
   },
-  journey: {
-    lead: 'The journey',
-    title: 'From kindness',
-    accent: 'to humankind',
-    text: 'Impact starts small and grows with every step.',
-    steps: [
-      { id: 'kindness', title: 'Kindness', text: 'A value we believe in and an honest intention to start from.' },
-      { id: 'action', title: 'Action', text: 'Professional, organized work that answers a real need.' },
-      { id: 'proof', title: 'Result', text: 'A tangible change we can see and measure.' },
-      { id: 'human', title: 'People', text: 'Lasting change that they live every day.' },
+  // To confirm with the organization: each line is a commitment
+  promise: {
+    lead: 'Our promise to you',
+    title: 'Before you leave your mark,',
+    accent: 'here is our word',
+    text: 'Three commitments we keep from day one, in every campaign and with every contribution.',
+    list: [
+      { id: 'need', title: 'We start from need', text: 'We go first to those who need it most, not to those who are easiest to reach.' },
+      { id: 'dignity', title: 'We deliver with dignity', text: 'Help reaches the people it is meant for, in a way that keeps their dignity.' },
+      { id: 'impact', title: 'We measure impact', text: 'We follow what has changed in people’s lives, and tell you about it.' },
     ],
   },
   // our words, to confirm with the organization
   call: {
-    lead: 'Your next impact',
-    title: 'One mark from you',
-    accent: 'lights up a whole home',
-    text: 'Choose a campaign, and bring warmth to a family that is waiting.',
+    title: ['Your dot', 'completes it'],
+    text: '“أثر” means impact. Choose a campaign, and leave yours in someone’s life.',
     cta: { label: 'Give now', href: '#campaigns' },
   },
 }

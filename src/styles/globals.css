@@ -31,7 +31,7 @@
   /* dark shades, as the guide uses them at the foot of its pills */
   --color-crimson-deep: #851132;
   --color-blue-deep: #16355f;
-  --color-night: #0e2548; /* the guide's darkest colour, the end of its blue gradient: footer */
+  --color-coal: #2e2d2f; /* the guide's charcoal (#414042), a shade deeper: footer */
   --color-gold-deep: #a8760b;
   --color-ink: #2a2a2c;
   --color-line: #e9e3d6;

@@ -8,7 +8,7 @@ export const site: SiteContent = {
     { label: 'Campaigns', href: '#campaigns' },
     { label: 'Who we are', href: '#about' },
     { label: 'What we do', href: '#fields' },
-    { label: 'The journey', href: '#journey' },
+    { label: 'Our promise', href: '#promise' },
   ],
   give: { label: 'Give now', href: '#campaigns' },
   // TODO: everything below is a stand-in to try the footer. The zeros, the example address and the links that stay on the

@@ -45,7 +45,7 @@ From the brand guide. The symbol is a fingerprint (human dignity) inside the let
 | Token       | Value     | Meaning                        | Use                            |
 | ----------- | --------- | ------------------------------ | ------------------------------ |
 | `crimson`   | `#ac1f47` | development and sustainability | hero, accents in headings      |
-| `blue`      | `#024d81` | responsibility and integration | headings, last call            |
+| `blue`      | `#024d81` | responsibility and integration | small lines, menu              |
 | `charcoal`  | `#414042` | balance and neutrality         | body text                      |
 | `gold`      | `#f3b120` | hope and optimism              | active state; never light text |
 | `turquoise` | `#009bdf` | vitality and renewal           | small touches (not used yet)   |
@@ -54,7 +54,7 @@ From the brand guide. The symbol is a fingerprint (human dignity) inside the let
 
 - **Logo** (`components/brand/Logo`): the official lockup, traced from the guide. Never mirrored or recoloured: crimson and blue on light, one ivory on dark.
 - **Large print** (`LargePrint`): always bleeds off a bottom corner, as in the guide.
-- **Pills and dots** (`PillPattern`): the guide's pattern. The site's shapes follow it: buttons, name pills, journey steps.
+- **Pills and dots** (`PillPattern`): the guide's pattern. The site's shapes follow it: buttons, name pills.
 - **Corners** (`o-corners-26`, `o-corners-full`): the curve of the O the logo is built on, measured on the pattern's dots, a little fuller than a circle's. Drawn with CSS `corner-shape`; browsers without it get plain round corners. With the pattern's thin gold line it makes the edge of the campaign card.
 - **Font:** the guide asks for Shamel Family Sans, which needs its licensed files. Until then Alexandria stands in. To switch: add the files to `public/fonts/` and their `@font-face` rules (`font-family: 'Shamel Family Sans'`) to `globals.css`; it is already first in `--font-sans`.
 
@@ -84,9 +84,9 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
   - `public/images/about/crimson-land.webp` is generated, on plain white, and is not a photo of their work. It multiplies onto the section, so it has no frame and was not cut out.
   - The words are to confirm with the organization. Where they work and since when are not received yet, so the section does not say.
 - **Fields**: what they do, in words only: four fields with an icon each. Rows on phones, columns on computers. To confirm with the organization.
-- **Journey**: four steps that grow, from kindness to people.
-- **Last call** (`LastCall`): one small card in one colour before the footer. The drawing beside the words is a home with a family in its window (`art/LitHome`, one colour, drawn in code).
-- **Footer** (`components/layout/SiteFooter`, `#contact`): the darkest ground (`night`, `#0e2548`: the dark end of the guide's blue gradient). Everything in `site.ts` below `give` is a stand-in: zeros, an example address, and links that stay on the footer.
+- **Our promise** (`OurPromise`, `#promise`): three commitments, in place of numbers and stories that a new organization does not have yet. When it has them, they go here. The guide itself calls the name a promise; the three are to confirm with the organization, above all "we tell you about it".
+- **Last call** (`LastCall`): one small crimson card, so the page ends in the colour it opens with. The drawing is the word "أثر" with one dot of its ث missing (`art/MissingDot`); it fills in when the button is pointed at (on touch screens, once the card is seen). The word is the organization's name, so the English page keeps it.
+- **Footer** (`components/layout/SiteFooter`, `#contact`): the darkest ground (`coal`, `#2e2d2f`: the guide's charcoal, a shade deeper). It is neutral, so it closes the page without a fourth colour. Everything in `site.ts` below `give` is a stand-in: zeros, an example address, and links that stay on the footer.
 
 ## Before launch
 

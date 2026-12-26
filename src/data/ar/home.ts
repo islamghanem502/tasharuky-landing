@@ -121,24 +121,22 @@ export const home: HomeContent = {
       },
     ],
   },
-  journey: {
-    lead: 'رحلة الأثر',
-    title: 'من الإحسان',
-    accent: 'إلى الإنسان',
-    text: 'يبدأ الأثر صغيرًا، ويكبر مع كل خطوة.',
-    steps: [
-      { id: 'kindness', title: 'الإحسان', text: 'قيمة نؤمن بها ونية صادقة نبدأ منها.' },
-      { id: 'action', title: 'التدخل', text: 'عمل مهني منظّم يستجيب لاحتياج حقيقي.' },
-      { id: 'proof', title: 'النتيجة', text: 'تحوّل ملموس نراه ونقيسه.' },
-      { id: 'human', title: 'الإنسان', text: 'تغيير مستدام يعيشه في حياته.' },
+  // To confirm with the organization: each line is a commitment
+  promise: {
+    lead: 'وعدنا لك',
+    title: 'قبل أن تترك أثرك،',
+    accent: 'هذا وعدنا',
+    text: 'ثلاثة التزامات نبدأ بها من اليوم الأول، في كل حملة وكل مساهمة.',
+    list: [
+      { id: 'need', title: 'نبدأ من الحاجة', text: 'نذهب إلى الأشد حاجة أولًا، لا إلى الأسهل وصولًا.' },
+      { id: 'dignity', title: 'نوصل بكرامة', text: 'يصل العون إلى مستحقيه بما يحفظ كرامتهم.' },
+      { id: 'impact', title: 'نقيس الأثر', text: 'نتابع ما تغيّر في حياة الناس، ونخبرك به.' },
     ],
   },
   // our words, to confirm with the organization
   call: {
-    lead: 'أثرك القادم',
-    title: 'أثر واحد منك',
-    accent: 'يضيء بيتًا كاملًا',
-    text: 'اختر حملة، وكن سببًا في دفء أسرة تنتظر.',
+    title: ['نقطة منك،', 'ويكتمل الأثر'],
+    text: 'اختر حملة، واترك أثرًا في حياة إنسان.',
     cta: { label: 'اترك أثرك', href: '#campaigns' },
   },
 }

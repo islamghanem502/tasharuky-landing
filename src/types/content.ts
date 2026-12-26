@@ -34,7 +34,7 @@ export type AboutContent = Heading & { points: { id: string; title: string; text
 export type Field = { id: 'food' | 'relief' | 'family' | 'seasonal'; title: string; text: string }
 export type FieldsContent = Heading & { list: Field[]; cta: NavLink }
 
-export type LastCallContent = Heading & { cta: NavLink }
+export type LastCallContent = { title: [string, string]; text: string; cta: NavLink } // two lines of title
 
 // Photos are 3:2
 export type Campaign = {
@@ -49,15 +49,14 @@ export type Campaign = {
 }
 export type CampaignsContent = Heading & { list: Campaign[] }
 
-export type Value = { id: string; title: string; text: string }
-export type Step = { id: string; title: string; text: string }
-export type JourneyContent = Heading & { steps: Step[] }
+export type Commitment = { id: string; title: string; text: string }
+export type PromiseContent = Heading & { list: Commitment[] }
 
 export type HomeContent = {
   hero: Hero
   campaigns: CampaignsContent
   about: AboutContent
   fields: FieldsContent
-  journey: JourneyContent
+  promise: PromiseContent
   call: LastCallContent
 }

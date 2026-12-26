@@ -36,7 +36,7 @@ export default function SiteFooter({ site }: Props) {
   const { t } = useLocale()
 
   return (
-    <footer id="contact" className="relative isolate overflow-hidden bg-night text-[15px] text-ivory [--focus:var(--color-gold)]">
+    <footer id="contact" className="relative isolate overflow-hidden bg-coal text-[15px] text-ivory [--focus:var(--color-gold)]">
       <LargePrint className="absolute right-0 bottom-0 -z-10 w-[78%] max-w-[480px] -scale-x-100 fill-ivory/[.03] ltr:right-auto ltr:left-0 ltr:scale-x-100" />
 
       <div className="wrap">

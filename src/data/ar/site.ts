@@ -8,7 +8,7 @@ export const site: SiteContent = {
     { label: 'حملاتنا', href: '#campaigns' },
     { label: 'من نحن', href: '#about' },
     { label: 'مجالاتنا', href: '#fields' },
-    { label: 'رحلة الأثر', href: '#journey' },
+    { label: 'وعدنا', href: '#promise' },
   ],
   give: { label: 'اترك أثرك', href: '#campaigns' },
   // TODO: everything below is a stand-in to try the footer. The zeros, the example address and the links that stay on the
