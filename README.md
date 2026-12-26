@@ -42,7 +42,7 @@ public/images/       brand/ (icons, share card), hero/, about/, campaigns/, stor
 | Address                     | Page                                                                                 |
 | --------------------------- | ------------------------------------------------------------------------------------ |
 | `/`                         | home                                                                                 |
-| `/campaigns`                | all campaigns: filter by field (`?category=`), search (`?q=`), sort                  |
+| `/campaigns`                | all campaigns: filter by field (`?field=`), search (`?q=`), sort                     |
 | `/campaigns/:id`            | one campaign: story, what a gift does, video, and the box where the amount is picked |
 | `/campaigns/:id/contribute` | checkout (`?amount=`, `?frequency=`); not in search or the sitemap                   |
 | `/stories`, `/stories/:id`  | completed campaigns                                                                  |
