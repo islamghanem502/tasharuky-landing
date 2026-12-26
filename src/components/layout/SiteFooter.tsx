@@ -10,7 +10,6 @@ import {
   InstagramLogo,
   MapPin,
   Phone,
-  WhatsappLogo,
   XLogo,
   YoutubeLogo,
 } from '@phosphor-icons/react'
@@ -19,6 +18,7 @@ import LargePrint from '@/components/brand/LargePrint'
 import Logo from '@/components/brand/Logo'
 import LanguageLink from '@/components/layout/LanguageLink'
 import Link from '@/components/shared/Link'
+import WhatsAppLogo from '@/components/shared/WhatsAppLogo'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 
@@ -51,7 +51,7 @@ export default function SiteFooter({ site, current }: Props) {
           </p>
           <div className="flex flex-wrap gap-3 max-sm:w-full">
             <Link href={contact.whatsapp.href} className={`${pill} bg-ivory text-ink hover:bg-gold`}>
-              <WhatsappLogo aria-hidden="true" weight="fill" className="size-6 text-[#1a9e4b]" />
+              <WhatsAppLogo className="size-7" />
               {contact.whatsapp.label}
             </Link>
             <Link

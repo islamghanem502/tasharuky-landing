@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
 import type { Icon } from '@phosphor-icons/react'
-import { Clock, EnvelopeSimple, MapPin, Phone, WhatsappLogo } from '@phosphor-icons/react'
+import { Clock, EnvelopeSimple, MapPin, Phone } from '@phosphor-icons/react'
 import type { SiteContent } from '@/types/content'
 import Link from '@/components/shared/Link'
+import WhatsAppLogo from '@/components/shared/WhatsAppLogo'
 import { useLocale } from '@/i18n/locale'
 
 // The organization's details, beside the form
@@ -17,7 +18,7 @@ export default function Details({ contact }: { contact: SiteContent['contact'] }
         href={whatsapp.href}
         className="mt-3 mb-4 flex h-12 items-center justify-center gap-2.5 rounded-full bg-ink font-semibold text-ivory transition-colors duration-300 hover:bg-crimson"
       >
-        <WhatsappLogo aria-hidden="true" weight="fill" className="size-6" />
+        <WhatsAppLogo className="size-7" />
         {whatsapp.label}
       </Link>
       <ul className="grid gap-3">
