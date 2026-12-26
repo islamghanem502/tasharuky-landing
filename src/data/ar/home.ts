@@ -87,10 +87,10 @@ export const home: HomeContent = {
     ],
     // generated picture, not a photo of their work
     photo: {
-      src: '/images/about/print-journey.webp',
-      alt: 'بصمة الشعار أرضًا يعيش عليها الناس: متطوع يحتضن طفلة، وأب وابنه عند مجرى الماء، والطفلة تتقاسم الرغيف مع جدها وأمها ثم تقفز بحقيبتها إلى المدرسة، وفي الأعلى شابة متطوعة تمد يدها لطفل أمام بيت مضيء',
+      src: '/images/about/crimson-land.webp',
+      alt: 'بصمة الشعار أرضًا قرمزية عليها ناس: أب يلفّ طفله بمعطفه وبجانبهما سلة خبز، وطفل يشرب من صنبور ماء، ومتطوع يلفّ أمًا ورضيعها ببطانية أمام خيمة، وشاب يحمل مسنّة ويمسك بيد طفلة نحو بيت مضيء تنتظرهم أم على بابه، وجدّ وحفيده يزرعان زيتونة',
     },
-    cta: { label: 'تبرع الآن', href: '#campaigns' },
+    cta: { label: 'اترك أثرك', href: '#campaigns' },
   },
   // TODO: confirm the four fields with the organization.
   fields: {
@@ -98,12 +98,7 @@ export const home: HomeContent = {
     title: 'حيث تكون الحاجة،',
     accent: 'يكون الأثر',
     text: 'نقف مع الأسر في أربعة مجالات، من لقمة اليوم إلى دفء الشتاء.',
-    // generated picture, not a photo of their work
-    photo: {
-      src: '/images/fields/crimson-land.webp',
-      alt: 'بصمة الشعار أرضًا قرمزية عليها ناس: أب يلفّ طفله بمعطفه وبجانبهما سلة خبز، وطفل يشرب من صنبور ماء، ومتطوع يلفّ أمًا ورضيعها ببطانية أمام خيمة، وشاب يحمل مسنّة ويمسك بيد طفلة نحو بيت مضيء تنتظرهم أم على بابه، وجدّ وحفيده يزرعان زيتونة',
-    },
-    cta: { label: 'تبرع الآن', href: '#campaigns' },
+    cta: { label: 'اترك أثرك', href: '#campaigns' },
     list: [
       {
         id: 'food',
@@ -153,5 +148,13 @@ export const home: HomeContent = {
       { id: 'proof', title: 'النتيجة', text: 'تحوّل ملموس نراه ونقيسه.' },
       { id: 'human', title: 'الإنسان', text: 'تغيير مستدام يعيشه في حياته.' },
     ],
+  },
+  // our words, to confirm with the organization
+  call: {
+    lead: 'الخطوة التالية لك',
+    title: 'بصمة واحدة منك،',
+    accent: 'تغيّر يوم إنسان',
+    text: 'لقمة تُشبع طفلًا، أو بطانية تُدفئ أسرة. اختر حملة، وابدأ الأثر من هنا.',
+    cta: { label: 'اترك أثرك', href: '#campaigns' },
   },
 }

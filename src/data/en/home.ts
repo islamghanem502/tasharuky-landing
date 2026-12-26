@@ -100,10 +100,10 @@ export const home: HomeContent = {
     ],
     // generated picture, not a photo of their work
     photo: {
-      src: '/images/about/print-journey.webp',
-      alt: 'The logo’s print as a land people live on: a volunteer hugs a girl, a father and son play with running water, the girl shares a loaf with her grandfather and mother, then leaps with her school bag, and at the top a young volunteer gives her hand to a boy beside a lit house',
+      src: '/images/about/crimson-land.webp',
+      alt: 'The logo’s print as a crimson land with people on it: a father wraps his child in his coat beside a basket of bread, a boy drinks at a tap, a volunteer puts a blanket around a mother and her baby by a tent, a young man carries an old woman and leads a girl to a lit house where a mother waits, a grandfather and his grandson plant an olive tree',
     },
-    cta: { label: 'Donate now', href: '#campaigns' },
+    cta: { label: 'Leave your mark', href: '#campaigns' },
   },
   // TODO: confirm the four fields with the organization.
   fields: {
@@ -111,12 +111,7 @@ export const home: HomeContent = {
     title: 'Where there is need,',
     accent: 'there is impact',
     text: 'We stand with families in four fields, from today’s meal to a warm winter.',
-    // generated picture, not a photo of their work
-    photo: {
-      src: '/images/fields/crimson-land.webp',
-      alt: 'The logo’s print as a crimson land with people on it: a father wraps his child in his coat beside a basket of bread, a boy drinks at a tap, a volunteer puts a blanket around a mother and her baby by a tent, a young man carries an old woman and leads a girl to a lit house where a mother waits, a grandfather and his grandson plant an olive tree',
-    },
-    cta: { label: 'Donate now', href: '#campaigns' },
+    cta: { label: 'Leave your mark', href: '#campaigns' },
     list: [
       {
         id: 'food',
@@ -166,5 +161,13 @@ export const home: HomeContent = {
       { id: 'proof', title: 'Result', text: 'A tangible change we can see and measure.' },
       { id: 'human', title: 'People', text: 'Lasting change that they live every day.' },
     ],
+  },
+  // our words, to confirm with the organization
+  call: {
+    lead: 'The next step is yours',
+    title: 'One mark from you',
+    accent: 'changes someone’s day',
+    text: 'A meal for a child, or a blanket for a family. Choose a campaign and start here.',
+    cta: { label: 'Leave your mark', href: '#campaigns' },
   },
 }

@@ -43,7 +43,7 @@ From the brand guide. The symbol is a fingerprint (human dignity) inside the let
 | Token       | Value     | Meaning                        | Use                            |
 | ----------- | --------- | ------------------------------ | ------------------------------ |
 | `crimson`   | `#ac1f47` | development and sustainability | hero, accents in headings      |
-| `blue`      | `#024d81` | responsibility and integration | headings, values, footer       |
+| `blue`      | `#024d81` | responsibility and integration | headings, values               |
 | `charcoal`  | `#414042` | balance and neutrality         | body text                      |
 | `gold`      | `#f3b120` | hope and optimism              | active state; never light text |
 | `turquoise` | `#009bdf` | vitality and renewal           | small touches (not used yet)   |
@@ -78,18 +78,20 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
   - Trial data: campaigns, sums and photos of the earlier project (`archive/gayth-alkhayre`), to test the cards (`campaigns.note` says so on the page). Replace the list and `public/images/campaigns/` and drop `note` when the organization sends its own.
   - Photos are 3:2, at least 840 px wide; the card shows them at 5:3, so nothing important should touch the top or bottom edge. The trial ones are small parts of posters, cut free of the other organization's logo, so they are a little soft.
   - The buttons lead to the section itself until campaign pages or a donation link exist.
-- **About**: who they are, in two halves: the words, vision, mission and the way to give, beside the logo's print as a land that people live on. One girl's journey runs along its ridges: a hug at the core, a shared loaf, the leap to school, and at the edge she is the one who gives a hand.
-  - `public/images/about/print-journey.webp` was generated over a 3D view of the logo's own ridges, then cut out for the section's ivory, shadows kept. It is not a photo of their work.
+- **About**: who they are, in two halves: the words, vision, mission and the way to give, beside the logo's print as a crimson land with small people on it.
+  - `public/images/about/crimson-land.webp` is generated, on plain white, and is not a photo of their work. It multiplies onto the section, so it has no frame and was not cut out.
   - The words are to confirm with the organization. Where they work and since when are not received yet, so the section does not say.
-- **Fields**: what they do, in two halves. The logo's print as a crimson land with small people on it, beside the four fields and the way to give.
-  - The picture (`fields.photo`) is generated, on plain white. It multiplies onto the page, so it has no frame. The fields themselves are to confirm with the organization.
+- **Fields**: what they do, in words only: four fields with an icon each. Rows on phones, columns on computers. To confirm with the organization.
 - **Values**: seven values, one per ridge of the logo's print. The list order is the ridge order, from the outer one in.
 - **Journey**: four steps that grow, from kindness to people.
+- **Last call** (`LastCall`): the button is the core of a fingerprint (`public/images/brand/touch-ridges.webp`, drawn from the hero's print), whose ridges light up when it is about to be pressed.
+- **Footer** (`components/layout/SiteFooter`, `#contact`): the darkest ground (`night`). Everything in `site.ts` below `give` is a stand-in: zeros, an example address, and links that stay on the footer.
 
 ## Before launch
 
 - Confirm the texts, the English slogan ("from kindness to humankind") and which HEX values are final.
-- Contact details, social links, projects and field photos: not received yet, so the site shows none.
+- Replace the footer's stand-ins (`site.ts`: tagline, policies, contact, registration number, socials) with the organization's own. Links to other sites, `tel:` and `mailto:` go in as they are.
+- Projects and field photos: not received yet.
 - Set the final domain in both HTML files, drop `noindex` there and open `public/robots.txt`.
 
 ## Rules
@@ -97,4 +99,5 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
 - Pages and sections get their data as props. No fetching inside pages.
 - Styling is Tailwind only; tokens live in `@theme` in `src/styles/globals.css`.
 - Motion is CSS first. Respect reduced motion.
+- The site asks people to leave an impact ("اترك أثرك"), never to donate: the word is not used in either language (tested).
 - Comments in English, short.

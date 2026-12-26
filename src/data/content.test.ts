@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { fingerprint } from '@/components/brand/paths'
 import { content } from '@/data'
 import { pageMeta } from '@/data/meta'
-import type { Locale } from '@/i18n/strings'
+import { strings, type Locale } from '@/i18n/strings'
 
 const locales: Locale[] = ['ar', 'en']
 
@@ -36,15 +36,20 @@ describe.each(locales)('content (%s)', (locale) => {
   })
 
   it('has every photo on disk', () => {
-    expect(
-      [...home.hero.photos, ...home.campaigns.list.map((c) => c.photo), home.about.photo, home.fields.photo].filter((p) => !existsSync(`public${p.src}`)),
-    ).toEqual([])
+    expect([...home.hero.photos, ...home.campaigns.list.map((c) => c.photo), home.about.photo].filter((p) => !existsSync(`public${p.src}`))).toEqual([])
   })
 
   it('links only to sections that exist', () => {
-    const sections = ['#campaigns', '#about', '#fields', '#values', '#journey']
-    const links = [...site.nav, site.give, home.hero.primary, home.hero.secondary, home.about.cta, home.fields.cta].map((l) => l.href)
+    const sections = ['#campaigns', '#about', '#fields', '#values', '#journey', '#contact']
+    const { whatsapp, phone, email } = site.contact
+    const footer = [...site.policies, ...site.socials, whatsapp, phone, email].filter((l) => l.href.startsWith('#'))
+    const links = [...site.nav, site.give, home.hero.primary, home.hero.secondary, home.about.cta, home.fields.cta, home.call.cta, ...footer].map((l) => l.href)
     expect(links.filter((href) => !sections.includes(href))).toEqual([])
+  })
+
+  it('asks for an impact, never for a donation', () => {
+    const labels = Object.values(strings[locale]).map((s) => (typeof s === 'function' ? String(s(3 as never)) : s))
+    expect([...texts(content[locale]), ...labels].filter((s) => /تبر\u0651?ع|donat|donor/i.test(s))).toEqual([])
   })
 
   it('has the page title and description in its HTML', () => {

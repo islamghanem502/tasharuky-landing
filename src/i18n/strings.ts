@@ -15,7 +15,7 @@ const donorsAr = (n: number) =>
     other: `${n} مساهم`,
   })[arPlural.select(n)]
 
-const donorsEn = (n: number) => (n === 0 ? 'Be the first' : `${n} ${n === 1 ? 'donor' : 'donors'}`)
+const donorsEn = (n: number) => (n === 0 ? 'Be the first' : `${n} ${n === 1 ? 'supporter' : 'supporters'}`)
 
 const ar = {
   skipToContent: 'تخطَّ إلى المحتوى',
@@ -30,6 +30,11 @@ const ar = {
   previous: 'السابق',
   next: 'التالي',
   siteLinks: 'روابط الموقع',
+  links: 'روابط سريعة',
+  policies: 'السياسات',
+  contactUs: 'تواصل معنا',
+  callUs: 'اتصل بنا',
+  followUs: 'تابعنا',
   backToTop: 'العودة للأعلى',
   rights: (name: string) => `${name}. جميع الحقوق محفوظة.`,
 }
@@ -47,6 +52,11 @@ const en: typeof ar = {
   previous: 'Previous',
   next: 'Next',
   siteLinks: 'Site links',
+  links: 'Quick links',
+  policies: 'Policies',
+  contactUs: 'Contact us',
+  callUs: 'Call us',
+  followUs: 'Follow us',
   backToTop: 'Back to top',
   rights: (name) => `${name}. All rights reserved.`,
 }

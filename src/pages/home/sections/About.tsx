@@ -5,7 +5,7 @@ import { usePaths } from '@/hooks/usePaths'
 
 type Props = { about: AboutContent }
 
-// Who they are, in two halves: the words, their vision and mission and the way to give, beside the logo's print as a land that people live on.
+// Who they are, in two halves: the words, their vision and mission and the way to give, beside the logo's print as a crimson land with small people on it.
 export default function About({ about }: Props) {
   const paths = usePaths()
 
@@ -19,14 +19,14 @@ export default function About({ about }: Props) {
           {about.cta.label}
         </Button>
 
-        {/* cut out for the section's ivory, its soft shadows kept */}
+        {/* on plain white, multiplied onto the section's ivory */}
         <img
           src={about.photo.src}
           alt={about.photo.alt}
-          width={1228}
-          height={1048}
+          width={1240}
+          height={992}
           loading="lazy"
-          className="mx-auto mt-5 h-auto w-full max-w-[560px] lg:col-start-2 lg:row-span-5 lg:row-start-1 lg:mt-0 lg:max-w-none lg:self-center"
+          className="mx-auto mt-5 h-auto w-full max-w-[560px] mix-blend-multiply lg:col-start-2 lg:row-span-5 lg:row-start-1 lg:mt-0 lg:max-w-none lg:self-center"
         />
 
         <dl className="mt-4 grid gap-x-8 gap-y-4 border-t border-blue/15 pt-5 sm:grid-cols-2 lg:col-start-1 lg:row-start-3 lg:mt-5">
