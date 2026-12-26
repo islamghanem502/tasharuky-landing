@@ -67,7 +67,7 @@ export default function NavLinks({ links, active, light }: Props) {
               aria-current={l.href === active ? 'location' : undefined}
               onMouseEnter={() => setHovered(l.href)}
               className={cn(
-                'relative block rounded-full px-6 py-2 text-[15px] font-medium transition-colors duration-300',
+                'relative block rounded-full px-2.5 whitespace-nowrap xl:px-6 py-2 text-[15px] font-medium transition-colors duration-300',
                 l.href === target ? (light ? 'text-crimson' : 'text-ivory') : light ? 'text-ivory' : 'text-blue',
               )}
             >

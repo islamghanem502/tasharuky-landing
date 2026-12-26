@@ -92,6 +92,40 @@ export const home: HomeContent = {
     },
     cta: { label: 'تبرع الآن', href: '#campaigns' },
   },
+  // TODO: confirm the four fields with the organization. The pictures are for trying the design
+  fields: {
+    lead: 'مجالات عملنا',
+    title: 'حيث تكون الحاجة،',
+    accent: 'يكون الأثر',
+    text: 'نقف مع الأسر في أربعة مجالات، من لقمة اليوم إلى دفء الشتاء.',
+    cta: { label: 'تبرع الآن', href: '#campaigns' },
+    list: [
+      {
+        id: 'food',
+        title: 'الأمن الغذائي',
+        text: 'سلال غذائية ولحوم ووجبات جاهزة',
+        photo: { src: '/images/fields/food.webp', alt: 'طفل يتسلّم رغيفًا من يد متطوع' },
+      },
+      {
+        id: 'relief',
+        title: 'الإغاثة العاجلة',
+        text: 'مواد أساسية ودعم فوري وقت الأزمات',
+        photo: { src: '/images/fields/relief.webp', alt: 'عائلة نازحة تمشي معًا' },
+      },
+      {
+        id: 'family',
+        title: 'دعم الأسرة',
+        text: 'سند للنساء والأطفال وكبار السن',
+        photo: { src: '/images/fields/family.webp', alt: 'جدّ وحفيدته متلاصقا الرأسين يبتسمان' },
+      },
+      {
+        id: 'seasonal',
+        title: 'البرامج الموسمية',
+        text: 'رمضان والعيد والأضاحي ودفء الشتاء',
+        photo: { src: '/images/fields/seasonal.webp', alt: 'معطف شتوي أحمر لطفل' },
+      },
+    ],
+  },
   values: {
     lead: 'قيمنا',
     title: 'سبعة خطوط',

@@ -105,6 +105,40 @@ export const home: HomeContent = {
     },
     cta: { label: 'Donate now', href: '#campaigns' },
   },
+  // TODO: confirm the four fields with the organization. The pictures are for trying the design
+  fields: {
+    lead: 'What we do',
+    title: 'Where there is need,',
+    accent: 'there is impact',
+    text: 'We stand with families in four fields, from today’s meal to a warm winter.',
+    cta: { label: 'Donate now', href: '#campaigns' },
+    list: [
+      {
+        id: 'food',
+        title: 'Food security',
+        text: 'Food baskets, meat and ready meals',
+        photo: { src: '/images/fields/food.webp', alt: 'A boy receives a loaf from a volunteer’s hands' },
+      },
+      {
+        id: 'relief',
+        title: 'Urgent relief',
+        text: 'Essentials and quick support in a crisis',
+        photo: { src: '/images/fields/relief.webp', alt: 'A displaced family walks together' },
+      },
+      {
+        id: 'family',
+        title: 'Family support',
+        text: 'For women, children and older people',
+        photo: { src: '/images/fields/family.webp', alt: 'A grandfather and granddaughter lean their heads together, smiling' },
+      },
+      {
+        id: 'seasonal',
+        title: 'Seasonal programs',
+        text: 'Ramadan, Eid, Adahi and winter warmth',
+        photo: { src: '/images/fields/seasonal.webp', alt: 'A child’s red winter coat' },
+      },
+    ],
+  },
   values: {
     lead: 'Our values',
     title: 'Seven ridges',

@@ -25,6 +25,10 @@ export type Heading = { lead: string; title: string; accent: string; text: strin
 
 export type AboutContent = Heading & { points: { id: string; title: string; text: string }[]; photo: { src: string; alt: string }; cta: NavLink }
 
+// Pictures are cut out on a clear ground, 2:3: the figure stands on the bottom edge
+export type Field = { id: string; title: string; text: string; photo: { src: string; alt: string } }
+export type FieldsContent = Heading & { list: Field[]; cta: NavLink }
+
 // Photos are 3:2
 export type Campaign = {
   id: string
@@ -48,6 +52,7 @@ export type HomeContent = {
   hero: Hero
   campaigns: CampaignsContent
   about: AboutContent
+  fields: FieldsContent
   values: ValuesContent
   journey: JourneyContent
 }

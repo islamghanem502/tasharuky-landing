@@ -7,6 +7,7 @@ export const site: SiteContent = {
   nav: [
     { label: 'حملاتنا', href: '#campaigns' },
     { label: 'من نحن', href: '#about' },
+    { label: 'مجالاتنا', href: '#fields' },
     { label: 'قيمنا', href: '#values' },
     { label: 'رحلة الأثر', href: '#journey' },
   ],
