@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@source not '../../public/old'; /* the earlier landing, already built */
 
 /* English page only: en:... */
 @custom-variant en (&:lang(en));

@@ -1,1 +1,0 @@
-import{B as e,V as t}from"./main-DtQ94zYF.js";var n=t(e(),1);function r(e){let t=e?JSON.stringify(e):``;(0,n.useEffect)(()=>{if(!t)return;let e=document.createElement(`script`);return e.type=`application/ld+json`,e.textContent=t,document.head.append(e),()=>e.remove()},[t])}export{r as t};

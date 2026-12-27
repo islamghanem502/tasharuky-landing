@@ -154,9 +154,7 @@ await write(
 // 4. vercel.json: each address to its HTML, the checkout to its campaign's, and any other to the home page's
 const vercel = JSON.parse(await readFile(file('vercel.json'), 'utf8'))
 const to = (source, dir) => ['/en', ''].map((base) => ({ source: `${base}/${source}`, destination: `${base}/${dir}/index.html` }))
-const old = vercel.rewrites.filter((r) => r.source.startsWith('/old')) // the earlier landing, for comparison: goes at launch
 vercel.rewrites = [
-  ...old,
   ...pages.flatMap((p) => to(p.path, p.path)),
   ...arCampaigns.campaigns.flatMap((c) => to(`campaigns/${c.id}/contribute`, `campaigns/${c.id}`)),
   { source: '/en/(.*)', destination: '/en/index.html' },
