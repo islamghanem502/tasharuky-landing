@@ -20,7 +20,7 @@
 @theme {
   /* main */
   --color-crimson: #ac1f47; /* development and sustainability */
-  --color-blue: #024d81; /* responsibility and integration: the logo only */
+  --color-blue: #024d81; /* responsibility and integration: the logo, and titles beside crimson */
   --color-charcoal: #414042; /* balance and neutrality: body text */
   /* secondary */
   --color-gold: #f3b120; /* hope: accents, never text on light */

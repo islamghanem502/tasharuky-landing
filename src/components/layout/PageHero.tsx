@@ -8,7 +8,7 @@ type Props = {
   crumbs: Crumb[]
   lead?: string // small line above the title
   title: string
-  accent?: string // last words, in crimson
+  accent?: string // last words, in crimson; the title before them is blue
   text?: string
   aside?: ReactNode // beside the title on computers (figures)
   children?: ReactNode // under the text
@@ -43,7 +43,7 @@ export default function PageHero({ crumbs, lead, title, accent, text, aside, chi
               id="page-title"
               className={cn(
                 'mt-2 max-w-[24em] text-[clamp(1.625rem,3.4vw,2.5rem)] leading-[1.4] font-bold text-balance en:leading-[1.15]',
-                !dark && 'text-ink',
+                !dark && (accent ? 'text-blue' : 'text-ink'),
               )}
             >
               {title} {accent && <span className="text-crimson">{accent}</span>}
