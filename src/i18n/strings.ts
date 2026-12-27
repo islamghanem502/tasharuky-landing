@@ -1,10 +1,10 @@
-// UI labels per language. Page content lives in src/data.
+// UI labels per language. Page content is in src/data.
 
 export type Locale = 'ar' | 'en'
 
 const arPlural = new Intl.PluralRules('ar')
 
-// How many people have given; nobody yet is an invitation
+// Number of supporters
 const donorsAr = (n: number) =>
   ({
     zero: 'كن أول بصمة',
@@ -21,7 +21,7 @@ const ar = {
   skipToContent: 'تخطَّ إلى المحتوى',
   menu: 'القائمة',
   closeMenu: 'إغلاق القائمة',
-  giveNow: 'ساهم الآن', // every button that leads to the payment
+  giveNow: 'ساهم الآن',
   browseCampaigns: 'تصفّح الحملات',
   details: 'التفاصيل',
   raised: 'جُمع',
@@ -78,9 +78,7 @@ const ar = {
   // giving
   supportCampaign: 'ادعم هذه الحملة',
   supportHint: 'مساهمتك تقرّب الحملة من هدفها.',
-  oneTime: 'مرة واحدة',
-  weekly: 'أسبوعيًا',
-  monthly: 'شهريًا',
+  frequencies: { one_time: 'مرة واحدة', weekly: 'أسبوعيًا', monthly: 'شهريًا' },
   frequency: 'دورية المساهمة',
   amountOf: 'المبلغ',
   otherAmount: 'مبلغ آخر',
@@ -230,9 +228,7 @@ const en: Strings = {
   // giving
   supportCampaign: 'Support this campaign',
   supportHint: 'Your gift brings the campaign closer to its goal.',
-  oneTime: 'One time',
-  weekly: 'Weekly',
-  monthly: 'Monthly',
+  frequencies: { one_time: 'One time', weekly: 'Weekly', monthly: 'Monthly' },
   frequency: 'Frequency',
   amountOf: 'Amount',
   otherAmount: 'Other',
@@ -321,7 +317,7 @@ const en: Strings = {
 
 export const strings = { ar, en }
 
-// name, short: how the language is named on the link that switches to it
+// name, short: labels of the language link
 export const locales = {
   ar: { dir: 'rtl', base: '/', name: 'العربية', short: 'ع' },
   en: { dir: 'ltr', base: '/en/', name: 'English', short: 'EN' },

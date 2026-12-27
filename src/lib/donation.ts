@@ -1,12 +1,12 @@
 import type { DonationFrequency } from '@/types/api'
 
-// Donation rules, shared by the campaign page and the checkout
+// Giving rules, shared by the campaign page and checkout
 export const MIN_DONATION = 1 // USD
 export const MAX_DONATION = 50000 // USD
 export const PRESET_AMOUNTS = [25, 50, 100]
 export const FREQUENCIES: DonationFrequency[] = ['one_time', 'weekly', 'monthly']
 
-// A valid amount in dollars, or null. Accepts Arabic-Indic digits.
+// Valid amount in dollars, or null. Accepts Arabic digits.
 export function parseAmount(value: string | null | undefined): number | null {
   if (!value) return null
   const latin = value.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace('٫', '.')

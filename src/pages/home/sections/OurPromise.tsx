@@ -5,8 +5,7 @@ import PhotoPair from './art/PhotoPair'
 
 type Props = { promise: PromiseContent }
 
-// What they commit to, before asking for anything: a heading and one row for each commitment, beside two photos.
-// On phones the photos come between the two
+// Our commitments, beside two photos
 export default function OurPromise({ promise }: Props) {
   return (
     <section id="promise" aria-labelledby="promise-title" className="bg-ivory section-y">

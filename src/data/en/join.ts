@@ -1,6 +1,6 @@
 import type { JoinPage } from '@/types/content'
 
-// Join page, English. Draft text: the organization should confirm what it can offer.
+// Join page, English. TODO: the organization confirms the text.
 export const joinPage: JoinPage = {
   lead: 'Join us',
   title: 'Be part of',

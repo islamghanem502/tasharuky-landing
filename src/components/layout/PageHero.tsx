@@ -8,11 +8,11 @@ type Props = {
   crumbs: Crumb[]
   lead?: string // small line above the title
   title: string
-  accent?: string // last words, in crimson
+  accent?: string // last words of the title, in crimson
   text?: string
-  aside?: ReactNode // beside the title on computers (figures)
+  aside?: ReactNode // beside the title on desktop
   children?: ReactNode // under the text
-  dark?: 'crimson' | 'coal' // a coloured band for a campaign's page: crimson, or coal once it ended
+  dark?: 'crimson' | 'coal' // campaign pages: crimson, or coal once it ended
 }
 
 const grounds = {
@@ -21,8 +21,7 @@ const grounds = {
   coal: { band: 'bg-coal pb-24 text-ivory [--focus:var(--color-gold)] md:pb-28', print: 'fill-ivory/[.04]' },
 }
 
-// Top of an inner page, under the header: the trail and the title, over the guide's large print.
-// The content that follows overlaps its foot (-mt-8 on the light one, -mt-16 on a dark one).
+// Top of an inner page: breadcrumb, title and text. The next section overlaps it (-mt-8, or -mt-16 when dark).
 export default function PageHero({ crumbs, lead, title, accent, text, aside, children, dark }: Props) {
   const { band, print } = grounds[dark ?? 'light']
 
@@ -43,7 +42,7 @@ export default function PageHero({ crumbs, lead, title, accent, text, aside, chi
               id="page-title"
               className={cn(
                 'mt-2 max-w-[24em] text-[clamp(1.625rem,3.4vw,2.5rem)] leading-[1.4] font-bold text-balance en:leading-[1.15]',
-                !dark && 'text-ink',
+                !dark && (accent ? 'text-blue' : 'text-ink'),
               )}
             >
               {title} {accent && <span className="text-crimson">{accent}</span>}

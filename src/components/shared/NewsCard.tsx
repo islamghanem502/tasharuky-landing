@@ -8,8 +8,7 @@ import { cn } from '@/lib/utils'
 
 type Props = { post: NewsPost; heading?: 'h2' | 'h3'; featured?: boolean }
 
-// News card: photo, date, title and the first lines; all of it leads to the post.
-// On phones it is a short row, photo beside the title. `featured` is large everywhere, and wide on computers.
+// News card, all of it clickable. A short row on phones; `featured` is large, and wide on desktop.
 export default function NewsCard({ post, heading: Title = 'h3', featured }: Props) {
   const { t } = useLocale()
   const { src, alt } = post.image

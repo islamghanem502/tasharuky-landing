@@ -1,6 +1,6 @@
 import { useLocale } from '@/i18n/locale'
 
-// What the chosen amount does, read out when it changes
+// What the chosen amount does. Screen readers announce every change.
 export default function ImpactLine({ text }: { text?: string }) {
   const { t } = useLocale()
   return (

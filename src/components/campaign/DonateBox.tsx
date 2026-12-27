@@ -13,17 +13,17 @@ import { giftFor, isOpen } from '@/lib/campaign'
 import { parseAmount } from '@/lib/donation'
 import { money } from '@/lib/format'
 
-type Props = { c: Campaign; gifts?: CampaignDetails['gifts'] }
+type Props = { campaign: Campaign; gifts?: CampaignDetails['gifts'] }
 
-// Where the amount is picked: the progress, the amounts and the way on to checkout.
-// Amount and frequency travel to the checkout in the address. An ended campaign thanks, and leads to the open ones.
-export default function DonateBox({ c, gifts }: Props) {
+// Giving box of a campaign: progress, amount and the button to checkout. The amount and frequency go in the URL.
+// An ended campaign shows a thank you and a link to the open ones.
+export default function DonateBox({ campaign, gifts }: Props) {
   const { t } = useLocale()
   const paths = usePaths()
-  const [amount, setAmount] = useState('50')
+  const [value, setValue] = useState('50')
   const [frequency, setFrequency] = useState<DonationFrequency>('one_time')
-  const open = isOpen(c)
-  const valid = parseAmount(amount)
+  const open = isOpen(campaign)
+  const amount = parseAmount(value)
 
   return (
     <section id="support" aria-labelledby="support-title" className="panel p-5 sm:p-6">
@@ -31,15 +31,15 @@ export default function DonateBox({ c, gifts }: Props) {
         {open ? t.supportCampaign : t.campaignEnded}
       </h2>
       <p className="mb-4 text-[15px]">{open ? t.supportHint : t.endedThanks}</p>
-      <Progress c={c} />
+      <Progress campaign={campaign} />
 
       {open ? (
         <div className="mt-5 grid gap-4">
           <FrequencyToggle value={frequency} onChange={setFrequency} />
-          <AmountPicker value={amount} onChange={setAmount} />
-          <ImpactLine text={giftFor(gifts, valid)} />
-          <Button href={valid ? paths.contribute(c.id, { amount: valid, frequency }) : undefined} disabled={!valid} className="w-full justify-between">
-            {valid ? t.contributeAmount(money(valid)) : t.giveNow}
+          <AmountPicker value={value} onChange={setValue} />
+          <ImpactLine text={giftFor(gifts, amount)} />
+          <Button href={amount ? paths.contribute(campaign.id, { amount, frequency }) : undefined} disabled={!amount} className="w-full justify-between">
+            {amount ? t.contributeAmount(money(amount)) : t.giveNow}
           </Button>
         </div>
       ) : (
@@ -49,7 +49,7 @@ export default function DonateBox({ c, gifts }: Props) {
       )}
 
       <div className="mt-4 flex justify-center border-t border-line pt-3">
-        <ShareButton title={c.title} />
+        <ShareButton title={campaign.title} />
       </div>
     </section>
   )

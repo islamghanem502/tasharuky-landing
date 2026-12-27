@@ -7,7 +7,7 @@ import { useLocale } from '@/i18n/locale'
 
 type Props = { heading: Heading; list: Campaign[] }
 
-// Open campaigns: cards in a row that scrolls sideways, and a button to the page of all campaigns
+// Open campaigns in a row of cards, with a link to all of them
 export default function Campaigns({ heading, list }: Props) {
   const paths = usePaths()
   const { t } = useLocale()

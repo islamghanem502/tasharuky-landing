@@ -9,12 +9,10 @@ import { useLocale } from '@/i18n/locale'
 import { money } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
-type Props = { c: Campaign; heading?: 'h2' | 'h3'; featured?: boolean }
+type Props = { campaign: Campaign; heading?: 'h2' | 'h3'; featured?: boolean }
 
-// A completed campaign, on the campaigns' own card: its photo with a heart and a thank you
-// where the open ones have their print, what it covered and what was raised.
-// `featured` lays it out wide on computers, photo beside the words.
-export default function StoryCard({ c, heading: Title = 'h3', featured }: Props) {
+// Card of a completed campaign, with a heart in place of the progress. `featured` is wide on desktop.
+export default function StoryCard({ campaign, heading: Title = 'h3', featured }: Props) {
   const { t } = useLocale()
   const paths = usePaths()
   const { ref, seen } = useInView<HTMLElement>(0.35)
@@ -26,7 +24,7 @@ export default function StoryCard({ c, heading: Title = 'h3', featured }: Props)
     >
       <div className={cn('flex h-full flex-col p-2 @min-[318px]:p-2.5', featured && 'lg:flex-row lg:items-center')}>
         <CampaignPhoto
-          photo={c.photo}
+          photo={campaign.photo}
           stamp={
             <Stamp on={seen} className="size-full">
               <Heart className="w-[34px] fill-gold motion-safe:group-hover/card:animate-beat @min-[318px]:w-[38px]" />
@@ -38,19 +36,19 @@ export default function StoryCard({ c, heading: Title = 'h3', featured }: Props)
 
         <div className={cn('flex flex-1 flex-col px-2.5 pt-3.5 pb-2.5', featured && 'lg:px-10 lg:py-6')}>
           <p className="flex justify-between gap-3 text-sm/[1.5] tabular-nums">
-            <span className="font-semibold">{t.category[c.category]}</span>
-            <span>{t.donors(c.donors)}</span>
+            <span className="font-semibold">{t.category[campaign.category]}</span>
+            <span>{t.donors(campaign.donors)}</span>
           </p>
-          <Title className={cn('mt-1 text-[17px]/[1.5] font-bold text-ink', featured && 'lg:mt-2 lg:text-[28px]/[1.45]')}>{c.title}</Title>
-          {c.impact && <p className={cn('mt-1 text-[15px]/[1.7]', featured && 'lg:mt-2 lg:text-lg/[1.7]')}>{c.impact}</p>}
+          <Title className={cn('mt-1 text-[17px]/[1.5] font-bold text-ink', featured && 'lg:mt-2 lg:text-[28px]/[1.45]')}>{campaign.title}</Title>
+          {campaign.impact && <p className={cn('mt-1 text-[15px]/[1.7]', featured && 'lg:mt-2 lg:text-lg/[1.7]')}>{campaign.impact}</p>}
 
           <div className={cn('mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-4', featured && 'lg:mt-0')}>
             <p className="text-[15px]/[1.6] tabular-nums">
-              {t.raised} <b className={cn('text-lg/none font-bold text-ink', featured && 'lg:text-2xl/none')}>{money(c.raised)}</b>
+              {t.raised} <b className={cn('text-lg/none font-bold text-ink', featured && 'lg:text-2xl/none')}>{money(campaign.raised)}</b>
             </p>
-            <Button href={paths.story(c.id)} variant="quiet" small>
+            <Button href={paths.story(campaign.id)} variant="quiet" small>
               {t.seeImpact}
-              <span className="sr-only">: {c.title}</span>
+              <span className="sr-only">: {campaign.title}</span>
             </Button>
           </div>
         </div>

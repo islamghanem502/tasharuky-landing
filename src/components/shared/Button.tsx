@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 type Variant = 'gold' | 'bright' | 'ghost' | 'quiet'
 
 type Props = {
-  href?: string // without it, or when disabled, this is a real button
+  href?: string // without it, or when disabled, renders a <button>
   type?: 'button' | 'submit'
   onClick?: () => void
   disabled?: boolean
@@ -31,8 +31,7 @@ const smallSize: Record<Variant, string> = {
   quiet: 'h-11 px-4 text-[15px] tight:px-4',
 }
 
-// Pill, the shape of the brand pattern. The gold one ends in a round arrow: `gold` for light grounds, `bright` for dark ones;
-// `ghost` is the second button on dark grounds, `quiet` on light ones.
+// Pill button. On light: `gold` is the main one, `quiet` the second. On dark: `bright`, then `ghost`.
 export default function Button({ href, type = 'button', onClick, disabled, variant = 'gold', small, children, className, arrowClassName }: Props) {
   const look = cn(
     'group inline-flex h-14 cursor-pointer items-center justify-center gap-3 rounded-full text-base tight:gap-2 tight:text-[15px] md:gap-4 font-semibold whitespace-nowrap transition-[background-color,box-shadow,scale] duration-300 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55',

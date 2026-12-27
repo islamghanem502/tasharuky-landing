@@ -6,7 +6,7 @@ export type Sort = (typeof sorts)[number]
 
 type Props = { sort: Sort; onSort: (s: Sort) => void }
 
-// Sort order, a native list for every device
+// Sort order, a native select
 export default function SortBy({ sort, onSort }: Props) {
   const { t } = useLocale()
   return (

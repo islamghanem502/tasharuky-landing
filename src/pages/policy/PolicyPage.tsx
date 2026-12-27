@@ -12,7 +12,7 @@ import NotFoundPage from '@/pages/not-found/NotFoundPage'
 
 type Props = { site: SiteContent; list: Policy[] }
 
-// One policy at /policies/<slug>, with the others listed beside it.
+// One policy, with links to the others
 export default function PolicyPage({ site, list }: Props) {
   const { slug } = useParams()
   const policy = list.find((p) => p.slug === slug)

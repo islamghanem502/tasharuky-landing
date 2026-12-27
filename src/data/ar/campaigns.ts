@@ -1,7 +1,7 @@
 import type { Campaign, CampaignDetails, CampaignsPage } from '@/types/content'
 
-// Trial data: campaigns, sums and texts of the earlier project, to try the pages. The end dates are made up.
-// Shared by the home row and the campaigns page. Replace all of it with the organization's own.
+// Campaigns, Arabic. TODO: sample data, replace with the real campaigns.
+// Keep ids, figures and photos the same as in en/campaigns.ts.
 export const campaigns: Campaign[] = [
   {
     id: 8911,
@@ -81,7 +81,7 @@ export const campaignsPage: CampaignsPage = {
   text: 'اختر المجال أو ابحث باسم الحملة، وتابع ما جُمع لكل حملة وما بقي حتى تكتمل.',
 }
 
-// What each campaign's page shows. Gifts are sums from the campaign's unit price.
+// Campaign pages, by campaign id
 export const campaignDetails: Record<number, CampaignDetails> = {
   '8658': {
     summary: 'سلال غذائية متكاملة تصل إلى الأسر المحتاجة والمتعففة في قطاع غزة.',

@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 
 export type Crumb = { label: string; href?: string }
 
-// Trail from the home page to the current page, on one line: a campaign's title is cut short. The last item has no link
+// Breadcrumb on one line: long titles are cut. The last item has no link.
 export default function Breadcrumb({ items, dark }: { items: Crumb[]; dark?: boolean }) {
   const { t } = useLocale()
   const paths = usePaths()

@@ -1,5 +1,4 @@
-// Backend contract. The services in src/services/ send and receive these shapes.
-// Amounts are USD, in whole or decimal dollars; dates are ISO 8601.
+// Backend contract, used by src/services. Amounts are in USD, dates are ISO 8601.
 
 export type DonationFrequency = 'one_time' | 'weekly' | 'monthly'
 
@@ -13,16 +12,16 @@ export type DonationRequest = {
     name: string
     email: string
     phone?: string // with the country code, +970590000000
-    anonymous: boolean // hide the name from the public donors list
+    anonymous: boolean // hide the name in public lists
   }
-  gift?: { name: string; email: string; phone?: string } // given in someone's name: they are told by email
-  note?: string // the donor's comment
+  gift?: { name: string; email: string; phone?: string } // recipient, told by email
+  note?: string
   locale: 'ar' | 'en' // language of the receipt and emails
 }
 
 export type DonationResult =
-  | { status: 'paid'; reference: string } // done on the spot
-  | { status: 'redirect'; url: string } // go to the payment gateway's page (the backend picks the gateway)
+  | { status: 'paid'; reference: string } // done
+  | { status: 'redirect'; url: string } // go to the payment page
   | { status: 'failed'; message?: string }
 
 // POST /contact

@@ -8,8 +8,7 @@ import { usePageMeta } from '@/hooks/usePageMeta'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 
-// Any address the site does not have, and a campaign, story, post or policy that is gone. The zero of 404 is the
-// logo's symbol: a print in the shape of an O. The server answers it with a real 404 (404.html).
+// 404 page, for unknown addresses and ids. The zero is the fingerprint of the logo.
 export default function NotFoundPage({ site }: { site: SiteContent }) {
   const { t } = useLocale()
   const paths = usePaths()

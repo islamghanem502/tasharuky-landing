@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 type Props = { id?: string; checked: boolean; onChange: (checked: boolean) => void; error?: string; children: ReactNode }
 
-// Checkbox with a label that may hold more than text
+// Checkbox with a label of any content
 export default function Checkbox({ id, checked, onChange, error, children }: Props) {
   return (
     <label className="flex cursor-pointer items-start gap-3 text-[15px]/[1.7] text-ink">

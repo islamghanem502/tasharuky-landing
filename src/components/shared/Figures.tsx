@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils'
 
 export type Figure = { value: string; label: string }
 
-// Three figures in a row between thin lines
+// Three figures in a row
 export default function Figures({ list, className }: { list: Figure[]; className?: string }) {
   return (
     <dl className={cn('grid grid-cols-3 text-center', className)}>

@@ -5,13 +5,13 @@ import { usePaths } from '@/hooks/usePaths'
 
 type Props = { about: AboutContent }
 
-// Who they are, in two halves: the words, their vision and mission and a way to how they work, beside the logo's print as a crimson land with small people on it.
+// About us: text, vision and mission beside the picture
 export default function About({ about }: Props) {
   const paths = usePaths()
 
   return (
     <section id="about" aria-labelledby="about-title" className="overflow-hidden bg-ivory section-y max-lg:pb-6 lg:pb-10">
-      {/* phones: words, button, picture, then the vision and mission, so the picture is not left for the end */}
+      {/* phones: text, button, picture, then the vision and mission */}
       <div className="wrap grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_46%] lg:grid-rows-[1fr_auto_auto_auto_1fr]">
         <SectionHeading id="about-title" heading={about} className="lg:row-start-2" />
 
@@ -19,7 +19,7 @@ export default function About({ about }: Props) {
           {about.cta.label}
         </Button>
 
-        {/* on plain white, multiplied onto the section's ivory; as tall as the words beside it */}
+        {/* the picture has a white background: multiply blends it into the section */}
         <img
           src={about.photo.src}
           alt={about.photo.alt}

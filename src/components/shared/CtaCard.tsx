@@ -3,7 +3,7 @@ import type { Cta } from '@/types/content'
 
 type Props = { cta: Cta; children: ReactNode }
 
-// A small call at the foot of a page: what to do next, and its buttons
+// Call to action at the end of a page
 export default function CtaCard({ cta, children }: Props) {
   return (
     <div className="mx-auto mt-10 flex max-w-[860px] flex-wrap items-center justify-between gap-x-8 gap-y-5 o-corners-26 bg-crimson px-6 py-6 text-ivory [--focus:var(--color-gold)] sm:px-8 md:mt-12">

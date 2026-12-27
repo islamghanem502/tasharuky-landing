@@ -6,7 +6,7 @@ import Link from '@/components/shared/Link'
 import WhatsAppLogo from '@/components/shared/WhatsAppLogo'
 import { useLocale } from '@/i18n/locale'
 
-// The organization's details, beside the form
+// Contact details, beside the form
 export default function Details({ contact }: { contact: SiteContent['contact'] }) {
   const { t } = useLocale()
   const { whatsapp, phone, email, address, hours } = contact

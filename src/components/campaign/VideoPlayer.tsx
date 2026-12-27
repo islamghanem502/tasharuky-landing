@@ -4,7 +4,7 @@ import { useLocale } from '@/i18n/locale'
 
 type Props = { id: string; title: string; poster: string }
 
-// YouTube video that loads only when played: until then it is a photo and a play button
+// YouTube video that loads only when played: a photo and a play button until then
 export default function VideoPlayer({ id, title, poster }: Props) {
   const { t } = useLocale()
   const [playing, setPlaying] = useState(false)

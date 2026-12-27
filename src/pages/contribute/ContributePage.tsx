@@ -5,6 +5,7 @@ import type { Campaign, CampaignDetails, SiteContent } from '@/types/content'
 import AmountPicker from '@/components/campaign/AmountPicker'
 import FrequencyToggle from '@/components/campaign/FrequencyToggle'
 import FieldError from '@/components/form/FieldError'
+import FormError from '@/components/form/FormError'
 import StepTitle from '@/components/form/StepTitle'
 import PageHero from '@/components/layout/PageHero'
 import SiteFooter from '@/components/layout/SiteFooter'
@@ -28,18 +29,18 @@ import Thanks from './Thanks'
 
 type Props = { site: SiteContent; list: Campaign[]; details: Record<number, CampaignDetails>; onDonate: CreateDonation }
 
-// Checkout of one campaign. The payment goes through `onDonate` (src/services/donations.ts).
-// A campaign that is not open leads to its own page, and so does an unknown id: that page knows what to say.
+// Checkout. The payment is made with `onDonate`. A campaign that is not open, or not found, goes to its own page.
 export default function ContributePage({ site, list, details, onDonate }: Props) {
   const { id } = useParams()
-  const c = list.find((x) => String(x.id) === id)
-  return c && isOpen(c) ? <Checkout site={site} c={c} gifts={details[c.id].gifts} onDonate={onDonate} /> : <Navigate to={`/campaigns/${id}`} replace />
+  const campaign = list.find((c) => String(c.id) === id)
+  if (!campaign || !isOpen(campaign)) return <Navigate to={`/campaigns/${id}`} replace />
+  return <Checkout site={site} campaign={campaign} gifts={details[campaign.id].gifts} onDonate={onDonate} />
 }
 
-type CheckoutProps = { site: SiteContent; c: Campaign; gifts: CampaignDetails['gifts']; onDonate: CreateDonation }
+type CheckoutProps = { site: SiteContent; campaign: Campaign; gifts: CampaignDetails['gifts']; onDonate: CreateDonation }
 
-// One form in two steps: the amount, then the supporter. The summary stays beside it.
-function Checkout({ site, c, gifts, onDonate }: CheckoutProps) {
+// One form: the amount, then the supporter, with a summary beside it
+function Checkout({ site, campaign, gifts, onDonate }: CheckoutProps) {
   const { t, locale } = useLocale()
   const paths = usePaths()
   const [params] = useSearchParams()
@@ -61,37 +62,37 @@ function Checkout({ site, c, gifts, onDonate }: CheckoutProps) {
   const [errors, setErrors] = useState<Errors>({})
   const [state, setState] = useState<'idle' | 'sending' | 'failed'>('idle')
   const [reference, setReference] = useState<string>()
-  // A field's error goes away as soon as it is edited
+  // editing a field clears its error
   const set = <K extends keyof Form>(key: K, value: Form[K]) => {
     setForm((f) => ({ ...f, [key]: value }))
     setErrors((e) => ({ ...e, [key]: undefined }))
   }
   const amount = parseAmount(form.amount)
   const codes = dialCodes(locale)
-  usePageMeta(`${t.checkout}: ${c.title} | ${site.name}`)
+  usePageMeta(`${t.checkout}: ${campaign.title} | ${site.name}`)
   useNoIndex()
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     const found = validate(form, t)
     setErrors(found)
-    const [first] = Object.keys(found) // fields carry their key as id
+    const [first] = Object.keys(found) // the id of each field is its key
     if (first) return document.getElementById(first)?.focus()
 
     setState('sending')
     try {
-      const dial = codes.find((o) => o.code === form.country)?.dial ?? ''
-      const result = await onDonate(toRequest(form, c.id, dial, locale))
+      const dial = codes.find((c) => c.code === form.country)?.dial ?? ''
+      const result = await onDonate(toRequest(form, campaign.id, dial, locale))
       if (result.status === 'redirect') return location.assign(result.url)
       if (result.status === 'failed') return setState('failed')
       setReference(result.reference)
-      window.scrollTo({ top: 0, behavior: 'instant' }) // the thanks are where the form began
+      window.scrollTo({ top: 0, behavior: 'instant' })
     } catch {
       setState('failed')
     }
   }
 
-  const crumbs = [{ label: t.campaigns, href: paths.campaigns }, { label: c.title, href: paths.campaign(c.id) }, { label: t.checkout }]
+  const crumbs = [{ label: t.campaigns, href: paths.campaigns }, { label: campaign.title, href: paths.campaign(campaign.id) }, { label: t.checkout }]
 
   return (
     <>
@@ -102,7 +103,7 @@ function Checkout({ site, c, gifts, onDonate }: CheckoutProps) {
         <section aria-label={t.checkout} className="pb-(--section-y)">
           <div className="relative wrap -mt-8">
             {reference && amount !== null ? (
-              <Thanks c={c} amount={amount} reference={reference} />
+              <Thanks campaign={campaign} amount={amount} reference={reference} />
             ) : (
               <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8">
                 <form onSubmit={submit} noValidate className="grid gap-7 panel p-5 sm:p-7">
@@ -127,11 +128,7 @@ function Checkout({ site, c, gifts, onDonate }: CheckoutProps) {
 
                   <div className="grid gap-4 border-t border-line pt-6">
                     <Agree policies={site.policies} checked={form.agree} onChange={(v) => set('agree', v)} error={errors.agree} />
-                    {state === 'failed' && (
-                      <p role="alert" className="rounded-2xl bg-crimson/[.07] px-4 py-3 text-[15px] font-semibold text-crimson">
-                        {t.failed}
-                      </p>
-                    )}
+                    {state === 'failed' && <FormError>{t.failed}</FormError>}
                     <Button type="submit" disabled={state === 'sending'} className="justify-between sm:justify-self-start">
                       {state === 'sending' ? t.paying : amount !== null ? t.contributeAmount(money(amount)) : t.giveNow}
                     </Button>
@@ -142,7 +139,7 @@ function Checkout({ site, c, gifts, onDonate }: CheckoutProps) {
                   </div>
                 </form>
 
-                <Summary c={c} amount={amount} frequency={form.frequency} impact={giftFor(gifts, amount)} />
+                <Summary campaign={campaign} amount={amount} frequency={form.frequency} impact={giftFor(gifts, amount)} />
               </div>
             )}
           </div>

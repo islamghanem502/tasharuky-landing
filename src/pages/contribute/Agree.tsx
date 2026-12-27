@@ -6,7 +6,7 @@ import { useLocale } from '@/i18n/locale'
 
 type Props = { policies: NavLink[]; checked: boolean; onChange: (checked: boolean) => void; error?: string }
 
-// Consent to the terms and the refund policy, each opening in a new tab so the form is not lost
+// Consent to the policies, which open in a new tab to keep the form
 export default function Agree({ policies, checked, onChange, error }: Props) {
   const { t } = useLocale()
   const paths = usePaths()

@@ -13,7 +13,7 @@ type Props = {
   onSearch: (q: string) => void
 }
 
-// Field chips and search in one bar over the intro's edge. On phones the chips scroll sideways.
+// Field filter and search. The filter scrolls sideways on phones.
 export default function Toolbar({ fields, total, field, q, onField, onSearch }: Props) {
   const { t } = useLocale()
 
@@ -35,7 +35,6 @@ export default function Toolbar({ fields, total, field, q, onField, onSearch }: 
 
 type ChipProps = { on: boolean; icon?: FieldId; label: string; count: number; onClick: () => void }
 
-// One field to show; dark when picked
 function Chip({ on, icon, label, count, onClick }: ChipProps) {
   return (
     <button

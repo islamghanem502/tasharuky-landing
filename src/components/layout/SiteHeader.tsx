@@ -13,20 +13,18 @@ import { cn } from '@/lib/utils'
 
 type Props = {
   site: SiteContent
-  current?: string // the nav link this page stands for, off the home page
-  dark?: boolean // the ground at the top of the page is dark: white logo and links until the page scrolls
-  give?: boolean // false on the pages that have their own button to give
+  current?: string // nav link of this page, empty on the home page
+  dark?: boolean // dark page top: white logo and links until the page scrolls
+  give?: boolean // false on pages with their own giving button
 }
 
 const linksOf = (item: NavItem): NavLink[] => item.children ?? (item.href ? [{ label: item.label, href: item.href }] : [])
 
-// Header over the top of the page; a light bar once the page scrolls. The nav marks the current page, or the section on screen
-// at home; phones get a menu that drops from the bar. The button to give is always there on computers; on phones it takes the
-// language's place once the top of the page is behind.
+// Site header: clear at the top of the page, a light bar after scrolling
 export default function SiteHeader({ site, current, dark, give = true }: Props) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [past, setPast] = useState(false) // most of the hero is behind
+  const [past, setPast] = useState(false) // scrolled past most of the hero
   const { t } = useLocale()
   const paths = usePaths()
   const sections = site.nav.flatMap(linksOf).filter((l) => l.href.startsWith('#'))
@@ -35,7 +33,7 @@ export default function SiteHeader({ site, current, dark, give = true }: Props) 
   const to = (href: string) => paths.link(href, current)
   const mark = (href: string) => (href === active ? (current ? 'page' : 'location') : undefined)
   const inItem = (item: NavItem) => linksOf(item).some((l) => l.href === active)
-  const swap = give && past && !open // on phones the button to give is in the bar
+  const swap = give && past && !open // phones: the giving button replaces the language link
   const bar = scrolled || open
   const light = !!dark && !bar // white on a dark top
 
@@ -49,7 +47,7 @@ export default function SiteHeader({ site, current, dark, give = true }: Props) 
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // While the menu is open: Escape or widening to desktop closes it, and the page behind does not scroll
+  // open menu: Escape or a wider screen closes it, and the page behind does not scroll
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
@@ -69,7 +67,7 @@ export default function SiteHeader({ site, current, dark, give = true }: Props) 
 
   return (
     <>
-      {/* dims the page behind the phone menu, and a tap on it closes the menu */}
+      {/* dimmed page behind the phone menu; a tap closes it */}
       {open && <div aria-hidden="true" onClick={() => setOpen(false)} className="fixed inset-0 z-45 bg-ink/50 motion-safe:animate-fade lg:hidden" />}
       <header
         className={cn(

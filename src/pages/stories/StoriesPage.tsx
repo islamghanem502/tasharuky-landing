@@ -13,7 +13,7 @@ import { money, number } from '@/lib/format'
 
 type Props = { site: SiteContent; page: PageContent; list: Campaign[] }
 
-// Success stories: the completed campaigns, the first one large, then a call to join the next
+// Success stories: the completed campaigns, the first one large
 export default function StoriesPage({ site, page, list }: Props) {
   useStaticMeta('stories')
   const { t } = useLocale()
@@ -41,11 +41,11 @@ export default function StoriesPage({ site, page, list }: Props) {
 
         <section aria-label={t.stories} className="pb-(--section-y)">
           <div className="relative wrap -mt-8">
-            <StoryCard c={first} heading="h2" featured />
+            <StoryCard campaign={first} heading="h2" featured />
             <ul className="mt-4 grid gap-4 sm:mt-5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
               {rest.map((c) => (
                 <li key={c.id}>
-                  <StoryCard c={c} heading="h2" />
+                  <StoryCard campaign={c} heading="h2" />
                 </li>
               ))}
             </ul>

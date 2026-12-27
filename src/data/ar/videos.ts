@@ -1,6 +1,6 @@
 import type { VideosPage } from '@/types/content'
 
-// Videos page, Arabic. Trial videos of the earlier project, on YouTube: they carry its name, so replace them before launch.
+// Videos page, Arabic. TODO: sample videos of another organization, replace before launch.
 export const videosPage: VideosPage = {
   lead: 'الفيديوهات',
   title: 'شاهد بنفسك:',

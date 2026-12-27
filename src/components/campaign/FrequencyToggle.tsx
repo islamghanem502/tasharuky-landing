@@ -8,7 +8,6 @@ type Props = { value: DonationFrequency; onChange: (value: DonationFrequency) =>
 // One time, weekly or monthly
 export default function FrequencyToggle({ value, onChange }: Props) {
   const { t } = useLocale()
-  const labels: Record<DonationFrequency, string> = { one_time: t.oneTime, weekly: t.weekly, monthly: t.monthly }
 
   return (
     <fieldset>
@@ -25,7 +24,7 @@ export default function FrequencyToggle({ value, onChange }: Props) {
               value === f ? 'bg-crimson text-ivory' : 'hover:text-ink',
             )}
           >
-            {labels[f]}
+            {t.frequencies[f]}
           </button>
         ))}
       </div>

@@ -5,7 +5,7 @@ import SiteHeader from '@/components/layout/SiteHeader'
 import Button from '@/components/shared/Button'
 import { useLocale } from '@/i18n/locale'
 
-// What stands in for a page that could not be opened: try again, or leave by the menu
+// Shown when a page fails to open, with a retry button
 export default function BrokenPage({ site }: { site: SiteContent }) {
   const { t } = useLocale()
 

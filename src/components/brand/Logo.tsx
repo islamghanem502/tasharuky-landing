@@ -1,11 +1,10 @@
 import { fingerprint, wordmark } from '@/components/brand/paths'
 import { cn } from '@/lib/utils'
 
-// `light`: one colour, for dark or coloured backgrounds. Otherwise crimson symbol and blue wordmark.
+// `light`: one colour, for dark backgrounds
 type Props = { title: string; light?: boolean; className?: string }
 
-// Horizontal lockup from the brand guide: symbol, then the name in Arabic and English.
-// The guide has one lockup for both languages, so it is never mirrored.
+// Horizontal logo from the brand guide. The same in both languages, so never mirrored.
 export default function Logo({ title, light, className }: Props) {
   const color = (brand: string) => cn('transition-colors duration-300', light ? 'fill-ivory' : brand)
   return (

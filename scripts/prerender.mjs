@@ -1,5 +1,4 @@
-// After the build: writes the home page's HTML into each language's page, so the words show before the script loads,
-// and search engines can read them. Also asks for that language's fonts at once.
+// Runs after the build: puts the home page into its HTML files, so it shows before the script loads, and preloads the font
 import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { build } from 'vite'
@@ -9,18 +8,17 @@ await build({ logLevel: 'warn', build: { ssr: 'src/prerender.tsx', outDir: out, 
 const { render } = await import(pathToFileURL(`${out}/prerender.js`).href)
 
 const latin = readdirSync('dist/assets').find((f) => /^alexandria-latin-wght.*\.woff2$/.test(f))
-if (!latin) throw new Error('prerender: no font for en')
+if (!latin) throw new Error('prerender: Alexandria not found')
 
 const pages = [
   { locale: 'ar', file: 'dist/index.html', fonts: ['/fonts/shamel-bold.ttf', '/fonts/shamel-book.ttf'] },
   { locale: 'en', file: 'dist/en/index.html', fonts: [`/assets/${latin}`] },
 ]
+const preload = (f) => `\n    <link rel="preload" as="font" type="font/${f.split('.').pop()}" href="${f}" crossorigin />`
 const swap = (html, from, to) => {
   if (html.split(from).length !== 2) throw new Error(`prerender: expected one ${from}`)
   return html.replace(from, () => to)
 }
-
-const preload = (f) => `\n    <link rel="preload" as="font" type="font/${f.split('.').pop()}" href="${f}" crossorigin />`
 
 for (const { locale, file, fonts } of pages) {
   let html = readFileSync(file, 'utf8')

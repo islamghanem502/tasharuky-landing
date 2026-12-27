@@ -1,11 +1,12 @@
 import { CaretDown, CheckCircle } from '@phosphor-icons/react'
 import type { HowItWorksPage as PageContent, SiteContent } from '@/types/content'
-import StepList from '@/components/shared/StepList'
 import PageHero from '@/components/layout/PageHero'
 import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import Button from '@/components/shared/Button'
 import Link from '@/components/shared/Link'
+import StepList from '@/components/shared/StepList'
+import SubHeading from '@/components/shared/SubHeading'
 import { useJsonLd } from '@/hooks/useJsonLd'
 import { useStaticMeta } from '@/hooks/usePageMeta'
 import { usePaths } from '@/hooks/usePaths'
@@ -13,15 +14,13 @@ import { useLocale } from '@/i18n/locale'
 
 type Props = { site: SiteContent; page: PageContent }
 
-const title = 'text-2xl/[1.4] font-bold text-ink md:text-[28px]/[1.4]'
-
-// How a gift reaches families: the steps for a supporter, what we commit to, common questions
+// How it works: steps for the supporter, our commitments and common questions
 export default function HowItWorksPage({ site, page }: Props) {
   useStaticMeta('how-it-works')
   const { t } = useLocale()
   const paths = usePaths()
 
-  // lets search engines show the questions with their answers
+  // search engines can show the questions
   useJsonLd({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -37,9 +36,7 @@ export default function HowItWorksPage({ site, page }: Props) {
         <section aria-labelledby="steps-title" className="pb-(--section-y)">
           <div className="relative wrap -mt-8">
             <div className="panel p-5 sm:p-7 lg:p-8">
-              <h2 id="steps-title" className={title}>
-                {page.stepsTitle}
-              </h2>
+              <SubHeading id="steps-title">{page.stepsTitle}</SubHeading>
               <StepList steps={page.steps} className="mt-5 sm:grid-cols-2 lg:grid-cols-4" />
               <Button href={paths.campaigns} small className="mt-6">
                 {t.allCampaigns}
@@ -50,9 +47,7 @@ export default function HowItWorksPage({ site, page }: Props) {
 
         <section aria-labelledby="promise-title" className="bg-ivory section-y">
           <div className="wrap">
-            <h2 id="promise-title" className={title}>
-              {page.promiseTitle}
-            </h2>
+            <SubHeading id="promise-title">{page.promiseTitle}</SubHeading>
             <ul className="mt-5 grid gap-x-10 gap-y-5 sm:grid-cols-2">
               {page.promises.map((p) => (
                 <li key={p.title} className="flex gap-3">
@@ -69,9 +64,7 @@ export default function HowItWorksPage({ site, page }: Props) {
 
         <section aria-labelledby="faq-title" className="section-y">
           <div className="wrap grid gap-x-14 gap-y-5 lg:grid-cols-[minmax(0,.7fr)_minmax(0,1.4fr)]">
-            <h2 id="faq-title" className={title}>
-              {page.faqTitle}
-            </h2>
+            <SubHeading id="faq-title">{page.faqTitle}</SubHeading>
             <div className="border-b border-line lg:row-span-2">
               {page.faqs.map((f) => (
                 <details key={f.q} className="group border-t border-line">

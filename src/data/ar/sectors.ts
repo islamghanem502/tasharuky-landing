@@ -1,6 +1,6 @@
 import type { SectorsPage } from '@/types/content'
 
-// Fields page, Arabic. The four fields of the home page; each one leads to its campaigns.
+// Fields of work page, Arabic
 export const sectorsPage: SectorsPage = {
   lead: 'مجالات عملنا',
   title: 'دعمٌ موجّه',

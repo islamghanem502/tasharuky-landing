@@ -1,6 +1,6 @@
 import type { NewsPage, NewsPost } from '@/types/content'
 
-// News page intro, Arabic
+// News page, Arabic
 export const newsPage: NewsPage = {
   lead: 'الأخبار',
   title: 'آخر',
@@ -8,7 +8,7 @@ export const newsPage: NewsPage = {
   text: 'ما نراه في الميدان، وما نقدّمه للأسر النازحة والمتضررة.',
 }
 
-// Trial news from the earlier project, newest first.
+// Newest first. TODO: sample data, replace with the real news.
 export const news: NewsPost[] = [
   {
     id: 355,

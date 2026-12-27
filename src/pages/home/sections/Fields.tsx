@@ -7,7 +7,7 @@ import { usePaths } from '@/hooks/usePaths'
 
 type Props = { fields: FieldsContent }
 
-// What they do, in words only: four fields between thin lines, each one leading to its campaigns. Rows on phones, columns on computers
+// Fields of work, each one linked to its campaigns. Rows on phones, columns on desktop.
 export default function Fields({ fields }: Props) {
   const paths = usePaths()
 

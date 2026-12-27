@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-// Keeps a page out of search results (the checkout and thank-you pages)
+// Keeps the page out of search results
 export function useNoIndex() {
   useEffect(() => {
     const meta = document.createElement('meta')

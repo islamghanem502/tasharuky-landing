@@ -5,9 +5,8 @@ import { locales } from '@/i18n/strings'
 
 type Props = Omit<ComponentProps<'a'>, 'href'> & { href: string }
 
-// A link to one of our own pages moves there without reloading the site; anything else
-// (another site, mailto:, tel:, a #section of this page, a new tab) is a plain link.
-// `href` carries the language base ('/en/sectors'), as usePaths builds it.
+// Internal links go through the router; the rest (other sites, mailto:, tel:, #section, new tab) are plain links.
+// `href` includes the language base ('/en/sectors'), as in usePaths.
 export default function Link({ href, children, ...props }: Props) {
   const { locale } = useLocale()
   const base = locales[locale].base
@@ -18,7 +17,7 @@ export default function Link({ href, children, ...props }: Props) {
         {children}
       </a>
     )
-  // the router works relative to the language base
+  // the router adds the language base itself
   const to = base !== '/' && href.startsWith(base) ? `/${href.slice(base.length)}` : href
   return (
     <RouterLink to={to} {...props}>

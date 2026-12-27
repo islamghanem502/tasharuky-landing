@@ -7,10 +7,8 @@ import { cn } from '@/lib/utils'
 
 type Props = { campaign: Pick<Campaign, 'raised' | 'target'>; on: boolean; className?: string }
 
-// How far a campaign has come, as the logo's print, in the logo's crimson on every card. A ridge lights for every seventh
-// of the goal, from the core out, and the ridge whose turn it is beats softly until someone completes it;
-// it lights up while the card is pointed at.
-// `on` stamps it, then lights it.
+// Campaign progress as a fingerprint: a ridge lights for every seventh of the goal, from the centre out,
+// and the next one pulses. `on` starts the animation.
 export default function PrintGauge({ campaign, on, className }: Props) {
   const lit = ridgesLit(campaign, fingerprint.length)
 
@@ -18,7 +16,7 @@ export default function PrintGauge({ campaign, on, className }: Props) {
     <Stamp on={on} className={className}>
       <svg aria-hidden="true" viewBox="0 0 100 102" className="w-[33px] @min-[318px]:w-[38px]">
         {fingerprint.map((d, i) => {
-          const turn = fingerprint.length - 1 - i // the paths run from the outer ridge in
+          const turn = fingerprint.length - 1 - i // the paths start from the outer ridge
           return (
             <path
               key={d}

@@ -1,4 +1,4 @@
-// The heart of thanks: two of the pattern's pills that meet, the second a little over the first. Colour via fill-*.
+// Heart on completed campaigns. Colour via fill-*.
 export default function Heart({ className }: { className?: string }) {
   return (
     <svg aria-hidden="true" viewBox="-103 -103 206 154" className={className}>

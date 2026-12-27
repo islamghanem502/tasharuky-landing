@@ -2,7 +2,7 @@ import { MagnifyingGlass } from '@phosphor-icons/react'
 import Button from '@/components/shared/Button'
 import { useLocale } from '@/i18n/locale'
 
-// Nothing matches: say so and offer every campaign back
+// No results, with a button that clears the filters
 export default function Empty({ onReset }: { onReset: () => void }) {
   const { t } = useLocale()
   return (

@@ -1,6 +1,6 @@
 import type { Locale } from '@/i18n/strings'
 
-// Countries offered in the phone field (ISO 3166-1 alpha-2). TODO(backend): use the API's list if it has a longer one.
+// Countries of the phone field (ISO 3166-1 alpha-2)
 export const COUNTRY_CODES = [
   'PS',
   'EG',
@@ -42,7 +42,7 @@ export const COUNTRY_CODES = [
   'IE',
 ]
 
-// Calling codes of those countries
+// Their calling codes
 const DIAL: Record<string, string> = {
   PS: '970',
   EG: '20',
@@ -84,10 +84,10 @@ const DIAL: Record<string, string> = {
   IE: '353',
 }
 
-// Regional-indicator flag of a country code
+// Flag emoji of a country code
 const flag = (code: string) => String.fromCodePoint(...[...code].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65))
 
-// Country list for the phone field: flag, calling code and the name in the page's language, sorted by name
+// Options of the phone field: flag, calling code and name, sorted by name
 export function dialCodes(locale: Locale) {
   const names = new Intl.DisplayNames(locale, { type: 'region' })
   return COUNTRY_CODES.map((code) => ({ code, dial: `+${DIAL[code]}`, flag: flag(code), name: names.of(code) ?? code })).sort((a, b) =>

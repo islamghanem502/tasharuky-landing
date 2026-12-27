@@ -3,7 +3,7 @@ import type { Strings } from '@/i18n/strings'
 import { MIN_DONATION, parseAmount } from '@/lib/donation'
 import { money } from '@/lib/format'
 
-// What the checkout form holds while it is filled in
+// State of the checkout form
 export type Form = {
   amount: string
   frequency: DonationFrequency
@@ -20,20 +20,20 @@ export type Form = {
   agree: boolean
 }
 
-// Changes one field of the form
+// Updates one field
 export type SetForm = <K extends keyof Form>(key: K, value: Form[K]) => void
 
 export type Errors = Partial<Record<'amount' | 'name' | 'email' | 'giftName' | 'giftEmail' | 'agree', string>>
 
 export const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
 
-// Calling code and number as one value, or nothing when no number was typed
+// Calling code and number, or undefined when empty
 export const fullPhone = (number: string, dial: string) => {
   const digits = number.replace(/\D/g, '').replace(/^0+/, '')
   return digits ? `${dial}${digits}` : undefined
 }
 
-// Field errors, in the page's language. Empty when the form can be sent.
+// Error of each field, empty when the form is valid
 export function validate(form: Form, t: Pick<Strings, 'minAmount' | 'required' | 'invalidEmail' | 'mustAgree'>): Errors {
   const found: Errors = {}
   if (parseAmount(form.amount) === null) found.amount = t.minAmount(money(MIN_DONATION))
@@ -49,7 +49,7 @@ export function validate(form: Form, t: Pick<Strings, 'minAmount' | 'required' |
   return found
 }
 
-// The request the backend receives. Call it only after `validate` found no errors.
+// API request from a valid form
 export function toRequest(form: Form, campaignId: number, dial: string, locale: DonationRequest['locale']): DonationRequest {
   const amount = parseAmount(form.amount)
   if (amount === null) throw new Error('toRequest: invalid amount')

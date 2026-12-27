@@ -1,12 +1,12 @@
 import type { HomeContent } from '@/types/content'
 
-// Home page content, English. Same sections, order and links as ar/home.ts.
+// Home page, English. TODO: the organization confirms the texts, the fields and the commitments.
 export const home: HomeContent = {
   hero: {
     text: 'We go beyond handing out aid and answering the need of the moment, to real and lasting change in people’s lives.',
     primary: { label: 'Browse campaigns', href: '/campaigns' },
     secondary: { label: 'Who we are', href: '#about' },
-    // generated pictures, one per value of the guide: replace with the organization's own photos when they have them
+    // TODO: AI pictures, replace with real photos
     photos: [
       {
         id: 'dignity',
@@ -23,20 +23,17 @@ export const home: HomeContent = {
       { id: 'growth', src: '/images/hero/growth.webp', alt: 'A mother and her son plant an olive tree' },
     ],
   },
-  // the list is in campaigns.ts
   campaigns: {
     lead: 'Our campaigns',
     title: 'Every campaign is a print',
     accent: 'you complete',
     text: 'Each gift brings another ridge closer, until the print is whole and its impact reaches people.',
   },
-  // The words are ours, close to the guide and to the site we take to be theirs: to confirm with the organization.
   about: {
     lead: 'Who we are',
     title: 'People at the centre,',
     accent: 'impact as the measure',
     text: 'We are a non-profit organization that brings aid to families in need, orphans and displaced people, through professional, organized work that protects their dignity.',
-    // their vision and mission, shortened. TODO: confirm the wording with the organization
     points: [
       {
         id: 'vision',
@@ -45,14 +42,13 @@ export const home: HomeContent = {
       },
       { id: 'mission', title: 'Our mission', text: 'Humanitarian work that starts from real need and makes sure aid reaches the people it is meant for.' },
     ],
-    // generated picture, not a photo of their work
+    // AI picture
     photo: {
       src: '/images/about/print-land.webp',
       alt: 'The logo’s print as a crimson land with people on it: a father holds his daughter in a blanket beside a basket of bread, a man fills a water can while a boy drinks, a volunteer kneels by a mother and her baby at a tent, a father with a backpack leads his daughter to a lit house where a mother waits, a grandfather and his grandson plant an olive tree',
     },
     cta: { label: 'How we work', href: '/how-it-works' },
   },
-  // TODO: confirm the four fields with the organization.
   fields: {
     lead: 'What we do',
     title: 'Where there is need,',
@@ -81,7 +77,6 @@ export const home: HomeContent = {
       },
     ],
   },
-  // To confirm with the organization: each line is a commitment
   promise: {
     lead: 'Our promise to you',
     title: 'Before you leave your mark,',
@@ -92,7 +87,7 @@ export const home: HomeContent = {
       { id: 'dignity', title: 'We deliver with dignity', text: 'Help reaches the people it is meant for, in a way that keeps their dignity.' },
       { id: 'impact', title: 'We measure impact', text: 'We follow what has changed in people’s lives, and tell you about it.' },
     ],
-    // generated pictures, not photos of their work: replace with the organization's own
+    // TODO: AI pictures, replace with real photos
     photos: [
       {
         src: '/images/promise/food.webp',
@@ -101,7 +96,6 @@ export const home: HomeContent = {
       { src: '/images/promise/coat.webp', alt: 'Two hands button a new yellow coat on a smiling boy, his grandmother behind him looking on' },
     ],
   },
-  // our words, to confirm with the organization
   call: {
     title: ['Your dot', 'completes it'],
     text: '“أثر” means impact. Choose a campaign, and leave yours in someone’s life.',

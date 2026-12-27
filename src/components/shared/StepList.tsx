@@ -1,7 +1,7 @@
 import type { Step } from '@/types/content'
 import { cn } from '@/lib/utils'
 
-// Numbered steps in order. Columns come from `className`.
+// Numbered steps. Columns come from `className`.
 export default function StepList({ steps, className }: { steps: Step[]; className?: string }) {
   return (
     <ol className={cn('grid gap-x-8 gap-y-5', className)}>

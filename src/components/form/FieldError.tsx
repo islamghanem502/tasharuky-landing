@@ -1,6 +1,6 @@
 import { WarningCircle } from '@phosphor-icons/react'
 
-// What is wrong with a field, read out when it shows
+// Error under a field, announced by screen readers
 export default function FieldError({ id, children }: { id?: string; children?: string }) {
   if (!children) return null
   return (

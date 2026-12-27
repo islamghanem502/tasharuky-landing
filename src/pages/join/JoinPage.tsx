@@ -6,6 +6,7 @@ import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import Button from '@/components/shared/Button'
 import StepList from '@/components/shared/StepList'
+import SubHeading from '@/components/shared/SubHeading'
 import { useStaticMeta } from '@/hooks/usePageMeta'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
@@ -14,7 +15,7 @@ const icons: Record<JoinWay['id'], Icon> = { volunteer: HandHeart, share: ShareN
 
 type Props = { site: SiteContent; page: PageContent }
 
-// Join: three ways to take part, each leading to the contact form (or the campaigns), and what happens next
+// Join us: ways to take part, and what happens next
 export default function JoinPage({ site, page }: Props) {
   useStaticMeta('join')
   const { t } = useLocale()
@@ -52,7 +53,7 @@ export default function JoinPage({ site, page }: Props) {
               })}
             </ul>
 
-            <h2 className="mt-10 text-2xl/[1.4] font-bold text-ink md:text-[28px]/[1.4]">{page.stepsTitle}</h2>
+            <SubHeading className="mt-10">{page.stepsTitle}</SubHeading>
             <StepList steps={page.steps} className="mt-5 md:grid-cols-3" />
           </div>
         </section>

@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils'
 
 type Props = { on: boolean; className?: string; children: ReactNode }
 
-// The crimson O stamped on a campaign: its print while it is open, a heart once it is complete. `on` stamps it
+// Crimson badge on a campaign photo. `on` plays its entrance.
 export default function Stamp({ on, className, children }: Props) {
   return (
     <div

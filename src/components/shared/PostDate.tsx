@@ -2,7 +2,7 @@ import { CalendarBlank } from '@phosphor-icons/react'
 import { useLocale } from '@/i18n/locale'
 import { longDate } from '@/lib/format'
 
-// The date of a post
+// Date of a post
 export default function PostDate({ date }: { date: string }) {
   const { locale } = useLocale()
   return (

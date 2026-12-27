@@ -1,6 +1,6 @@
 import type { NavLink, SiteContent } from '@/types/content'
 
-// Policy pages: in the drop-down and the footer. Text lives in policies.ts.
+// Policy links, for the menu and the footer
 const policies: NavLink[] = [
   { label: 'Refund policy', href: '/policies/refund' },
   { label: 'Privacy policy', href: '/policies/privacy' },
@@ -8,7 +8,7 @@ const policies: NavLink[] = [
   { label: 'Anti-money laundering policy', href: '/policies/aml' },
 ]
 
-// Site content, English. The slogan is our translation: to confirm with the organization.
+// Site content, English: menu, footer and contact details. TODO: the organization confirms the slogan.
 export const site: SiteContent = {
   name: 'Humanitarian Impact Organization',
   slogan: { lead: 'Impact..', rest: 'from kindness to humankind' },
@@ -42,9 +42,8 @@ export const site: SiteContent = {
     },
     { label: 'Contact', href: '/contact' },
   ],
-  give: { label: 'Leave your mark', short: 'Give', href: '/campaigns' }, // pick a campaign first
-  // TODO: everything below is a stand-in to try the footer. The zeros, the example address and the links that stay on the
-  // footer are on purpose, so nobody is reached by mistake: replace them all with the organization's own before launch
+  give: { label: 'Leave your mark', short: 'Give', href: '/campaigns' },
+  // TODO: placeholders from here down, replace with the organization's details
   tagline: 'A non-profit humanitarian organization that brings help to those who need it and puts their dignity first.',
   policies,
   contact: {

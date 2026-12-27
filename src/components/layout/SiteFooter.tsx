@@ -22,7 +22,7 @@ import WhatsAppLogo from '@/components/shared/WhatsAppLogo'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 
-// current: the nav link this page stands for, off the home page
+// current: nav link of this page, empty on the home page
 type Props = { site: SiteContent; current?: string }
 
 const link = 'text-ivory/75 transition-colors hover:text-ivory'
@@ -30,12 +30,11 @@ const pill = 'inline-flex h-12 items-center justify-center gap-2.5 rounded-full 
 const socialIcons: Record<Social['id'], Icon> = { facebook: FacebookLogo, instagram: InstagramLogo, x: XLogo, youtube: YoutubeLogo }
 const year = new Date().getFullYear()
 
-// Footer, the darkest ground of the site: the slogan and the two quick ways to talk, then the brand, links, policies and contact details.
-// The print in the corner is the guide's closing page, a shade above the ground
+// Footer: slogan and quick contact, then the links, policies and contact details
 export default function SiteFooter({ site, current }: Props) {
   const { contact } = site
   const { t } = useLocale()
-  // a group lists its pages, or links to the first of them (`expand` in site.ts)
+  // a group shows all its links, or only the first (`expand` in site.ts)
   const pages = site.nav.flatMap((item): NavLink[] =>
     item.expand && item.children ? item.children : [{ label: item.label, href: item.href ?? item.children![0].href }],
   )
