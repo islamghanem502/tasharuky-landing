@@ -79,6 +79,11 @@ export const home: HomeContent = {
       { id: 'dignity', title: 'نوصل بكرامة', text: 'يصل العون إلى مستحقيه بما يحفظ كرامتهم.' },
       { id: 'impact', title: 'نقيس الأثر', text: 'نتابع ما تغيّر في حياة الناس، ونخبرك به.' },
     ],
+    // generated pictures, not photos of their work: replace with the organization's own
+    photos: [
+      { src: '/images/promise/food.webp', alt: 'متطوعة بسترة أثر تسلّم أبًا سلة غذائية، وطفلته تضحك وفي يديها رغيف' },
+      { src: '/images/promise/coat.webp', alt: 'يدان تزرّران معطفًا أصفر جديدًا لطفل مبتسم، وجدّته خلفه تنظر إليه' },
+    ],
   },
   // our words, to confirm with the organization
   call: {

@@ -93,6 +93,14 @@ export const home: HomeContent = {
       { id: 'dignity', title: 'We deliver with dignity', text: 'Help reaches the people it is meant for, in a way that keeps their dignity.' },
       { id: 'impact', title: 'We measure impact', text: 'We follow what has changed in people’s lives, and tell you about it.' },
     ],
+    // generated pictures, not photos of their work: replace with the organization's own
+    photos: [
+      {
+        src: '/images/promise/food.webp',
+        alt: 'A volunteer in an Athar vest hands a father a box of food, while his daughter laughs with a loaf in her hands',
+      },
+      { src: '/images/promise/coat.webp', alt: 'Two hands button a new yellow coat on a smiling boy, his grandmother behind him looking on' },
+    ],
   },
   // our words, to confirm with the organization
   call: {

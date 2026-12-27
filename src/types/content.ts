@@ -68,7 +68,7 @@ export type CampaignDetails = {
 }
 
 export type Commitment = { id: string; title: string; text: string }
-export type PromiseContent = Heading & { list: Commitment[] }
+export type PromiseContent = Heading & { list: Commitment[]; photos: [Photo, Photo] } // front (square), behind it (4:5)
 
 export type HomeContent = {
   hero: Hero
