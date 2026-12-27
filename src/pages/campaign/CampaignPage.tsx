@@ -13,23 +13,27 @@ import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { isOpen, pct } from '@/lib/campaign'
 import { cn } from '@/lib/utils'
+import NotFoundPage from '@/pages/not-found/NotFoundPage'
 import About from './About'
 
 // 'campaign' lists the campaigns (open or ended), 'story' the completed ones
-type Props = { site: SiteContent; list: Campaign[]; details: Record<number, CampaignDetails>; kind?: 'campaign' | 'story' }
+type Props = {
+  site: SiteContent
+  list: Campaign[]
+  details: Record<number, CampaignDetails>
+  kind?: 'campaign' | 'story'
+  completed?: Campaign[] // campaigns that became stories: links shared while they were open lead there
+}
 
 // One campaign: its photo and story, what a gift does, and the box where the amount is picked.
-// A completed one (a success story) is a light, quiet page: a card of thanks takes the place of the box. An unknown id leads back to the list.
-export default function CampaignPage({ site, list, details, kind = 'campaign' }: Props) {
+// A completed one (a success story) is a light, quiet page: a card of thanks takes the place of the box.
+export default function CampaignPage({ site, list, details, kind = 'campaign', completed = [] }: Props) {
   const { id } = useParams()
   const c = list.find((x) => String(x.id) === id)
   const story = kind === 'story'
   // the key starts the page anew for another campaign: its amount is not the last one's
-  return c ? (
-    <CampaignView key={c.id} site={site} c={c} list={list} d={details[c.id]} story={story} />
-  ) : (
-    <Navigate to={story ? '/stories' : '/campaigns'} replace />
-  )
+  if (c) return <CampaignView key={c.id} site={site} c={c} list={list} d={details[c.id]} story={story} />
+  return completed.some((x) => String(x.id) === id) ? <Navigate to={`/stories/${id}`} replace /> : <NotFoundPage site={site} />
 }
 
 type ViewProps = { site: SiteContent; c: Campaign; list: Campaign[]; d: CampaignDetails; story: boolean }

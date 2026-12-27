@@ -51,8 +51,11 @@ public/images/       brand/ (icons, share card), hero/, about/, campaigns/, stor
 | `/join`                     | volunteer, spread the word, partner; leads to the contact form with a topic          |
 | `/contact`                  | contact form (`?topic=`)                                                             |
 | `/policies/:slug`           | refund, privacy, terms, aml                                                          |
+| anything else               | the 404 page (`404.html`), sent with a real 404                                      |
 
 - "About us" is a section of the home page (`/#about`).
+- A campaign that moves to `stories.ts` keeps its id: links shared while it was open lead to its story.
+- `public/robots.txt` keeps search engines out for now, but lets in the apps that draw the card of a shared link (WhatsApp, Facebook, X...).
 - Each page has its own HTML with its title, description and share card. `scripts/pages.mjs` writes them from `data/` before every build and is the one source of `vercel.json` and `sitemap.xml`; commit both when they change. The folders it writes at the root (`campaigns/`, `news/`, `en/...`) and `public/og/` are not committed.
 - A new campaign, story or news item is one entry in `data/ar` and `data/en`, with the same id, and its photo in `public/images/`.
 - Every page but the home page loads on its own, and is fetched ahead once the browser is idle.

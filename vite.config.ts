@@ -8,10 +8,10 @@ const path = (p: string) => fileURLToPath(new URL(p, import.meta.url))
 
 // One HTML file per page and language: the two home pages, and the shells written by scripts/pages.mjs
 const kinds = '{campaigns,stories,sectors,how-it-works,news,videos,join,contact,policies}'
-const shells = globSync([`${kinds}/**/index.html`, `en/${kinds}/**/index.html`], { cwd: path('.') })
+const shells = globSync(['404.html', `${kinds}/**/index.html`, `en/${kinds}/**/index.html`], { cwd: path('.') })
 
 // Each page's HTML at its clean address, as vercel.json does in production. The checkout gets its campaign's HTML;
-// any other address gets the home page's, which the router fills.
+// any other address gets the home page's, where the router shows the 404 page (Vercel sends 404.html).
 const route: Connect.NextHandleFunction = (req, _res, next) => {
   const [url, query] = (req.url ?? '').split('?')
   const page = `${url.replace(/^\//, '').replace(/(\/contribute)?\/?$/, '')}/index.html`
@@ -33,7 +33,7 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       input: Object.fromEntries(
-        ['index.html', 'en/index.html', ...shells].map((f) => [f.replace(/\/?index\.html$/, '').replaceAll('/', '-') || 'ar', path(f)]),
+        ['index.html', 'en/index.html', ...shells].map((f) => [f.replace(/\/?(index)?\.html$/, '').replaceAll('/', '-') || 'ar', path(f)]),
       ),
       // React and the router in a file of their own: it stays cached when the site's code changes
       output: { codeSplitting: { groups: [{ name: 'react', test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/ }] } },

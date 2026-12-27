@@ -1,3 +1,13 @@
-# Preview only: keep it out of search until the organization launches
+# Preview only: keep it out of search until the organization launches.
+# These draw the card of a shared link (its photo and title), so they may read it.
+User-agent: facebookexternalhit
+User-agent: WhatsApp
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: TelegramBot
+User-agent: Slackbot-LinkExpanding
+User-agent: Discordbot
+Allow: /
+
 User-agent: *
 Disallow: /

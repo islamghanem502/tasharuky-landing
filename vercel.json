@@ -241,12 +241,72 @@
       "destination": "/campaigns/8665/index.html"
     },
     {
-      "source": "/en/(.*)",
-      "destination": "/en/index.html"
+      "source": "/en/campaigns/8912",
+      "destination": "/en/stories/8912/index.html"
     },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/campaigns/8912",
+      "destination": "/stories/8912/index.html"
+    },
+    {
+      "source": "/en/campaigns/8912/contribute",
+      "destination": "/en/stories/8912/index.html"
+    },
+    {
+      "source": "/campaigns/8912/contribute",
+      "destination": "/stories/8912/index.html"
+    },
+    {
+      "source": "/en/campaigns/8898",
+      "destination": "/en/stories/8898/index.html"
+    },
+    {
+      "source": "/campaigns/8898",
+      "destination": "/stories/8898/index.html"
+    },
+    {
+      "source": "/en/campaigns/8898/contribute",
+      "destination": "/en/stories/8898/index.html"
+    },
+    {
+      "source": "/campaigns/8898/contribute",
+      "destination": "/stories/8898/index.html"
+    },
+    {
+      "source": "/en/campaigns/8656",
+      "destination": "/en/stories/8656/index.html"
+    },
+    {
+      "source": "/campaigns/8656",
+      "destination": "/stories/8656/index.html"
+    },
+    {
+      "source": "/en/campaigns/8656/contribute",
+      "destination": "/en/stories/8656/index.html"
+    },
+    {
+      "source": "/campaigns/8656/contribute",
+      "destination": "/stories/8656/index.html"
+    },
+    {
+      "source": "/en/campaigns/8657",
+      "destination": "/en/stories/8657/index.html"
+    },
+    {
+      "source": "/campaigns/8657",
+      "destination": "/stories/8657/index.html"
+    },
+    {
+      "source": "/en/campaigns/8657/contribute",
+      "destination": "/en/stories/8657/index.html"
+    },
+    {
+      "source": "/campaigns/8657/contribute",
+      "destination": "/stories/8657/index.html"
+    },
+    {
+      "source": "/en",
+      "destination": "/en/index.html"
     }
   ],
   "headers": [

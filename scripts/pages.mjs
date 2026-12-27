@@ -1,5 +1,6 @@
 // Writes what search engines and share cards read, from the data:
 //   - the HTML shell of every page but the home page, per language (own title, description, card, breadcrumb data)
+//   - 404.html, which Vercel sends with a real 404 for any address that is not there (one file for both languages)
 //   - public/og/: a share card per campaign, story and news post
 //   - public/sitemap.xml, and the page rewrites in vercel.json
 // Runs first in `npm run dev` and `npm run build`, so the files never drift from the data. The shells and the cards are not
@@ -15,6 +16,7 @@ import { news as enNews } from '../src/data/en/news.ts'
 import { policies as enPolicies } from '../src/data/en/policies.ts'
 import * as enStories from '../src/data/en/stories.ts'
 import { pageMeta } from '../src/data/meta.ts'
+import { strings } from '../src/i18n/strings.ts'
 import { makeCards } from './og-cards.mjs'
 
 // Preview address: set the final domain at launch, and drop `noindex` in the shell below
@@ -109,7 +111,11 @@ const shell = (page, l) => {
     <meta property="og:title" content="${esc(page.crumbs.at(-1).name)}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:image" content="${ORIGIN}${card ? cardOf(path) : '/images/brand/og.jpg'}" />${card ? `\n    <meta property="og:image:alt" content="${esc(card.alt)}" />` : ''}
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" sizes="48x48" href="/favicon.ico" />
     <link rel="icon" type="image/svg+xml" href="/images/brand/favicon.svg" />
     <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png" />
 ${jsonLd(page, l)}
@@ -135,6 +141,8 @@ await makeCards(pages.filter((p) => p.card).map((p) => ({ src: p.card.src, out: 
 
 // 2. page shells
 for (const l of ['ar', 'en']) for (const page of pagesOf(l)) await write(`${lang[l].base.slice(1)}${page.path}/index.html`, shell(page, l))
+const { notFoundTitle, notFoundText } = strings.ar
+await write('404.html', shell({ path: '', title: `${notFoundTitle} | ${lang.ar.name}`, description: notFoundText, crumbs: [{ name: notFoundTitle }] }, 'ar'))
 
 // 3. sitemap: every address in both languages, each with its twin
 const entries = ['', ...pages.map((p) => p.path)].flatMap((path) =>
@@ -151,14 +159,15 @@ await write(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`,
 )
 
-// 4. vercel.json: each address to its HTML, the checkout to its campaign's, and any other to the home page's
+// 4. vercel.json: each address to its HTML, the checkout to its campaign's, and a campaign that became a story to the story's.
+// No address for "the rest": that is what makes Vercel answer with 404.html.
 const vercel = JSON.parse(await readFile(file('vercel.json'), 'utf8'))
 const to = (source, dir) => ['/en', ''].map((base) => ({ source: `${base}/${source}`, destination: `${base}/${dir}/index.html` }))
 vercel.rewrites = [
   ...pages.flatMap((p) => to(p.path, p.path)),
   ...arCampaigns.campaigns.flatMap((c) => to(`campaigns/${c.id}/contribute`, `campaigns/${c.id}`)),
-  { source: '/en/(.*)', destination: '/en/index.html' },
-  { source: '/(.*)', destination: '/index.html' },
+  ...arStories.stories.flatMap((c) => ['', '/contribute'].flatMap((end) => to(`campaigns/${c.id}${end}`, `stories/${c.id}`))),
+  { source: '/en', destination: '/en/index.html' },
 ]
 await write('vercel.json', `${JSON.stringify(vercel, null, 2)}\n`)
 

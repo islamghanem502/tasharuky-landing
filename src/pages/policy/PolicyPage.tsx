@@ -1,4 +1,4 @@
-import { Navigate, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import type { Policy, SiteContent } from '@/types/content'
 import PageHero from '@/components/layout/PageHero'
 import SiteFooter from '@/components/layout/SiteFooter'
@@ -8,14 +8,15 @@ import { usePageMeta } from '@/hooks/usePageMeta'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { longDate } from '@/lib/format'
+import NotFoundPage from '@/pages/not-found/NotFoundPage'
 
 type Props = { site: SiteContent; list: Policy[] }
 
-// One policy at /policies/<slug>, with the others listed beside it. An unknown slug leads home.
+// One policy at /policies/<slug>, with the others listed beside it.
 export default function PolicyPage({ site, list }: Props) {
   const { slug } = useParams()
   const policy = list.find((p) => p.slug === slug)
-  return policy ? <PolicyView site={site} policy={policy} list={list} /> : <Navigate to="/" replace />
+  return policy ? <PolicyView site={site} policy={policy} list={list} /> : <NotFoundPage site={site} />
 }
 
 function PolicyView({ site, policy, list }: { site: SiteContent; policy: Policy; list: Policy[] }) {

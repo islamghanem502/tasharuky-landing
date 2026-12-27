@@ -36,11 +36,17 @@ it('has an address in vercel.json for every page', () => {
   const paths = [
     ...Object.keys(pageMeta).filter((k) => k !== 'home'),
     ...c.campaigns.flatMap((x) => [`campaigns/${x.id}`, `campaigns/${x.id}/contribute`]),
-    ...c.stories.map((x) => `stories/${x.id}`),
+    ...c.stories.flatMap((x) => [`stories/${x.id}`, `campaigns/${x.id}`]), // the address it had while it was open
     ...c.news.map((x) => `news/${x.id}`),
     ...c.policies.map((x) => `policies/${x.slug}`),
   ]
   expect(paths.flatMap((p) => [`/${p}`, `/en/${p}`]).filter((p) => !sources.includes(p))).toEqual([])
+  expect(sources.filter((s) => s.includes('(.*)'))).toEqual([]) // one for all the rest would hide the 404 page
+})
+
+it('never gives a campaign and a story the same id', () => {
+  const ids = [...content.ar.campaigns, ...content.ar.stories].map((c) => c.id)
+  expect(new Set(ids).size).toBe(ids.length)
 })
 
 describe.each(locales)('content (%s)', (locale) => {

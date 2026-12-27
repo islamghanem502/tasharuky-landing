@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router'
+import { Route, Routes, useLocation } from 'react-router'
 import { content } from '@/data'
 import BrokenPage from '@/components/layout/BrokenPage'
 import ErrorBoundary from '@/components/layout/ErrorBoundary'
@@ -21,6 +21,7 @@ const HowItWorksPage = lazy(() => loadOrReload(loaders.howItWorks))
 const JoinPage = lazy(() => loadOrReload(loaders.join))
 const NewsPage = lazy(() => loadOrReload(loaders.news))
 const NewsPostPage = lazy(() => loadOrReload(loaders.newsPost))
+const NotFoundPage = lazy(() => loadOrReload(loaders.notFound))
 const PolicyPage = lazy(() => loadOrReload(loaders.policy))
 const SectorsPage = lazy(() => loadOrReload(loaders.sectors))
 const StoriesPage = lazy(() => loadOrReload(loaders.stories))
@@ -45,7 +46,7 @@ export default function App({ locale }: Props) {
           <Routes>
             <Route path="/" element={<HomePage site={site} content={c.home} campaigns={c.campaigns} />} />
             <Route path="/campaigns" element={<CampaignsPage site={site} page={c.campaignsPage} list={c.campaigns} />} />
-            <Route path="/campaigns/:id" element={<CampaignPage site={site} list={c.campaigns} details={c.campaignDetails} />} />
+            <Route path="/campaigns/:id" element={<CampaignPage site={site} list={c.campaigns} details={c.campaignDetails} completed={c.stories} />} />
             <Route
               path="/campaigns/:id/contribute"
               element={<ContributePage site={site} list={c.campaigns} details={c.campaignDetails} onDonate={createDonation} />}
@@ -60,7 +61,7 @@ export default function App({ locale }: Props) {
             <Route path="/join" element={<JoinPage site={site} page={c.joinPage} />} />
             <Route path="/contact" element={<ContactPage site={site} page={c.contactPage} onSend={sendContact} />} />
             <Route path="/policies/:slug" element={<PolicyPage site={site} list={c.policies} />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFoundPage site={site} />} />
           </Routes>
         </Suspense>
       </ErrorBoundary>

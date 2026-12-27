@@ -9,6 +9,7 @@ export const loaders = {
   join: () => import('@/pages/join/JoinPage'),
   news: () => import('@/pages/news/NewsPage'),
   newsPost: () => import('@/pages/news/NewsPostPage'),
+  notFound: () => import('@/pages/not-found/NotFoundPage'),
   policy: () => import('@/pages/policy/PolicyPage'),
   sectors: () => import('@/pages/sectors/SectorsPage'),
   stories: () => import('@/pages/stories/StoriesPage'),

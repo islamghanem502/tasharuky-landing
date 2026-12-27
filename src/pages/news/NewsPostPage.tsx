@@ -1,4 +1,4 @@
-import { Navigate, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import type { NewsPost, SiteContent } from '@/types/content'
 import ShareButton from '@/components/campaign/ShareButton'
 import PageHero from '@/components/layout/PageHero'
@@ -10,14 +10,15 @@ import PostDate from '@/components/shared/PostDate'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
+import NotFoundPage from '@/pages/not-found/NotFoundPage'
 
 type Props = { site: SiteContent; list: NewsPost[] }
 
-// One post. An unknown id leads back to the news.
+// One post
 export default function NewsPostPage({ site, list }: Props) {
   const { id } = useParams()
   const post = list.find((p) => String(p.id) === id)
-  return post ? <PostView site={site} post={post} list={list} /> : <Navigate to="/news" replace />
+  return post ? <PostView site={site} post={post} list={list} /> : <NotFoundPage site={site} />
 }
 
 function PostView({ site, post, list }: { site: SiteContent; post: NewsPost; list: NewsPost[] }) {

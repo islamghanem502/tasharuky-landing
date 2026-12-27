@@ -29,12 +29,11 @@ import Thanks from './Thanks'
 type Props = { site: SiteContent; list: Campaign[]; details: Record<number, CampaignDetails>; onDonate: CreateDonation }
 
 // Checkout of one campaign. The payment goes through `onDonate` (src/services/donations.ts).
-// An unknown id leads back to the campaigns; a campaign that is not open, to its own page.
+// A campaign that is not open leads to its own page, and so does an unknown id: that page knows what to say.
 export default function ContributePage({ site, list, details, onDonate }: Props) {
   const { id } = useParams()
   const c = list.find((x) => String(x.id) === id)
-  if (!c) return <Navigate to="/campaigns" replace />
-  return isOpen(c) ? <Checkout site={site} c={c} gifts={details[c.id].gifts} onDonate={onDonate} /> : <Navigate to={`/campaigns/${c.id}`} replace />
+  return c && isOpen(c) ? <Checkout site={site} c={c} gifts={details[c.id].gifts} onDonate={onDonate} /> : <Navigate to={`/campaigns/${id}`} replace />
 }
 
 type CheckoutProps = { site: SiteContent; c: Campaign; gifts: CampaignDetails['gifts']; onDonate: CreateDonation }

@@ -6,8 +6,10 @@ import { BrowserRouter } from 'react-router'
 import App from '@/App'
 import { locales } from '@/i18n/strings'
 
-// Language comes from <html lang> of each page
-const locale = document.documentElement.lang === 'en' ? 'en' : 'ar'
+// Language comes from <html lang> of each page. 404.html is one file for both, so there the address tells.
+const html = document.documentElement
+if (/^\/en(\/|$)/.test(location.pathname)) Object.assign(html, { lang: 'en', dir: 'ltr' })
+const locale = html.lang === 'en' ? 'en' : 'ar'
 const { base } = locales[locale]
 
 const app = (
