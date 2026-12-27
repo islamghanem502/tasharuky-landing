@@ -29,7 +29,7 @@ export default function About({ about }: Props) {
           className="mx-auto mt-5 h-auto w-full max-w-[560px] mix-blend-multiply lg:col-start-2 lg:row-span-5 lg:row-start-1 lg:mt-0 lg:max-w-none lg:self-center"
         />
 
-        <dl className="mt-4 grid gap-x-8 gap-y-4 border-t border-blue/15 pt-5 sm:grid-cols-2 lg:col-start-1 lg:row-start-3 lg:mt-5">
+        <dl className="mt-4 grid gap-x-8 gap-y-4 border-t border-ink/10 pt-5 sm:grid-cols-2 lg:col-start-1 lg:row-start-3 lg:mt-5">
           {about.points.map((p) => (
             <div key={p.id}>
               <dt className="font-bold text-ink">{p.title}</dt>

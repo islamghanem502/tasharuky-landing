@@ -53,7 +53,7 @@ export default function NavLinks({ nav, to, mark, inItem, light }: Props) {
   const release = () => (document.activeElement as HTMLElement | null)?.blur()
   const onKey = (e: KeyboardEvent) => e.key === 'Escape' && release()
 
-  const colour = (item: NavItem) => (item.label === target ? (light ? 'text-crimson' : 'text-ivory') : light ? 'text-ivory' : 'text-blue')
+  const colour = (item: NavItem) => (item.label === target ? (light ? 'text-crimson' : 'text-ivory') : light ? 'text-ivory' : 'text-ink')
 
   return (
     <nav aria-label={t.menu} className="hidden lg:block">
@@ -63,7 +63,7 @@ export default function NavLinks({ nav, to, mark, inItem, light }: Props) {
       >
         <li
           aria-hidden="true"
-          className={cn('absolute inset-y-1 left-0 rounded-full', light ? 'bg-ivory' : 'bg-blue')}
+          className={cn('absolute inset-y-1 left-0 rounded-full', light ? 'bg-ivory' : 'bg-crimson')}
           style={{
             width: pill.w,
             transform: `translateX(${pill.x}px)`,
@@ -93,7 +93,7 @@ export default function NavLinks({ nav, to, mark, inItem, light }: Props) {
                 </button>
                 {/* pt-3 keeps the pointer inside the group on its way down */}
                 <div className="invisible absolute start-0 top-full z-10 min-w-56 translate-y-1 pt-3 opacity-0 transition-[opacity,translate,visibility] duration-200 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100">
-                  <ul className="grid gap-0.5 panel p-2 [--focus:var(--color-blue)]">
+                  <ul className="grid gap-0.5 panel p-2 [--focus:var(--color-ink)]">
                     {item.children.map((c) => (
                       <li key={c.href}>
                         <Link

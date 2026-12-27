@@ -74,10 +74,10 @@ From the brand guide. The symbol is a fingerprint (human dignity) inside the let
 
 | Token       | Value     | Meaning                        | Use                            |
 | ----------- | --------- | ------------------------------ | ------------------------------ |
-| `crimson`   | `#ac1f47` | development and sustainability | hero, accents in headings      |
-| `blue`      | `#024d81` | responsibility and integration | small lines, menu              |
+| `crimson`   | `#ac1f47` | development and sustainability | hero, headings, what is chosen |
+| `blue`      | `#024d81` | responsibility and integration | the logo only                  |
 | `charcoal`  | `#414042` | balance and neutrality         | body text                      |
-| `gold`      | `#f3b120` | hope and optimism              | active state; never light text |
+| `gold`      | `#f3b120` | hope and optimism              | main button; never light text  |
 | `turquoise` | `#009bdf` | vitality and renewal           | small touches (not used yet)   |
 | `ivory`     | `#faf6ee` | warmth and simplicity          | quiet sections, print on dark  |
 | `page`      | `#fcfcf8` | clarity and transparency       | page background                |

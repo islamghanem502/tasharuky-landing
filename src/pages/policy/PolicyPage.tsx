@@ -39,7 +39,7 @@ function PolicyView({ site, policy, list }: { site: SiteContent; policy: Policy;
                     <Link
                       href={paths.policy(p.slug)}
                       aria-current={p.slug === policy.slug ? 'page' : undefined}
-                      className="block rounded-full px-4 py-2.5 text-[15px]/[1.5] font-medium text-ink transition-colors hover:bg-ivory aria-[current]:bg-ink aria-[current]:font-semibold aria-[current]:text-ivory"
+                      className="block rounded-full px-4 py-2.5 text-[15px]/[1.5] font-medium text-ink transition-colors hover:bg-ivory aria-[current]:bg-crimson aria-[current]:font-semibold aria-[current]:text-ivory"
                     >
                       {p.title}
                     </Link>

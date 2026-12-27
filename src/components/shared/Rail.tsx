@@ -81,7 +81,7 @@ function Arrow({ label, controls, disabled, onClick, children }: ArrowProps) {
       aria-controls={controls}
       disabled={disabled}
       onClick={onClick}
-      className="grid size-12 cursor-pointer place-items-center rounded-full bg-blue text-ivory transition-[background-color,color,scale] duration-300 hover:bg-crimson active:scale-95 disabled:cursor-default disabled:bg-blue/10 disabled:text-blue/40"
+      className="grid size-12 cursor-pointer place-items-center rounded-full bg-ink text-ivory transition-[background-color,color,scale] duration-300 hover:bg-crimson active:scale-95 disabled:cursor-default disabled:bg-ink/10 disabled:text-ink/35"
     >
       {children}
     </button>

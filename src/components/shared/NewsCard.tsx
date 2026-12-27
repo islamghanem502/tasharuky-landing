@@ -37,7 +37,7 @@ export default function NewsCard({ post, heading: Title = 'h3', featured }: Prop
         <Title className={cn('mt-1 text-[17px]/[1.55] font-bold text-ink', featured ? 'lg:mt-2 lg:text-[28px]/[1.45]' : 'max-sm:text-base/[1.55]')}>
           <Link
             href={usePaths().post(post.id)}
-            className="transition-colors after:absolute after:inset-0 after:o-corners-26 group-hover/card:text-crimson focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-(--focus,var(--color-blue))"
+            className="transition-colors after:absolute after:inset-0 after:o-corners-26 group-hover/card:text-crimson focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-(--focus,var(--color-ink))"
           >
             {post.title}
           </Link>

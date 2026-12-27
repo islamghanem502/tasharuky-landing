@@ -21,7 +21,7 @@
 @theme {
   /* main */
   --color-crimson: #ac1f47; /* development and sustainability */
-  --color-blue: #024d81; /* responsibility and integration */
+  --color-blue: #024d81; /* responsibility and integration: the logo only */
   --color-charcoal: #414042; /* balance and neutrality: body text */
   /* secondary */
   --color-gold: #f3b120; /* hope: accents, never text on light */
@@ -30,7 +30,6 @@
   --color-page: #fcfcf8; /* clarity: page background */
   /* dark shades, as the guide uses them at the foot of its pills */
   --color-crimson-deep: #851132;
-  --color-blue-deep: #16355f;
   --color-coal: #2e2d2f; /* the guide's charcoal (#414042), a shade deeper: footer */
   --color-gold-deep: #a8760b;
   --color-ink: #2a2a2c;
@@ -145,7 +144,7 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-4 outline-(--focus,var(--color-blue));
+    @apply outline-2 outline-offset-4 outline-(--focus,var(--color-ink));
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -203,7 +202,7 @@
 @utility focus-edge {
   &:focus-visible {
     outline-offset: -2px;
-    --tw-shadow: 0 0 0 4px color-mix(in srgb, var(--focus, var(--color-blue)) 16%, transparent);
+    --tw-shadow: 0 0 0 4px color-mix(in srgb, var(--focus, var(--color-ink)) 16%, transparent);
   }
 }
 

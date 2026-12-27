@@ -95,7 +95,7 @@ export default function SiteHeader({ site, current, dark, give = true }: Props) 
             short
             className={cn(
               'grid size-11 place-items-center rounded-full text-sm font-semibold ring-[1.5px] transition-colors duration-300 ring-inset',
-              light ? 'text-ivory ring-ivory/40 hover:bg-ivory hover:text-crimson' : 'text-blue ring-line hover:bg-blue hover:text-ivory',
+              light ? 'text-ivory ring-ivory/40 hover:bg-ivory hover:text-crimson' : 'text-ink ring-line hover:bg-crimson hover:text-ivory',
               swap && 'max-lg:hidden',
             )}
           />

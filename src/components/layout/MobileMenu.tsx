@@ -27,9 +27,9 @@ export default function MobileMenu({ site, to, mark, inItem, onClose }: Props) {
     <nav
       id="site-menu"
       aria-label={t.menu}
-      className="absolute inset-x-0 top-0 h-dvh overflow-y-auto overscroll-contain bg-blue pt-[calc(var(--nav-h)+12px)] pb-8 motion-safe:animate-drop lg:hidden"
+      className="absolute inset-x-0 top-0 h-dvh overflow-y-auto overscroll-contain bg-crimson pt-[calc(var(--nav-h)+12px)] pb-8 motion-safe:animate-drop lg:hidden"
     >
-      <LargePrint className="pointer-events-none fixed bottom-0 left-0 w-[86%] max-w-md fill-blue-deep ltr:right-0 ltr:left-auto ltr:-scale-x-100" />
+      <LargePrint className="pointer-events-none fixed bottom-0 left-0 w-[86%] max-w-md fill-crimson-deep/45 ltr:right-0 ltr:left-auto ltr:-scale-x-100" />
       <ul className="relative wrap">
         {lead.map((l) => (
           <li key={l.href}>

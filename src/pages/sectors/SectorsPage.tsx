@@ -65,7 +65,7 @@ function SectorCard({ sector }: { sector: Field }) {
         <p className="mt-0.5 mb-2 text-[15px]/[1.75] text-pretty sm:mb-4">{sector.text}</p>
         <Link
           href={paths.campaignsIn(sector.id)}
-          className="mt-auto inline-flex items-center gap-2 py-1 text-[15px] font-semibold text-crimson after:absolute after:inset-0 after:o-corners-26 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-(--focus,var(--color-blue))"
+          className="mt-auto inline-flex items-center gap-2 py-1 text-[15px] font-semibold text-crimson after:absolute after:inset-0 after:o-corners-26 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-(--focus,var(--color-ink))"
         >
           {t.viewCampaigns}
           <span className="sr-only">: {sector.title}</span>

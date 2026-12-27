@@ -18,7 +18,7 @@ export default function Fields({ fields }: Props) {
 
         <ul className="mt-6 grid lg:mt-8 lg:grid-cols-4">
           {fields.list.map((f) => (
-            <li key={f.id} className="border-t border-blue/15 lg:border-s lg:border-t-0 lg:px-7 lg:first:border-s-0 lg:first:ps-0 lg:last:pe-0">
+            <li key={f.id} className="border-t border-ink/10 lg:border-s lg:border-t-0 lg:px-7 lg:first:border-s-0 lg:first:ps-0 lg:last:pe-0">
               <Link
                 href={paths.campaignsIn(f.id)}
                 className="group flex h-full items-center gap-4 rounded-2xl py-4 lg:grid lg:grid-cols-[1fr_auto] lg:content-start lg:py-1"

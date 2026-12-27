@@ -44,7 +44,7 @@ function Chip({ on, icon, label, count, onClick }: ChipProps) {
       onClick={onClick}
       className={cn(
         'inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-[15px] font-semibold whitespace-nowrap transition-colors duration-300',
-        on ? 'bg-ink text-ivory' : 'text-ink ring-1 ring-ink/20 ring-inset hover:bg-ivory',
+        on ? 'bg-crimson text-ivory' : 'text-ink ring-1 ring-ink/20 ring-inset hover:bg-ivory',
       )}
     >
       {icon && <FieldIcon id={icon} className={cn('size-5', on ? 'text-gold' : 'text-crimson')} />}

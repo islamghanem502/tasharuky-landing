@@ -22,7 +22,7 @@ export default function FrequencyToggle({ value, onChange }: Props) {
             onClick={() => onChange(f)}
             className={cn(
               'h-10 cursor-pointer rounded-full text-[15px] font-semibold transition-colors duration-300',
-              value === f ? 'bg-ink text-ivory' : 'hover:text-ink',
+              value === f ? 'bg-crimson text-ivory' : 'hover:text-ink',
             )}
           >
             {labels[f]}
