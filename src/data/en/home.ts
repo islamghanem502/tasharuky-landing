@@ -47,8 +47,8 @@ export const home: HomeContent = {
     ],
     // generated picture, not a photo of their work
     photo: {
-      src: '/images/about/crimson-land.webp',
-      alt: 'The logo’s print as a crimson land with people on it: a father wraps his child in his coat beside a basket of bread, a boy drinks at a tap, a volunteer puts a blanket around a mother and her baby by a tent, a young man carries an old woman and leads a girl to a lit house where a mother waits, a grandfather and his grandson plant an olive tree',
+      src: '/images/about/print-land.webp',
+      alt: 'The logo’s print as a crimson land with people on it: a father holds his daughter in a blanket beside a basket of bread, a man fills a water can while a boy drinks, a volunteer kneels by a mother and her baby at a tent, a father with a backpack leads his daughter to a lit house where a mother waits, a grandfather and his grandson plant an olive tree',
     },
     cta: { label: 'Leave your mark', href: '#campaigns' },
   },

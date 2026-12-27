@@ -24,7 +24,7 @@ export default function About({ about }: Props) {
           src={about.photo.src}
           alt={about.photo.alt}
           width={1240}
-          height={992}
+          height={980}
           loading="lazy"
           className="mx-auto mt-5 h-auto w-full max-w-[560px] mix-blend-multiply lg:col-start-2 lg:row-span-5 lg:row-start-1 lg:mt-0 lg:max-w-none lg:self-center"
         />

@@ -110,7 +110,7 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
   - Trial data: campaigns, sums and photos of the earlier project (`archive/gayth-alkhayre`), to test the cards. Replace the list in `data/*/campaigns.ts` and `public/images/campaigns/` when the organization sends its own.
   - Photos are 3:2, at least 840 px wide; the card shows them at 5:3, so nothing important should touch the top or bottom edge. The trial ones are small parts of posters, cut free of the other organization's logo, so they are a little soft.
 - **About**: who they are, in two halves: the words, vision, mission and the way to give, beside the logo's print as a crimson land with small people on it.
-  - `public/images/about/crimson-land.webp` is generated, on plain white, and is not a photo of their work. It multiplies onto the section, so it has no frame and was not cut out.
+  - `public/images/about/print-land.webp` is generated, on plain white, and is not a photo of their work. It multiplies onto the section, so it has no frame and was not cut out.
   - The words are to confirm with the organization. Where they work and since when are not received yet, so the section does not say.
 - **Fields**: what they do, in words only: four fields with an icon each. Rows on phones, columns on computers. To confirm with the organization.
 - **Our promise** (`OurPromise`, `#promise`): three commitments, in place of numbers and stories that a new organization does not have yet. When it has them, they go here. The guide itself calls the name a promise; the three are to confirm with the organization, above all "we tell you about it".
