@@ -12,7 +12,7 @@ import { loaders, preloadPages } from '@/pages/loaders'
 import { sendContact } from '@/services/contact'
 import { createDonation } from '@/services/donations'
 
-// Every page but the home page loads when it is opened (and is fetched in the background once the browser is idle)
+// The home page is in the main file; the other pages load when opened
 const CampaignPage = lazy(() => loadOrReload(loaders.campaign))
 const CampaignsPage = lazy(() => loadOrReload(loaders.campaigns))
 const ContactPage = lazy(() => loadOrReload(loaders.contact))
@@ -29,8 +29,8 @@ const VideosPage = lazy(() => loadOrReload(loaders.videos))
 
 type Props = { locale: Locale }
 
-// Routes. Pages get data as props; the checkout and contact pages also get the function that sends their data.
-// The router around it comes from main.tsx in the browser, and prerender.tsx at build time.
+// Routes. Pages get their data as props; checkout and contact also get the function that sends their form.
+// To use the API, pass its data here in the shapes of types/content.ts.
 export default function App({ locale }: Props) {
   const c = content[locale]
   const { site } = c

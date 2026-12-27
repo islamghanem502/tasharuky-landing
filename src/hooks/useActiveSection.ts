@@ -12,7 +12,7 @@ export function useActiveSection(ids: string[]) {
       .filter((el): el is HTMLElement => el !== null)
     if (!els.length) return
 
-    // clear when the section leaves
+    // null when the section leaves
     const watch = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {

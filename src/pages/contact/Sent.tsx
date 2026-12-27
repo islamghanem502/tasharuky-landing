@@ -2,7 +2,7 @@ import { CheckCircle } from '@phosphor-icons/react'
 import Button from '@/components/shared/Button'
 import { useLocale } from '@/i18n/locale'
 
-// After the message is sent, in the form's place
+// Shown in place of the form once the message is sent
 export default function Sent({ onAgain }: { onAgain: () => void }) {
   const { t } = useLocale()
   return (

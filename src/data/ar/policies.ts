@@ -1,7 +1,7 @@
 import type { Policy } from '@/types/content'
 
-// Policy pages, Arabic. Drafts of the earlier project: the organization's legal review comes before launch.
-// To add a policy: add it here and in en/policies.ts, and link it from site.ts.
+// Policy pages, Arabic. TODO: drafts, they need a legal review.
+// A new policy goes here, in en/policies.ts and in site.ts.
 export const policies: Policy[] = [
   {
     slug: 'refund',

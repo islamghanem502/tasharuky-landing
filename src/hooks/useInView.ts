@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-// True once the element is in view
+// True once the element has been in view
 export function useInView<T extends Element>(threshold = 0.3) {
   const ref = useRef<T>(null)
   const [seen, setSeen] = useState(false)

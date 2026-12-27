@@ -6,12 +6,12 @@ import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { money } from '@/lib/format'
 
-type Props = { c: Campaign; d: CampaignDetails; open: boolean }
+type Props = { campaign: Campaign; details: CampaignDetails; open: boolean }
 
 const title = 'text-xl font-bold text-ink md:text-2xl'
 
-// The campaign in words: its story, what each amount does (while it is open, each one leads to checkout), and its video
-export default function About({ c, d, open }: Props) {
+// Campaign text: story, gift tiers (each one leads to checkout) and video
+export default function About({ campaign, details, open }: Props) {
   const { t } = useLocale()
   const paths = usePaths()
 
@@ -19,19 +19,19 @@ export default function About({ c, d, open }: Props) {
     <article className="lg:col-start-1">
       <h2 className={title}>{t.about}</h2>
       <div className="mt-3 grid gap-3 text-[17px]/[1.95] text-pretty en:leading-[1.75]">
-        {d.story.map((p) => (
+        {details.story.map((p) => (
           <p key={p}>{p}</p>
         ))}
       </div>
 
-      {open && d.gifts && (
+      {open && details.gifts && (
         <>
           <h2 className={`mt-8 ${title}`}>{t.giftsTitle}</h2>
           <ul className="mt-3 border-b border-line">
-            {d.gifts.map((g) => (
+            {details.gifts.map((g) => (
               <li key={g.amount}>
                 <Link
-                  href={paths.contribute(c.id, { amount: g.amount })}
+                  href={paths.contribute(campaign.id, { amount: g.amount })}
                   className="group/gift flex items-center gap-4 border-t border-line py-3.5 transition-colors hover:text-ink"
                 >
                   <b className="min-w-16 text-xl font-bold text-crimson tabular-nums">{money(g.amount)}</b>
@@ -48,10 +48,10 @@ export default function About({ c, d, open }: Props) {
         </>
       )}
 
-      {d.video && (
+      {details.video && (
         <>
           <h2 className={`mt-8 mb-4 ${title}`}>{t.videoOf}</h2>
-          <VideoPlayer id={d.video} title={`${t.videoOf}: ${c.title}`} poster={c.photo.src} />
+          <VideoPlayer id={details.video} title={`${t.videoOf}: ${campaign.title}`} poster={campaign.photo.src} />
         </>
       )}
     </article>

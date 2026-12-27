@@ -1,6 +1,6 @@
 import type { Campaign, CampaignDetails, StoriesPage } from '@/types/content'
 
-// Trial data: completed campaigns of the earlier project. `impact` is what the sum covered.
+// Completed campaigns, Arabic. TODO: sample data, replace with the real ones.
 export const stories: Campaign[] = [
   {
     id: 8912,
@@ -71,7 +71,7 @@ export const storiesPage: StoriesPage = {
   },
 }
 
-// What each story's page shows
+// Story pages, by campaign id
 export const storyDetails: Record<number, CampaignDetails> = {
   '8656': {
     summary: 'خيام إيواء تحمي العائلات النازحة من البرد والمطر وتمنحها خصوصية وأمانًا.',

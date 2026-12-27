@@ -5,11 +5,11 @@ import TouchPrint from './art/TouchPrint'
 
 type Props = { hero: HeroContent; slogan: SiteContent['slogan'] }
 
-// entrance: the words rise in turn
+// Entrance: the lines rise one after the other
 const rise = (delay: number) => ({ animationDelay: `${delay}s` })
 const enter = 'motion-safe:animate-rise'
 
-// Hero: the slogan on plain crimson, and people inside a fingerprint beside it. Runs by itself: nothing to press
+// Hero: the slogan beside photos inside a fingerprint
 export default function Hero({ hero, slogan }: Props) {
   const paths = usePaths()
 

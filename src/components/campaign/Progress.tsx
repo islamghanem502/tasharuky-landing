@@ -5,19 +5,19 @@ import { useLocale } from '@/i18n/locale'
 import { daysLeft, isOpen, left } from '@/lib/campaign'
 import { money } from '@/lib/format'
 
-// How far a campaign has come: its print, what was raised, what is left and until when
-export default function Progress({ c }: { c: Campaign }) {
+// Campaign progress: raised, still needed, supporters and days left
+export default function Progress({ campaign }: { campaign: Campaign }) {
   const { t } = useLocale()
   const { ref, seen } = useInView<HTMLDivElement>(0.4)
-  const days = daysLeft(c.ends)
-  const rest = isOpen(c) ? left(c) : 0
+  const days = daysLeft(campaign.ends)
+  const rest = isOpen(campaign) ? left(campaign) : 0
 
   return (
     <div ref={ref} className="@container flex items-center gap-4">
-      <PrintGauge campaign={c} on={seen} className="size-18 shrink-0" />
+      <PrintGauge campaign={campaign} on={seen} className="size-18 shrink-0" />
       <div className="min-w-0 tabular-nums">
         <p className="text-[15px]/[1.6]">
-          {t.raised} <b className="text-xl/none font-bold text-ink">{money(c.raised)}</b> {t.of} {money(c.target)}
+          {t.raised} <b className="text-xl/none font-bold text-ink">{money(campaign.raised)}</b> {t.of} {money(campaign.target)}
         </p>
         <p className="text-sm/[1.7]">
           {rest > 0 && (
@@ -26,7 +26,7 @@ export default function Progress({ c }: { c: Campaign }) {
               {' · '}
             </>
           )}
-          {t.donors(c.donors)}
+          {t.donors(campaign.donors)}
         </p>
         {days > 0 && <p className="text-sm/[1.7]">{t.daysLeft(days)}</p>}
       </div>

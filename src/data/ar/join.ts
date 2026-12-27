@@ -1,6 +1,6 @@
 import type { JoinPage } from '@/types/content'
 
-// Join page, Arabic. Draft text: the organization should confirm what it can offer.
+// Join page, Arabic. TODO: the organization confirms the text.
 export const joinPage: JoinPage = {
   lead: 'انضم إلينا',
   title: 'كن جزءًا من',

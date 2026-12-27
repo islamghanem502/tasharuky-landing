@@ -1,6 +1,6 @@
 import type { SectorsPage } from '@/types/content'
 
-// Fields page, English. Same fields as ar/sectors.ts.
+// Fields of work page, English
 export const sectorsPage: SectorsPage = {
   lead: 'What we do',
   title: 'Support aimed at',

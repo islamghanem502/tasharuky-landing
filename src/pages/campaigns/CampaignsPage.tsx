@@ -17,11 +17,11 @@ type Props = { site: SiteContent; page: PageContent; list: Campaign[] }
 
 const order: Record<Sort, (a: Campaign, b: Campaign) => number> = {
   near: (a, b) => pct(b) - pct(a),
-  ending: (a, b) => (a.ends ?? '9999').localeCompare(b.ends ?? '9999'), // no end date last
+  ending: (a, b) => (a.ends ?? '9999').localeCompare(b.ends ?? '9999'), // no end date: last
   need: (a, b) => left(b) - left(a),
 }
 
-// All campaigns, the open ones first, with field, search and sort kept in the address so a view can be shared
+// All campaigns, open ones first. Field, search and sort are kept in the URL.
 export default function CampaignsPage({ site, page, list }: Props) {
   useStaticMeta('campaigns')
   const { t } = useLocale()

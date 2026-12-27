@@ -1,4 +1,4 @@
-// WhatsApp's own logo in its own colours: the green bubble with its white edge and handset
+// WhatsApp logo in its own colours
 export default function WhatsAppLogo({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>

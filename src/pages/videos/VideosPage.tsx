@@ -12,7 +12,7 @@ import { useLocale } from '@/i18n/locale'
 
 type Props = { site: SiteContent; page: PageContent }
 
-// Field videos: the first one large, the rest in a grid; each loads from YouTube only when played
+// Videos: the first one large, the rest in a grid
 export default function VideosPage({ site, page }: Props) {
   useStaticMeta('videos')
   const { t } = useLocale()

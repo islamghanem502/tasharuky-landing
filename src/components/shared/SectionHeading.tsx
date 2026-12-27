@@ -4,8 +4,7 @@ import { cn } from '@/lib/utils'
 
 type Props = { id: string; heading: Heading; dark?: boolean; className?: string }
 
-// Heading of a section, the same everywhere: small line, title, text. The title is in the guide's two colours: blue, and its last words in crimson.
-// When the title needs two lines, it breaks before those words
+// Section heading: small line, title with its last words in crimson, and text
 export default function SectionHeading({ id, heading, dark, className }: Props) {
   return (
     <div className={className}>

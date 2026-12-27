@@ -1,6 +1,6 @@
 import type { HowItWorksPage } from '@/types/content'
 
-// How it works page, Arabic. To confirm with the organization: the commitments and the answers.
+// How it works page, Arabic. TODO: the organization confirms the commitments and answers.
 export const howItWorks: HowItWorksPage = {
   lead: 'آلية العمل',
   title: 'من عطائك',

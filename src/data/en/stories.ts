@@ -1,6 +1,6 @@
 import type { Campaign, CampaignDetails, StoriesPage } from '@/types/content'
 
-// Trial data: completed campaigns of the earlier project. Same ids, figures and photos as ar/stories.ts. `impact` is what the sum covered.
+// Completed campaigns, English. TODO: sample data, replace with the real ones.
 export const stories: Campaign[] = [
   {
     id: 8912,
@@ -71,7 +71,7 @@ export const storiesPage: StoriesPage = {
   },
 }
 
-// What each story's page shows
+// Story pages, by campaign id
 export const storyDetails: Record<number, CampaignDetails> = {
   '8656': {
     summary: 'Shelter tents that protect displaced families from cold and rain, and give them privacy and safety.',

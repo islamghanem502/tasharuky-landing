@@ -7,6 +7,7 @@ import SiteHeader from '@/components/layout/SiteHeader'
 import Button from '@/components/shared/Button'
 import NewsCard from '@/components/shared/NewsCard'
 import PostDate from '@/components/shared/PostDate'
+import SubHeading from '@/components/shared/SubHeading'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
@@ -14,7 +15,7 @@ import NotFoundPage from '@/pages/not-found/NotFoundPage'
 
 type Props = { site: SiteContent; list: NewsPost[] }
 
-// One post
+// One news post
 export default function NewsPostPage({ site, list }: Props) {
   const { id } = useParams()
   const post = list.find((p) => String(p.id) === id)
@@ -59,9 +60,7 @@ function PostView({ site, post, list }: { site: SiteContent; post: NewsPost; lis
         <section aria-labelledby="more-title" className="bg-ivory section-y">
           <div className="wrap">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <h2 id="more-title" className="text-2xl/[1.4] font-bold text-ink md:text-[28px]/[1.4]">
-                {t.relatedNews}
-              </h2>
+              <SubHeading id="more-title">{t.relatedNews}</SubHeading>
               <Button href={paths.news} variant="quiet" small>
                 {t.allNews}
               </Button>

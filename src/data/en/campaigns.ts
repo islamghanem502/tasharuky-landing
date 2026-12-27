@@ -1,7 +1,7 @@
 import type { Campaign, CampaignDetails, CampaignsPage } from '@/types/content'
 
-// Trial data: campaigns, sums and texts of the earlier project, to try the pages. The end dates are made up.
-// Same ids, figures and photos as ar/campaigns.ts.
+// Campaigns, English. TODO: sample data, replace with the real campaigns.
+// Keep ids, figures and photos the same as in ar/campaigns.ts.
 export const campaigns: Campaign[] = [
   {
     id: 8911,
@@ -81,7 +81,7 @@ export const campaignsPage: CampaignsPage = {
   text: 'Pick a field or search by name, and follow what each campaign has raised and what is left to reach its goal.',
 }
 
-// What each campaign's page shows. Gifts are sums from the campaign's unit price.
+// Campaign pages, by campaign id
 export const campaignDetails: Record<number, CampaignDetails> = {
   '8658': {
     summary: 'Complete food baskets for needy families in the Gaza Strip.',

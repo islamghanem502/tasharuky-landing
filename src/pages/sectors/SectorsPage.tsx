@@ -13,7 +13,7 @@ import { useLocale } from '@/i18n/locale'
 
 type Props = { site: SiteContent; page: PageContent }
 
-// The fields we work in, each one leading to its campaigns
+// Fields of work, each one linked to its campaigns
 export default function SectorsPage({ site, page }: Props) {
   useStaticMeta('sectors')
   const { t } = useLocale()

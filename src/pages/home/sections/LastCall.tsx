@@ -6,7 +6,7 @@ import MissingDot from './art/MissingDot'
 
 type Props = { call: LastCallContent }
 
-// The last call: one small card before the footer. The words and the button, beside the organization's name with a dot missing
+// Last call to action before the footer
 export default function LastCall({ call }: Props) {
   const paths = usePaths()
   const { ref, seen } = useInView<HTMLDivElement>(0.6)

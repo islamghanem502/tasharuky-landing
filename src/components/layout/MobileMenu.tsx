@@ -11,14 +11,14 @@ type Props = {
   site: SiteContent
   to: (href: string) => string // nav href -> address
   mark: (href: string) => 'page' | 'location' | undefined // aria-current of a link
-  inItem: (item: NavItem) => boolean // the page or section on screen is inside this item
+  inItem: (item: NavItem) => boolean // holds the current page or section
   onClose: () => void
 }
 
 const row = 'block rounded-full px-4 py-2.5 text-base/[1.6] font-semibold text-ink active:bg-ivory aria-[current]:bg-crimson aria-[current]:text-ivory'
 
-// Phone menu: a card that drops from the header's bar, over the dimmed page. The main pages come first as plain links, then
-// groups that fold open one at a time. The button to give and WhatsApp stay in sight under them. The dimmed page, Escape and the scroll lock live in SiteHeader.
+// Phone menu: a card under the header, with the main pages first, then groups that open one at a time.
+// Escape, the scroll lock and the dimmed page are in SiteHeader.
 export default function MobileMenu({ site, to, mark, inItem, onClose }: Props) {
   const { t } = useLocale()
   const lead = site.nav.filter((item) => item.lead).flatMap((item) => item.children ?? [])

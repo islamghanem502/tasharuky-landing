@@ -4,7 +4,7 @@ import { StaticRouter } from 'react-router'
 import App from '@/App'
 import { locales, type Locale } from '@/i18n/strings'
 
-// The home page as HTML, for scripts/prerender.mjs. The same tree as main.tsx.
+// Home page as HTML, for scripts/prerender.mjs. Keep the tree the same as in main.tsx.
 export const render = (locale: Locale) =>
   renderToString(
     <StrictMode>

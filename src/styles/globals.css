@@ -1,12 +1,12 @@
 @import 'tailwindcss';
 
-/* English page only: en:... */
+/* en: English pages */
 @custom-variant en (&:lang(en));
 
-/* Room for words and picture side by side: wider than tall, and not a small phone: side:... */
+/* side: room for text and picture side by side */
 @custom-variant side (@media (min-width: 40rem) and (min-aspect-ratio: 1/1));
 
-/* Two buttons in a narrow column: a very small phone, or half of a small window: tight:... */
+/* tight: narrow columns, on very small phones or in half of a small window */
 @custom-variant tight {
   @media (max-width: 379px) {
     @slot;
@@ -16,25 +16,23 @@
   }
 }
 
-/* Design tokens. Colours are the HEX values printed in the brand guide. */
+/* Design tokens. Colours are the HEX values of the brand guide. */
 @theme {
   /* main */
   --color-crimson: #ac1f47; /* development and sustainability */
-  --color-blue: #024d81; /* responsibility and integration: the logo, and titles and dots beside crimson */
+  --color-blue: #024d81; /* responsibility and integration: logo and titles */
   --color-charcoal: #414042; /* balance and neutrality: body text */
   /* secondary */
-  --color-gold: #f3b120; /* hope: accents, never text on light */
-  --color-turquoise: #009bdf; /* vitality: small touches */
-  --color-ivory: #faf6ee; /* warmth: quiet sections, print on dark */
+  --color-gold: #f3b120; /* hope: main buttons, never text on light */
+  --color-turquoise: #009bdf; /* vitality: not used yet */
+  --color-ivory: #faf6ee; /* warmth: quiet sections, text on dark */
   --color-page: #fcfcf8; /* clarity: page background */
-  /* dark shades, as the guide uses them at the foot of its pills */
-  --color-crimson-deep: #851132;
-  --color-coal: #2e2d2f; /* the guide's charcoal (#414042), a shade deeper: footer */
-  --color-gold-deep: #a8760b;
-  --color-ink: #2a2a2c;
-  --color-line: #e9e3d6;
+  /* extra */
+  --color-coal: #2e2d2f; /* footer, scrollbar */
+  --color-ink: #2a2a2c; /* titles */
+  --color-line: #e9e3d6; /* borders */
 
-  /* Shamel Family Sans is the brand font: it takes over once its files are added (see README) */
+  /* the brand font is Shamel Family Sans, see README */
   --font-sans: 'Shamel Family Sans', 'Alexandria Variable', system-ui, sans-serif;
 
   --shadow-soft: 0 1px 2px rgb(42 42 44 / 0.05), 0 14px 34px -18px rgb(42 42 44 / 0.28);
@@ -42,10 +40,10 @@
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* motion */
-  --animate-rise: rise 0.9s var(--ease-soft) both; /* words, in turn: set animation-delay */
-  --animate-next: next 2.4s ease-in-out infinite; /* the ridge whose turn it is */
-  --animate-beat: beat 0.9s ease-in-out; /* the heart of thanks, twice */
-  --animate-fade: fade 0.25s ease-out both; /* the dimmed page behind the phone menu */
+  --animate-rise: rise 0.9s var(--ease-soft) both; /* hero text */
+  --animate-next: next 2.4s ease-in-out infinite; /* next ridge of the progress */
+  --animate-beat: beat 0.9s ease-in-out; /* heart */
+  --animate-fade: fade 0.25s ease-out both; /* dimmed page behind the phone menu */
   --animate-drop: drop 0.3s var(--ease-soft) both; /* phone menu */
   @keyframes rise {
     from {
@@ -104,7 +102,7 @@
   }
 
   html {
-    /* a link to a section stops with its title just under the bar, not its whole top padding */
+    /* links to a section stop with its title just under the header */
     scroll-padding-top: calc(var(--nav-h) - var(--section-y) * 0.7);
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
@@ -116,7 +114,7 @@
   ::selection {
     @apply bg-gold text-ink;
   }
-  /* Scrollbar for a mouse: a square crimson thumb, on the footer's dark ground along the page. Phones keep their own */
+  /* Scrollbar, for a mouse only */
   @media (pointer: fine) {
     ::-webkit-scrollbar {
       width: 10px;
@@ -125,7 +123,7 @@
     ::-webkit-scrollbar-thumb {
       background: var(--color-crimson);
     }
-    /* the page's own bar, which browsers style from the body */
+    /* the bar of the page is styled on the body */
     body::-webkit-scrollbar {
       width: 12px;
     }
@@ -133,7 +131,7 @@
       background: var(--color-coal);
     }
     body::-webkit-scrollbar-thumb {
-      border-left: 2px solid var(--color-coal); /* keeps it apart from the crimson hero */
+      border-left: 2px solid var(--color-coal); /* gap beside the crimson hero */
     }
     ::-webkit-scrollbar-thumb:hover,
     ::-webkit-scrollbar-thumb:active {
@@ -177,15 +175,14 @@
   padding-block: var(--section-y);
 }
 
-/* A row that scrolls to the edges of the page, its first card in line with .wrap */
+/* Row that scrolls to the screen edges, its first card in line with .wrap */
 @utility bleed {
   --edge: max(var(--gutter), (100% - 1200px) / 2);
   padding-inline: var(--edge);
   scroll-padding-inline: var(--edge);
 }
 
-/* Corners in the curve of the identity's O, a little fuller than a circle's (measured on the dots of its pattern).
-   Browsers that cannot draw it keep round ones. o-corners-26, or o-corners-full for the O itself. */
+/* Corners in the curve of the logo's O: o-corners-26, or o-corners-full. Round where corner-shape is not supported. */
 @utility o-corners-* {
   border-radius: calc(--value(integer) * 1px);
   @supports (corner-shape: superellipse(1.22)) {
@@ -198,12 +195,12 @@
   corner-shape: superellipse(1.22);
 }
 
-/* A white sheet on the page: boxes, forms, lists */
+/* White box */
 @utility panel {
   @apply o-corners-26 border border-line bg-white shadow-soft;
 }
 
-/* Focus of a text box: its own edge turns the focus colour, with a soft glow against it, instead of a second line around it */
+/* Focus of a text field: its own border, with a soft glow */
 @utility focus-edge {
   &:focus-visible {
     outline-offset: -2px;
@@ -218,15 +215,14 @@
   }
 }
 
-/* Hover of a campaign's photo: one soft wave of light spreads from the print in its corner, once, and fades as it goes.
-   Goes on the photo's box; the card (`group/card`) sets it off. */
+/* Hover of a card (`group/card`): one wave of light over its photo, from the stamp in the corner */
 .touch-light {
   position: relative;
 }
 .touch-light::after {
   content: '';
   position: absolute;
-  inset-block-end: 2.25rem; /* the middle of the print */
+  inset-block-end: 2.25rem; /* centre of the stamp */
   inset-inline-end: 2.25rem;
   width: 260%;
   aspect-ratio: 1;

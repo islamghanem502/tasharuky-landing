@@ -9,16 +9,16 @@ type Props = {
   nav: NavItem[]
   to: (href: string) => string // nav href -> address
   mark: (href: string) => 'page' | 'location' | undefined // aria-current of a link
-  inItem: (item: NavItem) => boolean // the page or section on screen is inside this item
-  light: boolean // over a dark ground
+  inItem: (item: NavItem) => boolean // holds the current page or section
+  light: boolean // over a dark background
 }
 
-// where the pill sits; glide: move there, or appear in place
+// Position of the pill. glide: slide there, or just appear.
 type Pill = { x: number; w: number; on: boolean; glide: boolean }
 
 const row = 'relative block rounded-full px-2 py-2 text-[15px] font-medium whitespace-nowrap transition-colors duration-300 xl:px-5'
 
-// Desktop nav. The outlined pill of the brand pattern slides under the hovered or active link; groups open a drop-down.
+// Desktop nav: a pill slides under the hovered or active link, and groups open a drop-down
 export default function NavLinks({ nav, to, mark, inItem, light }: Props) {
   const [hovered, setHovered] = useState<string | null>(null)
   const [pill, setPill] = useState<Pill>({ x: 0, w: 0, on: false, glide: false })
@@ -26,7 +26,7 @@ export default function NavLinks({ nav, to, mark, inItem, light }: Props) {
   const { t } = useLocale()
   const target = hovered ?? nav.find(inItem)?.label
 
-  // back to the active link when the pointer leaves the links
+  // back to the active link when the pointer leaves
   useEffect(() => {
     const list = listRef.current
     const leave = () => setHovered(null)
@@ -42,14 +42,14 @@ export default function NavLinks({ nav, to, mark, inItem, light }: Props) {
       setPill((p) => (el ? { x: el.parentElement!.offsetLeft, w: el.offsetWidth, on: true, glide: glide && p.on } : { ...p, on: false, glide: false }))
     }
     place(true)
-    // widths change with fonts and screen size; skip the first call, which comes right away
+    // widths change with fonts and screen size; the first call comes right away, skip it
     let first = true
     const watch = new ResizeObserver(() => (first ? (first = false) : place(false)))
     watch.observe(list)
     return () => watch.disconnect()
   }, [target])
 
-  // A drop-down is open while it is hovered or holds the focus: letting go of the focus closes it
+  // a drop-down stays open while it has the focus: blur closes it
   const release = () => (document.activeElement as HTMLElement | null)?.blur()
   const onKey = (e: KeyboardEvent) => e.key === 'Escape' && release()
 
@@ -91,7 +91,7 @@ export default function NavLinks({ nav, to, mark, inItem, light }: Props) {
                     className="size-3 transition-transform duration-200 group-focus-within/menu:rotate-180 group-hover/menu:rotate-180"
                   />
                 </button>
-                {/* pt-3 keeps the pointer inside the group on its way down */}
+                {/* pt-3: keeps the pointer inside the group on its way down */}
                 <div className="invisible absolute start-0 top-full z-10 min-w-56 translate-y-1 pt-3 opacity-0 transition-[opacity,translate,visibility] duration-200 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100">
                   <ul className="grid gap-0.5 panel p-2 [--focus:var(--color-ink)]">
                     {item.children.map((c) => (

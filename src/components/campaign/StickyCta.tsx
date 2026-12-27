@@ -5,18 +5,18 @@ import { cn } from '@/lib/utils'
 type Props = {
   href: string
   label: string
-  hint: string // one short line beside the button, e.g. the progress
-  watch: string // id of the box this bar stands in for: the bar hides while that box is on screen
+  hint: string // short line beside the button
+  watch: string // id of the box it stands in for: hidden while that box is on screen
 }
 
-// Bottom bar with the main button, on phones and tablets only. It hides while the box it stands in for is in view.
+// Fixed bottom bar with the main button, on phones and tablets
 export default function StickyCta({ href, label, hint, watch }: Props) {
   const [covered, setCovered] = useState(false)
 
   useEffect(() => {
     const box = document.getElementById(watch)
     if (!box) return
-    // only the middle of the screen counts, so a box peeking in at the edge does not hide the bar
+    // only the middle of the screen counts
     const io = new IntersectionObserver(([entry]) => setCovered(entry.isIntersecting), { rootMargin: '-30% 0px -30% 0px' })
     io.observe(box)
     return () => io.disconnect()

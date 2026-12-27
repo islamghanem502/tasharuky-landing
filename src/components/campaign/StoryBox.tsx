@@ -6,8 +6,8 @@ import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { money } from '@/lib/format'
 
-// Beside a completed campaign, where an open one has its box to give: a card of thanks, and the way to the next campaign
-export default function StoryBox({ c }: { c: Campaign }) {
+// Thank-you card of a completed campaign, with a link to the open ones
+export default function StoryBox({ campaign }: { campaign: Campaign }) {
   const { t } = useLocale()
   const paths = usePaths()
 
@@ -24,16 +24,16 @@ export default function StoryBox({ c }: { c: Campaign }) {
       <p className="mt-1 text-[15px]/[1.7] text-ivory/90">{t.thanksForStory}</p>
       <p className="mt-4 flex items-baseline justify-center gap-2.5 text-[15px] tabular-nums">
         <span>
-          {t.raised} <b className="text-xl/none font-bold">{money(c.raised)}</b>
+          {t.raised} <b className="text-xl/none font-bold">{money(campaign.raised)}</b>
         </span>
         <span aria-hidden="true">·</span>
-        <span>{t.donors(c.donors)}</span>
+        <span>{t.donors(campaign.donors)}</span>
       </p>
       <Button href={paths.campaigns} variant="bright" className="mt-5 w-full justify-between">
         {t.joinNext}
       </Button>
       <div className="mt-1.5">
-        <ShareButton title={c.title} dark />
+        <ShareButton title={campaign.title} dark />
       </div>
     </section>
   )

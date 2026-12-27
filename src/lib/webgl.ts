@@ -1,4 +1,4 @@
-// Small helpers to paint a rectangle with a fragment shader
+// Small WebGL 2 helpers: a fragment shader drawn over a canvas
 
 const vertex = `#version 300 es
 in vec2 at;
@@ -6,7 +6,7 @@ void main() { gl_Position = vec4(at, 0., 1.); }`
 
 export type Painter<Name extends string> = { gl: WebGL2RenderingContext; at: Record<Name, WebGLUniformLocation | null>; paint: () => void; dispose: () => void }
 
-// Null when the browser has no WebGL 2, so the caller can fall back to a plain picture
+// Null without WebGL 2, so the caller can show a plain image
 export function createPainter<Name extends string>(canvas: HTMLCanvasElement, fragment: string, uniforms: readonly Name[]): Painter<Name> | null {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: false })
   if (!gl) return null
@@ -28,7 +28,7 @@ export function createPainter<Name extends string>(canvas: HTMLCanvasElement, fr
   }
   gl.useProgram(program)
 
-  // one triangle that covers the canvas
+  // one triangle over the whole canvas
   const buffer = gl.createBuffer()
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
@@ -47,7 +47,7 @@ export function createPainter<Name extends string>(canvas: HTMLCanvasElement, fr
   }
 }
 
-// Sizes the canvas to its box in device pixels, so nothing is ever scaled up. Returns the box and the scale.
+// Sizes the canvas to its box in device pixels
 export function fitCanvas(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext) {
   const scale = Math.min(window.devicePixelRatio, 2)
   const box = canvas.getBoundingClientRect()

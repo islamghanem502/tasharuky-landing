@@ -6,8 +6,8 @@ type Props = { photos: [Photo, Photo]; className?: string }
 const frame = 'absolute overflow-hidden o-corners-26 border-[6px] border-ivory bg-ivory lg:border-8'
 const image = 'size-full object-cover transition-[scale] duration-700 ease-soft hover:scale-[1.02] motion-reduce:transition-none'
 
-// Two photos, the first over a corner of the second, with two dots of the name behind them, in the two colours of the titles. Their places are the same in both languages:
-// the corner that is covered is the empty one of the second photo
+// Two photos, the first over a corner of the second, with a dot behind each. Not mirrored in English:
+// only that corner of the second photo is empty.
 export default function PhotoPair({ photos: [front, back], className }: Props) {
   return (
     <div className={cn('relative aspect-[6/5]', className)}>

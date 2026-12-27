@@ -4,11 +4,10 @@ import { cn } from '@/lib/utils'
 
 type Props = { photo: Photo; stamp: ReactNode; className?: string; children?: ReactNode }
 
-// The corner cut out of the photo for the print, in the curve of the identity's O: 80 square, the photo's edge rounded into it
+// The corner cut out of the photo, where the stamp sits
 const notch = 'M-1 103V0H0C0 14.2 7.8 22 22 22H36C64.4 22 80 37.6 80 66V80C80 94.2 87.8 102 102 102V103Z'
 
-// A campaign's photo, and what goes over it (`children`). Its lower corner is cut out, and the campaign's `stamp` goes into the gap.
-// Pointing at the card brings the photo a touch closer, and a soft light spreads over it from the stamp (`touch-light` in globals.css)
+// Campaign photo with a `stamp` in its cut corner (progress or heart). `children` go over the photo.
 export default function CampaignPhoto({ photo: { src, alt }, stamp, className, children }: Props) {
   return (
     <div className={cn('relative', className)}>
@@ -23,7 +22,7 @@ export default function CampaignPhoto({ photo: { src, alt }, stamp, className, c
         />
       </div>
       {children}
-      {/* the card's own colour, over the photo */}
+      {/* covers the corner with the colour of the card */}
       <svg
         aria-hidden="true"
         viewBox="0 0 102 102"

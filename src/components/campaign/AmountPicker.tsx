@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 
 type Props = { value: string; onChange: (value: string) => void }
 
-// Suggested amounts, and a box for any other. `value` is what the box holds, in dollars.
+// Preset amounts, and a field for any other. `value` is in dollars.
 export default function AmountPicker({ value, onChange }: Props) {
   const { t } = useLocale()
   const invalid = value !== '' && parseAmount(value) === null

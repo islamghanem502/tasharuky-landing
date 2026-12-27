@@ -1,6 +1,6 @@
 import type { NavLink, SiteContent } from '@/types/content'
 
-// Policy pages: in the drop-down and the footer. Text lives in policies.ts.
+// Policy links, for the menu and the footer
 const policies: NavLink[] = [
   { label: 'سياسة استرداد المساهمات', href: '/policies/refund' },
   { label: 'سياسة الخصوصية', href: '/policies/privacy' },
@@ -8,7 +8,7 @@ const policies: NavLink[] = [
   { label: 'سياسة مكافحة غسل الأموال', href: '/policies/aml' },
 ]
 
-// Site content, Arabic
+// Site content, Arabic: menu, footer and contact details
 export const site: SiteContent = {
   name: 'منظمة أثر الإنسانية',
   slogan: { lead: 'أَثَرٌ..', rest: 'مِنَ الإِحْسَانِ إِلَى الإِنْسَانِ' },
@@ -42,9 +42,8 @@ export const site: SiteContent = {
     },
     { label: 'تواصل معنا', href: '/contact' },
   ],
-  give: { label: 'اترك أثرك', short: 'اترك أثرك', href: '/campaigns' }, // pick a campaign first
-  // TODO: everything below is a stand-in to try the footer. The zeros, the example address and the links that stay on the
-  // footer are on purpose, so nobody is reached by mistake: replace them all with the organization's own before launch
+  give: { label: 'اترك أثرك', short: 'اترك أثرك', href: '/campaigns' },
+  // TODO: placeholders from here down, replace with the organization's details
   tagline: 'منظمة إنسانية غير ربحية، تصل بالعون إلى من يحتاجه، وتضع كرامته قبل كل شيء.',
   policies,
   contact: {

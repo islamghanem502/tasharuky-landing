@@ -50,5 +50,5 @@ const en: typeof ar = {
   ...enPolicies,
 }
 
-// Content per language, one file per page in data/ar and data/en
+// Content per language, one file per page
 export const content: Record<Locale, typeof ar> = { ar, en }

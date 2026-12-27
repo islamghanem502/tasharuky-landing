@@ -1,6 +1,7 @@
 import { CaretDown } from '@phosphor-icons/react'
 import Checkbox from '@/components/form/Checkbox'
-import Field, { fieldProps, inputClass } from '@/components/form/Field'
+import Field, { inputClass } from '@/components/form/Field'
+import TextField from '@/components/form/TextField'
 import { useLocale } from '@/i18n/locale'
 import type { Errors, Form, SetForm } from '@/lib/checkout'
 import type { DialCode } from '@/lib/countries'
@@ -8,33 +9,24 @@ import { cn } from '@/lib/utils'
 
 type Props = { form: Form; errors: Errors; codes: DialCode[]; set: SetForm }
 
-// Who gives: name, email, phone with its calling code, and a note
+// Supporter's details: name, email, phone and a note
 export default function DonorFields({ form, errors, codes, set }: Props) {
   const { t } = useLocale()
 
   return (
     <>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field id="name" label={t.fullName} error={errors.name}>
-          <input
-            {...fieldProps('name', errors.name)}
-            autoComplete="name"
-            value={form.name}
-            onChange={(e) => set('name', e.target.value)}
-            className={cn(inputClass, 'h-12')}
-          />
-        </Field>
-        <Field id="email" label={t.email} error={errors.email}>
-          <input
-            {...fieldProps('email', errors.email)}
-            type="email"
-            dir="ltr"
-            autoComplete="email"
-            value={form.email}
-            onChange={(e) => set('email', e.target.value)}
-            className={cn(inputClass, 'h-12')}
-          />
-        </Field>
+        <TextField id="name" label={t.fullName} autoComplete="name" value={form.name} error={errors.name} onChange={(v) => set('name', v)} />
+        <TextField
+          id="email"
+          label={t.email}
+          type="email"
+          dir="ltr"
+          autoComplete="email"
+          value={form.email}
+          error={errors.email}
+          onChange={(v) => set('email', v)}
+        />
       </div>
 
       <Checkbox checked={form.anonymous} onChange={(v) => set('anonymous', v)}>

@@ -1,52 +1,50 @@
-// A fingerprint pressed on the page, with a photo inside its ridges. The print is a picture of distances: how far each
-// point is from the edge of the nearest ridge. Pressing lets the ink spread by some distance, until the ridges meet.
+// Shader of the hero. uPrint stores the distance of every point to the nearest ridge; pressing widens the ridges until they meet.
 export const touch = `#version 300 es
 precision highp float;
 uniform vec2 uSize;     // canvas, device px
-uniform float uMirror;  // -1 on the English page: the print leans the other way
-uniform float uIn;      // 0 to 1: the first touch spreads from the core
-uniform float uPress;   // 0 to 1: from a light touch to the whole photo
-uniform float uSwap;    // 0 to 1: a new touch brings photo B
-uniform float uBeat;    // a small pulse while it rests
-uniform vec2 uFocusA, uFocusB; // middle of each photo's crop
+uniform float uMirror;  // -1 in English: leans the other way
+uniform float uIn;      // 0 to 1: the first touch
+uniform float uPress;   // 0 to 1: from thin ridges to the whole photo
+uniform float uSwap;    // 0 to 1: from photo A to photo B
+uniform float uBeat;    // pulse
+uniform vec2 uFocusA, uFocusB; // centre of each photo
 uniform sampler2D uPrint, uA, uB;
 out vec4 color;
 
 const vec3 gold = vec3(.953, .694, .125);
-const vec2 core = vec2(0., .25);          // where the finger touches first
-const float ratio = 1.2;                  // the print is taller than wide
+const vec2 core = vec2(0., .25);          // where the touch starts
+const float ratio = 1.2;                  // height to width
 
 float over(float front, float width) { return smoothstep(0., width, front); }
 
-// the small picture read as a smooth curve, so a large print has no corners
+// bicubic read, so the edges stay smooth at any size
 float distanceAt(vec2 uv) {
   vec2 n = vec2(textureSize(uPrint, 0)), x = uv * n - .5, f = fract(x);
   x -= f;
   vec2 g = 1. - f, w0 = g * g * g / 6., w3 = f * f * f / 6., w1 = 2. / 3. - .5 * f * f * (2. - f), w2 = 1. - w0 - w1 - w3;
   vec2 a = w0 + w1, b = w2 + w3, l = (x - .5 + w1 / a) / n, h = (x + 1.5 + w3 / b) / n;
   float v = a.y * (a.x * texture(uPrint, l).r + b.x * texture(uPrint, vec2(h.x, l.y)).r) + b.y * (a.x * texture(uPrint, vec2(l.x, h.y)).r + b.x * texture(uPrint, h).r);
-  return atanh(clamp(v * 2. - 1., -.99, .99)) * .1; // as the picture stores it
+  return atanh(clamp(v * 2. - 1., -.99, .99)) * .1; // undo the encoding of the picture
 }
 
 void main() {
-  // on the print: 1 is half its width
-  float size = uSize.x * .43; // leaves room around the print for the rings
+  float size = uSize.x * .43; // half the width of the print; the rest is room for the rings
   vec2 at = (vec2(gl_FragCoord.x, uSize.y - gl_FragCoord.y) - uSize * .5) / size;
-  at /= 1. + .035 * uPress; // pressing spreads the skin a little
+  at /= 1. + .035 * uPress; // grows a little when pressed
 
-  // the finger leans; the photo stays upright
+  // the print leans, the photo stays upright
   float c = cos(.16), s = sin(.16) * uMirror;
   vec2 q = vec2(c * at.x + s * at.y, (-s * at.x + c * at.y) / ratio);
   float oval = pow(pow(abs(q.x) / .97, 2.12) + pow(abs(q.y) / .98, 2.12), 1. / 2.12);
   float far = length((q - core) * vec2(1., ratio)) / 1.62; // 0 at the core, 1 at the farthest edge
 
-  // the new photo travels outwards from the core
+  // the new photo spreads from the core
   float swap = uSwap * 1.35 - far;
   float isB = over(swap, .05);
   vec2 shot = at * .5 / ratio;
   vec3 photo = mix(texture(uA, uFocusA + shot).rgb, texture(uB, uFocusB + shot).rgb, isB);
 
-  // how far the ink spreads here: thin lines first, a swell ahead of every new touch, then all of it inside a clean rim
+  // width of the ridges: thin, wider ahead of a new touch, then the whole oval
   float landed = over(uIn * 1.45 - far, .42);
   float swell = exp(-pow((swap - .02) / .085, 2.)) * step(.001, uSwap) * step(uSwap, .999);
   float press = over(uPress * 1.55 - far, .55);
@@ -56,14 +54,14 @@ void main() {
   float soft = max(fwidth(d) * .8, .5 / size);
   float ink = 1. - smoothstep(-soft, soft, d);
 
-  // gold: on the front of a touch, then a line that runs around the print as it becomes whole
+  // gold: on the front of a touch, and a line around the whole print
   float px = fwidth(oval);
   float first = exp(-pow((uIn * 1.45 - far - .10) / .10, 2.)) * step(uIn, .999);
   vec3 fill = mix(photo, gold, clamp(max(swell, first) * 1.15, 0., 1.));
   float turn = fract(atan(q.x, -q.y) / 6.2831853 + .5);
   float line = (1. - smoothstep(1.2 * px, 2.6 * px, abs(oval - 1.004))) * smoothstep(0., .04, uPress * 1.06 - turn) * step(.002, uPress);
 
-  // the trace: rings that leave the print with each touch and fade
+  // rings that leave the print with each touch
   float ring = 0.;
   float t = max(uIn < .999 ? uIn : 0., uSwap);
   for (int i = 0; i < 2; i++) {

@@ -3,7 +3,7 @@ import { Check, ShareNetwork } from '@phosphor-icons/react'
 import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 
-// Share the page with the phone's share sheet, or copy its link
+// Opens the phone's share sheet, or copies the link
 export default function ShareButton({ title, label, dark }: { title: string; label?: string; dark?: boolean }) {
   const { t } = useLocale()
   const [copied, setCopied] = useState(false)
@@ -16,7 +16,7 @@ export default function ShareButton({ title, label, dark }: { title: string; lab
       setCopied(true)
       setTimeout(() => setCopied(false), 2400)
     } catch {
-      // closed the share sheet, or no clipboard access: nothing to do
+      // share sheet closed, or no clipboard access
     }
   }
 

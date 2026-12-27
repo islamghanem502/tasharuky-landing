@@ -2,6 +2,8 @@ import { useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router'
 import type { ContactPage as PageContent, SiteContent, Topic } from '@/types/content'
 import Field, { fieldProps, inputClass } from '@/components/form/Field'
+import FormError from '@/components/form/FormError'
+import TextField from '@/components/form/TextField'
 import PageHero from '@/components/layout/PageHero'
 import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
@@ -18,17 +20,17 @@ type Props = { site: SiteContent; page: PageContent; onSend: SendContact }
 
 type Errors = Partial<Record<'name' | 'email' | 'message', string>>
 
-// Contact: a message form beside the organization's details. The message goes through `onSend`.
+// Contact form beside the contact details. The message is sent with `onSend`.
 export default function ContactPage({ site, page, onSend }: Props) {
   useStaticMeta('contact')
   const { t, locale } = useLocale()
-  // ?topic=volunteer opens the form with a first line already in the message
+  // ?topic=volunteer fills the message with its text
   const start = page.topics[useSearchParams()[0].get('topic') as Topic] ?? ''
   const blank = { name: '', email: '', message: start }
   const [form, setForm] = useState(blank)
   const [errors, setErrors] = useState<Errors>({})
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
-  // A field's error goes away as soon as it is edited
+  // editing a field clears its error
   const set = (key: keyof typeof form, value: string) => {
     setForm((f) => ({ ...f, [key]: value }))
     setErrors((e) => ({ ...e, [key]: undefined }))
@@ -75,26 +77,17 @@ export default function ContactPage({ site, page, onSend }: Props) {
             ) : (
               <form onSubmit={submit} noValidate className="grid gap-4 panel p-5 sm:p-7">
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <Field id="name" label={t.fullName} error={errors.name}>
-                    <input
-                      {...fieldProps('name', errors.name)}
-                      autoComplete="name"
-                      value={form.name}
-                      onChange={(e) => set('name', e.target.value)}
-                      className={cn(inputClass, 'h-12')}
-                    />
-                  </Field>
-                  <Field id="email" label={t.email} error={errors.email}>
-                    <input
-                      {...fieldProps('email', errors.email)}
-                      type="email"
-                      dir="ltr"
-                      autoComplete="email"
-                      value={form.email}
-                      onChange={(e) => set('email', e.target.value)}
-                      className={cn(inputClass, 'h-12')}
-                    />
-                  </Field>
+                  <TextField id="name" label={t.fullName} autoComplete="name" value={form.name} error={errors.name} onChange={(v) => set('name', v)} />
+                  <TextField
+                    id="email"
+                    label={t.email}
+                    type="email"
+                    dir="ltr"
+                    autoComplete="email"
+                    value={form.email}
+                    error={errors.email}
+                    onChange={(v) => set('email', v)}
+                  />
                 </div>
                 <Field id="message" label={t.yourMessage} error={errors.message}>
                   <textarea
@@ -106,11 +99,7 @@ export default function ContactPage({ site, page, onSend }: Props) {
                     className={cn(inputClass, 'py-3')}
                   />
                 </Field>
-                {state === 'failed' && (
-                  <p role="alert" className="rounded-2xl bg-crimson/[.07] px-4 py-3 text-[15px] font-semibold text-crimson">
-                    {t.sendFailed}
-                  </p>
-                )}
+                {state === 'failed' && <FormError>{t.sendFailed}</FormError>}
                 <Button type="submit" disabled={state === 'sending'} className="sm:justify-self-start">
                   {state === 'sending' ? t.sending : t.sendMessage}
                 </Button>

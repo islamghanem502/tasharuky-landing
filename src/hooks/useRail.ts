@@ -10,8 +10,7 @@ const stepOf = (ul: HTMLElement) => {
 // How far the row can scroll
 const endOf = (ul: HTMLElement) => ul.scrollWidth - ul.clientWidth
 
-// A row that scrolls sideways, one card at a time: how many places it can stop at, where it is, and a way to move it.
-// Right to left, scrollLeft counts down from zero.
+// Horizontal row of cards: the current stop, how many there are, and goTo(). In RTL scrollLeft is negative.
 export function useRail<T extends HTMLElement>() {
   const ref = useRef<T>(null)
   const reduce = useReducedMotion()
@@ -24,11 +23,11 @@ export function useRail<T extends HTMLElement>() {
       const step = stepOf(ul)
       const end = endOf(ul)
       const at = Math.abs(ul.scrollLeft)
-      const pages = Math.max(0, Math.ceil(end / step - 0.05)) + 1 // a last part of a step is a stop too
+      const pages = Math.max(0, Math.ceil(end / step - 0.05)) + 1 // a partial last step counts
       const page = at >= end - 2 ? pages - 1 : Math.min(pages - 1, Math.round(at / step))
       setState((cur) => (cur.page === page && cur.pages === pages ? cur : { page, pages }))
     }
-    const size = new ResizeObserver(track) // also runs once at the start
+    const size = new ResizeObserver(track) // also runs on mount
     size.observe(ul)
     ul.addEventListener('scroll', track, { passive: true })
     return () => {

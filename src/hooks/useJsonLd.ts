@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-// Structured data (schema.org) for pages that share one HTML file. Added to the head while the page is open.
+// Adds structured data (schema.org) to the head while the page is open
 export function useJsonLd(data: object | null) {
   const json = data ? JSON.stringify(data) : ''
   useEffect(() => {

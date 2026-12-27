@@ -1,17 +1,16 @@
 import { useEffect, useRef } from 'react'
 import { useLocation, useNavigationType } from 'react-router'
 
-// Where each visited page was scrolled to, so Back returns to the same spot
+// Scroll position of every visited page
 const seen = new Map<string, number>()
 
-// Scroll after moving between pages: to the top for a new page, to the #section when the address has one, and back to the
-// old spot on Back and Forward. Changing only the query (a filter) keeps the place; a #link inside a page is the browser's.
+// Scroll on navigation: top for a new page, the #section if there is one, and the old position on Back and Forward
 export default function ScrollManager() {
   const { pathname, hash, key } = useLocation()
   const type = useNavigationType()
   const entry = key + hash
   const current = useRef(entry)
-  const shown = useRef<string | null>(null) // the page on screen, none at first
+  const shown = useRef<string | null>(null) // the current page, null at first
 
   useEffect(() => {
     history.scrollRestoration = 'manual'
@@ -26,7 +25,7 @@ export default function ScrollManager() {
     current.current = entry
 
     if (hash && before !== pathname) {
-      // the section may be drawn a frame later than the page
+      // the section may render a frame later
       let tries = 0
       const find = () => {
         const el = document.getElementById(decodeURIComponent(hash.slice(1)))
@@ -35,10 +34,10 @@ export default function ScrollManager() {
       }
       find()
     } else if (!hash && before !== null) {
-      // the first page opens at its top by itself, and may be scrolled already
+      // not on the first load: the browser does it
       window.scrollTo({ top: type === 'POP' ? (seen.get(entry) ?? 0) : 0, behavior: 'instant' })
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new page or section scrolls, not a new query
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a new query keeps the position
   }, [pathname, hash])
 
   return null

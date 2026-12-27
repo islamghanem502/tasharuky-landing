@@ -3,11 +3,11 @@ import { cn } from '@/lib/utils'
 
 type Props = { seen: boolean; className?: string }
 
-// A dot in the curve of the identity's O (a superellipse), around 0 0
+// A dot in the shape of the O of the logo (a superellipse), centred on 0 0
 const dot = (r: number) => `M0 ${-r}C${0.72 * r} ${-r} ${r} ${-0.72 * r} ${r} 0S${0.72 * r} ${r} 0 ${r}S${-r} ${0.72 * r} ${-r} 0S${-0.72 * r} ${-r} 0 ${-r}Z`
 
-// The word "أثر", one dot short. The missing dot fills in when the button of the card (`group/call`) is pointed at or focused.
-// Touch screens have no pointing: there it fills in once the card is seen
+// The word "أثر" with a dot missing. It fills in when the button of the card (`group/call`) is hovered or focused;
+// on touch screens, once the card is seen.
 export default function MissingDot({ seen, className }: Props) {
   return (
     <svg aria-hidden="true" viewBox="0 -1084 1060 1368" className={cn('block h-auto', className)}>
@@ -17,7 +17,7 @@ export default function MissingDot({ seen, className }: Props) {
         <path d={dot(80)} transform="translate(540 -690)" />
       </g>
 
-      {/* the empty place, then the dot that fills it */}
+      {/* the empty dot, then the one that fills it */}
       <g transform="translate(630 -864)">
         <path d={dot(74)} className="fill-gold/15 stroke-gold" strokeWidth="13" strokeDasharray="33 25" />
         <path

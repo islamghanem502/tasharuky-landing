@@ -1,5 +1,4 @@
-// After the build: writes the home page's HTML into each language's page, so the words show before the script loads,
-// and search engines can read them. Also asks for that language's font at once.
+// Runs after the build: puts the home page into its HTML files, so it shows before the script loads, and preloads the font
 import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { build } from 'vite'

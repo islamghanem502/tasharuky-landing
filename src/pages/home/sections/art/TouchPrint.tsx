@@ -6,13 +6,13 @@ import { touch } from './touch.glsl'
 
 type Props = { photos: HeroPhoto[] }
 
-// One round per photo, in seconds: a light touch, pressing until the photo is whole, then lifting, and a new touch
+// One round per photo, in seconds
 const time = { light: 0.8, press: 1.4, whole: 3.6, lift: 1.2, touch: 1.7 }
 const round = Object.values(time).reduce((a, b) => a + b)
-const lift = time.light + time.press + time.whole // when the print starts to lift
-const landing = 1.4 // s, the very first touch: both faces are whole 3.6 s after the page opens
+const lift = time.light + time.press + time.whole
+const landing = 1.4 // s, the first touch
 
-// Middle of each photo's crop, so that both faces stay inside the print once it is whole
+// Centre of each photo, so the faces stay inside the print
 const focus: Record<HeroPhoto['id'], [x: number, y: number]> = { dignity: [0.51, 0.5], mercy: [0.56, 0.5], growth: [0.54, 0.5] }
 
 const uniforms = ['uSize', 'uMirror', 'uIn', 'uPress', 'uSwap', 'uBeat', 'uFocusA', 'uFocusB', 'uPrint', 'uA', 'uB'] as const
@@ -21,7 +21,7 @@ const ease = (x: number) => {
   const t = Math.min(Math.max(x, 0), 1)
   return t * t * (3 - 2 * t)
 }
-// two soft beats, like a pulse under the skin
+// two soft beats, like a pulse
 const beat = (t: number) => Math.exp(-(((t % 1.4) - 0.2) ** 2) / 0.008) + 0.6 * Math.exp(-(((t % 1.4) - 0.48) ** 2) / 0.01)
 
 const load = (src: string) =>
@@ -32,13 +32,12 @@ const load = (src: string) =>
     img.src = src
   })
 
-// A whole fingerprint that is pressed on the page: it spreads from the point of touch, and the harder it presses the
-// wider its ridges grow, until they meet and the photo is whole. Runs by itself. Without WebGL the photo stands alone, and a
-// device too slow to keep it moving gets the print as a still picture.
+// Photos inside a fingerprint: its ridges grow until the photo is whole, then a new touch brings the next one.
+// A slow device or reduced motion gets a still picture; without WebGL, a plain photo.
 export default function TouchPrint({ photos }: Props) {
   const ref = useRef<HTMLCanvasElement>(null)
   const [plain, setPlain] = useState(false)
-  const [life, setLife] = useState(0) // counts up when the browser gives the canvas back
+  const [life, setLife] = useState(0) // goes up to start again after a lost canvas
   const reduced = useReducedMotion()
 
   useEffect(() => {
@@ -58,10 +57,10 @@ export default function TouchPrint({ photos }: Props) {
     let gone = false
     let taken = false
     let still = reduced
-    let last = 0 // when the frame before was drawn
-    let pace = 16 // ms between two frames, on average
+    let last = 0 // time of the last frame
+    let pace = 16 // average ms per frame
 
-    // phones may take the canvas away while the page is in the background: allow its return, and start again then
+    // phones may drop the canvas in the background: start again when it is back
     const lost = (e: Event) => {
       e.preventDefault()
       taken = true
@@ -78,7 +77,7 @@ export default function TouchPrint({ photos }: Props) {
       gl.bindTexture(gl.TEXTURE_2D, texture)
     }
 
-    // Under 20 frames a second for a second or two: no graphics card, or a very old phone. One long wait (another tab) does not count
+    // false under 20 frames per second, on average
     const keepsUp = (now: number) => {
       if (last) pace += (Math.min(now - last, 250) - pace) * 0.06
       last = now
@@ -109,7 +108,7 @@ export default function TouchPrint({ photos }: Props) {
       gl.uniform2f(u.uSize, canvas.width, canvas.height)
       if (still) draw(0)
     })
-    // stop drawing once the hero is out of sight
+    // draw only while the hero is in view
     const watch = new IntersectionObserver(([entry]) => {
       const was = visible
       visible = entry.isIntersecting
@@ -145,7 +144,7 @@ export default function TouchPrint({ photos }: Props) {
       cancelAnimationFrame(frame)
       size.disconnect()
       watch.disconnect()
-      if (taken) return // everything on it went with it
+      if (taken) return // nothing left to delete
       textures.forEach((texture) => gl.deleteTexture(texture))
       dispose()
     }

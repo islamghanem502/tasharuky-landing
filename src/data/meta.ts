@@ -1,7 +1,7 @@
 import type { Locale } from '@/i18n/strings'
 
-// Title and description of every page that has its own HTML, per language. The page sets them on screen (usePageMeta);
-// scripts/pages.mjs writes them into the HTML, and the home page's own two files carry the same text (tested).
+// Title and description of the pages with a fixed address. Used by usePageMeta and scripts/pages.mjs.
+// The home page repeats them in index.html and en/index.html.
 export type PageKey = 'home' | 'campaigns' | 'stories' | 'sectors' | 'how-it-works' | 'news' | 'videos' | 'join' | 'contact'
 
 type Meta = { title: string; description: string }

@@ -1,6 +1,6 @@
 import type { NewsPage, NewsPost } from '@/types/content'
 
-// News page intro, English
+// News page, English
 export const newsPage: NewsPage = {
   lead: 'News',
   title: 'Latest',
@@ -8,7 +8,7 @@ export const newsPage: NewsPage = {
   text: 'What we see on the ground, and what we bring to displaced and affected families.',
 }
 
-// Trial news from the earlier project, newest first. Same ids, figures and photos as ar/news.ts.
+// Newest first. TODO: sample data, replace with the real news.
 export const news: NewsPost[] = [
   {
     id: 355,
