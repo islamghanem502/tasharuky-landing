@@ -92,7 +92,7 @@ From the brand guide. Tokens are in `src/styles/globals.css`.
 - **Logo** (`components/brand/Logo`): never mirrored or recoloured.
 - **Corners** (`o-corners-26`, `o-corners-full`): the curve of the O in the logo.
 - **Progress** (`PrintGauge`): the seven ridges of the logo, one for every seventh of the goal.
-- **Font:** Shamel Family Sans is the brand font. Alexandria stands in for now.
+- **Fonts:** Shamel Family Sans, Book and Bold (`public/fonts/`), for Arabic and digits. Alexandria for Latin letters and the English pages. Shamel is licensed to the organization: do not reuse the files elsewhere.
 
 ## Photos
 
