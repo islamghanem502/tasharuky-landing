@@ -12,14 +12,14 @@ export default function About({ about }: Props) {
   return (
     <section id="about" aria-labelledby="about-title" className="overflow-hidden bg-ivory section-y max-lg:pb-6 lg:pb-10">
       {/* phones: words, button, picture, then the vision and mission, so the way to give stays on the first screen */}
-      <div className="wrap grid gap-x-4 lg:grid-cols-[6fr_7fr] lg:grid-rows-[1fr_auto_auto_auto_1fr]">
+      <div className="wrap grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_46%] lg:grid-rows-[1fr_auto_auto_auto_1fr]">
         <SectionHeading id="about-title" heading={about} className="lg:row-start-2" />
 
         <Button href={paths.link(about.cta.href)} className="mt-6 justify-self-start lg:col-start-1 lg:row-start-4">
           {about.cta.label}
         </Button>
 
-        {/* on plain white, multiplied onto the section's ivory */}
+        {/* on plain white, multiplied onto the section's ivory; as tall as the words beside it */}
         <img
           src={about.photo.src}
           alt={about.photo.alt}
