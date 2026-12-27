@@ -4,7 +4,7 @@ import type { HomeContent } from '@/types/content'
 export const home: HomeContent = {
   hero: {
     text: 'We go beyond handing out aid and answering the need of the moment, to real and lasting change in people’s lives.',
-    primary: { label: 'Leave your mark', href: '#campaigns' },
+    primary: { label: 'Browse campaigns', href: '/campaigns' },
     secondary: { label: 'Who we are', href: '#about' },
     // generated pictures, one per value of the guide: replace with the organization's own photos when they have them
     photos: [
@@ -50,7 +50,7 @@ export const home: HomeContent = {
       src: '/images/about/print-land.webp',
       alt: 'The logo’s print as a crimson land with people on it: a father holds his daughter in a blanket beside a basket of bread, a man fills a water can while a boy drinks, a volunteer kneels by a mother and her baby at a tent, a father with a backpack leads his daughter to a lit house where a mother waits, a grandfather and his grandson plant an olive tree',
     },
-    cta: { label: 'Leave your mark', href: '#campaigns' },
+    cta: { label: 'How we work', href: '/how-it-works' },
   },
   // TODO: confirm the four fields with the organization.
   fields: {
@@ -58,7 +58,6 @@ export const home: HomeContent = {
     title: 'Where there is need,',
     accent: 'there is impact',
     text: 'We stand with families in four fields, from today’s meal to a warm winter.',
-    cta: { label: 'Leave your mark', href: '#campaigns' },
     list: [
       {
         id: 'food',
@@ -106,6 +105,6 @@ export const home: HomeContent = {
   call: {
     title: ['Your dot', 'completes it'],
     text: '“أثر” means impact. Choose a campaign, and leave yours in someone’s life.',
-    cta: { label: 'Give now', href: '#campaigns' },
+    cta: { label: 'Give now', href: '/campaigns' },
   },
 }

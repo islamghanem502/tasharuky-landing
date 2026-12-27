@@ -48,7 +48,7 @@ function PostView({ site, post, list }: { site: SiteContent; post: NewsPost; lis
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
               <Button href={paths.campaigns} small>
-                {t.leaveImpact}
+                {t.browseCampaigns}
               </Button>
               <ShareButton title={post.title} label={t.shareNews} />
             </div>

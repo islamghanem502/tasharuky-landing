@@ -4,7 +4,7 @@ import type { HomeContent } from '@/types/content'
 export const home: HomeContent = {
   hero: {
     text: 'نتجاوز تقديم المساعدات والاستجابة للاحتياجات الآنية، نحو إحداث تغيير حقيقي ومستدام في حياة الإنسان.',
-    primary: { label: 'اترك أثرك', href: '#campaigns' },
+    primary: { label: 'تصفّح الحملات', href: '/campaigns' },
     secondary: { label: 'تعرّف علينا', href: '#about' },
     // generated pictures, one per value of the guide: replace with the organization's own photos when they have them
     photos: [
@@ -36,7 +36,7 @@ export const home: HomeContent = {
       src: '/images/about/print-land.webp',
       alt: 'بصمة الشعار أرضًا قرمزية عليها ناس: أب يضمّ طفلته في بطانية وبجانبهما سلة خبز، ورجل يملأ جركن ماء وطفل يشرب، ومتطوع بجانب أم ورضيعها أمام خيمة، وأب يحمل حقيبة ظهر ويمسك بيد ابنته نحو بيت مضيء تنتظرهما أم على بابه، وجدّ وحفيده يزرعان زيتونة',
     },
-    cta: { label: 'اترك أثرك', href: '#campaigns' },
+    cta: { label: 'كيف نعمل', href: '/how-it-works' },
   },
   // TODO: confirm the four fields with the organization.
   fields: {
@@ -44,7 +44,6 @@ export const home: HomeContent = {
     title: 'حيث تكون الحاجة،',
     accent: 'يكون الأثر',
     text: 'نقف مع الأسر في أربعة مجالات، من لقمة اليوم إلى دفء الشتاء.',
-    cta: { label: 'اترك أثرك', href: '#campaigns' },
     list: [
       {
         id: 'food',
@@ -89,6 +88,6 @@ export const home: HomeContent = {
   call: {
     title: ['نقطة منك،', 'ويكتمل الأثر'],
     text: 'اختر حملة، واترك أثرًا في حياة إنسان.',
-    cta: { label: 'اترك أثرك', href: '#campaigns' },
+    cta: { label: 'اترك أثرك', href: '/campaigns' },
   },
 }

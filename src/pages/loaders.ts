@@ -19,7 +19,7 @@ export function preloadPages() {
   // someone who saves data keeps the files unfetched until they are needed
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
   if (saveData) return
-  const run = () => Object.values(loaders).forEach((load) => void load())
+  const run = () => Object.values(loaders).forEach((load) => load().catch(() => {})) // a lost file matters only once its page is opened
   if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 4000 })
   else setTimeout(run, 1500)
 }

@@ -134,7 +134,7 @@ function Checkout({ site, c, gifts, onDonate }: CheckoutProps) {
                       </p>
                     )}
                     <Button type="submit" disabled={state === 'sending'} className="justify-between sm:justify-self-start">
-                      {state === 'sending' ? t.paying : amount !== null ? t.contributeAmount(money(amount)) : t.leaveImpact}
+                      {state === 'sending' ? t.paying : amount !== null ? t.contributeAmount(money(amount)) : t.giveNow}
                     </Button>
                     <p className="flex items-center gap-2 text-sm">
                       <ShieldCheck aria-hidden="true" className="size-5 shrink-0 text-crimson" />

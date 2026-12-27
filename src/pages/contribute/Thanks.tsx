@@ -30,7 +30,7 @@ export default function Thanks({ c, amount, reference }: Props) {
       </p>
       <div className="mt-5 flex flex-wrap justify-center gap-3">
         <Button href={paths.campaigns} small>
-          {t.browseCampaigns}
+          {t.otherCampaigns}
         </Button>
         <Button href={paths.stories} variant="quiet" className="h-12">
           {t.stories}

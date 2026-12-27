@@ -86,7 +86,7 @@ From the brand guide. The symbol is a fingerprint (human dignity) inside the let
 - **Large print** (`LargePrint`): always bleeds off a bottom corner, as in the guide.
 - **Pills and dots** (`PillPattern`): the guide's pattern. The site's shapes follow it: buttons, name pills.
 - **Corners** (`o-corners-26`, `o-corners-full`): the curve of the O the logo is built on, measured on the pattern's dots, a little fuller than a circle's. Drawn with CSS `corner-shape`; browsers without it get plain round corners. With the pattern's thin gold line it makes the edge of the campaign card.
-- **Font:** the guide asks for Shamel Family Sans, which needs its licensed files. Until then Alexandria stands in. To switch: add the files to `public/fonts/` and their `@font-face` rules (`font-family: 'Shamel Family Sans'`) to `globals.css`; it is already first in `--font-sans`.
+- **Font:** the guide asks for Shamel Family Sans, a paid font by Fahd Al Fraikh (all rights reserved; sold on his store, fahdalfraikh.sellfy.store, as "Shamel Sans"), so only the organization's own licensed files may go in: Light, Book, Medium and Bold. Until then Alexandria stands in. To switch: add the files to `public/fonts/` and their `@font-face` rules (`font-family: 'Shamel Family Sans'`) to `globals.css`; it is already first in `--font-sans`.
 
 ## Sizes
 
@@ -102,17 +102,17 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
 
 ## Home page
 
-- **Hero** (`Hero`, with `art/TouchPrint` and its shader in `touch.glsl`): plain crimson, and everything runs by itself: nothing to press. With reduced motion it is a still picture.
+- **Hero** (`Hero`, with `art/TouchPrint` and its shader in `touch.glsl`): plain crimson, and everything runs by itself: nothing to press. With reduced motion, or on a device too slow to keep it moving, it is a still picture.
   - A whole fingerprint is pressed on the page. The ink spreads from its ridges until they meet and the photo is whole; then it draws back, and a new touch brings the next photo.
   - `public/images/hero/print.webp` stores, for each point, the distance to the nearest ridge (middle grey is the edge, lighter is outside), so it must stay lossless. The print was generated for the site and is not a drawing from the guide: to approve with the organization.
   - Photos (`hero.photos`, files in `public/images/hero/`) are square. They are generated pictures, not the organization's work.
 - **Campaigns** (`Campaigns`): one `components/campaign/CampaignCard` each, in a row that scrolls sideways (`components/shared/Rail`: swipe, arrows or the marks under it), and a button to the page of all campaigns. The card says little: photo, print, category, donors, title, one line of sums and two buttons; the description waits for the campaign's page. `PrintGauge` is the progress, stamped into a corner cut out of the photo (`CampaignPhoto`), in one colour on every card, less than a quarter of its width: the logo's seven ridges, one lit for every seventh of the goal, from the core out; the ridge whose turn it is beats softly. Pointing at a card brings its photo a touch closer, sends one soft wave of light over it from the print (`touch-light`), and lights that ridge.
   - Trial data: campaigns, sums and photos of the earlier project (`archive/gayth-alkhayre`), to test the cards. Replace the list in `data/*/campaigns.ts` and `public/images/campaigns/` when the organization sends its own.
   - Photos are 3:2, at least 840 px wide; the card shows them at 5:3, so nothing important should touch the top or bottom edge. The trial ones are small parts of posters, cut free of the other organization's logo, so they are a little soft.
-- **About**: who they are, in two halves: the words, vision, mission and the way to give, beside the logo's print as a crimson land with small people on it.
+- **About**: who they are, in two halves: the words, vision, mission and a way to how they work, beside the logo's print as a crimson land with small people on it.
   - `public/images/about/print-land.webp` is generated, on plain white, and is not a photo of their work. It multiplies onto the section, so it has no frame and was not cut out.
   - The words are to confirm with the organization. Where they work and since when are not received yet, so the section does not say.
-- **Fields**: what they do, in words only: four fields with an icon each. Rows on phones, columns on computers. To confirm with the organization.
+- **Fields**: what they do, in words only: four fields with an icon each, leading to their campaigns. Rows on phones, columns on computers. To confirm with the organization.
 - **Our promise** (`OurPromise`, `#promise`): three commitments beside two photos (`art/PhotoPair`: one over the other, with two dots of the name behind them), in place of numbers and stories that a new organization does not have yet. When it has them, they go here. The guide itself calls the name a promise; the three are to confirm with the organization, above all "we tell you about it".
   - Photos (`promise.photos`, files in `public/images/promise/`): the front one is square, the one behind is 4:5 and loses its top left corner. They are generated pictures, not the organization's work.
 - **Last call** (`LastCall`): one small crimson card, so the page ends in the colour it opens with. The drawing is the word "أثر" with one dot of its ث missing (`art/MissingDot`); it fills in when the button is pointed at (on touch screens, once the card is seen). The word is the organization's name, so the English page keeps it.
@@ -132,5 +132,5 @@ Set once in `globals.css` (`--nav-h`, `--section-y`) and `SectionHeading`, for e
 - Pages and sections get their data as props. No fetching inside pages.
 - Styling is Tailwind only; tokens live in `@theme` in `src/styles/globals.css`.
 - Motion is CSS first. Respect reduced motion.
-- The site asks people to leave an impact ("اترك أثرك"), never to donate: the word is not used in either language (tested).
+- The site asks people to leave an impact, never to donate: the word is not used in either language (tested). "اترك أثرك" (menu, last card, footer) always opens the campaigns page; a button that leads to the payment says "ساهم الآن".
 - Comments in English, short.

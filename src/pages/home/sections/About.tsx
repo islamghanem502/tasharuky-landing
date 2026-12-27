@@ -5,17 +5,17 @@ import { usePaths } from '@/hooks/usePaths'
 
 type Props = { about: AboutContent }
 
-// Who they are, in two halves: the words, their vision and mission and the way to give, beside the logo's print as a crimson land with small people on it.
+// Who they are, in two halves: the words, their vision and mission and a way to how they work, beside the logo's print as a crimson land with small people on it.
 export default function About({ about }: Props) {
   const paths = usePaths()
 
   return (
     <section id="about" aria-labelledby="about-title" className="overflow-hidden bg-ivory section-y max-lg:pb-6 lg:pb-10">
-      {/* phones: words, button, picture, then the vision and mission, so the way to give stays on the first screen */}
+      {/* phones: words, button, picture, then the vision and mission, so the picture is not left for the end */}
       <div className="wrap grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_46%] lg:grid-rows-[1fr_auto_auto_auto_1fr]">
         <SectionHeading id="about-title" heading={about} className="lg:row-start-2" />
 
-        <Button href={paths.link(about.cta.href)} className="mt-6 justify-self-start lg:col-start-1 lg:row-start-4">
+        <Button href={paths.link(about.cta.href)} variant="quiet" className="mt-6 justify-self-start lg:col-start-1 lg:row-start-4">
           {about.cta.label}
         </Button>
 

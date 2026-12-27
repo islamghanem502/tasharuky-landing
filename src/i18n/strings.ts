@@ -21,7 +21,8 @@ const ar = {
   skipToContent: 'تخطَّ إلى المحتوى',
   menu: 'القائمة',
   closeMenu: 'إغلاق القائمة',
-  leaveImpact: 'اترك أثرك',
+  giveNow: 'ساهم الآن', // every button that leads to the payment
+  browseCampaigns: 'تصفّح الحملات',
   details: 'التفاصيل',
   raised: 'جُمع',
   of: 'من',
@@ -34,6 +35,9 @@ const ar = {
   contactUs: 'تواصل معنا',
   callUs: 'اتصل بنا',
   followUs: 'تابعنا',
+  brokenTitle: 'تعذّر فتح الصفحة',
+  brokenText: 'قد يكون الاتصال انقطع للحظة. حاول مرة أخرى.',
+  tryAgain: 'حاول مرة أخرى',
   backToTop: 'العودة للأعلى',
   rights: (name: string) => `${name}. جميع الحقوق محفوظة.`,
   category: { food: 'الأمن الغذائي', relief: 'الإغاثة العاجلة', family: 'دعم الأسرة', seasonal: 'البرامج الموسمية' },
@@ -119,7 +123,7 @@ const ar = {
   thanksTitle: 'شكرًا لك، جزاك الله خيرًا',
   thanksText: (amount: string) => `وصلت مساهمتك بقيمة ${amount}. أرسلنا الإيصال إلى بريدك.`,
   reference: 'رقم العملية',
-  browseCampaigns: 'تصفح حملات أخرى',
+  otherCampaigns: 'تصفّح حملات أخرى',
 
   // success stories
   stories: 'قصص النجاح',
@@ -165,7 +169,8 @@ const en: Strings = {
   skipToContent: 'Skip to content',
   menu: 'Menu',
   closeMenu: 'Close menu',
-  leaveImpact: 'Leave your mark',
+  giveNow: 'Give now',
+  browseCampaigns: 'Browse campaigns',
   details: 'Details',
   raised: 'Raised',
   of: 'of',
@@ -178,6 +183,9 @@ const en: Strings = {
   contactUs: 'Contact us',
   callUs: 'Call us',
   followUs: 'Follow us',
+  brokenTitle: 'This page could not be opened',
+  brokenText: 'The connection may have dropped for a moment. Please try again.',
+  tryAgain: 'Try again',
   backToTop: 'Back to top',
   rights: (name) => `${name}. All rights reserved.`,
   category: { food: 'Food security', relief: 'Urgent relief', family: 'Family support', seasonal: 'Seasonal programs' },
@@ -263,7 +271,7 @@ const en: Strings = {
   thanksTitle: 'Thank you for your generosity',
   thanksText: (amount: string) => `Your ${amount} contribution has arrived. We sent the receipt to your email.`,
   reference: 'Reference',
-  browseCampaigns: 'Browse other campaigns',
+  otherCampaigns: 'Browse other campaigns',
 
   // success stories
   stories: 'Success stories',

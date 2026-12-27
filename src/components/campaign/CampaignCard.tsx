@@ -51,7 +51,7 @@ export default function CampaignCard({ campaign, heading: Title = 'h3' }: Props)
                   className="h-11 flex-1 px-3 text-[15px] en:text-sm md:px-3 @min-[318px]:h-12 @min-[318px]:justify-between @min-[318px]:ps-5 @min-[318px]:pe-1 @min-[318px]:text-base en:@min-[318px]:text-[15px]"
                   arrowClassName="hidden @min-[318px]:grid"
                 >
-                  {t.leaveImpact}
+                  {t.giveNow}
                   <span className="sr-only">: {title}</span>
                 </Button>
               )}

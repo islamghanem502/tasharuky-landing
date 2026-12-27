@@ -41,7 +41,7 @@ export type AboutContent = Heading & { points: { id: string; title: string; text
 // The fields of work: the home section, the fields page and the campaign filter use the same four
 export type FieldId = 'food' | 'relief' | 'family' | 'seasonal'
 export type Field = { id: FieldId; title: string; text: string }
-export type FieldsContent = Heading & { list: Field[]; cta: NavLink }
+export type FieldsContent = Heading & { list: Field[] }
 
 export type LastCallContent = { title: [string, string]; text: string; cta: NavLink } // two lines of title
 

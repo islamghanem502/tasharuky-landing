@@ -7,10 +7,10 @@ import { touch } from './touch.glsl'
 type Props = { photos: HeroPhoto[] }
 
 // One round per photo, in seconds: a light touch, pressing until the photo is whole, then lifting, and a new touch
-const time = { light: 1.6, press: 1.9, whole: 3, lift: 1.2, touch: 1.7 }
+const time = { light: 0.8, press: 1.4, whole: 3.6, lift: 1.2, touch: 1.7 }
 const round = Object.values(time).reduce((a, b) => a + b)
 const lift = time.light + time.press + time.whole // when the print starts to lift
-const landing = 2 // s, the very first touch
+const landing = 1.4 // s, the very first touch: both faces are whole 3.6 s after the page opens
 
 // Middle of each photo's crop, so that both faces stay inside the print once it is whole
 const focus: Record<HeroPhoto['id'], [x: number, y: number]> = { dignity: [0.51, 0.5], mercy: [0.56, 0.5], growth: [0.54, 0.5] }
@@ -33,7 +33,8 @@ const load = (src: string) =>
   })
 
 // A whole fingerprint that is pressed on the page: it spreads from the point of touch, and the harder it presses the
-// wider its ridges grow, until they meet and the photo is whole. Runs by itself. Without WebGL the photo stands alone.
+// wider its ridges grow, until they meet and the photo is whole. Runs by itself. Without WebGL the photo stands alone, and a
+// device too slow to keep it moving gets the print as a still picture.
 export default function TouchPrint({ photos }: Props) {
   const ref = useRef<HTMLCanvasElement>(null)
   const [plain, setPlain] = useState(false)
@@ -56,6 +57,9 @@ export default function TouchPrint({ photos }: Props) {
     let visible = true
     let gone = false
     let taken = false
+    let still = reduced
+    let last = 0 // when the frame before was drawn
+    let pace = 16 // ms between two frames, on average
 
     // phones may take the canvas away while the page is in the background: allow its return, and start again then
     const lost = (e: Event) => {
@@ -74,8 +78,16 @@ export default function TouchPrint({ photos }: Props) {
       gl.bindTexture(gl.TEXTURE_2D, texture)
     }
 
+    // Under 20 frames a second for a second or two: no graphics card, or a very old phone. One long wait (another tab) does not count
+    const keepsUp = (now: number) => {
+      if (last) pace += (Math.min(now - last, 250) - pace) * 0.06
+      last = now
+      return pace < 50
+    }
+
     const draw = (now: number) => {
-      const t = reduced ? landing : Math.max(now - start, 0) / 1000
+      still ||= !keepsUp(now)
+      const t = still ? landing : Math.max(now - start, 0) / 1000
       const played = Math.max(t - landing, 0)
       const n = Math.floor(played / round) % photos.length
       const next = (n + 1) % photos.length
@@ -87,21 +99,22 @@ export default function TouchPrint({ photos }: Props) {
       gl.uniform1f(u.uIn, Math.min(t / landing, 1))
       gl.uniform1f(u.uPress, s < lift ? ease((s - time.light) / time.press) : 1 - ease((s - lift) / time.lift))
       gl.uniform1f(u.uSwap, Math.max((s - lift - time.lift) / time.touch, 0))
-      gl.uniform1f(u.uBeat, reduced ? 0 : beat(t))
+      gl.uniform1f(u.uBeat, still ? 0 : beat(t))
       paint()
-      if (!reduced && visible) frame = requestAnimationFrame(draw)
+      if (!still && visible) frame = requestAnimationFrame(draw)
     }
 
     const size = new ResizeObserver(() => {
       fitCanvas(canvas, gl)
       gl.uniform2f(u.uSize, canvas.width, canvas.height)
-      if (reduced) draw(0)
+      if (still) draw(0)
     })
     // stop drawing once the hero is out of sight
     const watch = new IntersectionObserver(([entry]) => {
       const was = visible
       visible = entry.isIntersecting
-      if (visible && !was && !reduced) frame = requestAnimationFrame(draw)
+      last = 0
+      if (visible && !was && !still) frame = requestAnimationFrame(draw)
     })
 
     Promise.all(['/images/hero/print.webp', ...photos.map((p) => p.src)].map(load))

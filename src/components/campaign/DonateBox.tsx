@@ -39,7 +39,7 @@ export default function DonateBox({ c, gifts }: Props) {
           <AmountPicker value={amount} onChange={setAmount} />
           <ImpactLine text={giftFor(gifts, valid)} />
           <Button href={valid ? paths.contribute(c.id, { amount: valid, frequency }) : undefined} disabled={!valid} className="w-full justify-between">
-            {valid ? t.contributeAmount(money(valid)) : t.leaveImpact}
+            {valid ? t.contributeAmount(money(valid)) : t.giveNow}
           </Button>
         </div>
       ) : (

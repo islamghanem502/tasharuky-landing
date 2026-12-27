@@ -54,7 +54,7 @@ export default function VideosPage({ site, page }: Props) {
 
             <CtaCard cta={page.cta}>
               <Button href={paths.campaigns} variant="bright" small>
-                {t.leaveImpact}
+                {t.browseCampaigns}
               </Button>
             </CtaCard>
           </div>

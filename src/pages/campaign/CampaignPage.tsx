@@ -82,7 +82,7 @@ function CampaignView({ site, c, list, d, story }: ViewProps) {
       {(story || open) && (
         <StickyCta
           href={story ? paths.campaigns : paths.contribute(c.id)}
-          label={story ? t.joinNext : t.leaveImpact}
+          label={story ? t.joinNext : t.giveNow}
           hint={story ? t.completed : t.raisedPct(pct(c))}
           watch="support"
         />
