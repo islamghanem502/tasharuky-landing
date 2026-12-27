@@ -88,7 +88,7 @@ From the brand guide. The symbol is a fingerprint (human dignity) inside the let
 - **Heart** (`Heart`): thanks, for completed campaigns only. Two of the pattern's pills that meet; drawn for the site, not from the guide.
 - **Pills and dots** (`PillPattern`): the guide's pattern. The site's shapes follow it: buttons, name pills.
 - **Corners** (`o-corners-26`, `o-corners-full`): the curve of the O the logo is built on, measured on the pattern's dots, a little fuller than a circle's. Drawn with CSS `corner-shape`; browsers without it get plain round corners. With the pattern's thin gold line it makes the edge of the campaign card.
-- **Font:** the guide asks for Shamel Family Sans, a paid font by Fahd Al Fraikh (all rights reserved; sold on his store, fahdalfraikh.sellfy.store, as "Shamel Sans"), so only the organization's own licensed files may go in: Light, Book, Medium and Bold. Until then Alexandria stands in. To switch: add the files to `public/fonts/` and their `@font-face` rules (`font-family: 'Shamel Family Sans'`) to `globals.css`; it is already first in `--font-sans`.
+- **Fonts:** Shamel Family Sans, the guide's font by Fahd Al Fraikh, under the organization's licence: Book for text and Bold for titles (`public/fonts/`). The files may not be passed on or changed, so **this repository must stay private**. They hold Arabic and digits only: Latin letters, and the English pages, are Alexandria (open licence). If Medium arrives, give it weight 500. Rename a file when replacing it: browsers keep it for a year.
 
 ## Sizes
 

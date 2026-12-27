@@ -16,6 +16,31 @@
   }
 }
 
+/* The brand's font, under the organization's licence. Its two files hold Arabic and digits; Latin letters come from Alexandria,
+   whose line it is set on (the two overrides), so the words sit in the middle of buttons. */
+@font-face {
+  font-family: 'Shamel Family Sans';
+  src: url('/fonts/shamel-book.ttf') format('truetype');
+  font-weight: 100 500;
+  font-display: swap;
+  ascent-override: 96.8%;
+  descent-override: 25.1%;
+  unicode-range:
+    U+20-25, U+27-40, U+5B-5F, U+7B-7E, U+AB, U+BB, U+D7, U+60C, U+61B, U+61F, U+621-655, U+660-66E, U+67E, U+686, U+6A4, U+2013, U+2018-201E, U+2212,
+    U+FB57-FEFC;
+}
+@font-face {
+  font-family: 'Shamel Family Sans';
+  src: url('/fonts/shamel-bold.ttf') format('truetype');
+  font-weight: 501 900;
+  font-display: swap;
+  ascent-override: 96.8%;
+  descent-override: 25.1%;
+  unicode-range:
+    U+20-25, U+27-40, U+5B-5F, U+7B-7E, U+AB, U+BB, U+D7, U+60C, U+61B, U+61F, U+621-655, U+660-66E, U+67E, U+686, U+6A4, U+2013, U+2018-201E, U+2212,
+    U+FB57-FEFC;
+}
+
 /* Design tokens. Colours are the HEX values printed in the brand guide. */
 @theme {
   /* main */
@@ -34,7 +59,7 @@
   --color-ink: #2a2a2c;
   --color-line: #e9e3d6;
 
-  /* Shamel Family Sans is the brand font: it takes over once its files are added (see README) */
+  /* English pages are Alexandria alone: digits from one font and letters from another would not match */
   --font-sans: 'Shamel Family Sans', 'Alexandria Variable', system-ui, sans-serif;
 
   --shadow-soft: 0 1px 2px rgb(42 42 44 / 0.05), 0 14px 34px -18px rgb(42 42 44 / 0.28);
@@ -103,6 +128,9 @@
     }
   }
 
+  html:lang(en) {
+    --font-sans: 'Alexandria Variable', system-ui, sans-serif;
+  }
   html {
     /* a link to a section stops with its title just under the bar, not its whole top padding */
     scroll-padding-top: calc(var(--nav-h) - var(--section-y) * 0.7);
