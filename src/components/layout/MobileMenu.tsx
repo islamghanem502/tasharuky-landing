@@ -3,7 +3,6 @@ import type { NavItem, SiteContent } from '@/types/content'
 import LargePrint from '@/components/brand/LargePrint'
 import Button from '@/components/shared/Button'
 import Link from '@/components/shared/Link'
-import WhatsAppLogo from '@/components/shared/WhatsAppLogo'
 import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 
@@ -17,13 +16,11 @@ type Props = {
 
 const row = 'block rounded-full px-4 py-2.5 text-base/[1.6] font-semibold text-ink active:bg-ivory aria-[current]:bg-crimson aria-[current]:text-ivory'
 
-// Phone menu: a card under the header, with the main pages first, then groups that open one at a time.
+// Phone menu: a card under the header. Groups open one at a time.
 // Escape, the scroll lock and the dimmed page are in SiteHeader.
 export default function MobileMenu({ site, to, mark, inItem, onClose }: Props) {
   const { t } = useLocale()
-  const lead = site.nav.filter((item) => item.lead).flatMap((item) => item.children ?? [])
-  const rest = site.nav.filter((item) => !item.lead)
-  const { whatsapp } = site.contact
+  const items = site.nav.flatMap((item): NavItem[] => (item.flat && item.children ? item.children : [item]))
 
   return (
     <nav
@@ -33,15 +30,8 @@ export default function MobileMenu({ site, to, mark, inItem, onClose }: Props) {
     >
       <LargePrint className="pointer-events-none absolute bottom-0 left-0 w-[62%] max-w-xs fill-crimson/[.05] ltr:right-0 ltr:left-auto ltr:-scale-x-100" />
       <ul className="relative grid min-h-0 gap-0.5 overflow-y-auto overscroll-contain p-2.5 no-bar">
-        {lead.map((l) => (
-          <li key={l.href}>
-            <Link href={to(l.href)} onClick={onClose} aria-current={mark(l.href)} className={row}>
-              {l.label}
-            </Link>
-          </li>
-        ))}
-        {rest.map((item, i) => (
-          <li key={item.label} className={cn(i === 0 && 'mt-1.5 border-t border-line pt-1.5')}>
+        {items.map((item) => (
+          <li key={item.label}>
             {item.children ? (
               <details name="site-menu" open={inItem(item)} className="group/fold">
                 <summary className={cn(row, 'flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden')}>
@@ -66,18 +56,10 @@ export default function MobileMenu({ site, to, mark, inItem, onClose }: Props) {
           </li>
         ))}
       </ul>
-      <div className="relative mx-2.5 grid shrink-0 gap-2 border-t border-line py-2.5 [@media(max-height:480px)]:grid-cols-2">
+      <div className="relative mx-2.5 shrink-0 border-t border-line py-2.5">
         <Button href={to(site.give.href)} onClick={onClose} className="w-full justify-between">
           {site.give.label}
         </Button>
-        <Link
-          href={to(whatsapp.href)}
-          onClick={onClose}
-          className="flex min-h-12 items-center justify-between rounded-full bg-white ps-5 pe-3.5 text-[15px] font-semibold text-ink ring-[1.5px] ring-line ring-inset active:bg-ivory"
-        >
-          {whatsapp.label}
-          <WhatsAppLogo className="size-7" />
-        </Link>
       </div>
     </nav>
   )

@@ -8,10 +8,11 @@ import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { isOpen } from '@/lib/campaign'
 import { money } from '@/lib/format'
+import { cn } from '@/lib/utils'
 
 type Props = { campaign: Campaign; heading?: 'h2' | 'h3' }
 
-// Campaign card: photo with progress, title, sums and two buttons. An ended campaign keeps only the details button.
+// Campaign card: photo with progress, title, sums and a button to the campaign's page
 // Sizes follow the width of the card: compact under 318px.
 export default function CampaignCard({ campaign, heading: Title = 'h3' }: Props) {
   const { t } = useLocale()
@@ -43,26 +44,10 @@ export default function CampaignCard({ campaign, heading: Title = 'h3' }: Props)
               <span className="sr-only">{t.raised}</span> <b className="text-lg/none font-bold text-ink">{money(raised)}</b> {t.of} {money(target)}
             </p>
 
-            <div className="mt-3 flex gap-2">
-              {open && (
-                <Button
-                  href={paths.contribute(id)}
-                  className="h-11 flex-1 px-3 text-[15px] en:text-sm md:px-3 @min-[318px]:h-12 @min-[318px]:justify-between @min-[318px]:ps-5 @min-[318px]:pe-1 @min-[318px]:text-base en:@min-[318px]:text-[15px]"
-                  arrowClassName="hidden @min-[318px]:grid"
-                >
-                  {t.giveNow}
-                  <span className="sr-only">: {title}</span>
-                </Button>
-              )}
-              <Button
-                href={paths.campaign(id)}
-                variant="quiet"
-                className="h-11 px-3.5 text-[15px] en:px-3 en:text-sm md:px-5 @min-[318px]:h-12 @min-[318px]:px-5"
-              >
-                {t.details}
-                <span className="sr-only">: {title}</span>
-              </Button>
-            </div>
+            <Button href={paths.campaign(id)} variant={open ? 'gold' : 'quiet'} small className={cn('mt-3 h-12 w-full', open && 'justify-between')}>
+              {open ? t.giveNow : t.details}
+              <span className="sr-only">: {title}</span>
+            </Button>
           </div>
         </div>
       </div>

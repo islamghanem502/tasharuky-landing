@@ -14,16 +14,6 @@ export const site: SiteContent = {
   slogan: { lead: 'أَثَرٌ..', rest: 'مِنَ الإِحْسَانِ إِلَى الإِنْسَانِ' },
   nav: [
     {
-      label: 'أعمالنا',
-      expand: true,
-      lead: true,
-      children: [
-        { label: 'الحملات', href: '/campaigns' },
-        { label: 'قصص النجاح', href: '/stories' },
-        { label: 'مجالات عملنا', href: '/sectors' },
-      ],
-    },
-    {
       label: 'من نحن',
       children: [
         { label: 'عن المنظمة', href: '#about' },
@@ -32,6 +22,16 @@ export const site: SiteContent = {
       ],
     },
     { label: 'آلية العمل', children: [{ label: 'كيف نعمل؟', href: '/how-it-works' }, ...policies] },
+    {
+      label: 'أعمالنا',
+      expand: true,
+      flat: true,
+      children: [
+        { label: 'الحملات', href: '/campaigns' },
+        { label: 'مجالات عملنا', href: '/sectors' },
+        { label: 'قصص النجاح', href: '/stories' },
+      ],
+    },
     {
       label: 'المركز الإعلامي',
       expand: true,

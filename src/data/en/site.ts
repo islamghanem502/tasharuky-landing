@@ -14,16 +14,6 @@ export const site: SiteContent = {
   slogan: { lead: 'Impact..', rest: 'from kindness to humankind' },
   nav: [
     {
-      label: 'Our work',
-      expand: true,
-      lead: true,
-      children: [
-        { label: 'Campaigns', href: '/campaigns' },
-        { label: 'Success stories', href: '/stories' },
-        { label: 'What we do', href: '/sectors' },
-      ],
-    },
-    {
       label: 'About us',
       children: [
         { label: 'The organization', href: '#about' },
@@ -32,6 +22,16 @@ export const site: SiteContent = {
       ],
     },
     { label: 'How it works', children: [{ label: 'The steps', href: '/how-it-works' }, ...policies] },
+    {
+      label: 'Our work',
+      expand: true,
+      flat: true,
+      children: [
+        { label: 'Campaigns', href: '/campaigns' },
+        { label: 'What we do', href: '/sectors' },
+        { label: 'Success stories', href: '/stories' },
+      ],
+    },
     {
       label: 'Media',
       expand: true,

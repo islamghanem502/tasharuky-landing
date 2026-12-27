@@ -9,7 +9,7 @@ export type NavItem = {
   href?: string
   children?: NavLink[]
   expand?: boolean // the footer lists all links of the group
-  lead?: boolean // first in the phone menu
+  flat?: boolean // the phone menu shows its links without the group
 }
 
 export type SiteContent = {
