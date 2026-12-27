@@ -45,6 +45,7 @@
   --animate-rise: rise 0.9s var(--ease-soft) both; /* words, in turn: set animation-delay */
   --animate-next: next 2.4s ease-in-out infinite; /* the ridge whose turn it is */
   --animate-beat: beat 0.9s ease-in-out; /* the heart of thanks, twice */
+  --animate-fade: fade 0.25s ease-out both; /* the dimmed page behind the phone menu */
   --animate-drop: drop 0.3s var(--ease-soft) both; /* phone menu */
   @keyframes rise {
     from {
@@ -70,10 +71,15 @@
       scale: 1;
     }
   }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
   @keyframes drop {
     from {
       opacity: 0;
-      transform: translateY(-8px);
+      transform: translateY(-8px) scale(0.98);
     }
   }
 }
