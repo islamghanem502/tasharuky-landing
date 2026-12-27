@@ -80,14 +80,14 @@ Pages never fetch. They get data and actions as props from `App.tsx`:
 
 From the brand guide. Tokens are in `src/styles/globals.css`.
 
-| Token      | Value     | Use                               |
-| ---------- | --------- | --------------------------------- |
-| `crimson`  | `#ac1f47` | main colour, and what is selected |
-| `blue`     | `#024d81` | logo; first part of the titles    |
-| `gold`     | `#f3b120` | main buttons; never text on light |
-| `ivory`    | `#faf6ee` | quiet sections, text on dark      |
-| `page`     | `#fcfcf8` | page background                   |
-| `charcoal` | `#414042` | body text                         |
+| Token      | Value     | Use                                            |
+| ---------- | --------- | ---------------------------------------------- |
+| `crimson`  | `#ac1f47` | main colour, and what is selected              |
+| `blue`     | `#024d81` | logo; first part of the titles; campaign names |
+| `gold`     | `#f3b120` | main buttons; never text on light              |
+| `ivory`    | `#faf6ee` | quiet sections, text on dark                   |
+| `page`     | `#fcfcf8` | page background                                |
+| `charcoal` | `#414042` | body text                                      |
 
 - **Logo** (`components/brand/Logo`): never mirrored or recoloured.
 - **Corners** (`o-corners-26`, `o-corners-full`): the curve of the O in the logo.
@@ -96,15 +96,17 @@ From the brand guide. Tokens are in `src/styles/globals.css`.
 
 ## Photos
 
-| Folder                   | Size                                                                          |
-| ------------------------ | ----------------------------------------------------------------------------- |
-| `hero/`                  | square, at least 1000 px. `print.webp` drives the animation: keep it lossless |
-| `about/`                 | on plain white, 1240 x 980                                                    |
-| `promise/`               | first one square, second one 4:5 with an empty top left corner                |
-| `campaigns/`, `stories/` | 3:2, at least 840 px wide; cards crop them to 5:3                             |
-| `news/`                  | 3:2, 1200 px wide                                                             |
+All in `public/images/`. To replace one, add the new file and change its path in `data/ar/` and `data/en/`. Use a new name: browsers keep images for a week.
 
-Images are cached for a week: rename a file when replacing it.
+| Folder                   | Size                                                                                                                                               |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hero/`                  | square, at least 1000 px. The first one is also preloaded in `index.html` and `en/index.html`. `print.webp` drives the animation: keep it lossless |
+| `about/`                 | on plain white, 1240 x 980                                                                                                                         |
+| `promise/`               | first one square, second one 4:5 with an empty top left corner                                                                                     |
+| `campaigns/`, `stories/` | 3:2, at least 840 px wide; cards crop them to 5:3                                                                                                  |
+| `news/`                  | 3:2, 1200 px wide                                                                                                                                  |
+| `videos/`                | 16:9, 960 px wide                                                                                                                                  |
+| `brand/`                 | icons, and `og.jpg` (1200 x 630) for shared links                                                                                                  |
 
 ## Before launch
 

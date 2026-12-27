@@ -19,7 +19,7 @@ export default function Summary({ campaign, amount, frequency, impact }: Props) 
   return (
     <aside aria-label={t.yourContribution} className="grid gap-4 panel p-5 lg:sticky lg:top-[calc(var(--nav-h)+20px)]">
       <img src={campaign.photo.src} alt="" width={840} height={560} className="aspect-2/1 w-full o-corners-20 object-cover" />
-      <h2 className="text-[17px]/[1.55] font-bold text-ink">{campaign.title}</h2>
+      <h2 className="text-[17px]/[1.55] font-bold text-blue">{campaign.title}</h2>
       <Progress campaign={campaign} />
 
       <dl className="grid gap-1 border-t border-line pt-4">

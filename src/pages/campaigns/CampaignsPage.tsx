@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router'
 import type { Campaign, CampaignsPage as PageContent, FieldId, SiteContent } from '@/types/content'
 import CampaignCard from '@/components/campaign/CampaignCard'
+import Select from '@/components/form/Select'
 import PageHero from '@/components/layout/PageHero'
 import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
@@ -10,8 +11,10 @@ import { useLocale } from '@/i18n/locale'
 import { fold, isOpen, left, pct } from '@/lib/campaign'
 import { money, number } from '@/lib/format'
 import Empty from './Empty'
-import SortBy, { sorts, type Sort } from './SortBy'
 import Toolbar from './Toolbar'
+
+const sorts = ['near', 'ending', 'need'] as const
+type Sort = (typeof sorts)[number]
 
 type Props = { site: SiteContent; page: PageContent; list: Campaign[] }
 
@@ -81,7 +84,12 @@ export default function CampaignsPage({ site, page, list }: Props) {
 
             <div className="mt-5 flex items-center justify-between gap-4 md:mt-6">
               <output className="text-[15px] font-semibold">{t.found(shown.length)}</output>
-              <SortBy sort={sort} onSort={(s) => set('sort', s === 'near' ? undefined : s)} />
+              <Select
+                label={t.sortBy}
+                value={sort}
+                options={sorts.map((s) => ({ value: s, label: t.sorts[s] }))}
+                onChange={(s) => set('sort', s === 'near' ? undefined : s)}
+              />
             </div>
 
             {shown.length > 0 ? (

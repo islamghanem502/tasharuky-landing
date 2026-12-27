@@ -35,7 +35,7 @@ export default function CampaignCard({ campaign, heading: Title = 'h3' }: Props)
             <span className="font-semibold">{t.category[category]}</span>
             <span>{t.donors(donors)}</span>
           </p>
-          <Title className="mt-1 line-clamp-3 text-base/[1.5] font-bold text-ink @min-[318px]:text-[17px]/[1.5]">{title}</Title>
+          <Title className="mt-1 line-clamp-3 text-base/[1.5] font-bold text-blue @min-[318px]:text-[17px]/[1.5]">{title}</Title>
 
           {/* at the bottom, so the cards of a row line up */}
           <div className="mt-auto pt-3 @min-[318px]:pt-4">

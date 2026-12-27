@@ -39,7 +39,7 @@ export default function StoryCard({ campaign, heading: Title = 'h3', featured }:
             <span className="font-semibold">{t.category[campaign.category]}</span>
             <span>{t.donors(campaign.donors)}</span>
           </p>
-          <Title className={cn('mt-1 text-[17px]/[1.5] font-bold text-ink', featured && 'lg:mt-2 lg:text-[28px]/[1.45]')}>{campaign.title}</Title>
+          <Title className={cn('mt-1 text-[17px]/[1.5] font-bold text-blue', featured && 'lg:mt-2 lg:text-[28px]/[1.45]')}>{campaign.title}</Title>
           {campaign.impact && <p className={cn('mt-1 text-[15px]/[1.7]', featured && 'lg:mt-2 lg:text-lg/[1.7]')}>{campaign.impact}</p>}
 
           <div className={cn('mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-4', featured && 'lg:mt-0')}>
