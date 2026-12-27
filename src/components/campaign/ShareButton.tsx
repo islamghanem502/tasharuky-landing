@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Check, ShareNetwork } from '@phosphor-icons/react'
 import { useLocale } from '@/i18n/locale'
+import { cn } from '@/lib/utils'
 
 // Share the page with the phone's share sheet, or copy its link
-export default function ShareButton({ title, label }: { title: string; label?: string }) {
+export default function ShareButton({ title, label, dark }: { title: string; label?: string; dark?: boolean }) {
   const { t } = useLocale()
   const [copied, setCopied] = useState(false)
 
@@ -24,7 +25,10 @@ export default function ShareButton({ title, label }: { title: string; label?: s
     <button
       type="button"
       onClick={share}
-      className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-[15px] font-semibold text-ink transition-colors hover:text-crimson"
+      className={cn(
+        'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-[15px] font-semibold transition-colors',
+        dark ? 'text-ivory hover:text-gold' : 'text-ink hover:text-crimson',
+      )}
     >
       <Icon aria-hidden="true" weight="bold" className="size-[18px]" />
       <span aria-live="polite">{copied ? t.copied : (label ?? t.share)}</span>

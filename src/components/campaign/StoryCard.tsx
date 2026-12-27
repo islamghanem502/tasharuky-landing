@@ -1,5 +1,7 @@
 import type { Campaign } from '@/types/content'
+import Heart from '@/components/brand/Heart'
 import CampaignPhoto from '@/components/campaign/CampaignPhoto'
+import Stamp from '@/components/campaign/Stamp'
 import Button from '@/components/shared/Button'
 import { useInView } from '@/hooks/useInView'
 import { usePaths } from '@/hooks/usePaths'
@@ -9,7 +11,8 @@ import { cn } from '@/lib/utils'
 
 type Props = { c: Campaign; heading?: 'h2' | 'h3'; featured?: boolean }
 
-// A completed campaign, on the campaigns' own card: its photo with the whole print, what it covered and what was raised.
+// A completed campaign, on the campaigns' own card: its photo with a heart and a thank you
+// where the open ones have their print, what it covered and what was raised.
 // `featured` lays it out wide on computers, photo beside the words.
 export default function StoryCard({ c, heading: Title = 'h3', featured }: Props) {
   const { t } = useLocale()
@@ -22,7 +25,16 @@ export default function StoryCard({ c, heading: Title = 'h3', featured }: Props)
       className="group/card @container h-full o-corners-36 border-[1.5px] border-gold/50 bg-ivory transition-[border-color] duration-300 hover:border-gold"
     >
       <div className={cn('flex h-full flex-col p-2 @min-[318px]:p-2.5', featured && 'lg:flex-row lg:items-center')}>
-        <CampaignPhoto campaign={c} on={seen} className={cn(featured && 'lg:w-1/2 lg:shrink-0')} />
+        <CampaignPhoto
+          photo={c.photo}
+          stamp={
+            <Stamp on={seen} className="size-full">
+              <Heart className="w-[34px] fill-gold motion-safe:group-hover/card:animate-beat @min-[318px]:w-[38px]" />
+              <b className="mt-1 text-[13px] leading-none font-bold @min-[318px]:text-sm">{t.thankYou}</b>
+            </Stamp>
+          }
+          className={cn(featured && 'lg:w-1/2 lg:shrink-0')}
+        />
 
         <div className={cn('flex flex-1 flex-col px-2.5 pt-3.5 pb-2.5', featured && 'lg:px-10 lg:py-6')}>
           <p className="flex justify-between gap-3 text-sm/[1.5] tabular-nums">

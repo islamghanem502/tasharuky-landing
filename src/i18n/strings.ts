@@ -132,8 +132,10 @@ const ar = {
   completed: 'اكتملت',
   seeImpact: 'تفاصيل الأثر',
   moreStories: 'قصص نجاح أخرى',
-  storyThanksTitle: 'اكتملت الحملة بفضل الله ثم بدعمكم',
-  storyThanksText: 'تحقق الهدف كاملًا، وشكرًا لكل من ساهم. ما زالت حملات مفتوحة تنتظر مساهمتك.',
+  story: 'قصة نجاح',
+  thankYou: 'شكرًا',
+  thanksToAll: 'شكرًا لكم',
+  thanksForStory: 'اكتملت الحملة بفضل الله ثم بدعمكم.',
   joinNext: 'ساهم في حملة مفتوحة',
 
   // news, videos and the other pages
@@ -280,8 +282,10 @@ const en: Strings = {
   completed: 'Completed',
   seeImpact: 'See the impact',
   moreStories: 'More success stories',
-  storyThanksTitle: 'This campaign is complete, thanks to God and to you',
-  storyThanksText: 'The goal was fully reached. Thank you to everyone who contributed. Open campaigns are waiting for you.',
+  story: 'Success story',
+  thankYou: 'Thanks',
+  thanksToAll: 'Thank you',
+  thanksForStory: 'This campaign is complete, thanks to God and to you.',
   joinNext: 'Support a campaign',
 
   // news, videos and the other pages

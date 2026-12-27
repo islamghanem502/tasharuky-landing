@@ -1,6 +1,7 @@
 import type { Campaign } from '@/types/content'
 import CampaignPhoto from '@/components/campaign/CampaignPhoto'
 import EndedMark from '@/components/campaign/EndedMark'
+import PrintGauge from '@/components/campaign/PrintGauge'
 import Button from '@/components/shared/Button'
 import { useInView } from '@/hooks/useInView'
 import { usePaths } from '@/hooks/usePaths'
@@ -26,7 +27,7 @@ export default function CampaignCard({ campaign, heading: Title = 'h3' }: Props)
       className="group/card @container h-full o-corners-36 border-[1.5px] border-gold/50 bg-ivory transition-[border-color] duration-300 hover:border-gold"
     >
       <div className="flex h-full flex-col p-2 @min-[318px]:p-2.5">
-        <CampaignPhoto campaign={campaign} on={seen}>
+        <CampaignPhoto photo={campaign.photo} stamp={<PrintGauge campaign={campaign} on={seen} className="size-full" />}>
           {!open && <EndedMark />}
         </CampaignPhoto>
 

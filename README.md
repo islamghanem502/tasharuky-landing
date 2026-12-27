@@ -45,7 +45,7 @@ public/images/       brand/ (icons, share card), hero/, about/, campaigns/, stor
 | `/campaigns`                | all campaigns: filter by field (`?field=`), search (`?q=`), sort                     |
 | `/campaigns/:id`            | one campaign: story, what a gift does, video, and the box where the amount is picked |
 | `/campaigns/:id/contribute` | checkout (`?amount=`, `?frequency=`); not in search or the sitemap                   |
-| `/stories`, `/stories/:id`  | completed campaigns                                                                  |
+| `/stories`, `/stories/:id`  | completed campaigns: a heart and "thank you" in place of the print, on a light page  |
 | `/sectors`                  | fields of work                                                                       |
 | `/how-it-works`             | steps, commitments, questions                                                        |
 | `/news`, `/news/:id`        | news                                                                                 |
@@ -84,6 +84,7 @@ From the brand guide. The symbol is a fingerprint (human dignity) inside the let
 
 - **Logo** (`components/brand/Logo`): the official lockup, traced from the guide. Never mirrored or recoloured: crimson and blue on light, one ivory on dark.
 - **Large print** (`LargePrint`): always bleeds off a bottom corner, as in the guide.
+- **Heart** (`Heart`): thanks, for completed campaigns only. Two of the pattern's pills that meet; drawn for the site, not from the guide.
 - **Pills and dots** (`PillPattern`): the guide's pattern. The site's shapes follow it: buttons, name pills.
 - **Corners** (`o-corners-26`, `o-corners-full`): the curve of the O the logo is built on, measured on the pattern's dots, a little fuller than a circle's. Drawn with CSS `corner-shape`; browsers without it get plain round corners. With the pattern's thin gold line it makes the edge of the campaign card.
 - **Font:** the guide asks for Shamel Family Sans, a paid font by Fahd Al Fraikh (all rights reserved; sold on his store, fahdalfraikh.sellfy.store, as "Shamel Sans"), so only the organization's own licensed files may go in: Light, Book, Medium and Bold. Until then Alexandria stands in. To switch: add the files to `public/fonts/` and their `@font-face` rules (`font-family: 'Shamel Family Sans'`) to `globals.css`; it is already first in `--font-sans`.

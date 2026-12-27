@@ -46,6 +46,7 @@
   /* motion */
   --animate-rise: rise 0.9s var(--ease-soft) both; /* words, in turn: set animation-delay */
   --animate-next: next 2.4s ease-in-out infinite; /* the ridge whose turn it is */
+  --animate-beat: beat 0.9s ease-in-out; /* the heart of thanks, twice */
   --animate-drop: drop 0.3s var(--ease-soft) both; /* phone menu */
   @keyframes rise {
     from {
@@ -60,6 +61,15 @@
     }
     50% {
       opacity: 0.85;
+    }
+  }
+  @keyframes beat {
+    25%,
+    65% {
+      scale: 1.16;
+    }
+    45% {
+      scale: 1;
     }
   }
   @keyframes drop {

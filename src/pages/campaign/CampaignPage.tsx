@@ -12,13 +12,14 @@ import { usePageMeta } from '@/hooks/usePageMeta'
 import { usePaths } from '@/hooks/usePaths'
 import { useLocale } from '@/i18n/locale'
 import { isOpen, pct } from '@/lib/campaign'
+import { cn } from '@/lib/utils'
 import About from './About'
 
 // 'campaign' lists the campaigns (open or ended), 'story' the completed ones
 type Props = { site: SiteContent; list: Campaign[]; details: Record<number, CampaignDetails>; kind?: 'campaign' | 'story' }
 
 // One campaign: its photo and story, what a gift does, and the box where the amount is picked.
-// A completed one (a success story) shows its result instead of the box. An unknown id leads back to the list.
+// A completed one (a success story) is a light, quiet page: a card of thanks takes the place of the box. An unknown id leads back to the list.
 export default function CampaignPage({ site, list, details, kind = 'campaign' }: Props) {
   const { id } = useParams()
   const c = list.find((x) => String(x.id) === id)
@@ -43,19 +44,19 @@ function CampaignView({ site, c, list, d, story }: ViewProps) {
 
   return (
     <>
-      <SiteHeader site={site} current={parent.nav} dark give={false} />
+      <SiteHeader site={site} current={parent.nav} dark={!story} give={false} />
       <main id="main">
         <PageHero
-          dark={story || open ? 'crimson' : 'coal'}
+          dark={story ? undefined : open ? 'crimson' : 'coal'}
           crumbs={[{ label: parent.label, href: parent.href }, { label: c.title }]}
-          lead={t.category[c.category]}
+          lead={story ? `${t.story} · ${t.category[c.category]}` : t.category[c.category]}
           title={c.title}
           text={d.summary}
         />
 
         <section aria-label={t.campaign} className="pb-(--section-y)">
           {/* photo, the box and the story: on phones in this order; on computers the box stays beside both */}
-          <div className="relative wrap -mt-16 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-x-10">
+          <div className={cn('relative wrap grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-x-10', story ? '-mt-8' : '-mt-16')}>
             <figure className="overflow-hidden o-corners-36 bg-ivory lg:col-start-1">
               <img src={c.photo.src} alt={c.photo.alt} width={840} height={560} fetchPriority="high" className="aspect-3/2 w-full object-cover" />
             </figure>
