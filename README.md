@@ -30,16 +30,16 @@ src/
 
 - Sections get their data as props, in the shapes of `types/content.ts`. No fetching inside sections.
 - Styling is Tailwind; tokens live in `@theme` in `src/styles/globals.css`.
-- Red is for the main button and the envelope only.
+- Gold is for the main button and the window, red for the Eid card only.
 - Respect reduced motion.
 - Comments in English, short.
 
 ## Pictures
 
-| File                                 | Size       | Notes                                                                            |
-| ------------------------------------ | ---------- | -------------------------------------------------------------------------------- |
-| `public/images/hero/hands.webp`      | 1672 x 660 | Transparent. The envelope is at 49.4% of the width, on the centre of the screen. |
-| `public/images/hero/hands-1000.webp` | 1000 x 395 | Same picture, for phones.                                                        |
+| File                                | Size        | Notes                                   |
+| ----------------------------------- | ----------- | --------------------------------------- |
+| `public/images/hero/gift.webp`      | 2073 x 1396 | Transparent, with the logo on the card. |
+| `public/images/hero/gift-1000.webp` | 1000 x 673  | Same picture, for phones.               |
 
 ## Before launch
 

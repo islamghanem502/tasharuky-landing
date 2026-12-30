@@ -13,7 +13,7 @@
 @custom-variant wide (@media (min-aspect-ratio: 5/4));
 
 @theme {
-  --color-wall: #0d4a54; /* painted wall: hero, header pill */
+  --color-teal: #0d4a54; /* hero, header pill */
   --color-ink: #0b3036; /* text */
   --color-gold: #f6b73c; /* window frame and main button, never text on light */
   --color-red: #c94436; /* Eid envelope and logo */
@@ -23,10 +23,9 @@
   --font-sans: 'Tajawal', system-ui, sans-serif;
 
   --shadow-soft: 0 1px 2px rgb(11 48 54 / 0.06), 0 14px 34px -18px rgb(11 48 54 / 0.35);
-  --text-shadow-paint: 0 2px 1px rgb(4 26 30 / 0.45), 0 10px 24px rgb(4 26 30 / 0.35);
-  /* light comes from the top left: a tight shadow, then a long one */
-  --drop-shadow-wall: 3px 4px 3px rgb(2 18 21 / 0.55), 14px 22px 14px rgb(2 18 21 / 0.5);
-  --drop-shadow-window: 5px 7px 4px rgb(2 18 21 / 0.6), 22px 32px 22px rgb(2 18 21 / 0.6);
+  --text-shadow-soft: 0 8px 26px rgb(4 26 30 / 0.4);
+  /* light comes from the top left: a tight shadow, then a long soft one */
+  --drop-shadow-float: 4px 6px 5px rgb(2 18 21 / 0.35), 18px 30px 28px rgb(2 18 21 / 0.45);
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -68,12 +67,13 @@
   }
 }
 
-/* Painted brick wall (the tile repeats without a seam), with light from the top left and darker edges */
-@utility brick-wall {
+/* Hero colour, lit from the top left like the picture */
+@utility hero-light {
+  /* width of the picture on wide screens: as large as the height under the header allows */
+  --pic: min(79vw, (100svh - var(--nav-h)) * 1.4);
   background:
-    radial-gradient(70% 80% at 30% 18%, rgb(150 225 230 / 0.2), transparent 70%),
-    radial-gradient(130% 120% at 42% 40%, transparent 45%, rgb(2 18 21 / 0.62)),
-    url('/images/hero/wall.webp') 0 0 / 560px auto var(--color-wall);
+    radial-gradient(80% 95% at 24% 18%, rgb(95 190 200 / 0.3), transparent 70%), radial-gradient(120% 110% at 40% 35%, transparent 50%, rgb(2 18 21 / 0.42)),
+    var(--color-teal);
 }
 
 @media (prefers-reduced-motion: reduce) {

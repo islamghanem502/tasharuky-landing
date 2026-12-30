@@ -6,11 +6,11 @@ export const home: HomeContent = {
     text: 'عيدية وكسوة وفرحة لأطفال غزة',
     cta: { label: 'قدّم عيديتك', href: '#eidiya' },
     photo: {
-      src: '/images/hero/hands.webp',
-      small: '/images/hero/hands-1000.webp',
-      width: 1672,
-      height: 660,
-      alt: 'رجل في بيت مزيّن للعيد يمدّ يده بظرف عيدية أحمر إلى طفل مبتسم خلفه بيت مهدّم',
+      src: '/images/hero/gift.webp',
+      small: '/images/hero/gift-1000.webp',
+      width: 2073,
+      height: 1396,
+      alt: 'رجل يطل من شباك مزيّن للعيد ويمدّ يده بكارت عيدية أحمر إلى طفل مبتسم يطل من جدار مهدّم',
     },
   },
 }

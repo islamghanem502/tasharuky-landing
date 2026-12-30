@@ -54,7 +54,7 @@ export default function NavLinks({ nav, active, light }: Props) {
       >
         <li
           aria-hidden="true"
-          className={cn('absolute inset-y-1 left-0 rounded-full', light ? 'bg-white' : 'bg-wall')}
+          className={cn('absolute inset-y-1 left-0 rounded-full', light ? 'bg-white' : 'bg-teal')}
           style={{
             width: pill.w,
             transform: `translateX(${pill.x}px)`,

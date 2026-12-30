@@ -6,11 +6,11 @@ export const home: HomeContent = {
     text: 'Eid gifts, new clothes and joy for the children of Gaza',
     cta: { label: 'Give an Eid gift', href: '#eidiya' },
     photo: {
-      src: '/images/hero/hands.webp',
-      small: '/images/hero/hands-1000.webp',
-      width: 1672,
-      height: 660,
-      alt: 'A man in a home decorated for Eid hands a red Eid envelope to a smiling boy with a ruined house behind him',
+      src: '/images/hero/gift.webp',
+      small: '/images/hero/gift-1000.webp',
+      width: 2073,
+      height: 1396,
+      alt: 'A man leaning out of a window decorated for Eid hands a red Eid gift card to a smiling boy who reaches out of a broken wall',
     },
   },
 }

@@ -75,7 +75,7 @@ export default function SiteHeader({ site }: Props) {
             <LanguageLink
               className={cn(
                 'grid size-11 place-items-center rounded-full pt-0.5 text-sm font-bold ring-[1.5px] transition-colors duration-300 ring-inset',
-                light ? 'text-white ring-white/40 hover:bg-white hover:text-ink' : 'text-ink ring-line hover:bg-wall hover:text-white',
+                light ? 'text-white ring-white/40 hover:bg-white hover:text-ink' : 'text-ink ring-line hover:bg-teal hover:text-white',
               )}
             />
             <Button href={site.give.href} variant={light ? 'white' : 'gold'} small className="max-lg:hidden">
@@ -87,7 +87,7 @@ export default function SiteHeader({ site }: Props) {
               aria-controls="site-menu"
               aria-label={open ? t.closeMenu : t.menu}
               onClick={() => setOpen(!open)}
-              className={cn('group relative size-11 rounded-full lg:hidden', light ? 'bg-white text-ink' : 'bg-wall text-white')}
+              className={cn('group relative size-11 rounded-full lg:hidden', light ? 'bg-white text-ink' : 'bg-teal text-white')}
             >
               <span className="absolute inset-x-3 top-[17px] h-0.5 rounded-full bg-current transition-transform duration-250 group-aria-expanded:translate-y-1 group-aria-expanded:rotate-45" />
               <span className="absolute inset-x-3 top-[25px] h-0.5 rounded-full bg-current transition-transform duration-250 group-aria-expanded:-translate-y-1 group-aria-expanded:-rotate-45" />
