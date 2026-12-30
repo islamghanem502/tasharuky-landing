@@ -31,15 +31,16 @@ src/
 - Sections get their data as props, in the shapes of `types/content.ts`. No fetching inside sections.
 - Styling is Tailwind; tokens live in `@theme` in `src/styles/globals.css`.
 - Gold is for the main button and the window, red for the Eid card only.
+- No gradients. Light comes from the top left: shadows fall down and to the right (`shadow-cast`, `text-shadow-cast`).
 - Respect reduced motion.
 - Comments in English, short.
 
 ## Pictures
 
-| File                                | Size        | Notes                                   |
-| ----------------------------------- | ----------- | --------------------------------------- |
-| `public/images/hero/gift.webp`      | 2073 x 1396 | Transparent, with the logo on the card. |
-| `public/images/hero/gift-1000.webp` | 1000 x 673  | Same picture, for phones.               |
+| File                                | Size        | Notes                                                    |
+| ----------------------------------- | ----------- | -------------------------------------------------------- |
+| `public/images/hero/gift.webp`      | 2202 x 1542 | Transparent, with its shadows, and the logo on the card. |
+| `public/images/hero/gift-1000.webp` | 1000 x 700  | Same picture, for phones.                                |
 
 ## Before launch
 

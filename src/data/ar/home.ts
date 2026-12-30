@@ -8,8 +8,8 @@ export const home: HomeContent = {
     photo: {
       src: '/images/hero/gift.webp',
       small: '/images/hero/gift-1000.webp',
-      width: 2073,
-      height: 1396,
+      width: 2202,
+      height: 1542,
       alt: 'رجل يطل من شباك مزيّن للعيد ويمدّ يده بكارت عيدية أحمر إلى طفل مبتسم يطل من جدار مهدّم',
     },
   },
