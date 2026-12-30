@@ -4,34 +4,32 @@ import type { HeroContent } from '@/types/content'
 
 type Props = { content: HeroContent }
 
-// Two worlds and one Eid envelope between them. Title, envelope and button share one line down the middle.
-// On wide screens every size follows --pic, the width of the picture, so the text always fits between the two people.
+// A painted wall with two openings: the child's broken one and the giver's window, one Eid envelope between them.
+// Text first and picture after it on wide screens, one above the other on phones.
 export default function Hero({ content }: Props) {
   const { title, text, cta, photo } = content
 
   return (
-    <section className="hero grid min-h-svh items-center overflow-hidden bg-sky">
-      <div className="relative flex min-h-svh min-w-0 flex-col items-center justify-evenly gap-8 pt-24 pb-10 text-center wide:block wide:h-[calc(var(--pic)*0.44)] wide:min-h-0 wide:p-0">
-        <div className="px-5 wide:absolute wide:inset-x-0 wide:top-[calc(var(--pic)*0.076)] wide:px-0">
-          <h1 className="text-[clamp(3rem,15.5vw,6.5rem)] leading-[1.16] font-black en:text-[clamp(2.4rem,11.5vw,5rem)] wide:text-[calc(var(--pic)*0.05)] wide:en:text-[calc(var(--pic)*0.036)]">
+    <section
+      id="top"
+      className="brick-wall flex min-h-svh flex-col items-center justify-evenly gap-8 overflow-hidden pt-(--nav-h) pb-8 text-center text-white [--focus:var(--color-gold)] wide:grid wide:grid-cols-[31vw_minmax(0,1fr)] wide:gap-0 wide:ps-(--gutter) wide:pb-0 wide:text-start"
+    >
+      <div className="contents wide:block">
+        <div className="px-5 text-shadow-paint wide:px-0">
+          <h1 className="text-[clamp(3rem,15.5vw,6.5rem)] leading-[1.16] font-black en:text-[clamp(2.4rem,11.5vw,5rem)] wide:text-[5.9vw] wide:en:text-[4.1vw]">
             {title.map((line) => (
               <span key={line} className="block">
                 {line}
               </span>
             ))}
           </h1>
-          <p className="mx-auto mt-3 max-w-[24ch] text-xl font-medium text-balance wide:max-w-[calc(var(--pic)*0.26)] wide:text-[clamp(1rem,calc(var(--pic)*0.0125),2rem)]">
-            {text}
-          </p>
+          <p className="mx-auto mt-3 max-w-[24ch] text-xl font-medium text-balance wide:mx-0 wide:mt-[1vw] wide:text-[clamp(1.05rem,1.6vw,2rem)]">{text}</p>
         </div>
-        <Hands photo={photo} className="wide:absolute wide:inset-x-0 wide:top-[calc(var(--pic)*0.0476)]" />
-        <Button
-          href={cta.href}
-          className="wide:absolute wide:top-[calc(var(--pic)*0.376)] wide:left-1/2 wide:h-[clamp(2.75rem,calc(var(--pic)*0.036),5rem)] wide:-translate-x-1/2 wide:px-[calc(var(--pic)*0.025)] wide:text-[clamp(1rem,calc(var(--pic)*0.013),2rem)]"
-        >
+        <Button href={cta.href} className="order-1 wide:mt-[2.4vw]">
           {cta.label}
         </Button>
       </div>
+      <Hands photo={photo} />
     </section>
   )
 }

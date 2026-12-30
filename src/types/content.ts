@@ -8,7 +8,11 @@ export type Photo = {
 
 export type Action = { label: string; href: string }
 
-export type SiteContent = { name: string }
+export type SiteContent = {
+  name: string
+  nav: Action[] // #section, or a full address on tasharuky.org
+  give: Action
+}
 
 export type HeroContent = {
   title: string[] // one item per line

@@ -9,59 +9,71 @@
 /* en: English page */
 @custom-variant en (&:lang(en));
 
-/* wide: room for the text between the two people of the hero */
+/* wide: room for the text beside the picture */
 @custom-variant wide (@media (min-aspect-ratio: 5/4));
 
 @theme {
-  --color-sky: #d7e9f2; /* Eid morning: hero */
-  --color-ink: #0b3b3c; /* text */
-  --color-red: #c94436; /* logo and main button */
-  --color-red-deep: #b0382b; /* button on hover */
-  --color-teal: #0f766e; /* logo */
-  --color-gold: #f3b94a; /* crescent, never text on light */
+  --color-wall: #0d4a54; /* painted wall: hero, header pill */
+  --color-ink: #0b3036; /* text */
+  --color-gold: #f6b73c; /* window frame and main button, never text on light */
+  --color-red: #c94436; /* Eid envelope and logo */
+  --color-mist: #eaf3f3; /* quiet backgrounds */
+  --color-line: #d5e3e4; /* borders */
 
   --font-sans: 'Tajawal', system-ui, sans-serif;
 
-  /* the crescent swings into place around the giver's circle */
-  --animate-moonrise: moonrise 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
-  @keyframes moonrise {
+  --shadow-soft: 0 1px 2px rgb(11 48 54 / 0.06), 0 14px 34px -18px rgb(11 48 54 / 0.35);
+  --text-shadow-paint: 0 2px 1px rgb(4 26 30 / 0.45), 0 10px 24px rgb(4 26 30 / 0.35);
+  /* light comes from the top left: a tight shadow, then a long one */
+  --drop-shadow-wall: 3px 4px 3px rgb(2 18 21 / 0.55), 14px 22px 14px rgb(2 18 21 / 0.5);
+  --drop-shadow-window: 5px 7px 4px rgb(2 18 21 / 0.6), 22px 32px 22px rgb(2 18 21 / 0.6);
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade: fade 0.25s ease-out both; /* dimmed page behind the phone menu */
+  --animate-drop: drop 0.3s var(--ease-soft) both; /* phone menu */
+  @keyframes fade {
     from {
-      rotate: -55deg;
       opacity: 0;
+    }
+  }
+  @keyframes drop {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
     }
   }
 }
 
 @layer base {
+  :root {
+    --gutter: 20px; /* screen edge space */
+    --nav-h: 68px;
+  }
+  @media (min-width: 64rem) {
+    :root {
+      --gutter: 4vw;
+      --nav-h: 88px;
+    }
+  }
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-sky font-sans font-medium text-ink antialiased;
+    @apply bg-white font-sans font-medium text-ink antialiased;
   }
   :focus-visible {
-    @apply outline-3 outline-offset-4 outline-ink;
+    @apply outline-3 outline-offset-4 outline-(--focus,var(--color-ink));
   }
 }
 
-@layer components {
-  /* width of the hero picture */
-  .hero {
-    --pic: 130vw;
-  }
-  @media (min-aspect-ratio: 5/4) {
-    .hero {
-      --pic: min(128vw, 227svh);
-    }
-  }
-}
-
-@layer utilities {
-  /* turn around the centre of the giver's circle */
-  .animate-moonrise {
-    transform-origin: 81.3% 50.6%;
-  }
+/* Painted brick wall (the tile repeats without a seam), with light from the top left and darker edges */
+@utility brick-wall {
+  background:
+    radial-gradient(70% 80% at 30% 18%, rgb(150 225 230 / 0.2), transparent 70%),
+    radial-gradient(130% 120% at 42% 40%, transparent 45%, rgb(2 18 21 / 0.62)),
+    url('/images/hero/wall.webp') 0 0 / 560px auto var(--color-wall);
 }
 
 @media (prefers-reduced-motion: reduce) {

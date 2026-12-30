@@ -7,11 +7,13 @@ type Props = { className?: string }
 export default function LanguageLink({ className }: Props) {
   const { locale } = useLocale()
   const to = locale === 'ar' ? 'en' : 'ar'
-  const { base, name } = locales[to]
+  const { base, name, short } = locales[to]
 
   return (
     <a href={base} hrefLang={to} lang={to} className={className}>
-      {name}
+      {short}
+      {/* full name for screen readers, after the visible label */}
+      <span className="sr-only"> {name}</span>
     </a>
   )
 }

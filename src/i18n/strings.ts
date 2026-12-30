@@ -4,17 +4,22 @@ export type Locale = 'ar' | 'en'
 
 const ar = {
   skipToContent: 'تخطَّ إلى المحتوى',
+  menu: 'القائمة',
+  closeMenu: 'إغلاق القائمة',
 }
 
 export type Strings = typeof ar
 
 const en: Strings = {
   skipToContent: 'Skip to content',
+  menu: 'Menu',
+  closeMenu: 'Close menu',
 }
 
 export const strings = { ar, en }
 
+// name, short: labels of the language link
 export const locales = {
-  ar: { base: '/', name: 'العربية' },
-  en: { base: '/en/', name: 'English' },
+  ar: { base: '/', name: 'العربية', short: 'ع' },
+  en: { base: '/en/', name: 'English', short: 'EN' },
 } as const
