@@ -1,33 +1,22 @@
-import type { Campaign, HomeContent, SiteContent } from '@/types/content'
-import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
-import { useStaticMeta } from '@/hooks/usePageMeta'
-import { isOpen } from '@/lib/campaign'
-import About from './sections/About'
-import Campaigns from './sections/Campaigns'
-import Fields from './sections/Fields'
-import Hero from './sections/Hero'
-import OurPromise from './sections/OurPromise'
-import LastCall from './sections/LastCall'
+import { useLocale } from '@/i18n/locale'
+import Hero from '@/pages/home/sections/Hero'
+import type { HomeContent, SiteContent } from '@/types/content'
 
-type Props = { site: SiteContent; content: HomeContent; campaigns: Campaign[] }
+type Props = { site: SiteContent; content: HomeContent }
 
-// Home page
-export default function HomePage({ site, content, campaigns }: Props) {
-  useStaticMeta('home')
+export default function HomePage({ site, content }: Props) {
+  const { t } = useLocale()
 
   return (
     <>
-      <SiteHeader site={site} dark />
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:m-3 focus:rounded-full focus:bg-white focus:px-5 focus:py-3">
+        {t.skipToContent}
+      </a>
+      <SiteHeader site={site} />
       <main id="main">
-        <Hero hero={content.hero} slogan={site.slogan} />
-        <Campaigns heading={content.campaigns} list={campaigns.filter(isOpen)} />
-        <About about={content.about} />
-        <Fields fields={content.fields} />
-        <OurPromise promise={content.promise} />
-        <LastCall call={content.call} />
+        <Hero content={content.hero} />
       </main>
-      <SiteFooter site={site} />
     </>
   )
 }

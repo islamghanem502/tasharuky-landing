@@ -4,17 +4,3 @@ dist
 .env*
 .DS_Store
 *.log
-
-# written by scripts/pages.mjs
-/campaigns/
-/stories/
-/sectors/
-/how-it-works/
-/news/
-/videos/
-/join/
-/contact/
-/policies/
-/en/*/
-/404.html
-/public/og/

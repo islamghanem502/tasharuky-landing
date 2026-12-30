@@ -1,52 +1,37 @@
-import type { Hero as HeroContent, SiteContent } from '@/types/content'
 import Button from '@/components/shared/Button'
-import { usePaths } from '@/hooks/usePaths'
-import TouchPrint from './art/TouchPrint'
+import Hands from '@/pages/home/sections/art/Hands'
+import type { HeroContent } from '@/types/content'
 
-type Props = { hero: HeroContent; slogan: SiteContent['slogan'] }
+type Props = { content: HeroContent }
 
-// Entrance: the lines rise one after the other
-const rise = (delay: number) => ({ animationDelay: `${delay}s` })
-const enter = 'motion-safe:animate-rise'
-
-// Hero: the slogan beside photos inside a fingerprint
-export default function Hero({ hero, slogan }: Props) {
-  const paths = usePaths()
+// Two worlds and one Eid envelope between them. Title, envelope and button share one line down the middle.
+// On wide screens every size follows --pic, the width of the picture, so the text always fits between the two people.
+export default function Hero({ content }: Props) {
+  const { title, text, cta, photo } = content
 
   return (
-    <section
-      id="top"
-      aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden bg-crimson text-ivory [--focus:var(--color-gold)] flex min-h-svh flex-col side:min-h-[min(100svh,940px)] side:flex-row side:items-center"
-    >
-      <div className="pointer-events-none relative z-10 wrap mb-auto pt-[calc(var(--nav-h)+36px)] side:mb-0 side:pt-[calc(var(--nav-h)+12px)] side:pb-10 [&_a]:pointer-events-auto">
-        <div className="side:max-w-[47vw] xl:max-w-[640px]">
-          <h1 id="hero-title" className="font-bold">
-            <span style={rise(0)} className={`${enter} block text-[clamp(4rem,min(10vw,17svh),8.5rem)] leading-[1.55] text-gold en:leading-none`}>
-              {slogan.lead}
-            </span>{' '}
-            <span
-              style={rise(0.12)}
-              className={`${enter} block text-[clamp(1.75rem,min(4.4vw,7.6svh),3.75rem)] leading-[1.6] text-balance en:mt-3 en:leading-[1.1]`}
-            >
-              {slogan.rest}
-            </span>
+    <section className="hero grid min-h-svh items-center overflow-hidden bg-sky">
+      <div className="relative flex min-h-svh min-w-0 flex-col items-center justify-evenly gap-8 pt-24 pb-10 text-center wide:block wide:h-[calc(var(--pic)*0.44)] wide:min-h-0 wide:p-0">
+        <div className="px-5 wide:absolute wide:inset-x-0 wide:top-[calc(var(--pic)*0.076)] wide:px-0">
+          <h1 className="text-[clamp(3rem,15.5vw,6.5rem)] leading-[1.16] font-black en:text-[clamp(2.4rem,11.5vw,5rem)] wide:text-[calc(var(--pic)*0.05)] wide:en:text-[calc(var(--pic)*0.036)]">
+            {title.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
           </h1>
-          <p style={rise(0.24)} className={`${enter} mt-5 max-w-[30em] text-base text-ivory/90 lg:text-lg/[1.85]`}>
-            {hero.text}
+          <p className="mx-auto mt-3 max-w-[24ch] text-xl font-medium text-balance wide:max-w-[calc(var(--pic)*0.26)] wide:text-[clamp(1rem,calc(var(--pic)*0.0125),2rem)]">
+            {text}
           </p>
-          <div style={rise(0.36)} className={`${enter} mt-7 flex flex-wrap gap-2.5 sm:gap-3 lg:mt-8`}>
-            <Button href={paths.link(hero.primary.href)} variant="bright">
-              {hero.primary.label}
-            </Button>
-            <Button href={paths.link(hero.secondary.href)} variant="ghost">
-              {hero.secondary.label}
-            </Button>
-          </div>
         </div>
+        <Hands photo={photo} className="wide:absolute wide:inset-x-0 wide:top-[calc(var(--pic)*0.0476)]" />
+        <Button
+          href={cta.href}
+          className="wide:absolute wide:top-[calc(var(--pic)*0.376)] wide:left-1/2 wide:h-[clamp(2.75rem,calc(var(--pic)*0.036),5rem)] wide:-translate-x-1/2 wide:px-[calc(var(--pic)*0.025)] wide:text-[clamp(1rem,calc(var(--pic)*0.013),2rem)]"
+        >
+          {cta.label}
+        </Button>
       </div>
-
-      <TouchPrint photos={hero.photos} />
     </section>
   )
 }

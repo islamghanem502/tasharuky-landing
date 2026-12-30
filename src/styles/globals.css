@@ -1,272 +1,77 @@
 @import 'tailwindcss';
+@import '@fontsource/tajawal/arabic-500.css';
+@import '@fontsource/tajawal/arabic-700.css';
+@import '@fontsource/tajawal/arabic-900.css';
+@import '@fontsource/tajawal/latin-500.css';
+@import '@fontsource/tajawal/latin-700.css';
+@import '@fontsource/tajawal/latin-900.css';
 
-/* en: English pages */
+/* en: English page */
 @custom-variant en (&:lang(en));
 
-/* side: room for text and picture side by side */
-@custom-variant side (@media (min-width: 40rem) and (min-aspect-ratio: 1/1));
+/* wide: room for the text between the two people of the hero */
+@custom-variant wide (@media (min-aspect-ratio: 5/4));
 
-/* tight: narrow columns, on very small phones or in half of a small window */
-@custom-variant tight {
-  @media (max-width: 379px) {
-    @slot;
-  }
-  @media (min-width: 40rem) and (max-width: 47.99rem) and (min-aspect-ratio: 1/1) {
-    @slot;
-  }
-}
-
-/* Brand font: Arabic and digits only, Latin letters come from Alexandria. The overrides give both the same baseline. */
-@font-face {
-  font-family: 'Shamel Family Sans';
-  src: url('/fonts/shamel-book.ttf') format('truetype');
-  font-weight: 100 500;
-  font-display: swap;
-  ascent-override: 96.8%;
-  descent-override: 25.1%;
-  unicode-range:
-    U+20-25, U+27-40, U+5B-5F, U+7B-7E, U+AB, U+BB, U+D7, U+60C, U+61B, U+61F, U+621-655, U+660-66E, U+67E, U+686, U+6A4, U+2013, U+2018-201E, U+2212,
-    U+FB57-FEFC;
-}
-@font-face {
-  font-family: 'Shamel Family Sans';
-  src: url('/fonts/shamel-bold.ttf') format('truetype');
-  font-weight: 501 900;
-  font-display: swap;
-  ascent-override: 96.8%;
-  descent-override: 25.1%;
-  unicode-range:
-    U+20-25, U+27-40, U+5B-5F, U+7B-7E, U+AB, U+BB, U+D7, U+60C, U+61B, U+61F, U+621-655, U+660-66E, U+67E, U+686, U+6A4, U+2013, U+2018-201E, U+2212,
-    U+FB57-FEFC;
-}
-
-/* Design tokens. Colours are the HEX values of the brand guide. */
 @theme {
-  /* main */
-  --color-crimson: #ac1f47; /* development and sustainability */
-  --color-blue: #024d81; /* responsibility and integration: logo and titles */
-  --color-charcoal: #414042; /* balance and neutrality: body text */
-  /* secondary */
-  --color-gold: #f3b120; /* hope: main buttons, never text on light */
-  --color-turquoise: #009bdf; /* vitality: not used yet */
-  --color-ivory: #faf6ee; /* warmth: quiet sections, text on dark */
-  --color-page: #fcfcf8; /* clarity: page background */
-  /* extra */
-  --color-coal: #2e2d2f; /* footer, scrollbar */
-  --color-ink: #2a2a2c; /* titles */
-  --color-line: #e9e3d6; /* borders */
+  --color-sky: #d7e9f2; /* Eid morning: hero */
+  --color-ink: #0b3b3c; /* text */
+  --color-red: #c94436; /* logo and main button */
+  --color-red-deep: #b0382b; /* button on hover */
+  --color-teal: #0f766e; /* logo */
+  --color-gold: #f3b94a; /* crescent, never text on light */
 
-  --font-sans: 'Shamel Family Sans', 'Alexandria Variable', system-ui, sans-serif;
+  --font-sans: 'Tajawal', system-ui, sans-serif;
 
-  --shadow-soft: 0 1px 2px rgb(42 42 44 / 0.05), 0 14px 34px -18px rgb(42 42 44 / 0.28);
-
-  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
-
-  /* motion */
-  --animate-rise: rise 0.9s var(--ease-soft) both; /* hero text */
-  --animate-next: next 2.4s ease-in-out infinite; /* next ridge of the progress */
-  --animate-beat: beat 0.9s ease-in-out; /* heart */
-  --animate-fade: fade 0.25s ease-out both; /* dimmed page behind the phone menu */
-  --animate-drop: drop 0.3s var(--ease-soft) both; /* phone menu */
-  @keyframes rise {
+  /* the crescent swings into place around the giver's circle */
+  --animate-moonrise: moonrise 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  @keyframes moonrise {
     from {
-      transform: translateY(18px);
+      rotate: -55deg;
       opacity: 0;
-    }
-  }
-  @keyframes next {
-    0%,
-    100% {
-      opacity: 0.2;
-    }
-    50% {
-      opacity: 0.85;
-    }
-  }
-  @keyframes beat {
-    25%,
-    65% {
-      scale: 1.16;
-    }
-    45% {
-      scale: 1;
-    }
-  }
-  @keyframes fade {
-    from {
-      opacity: 0;
-    }
-  }
-  @keyframes drop {
-    from {
-      opacity: 0;
-      transform: translateY(-8px) scale(0.98);
     }
   }
 }
 
 @layer base {
-  :root {
-    --gutter: 20px; /* screen edge space */
-    --section-y: 40px;
-    --nav-h: 64px;
-  }
-  @media (min-width: 48rem) {
-    :root {
-      --gutter: 40px;
-      --section-y: 56px;
-      --nav-h: 72px;
-    }
-  }
-  @media (min-width: 80rem) {
-    :root {
-      --gutter: 64px;
-    }
-  }
-
-  html:lang(en) {
-    --font-sans: 'Alexandria Variable', system-ui, sans-serif;
-  }
   html {
-    /* links to a section stop with its title just under the header */
-    scroll-padding-top: calc(var(--nav-h) - var(--section-y) * 0.7);
-    -webkit-text-size-adjust: 100%;
-    -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-page font-sans text-base/[1.85] text-charcoal antialiased en:leading-[1.65];
+    @apply bg-sky font-sans font-medium text-ink antialiased;
   }
-  ::selection {
-    @apply bg-gold text-ink;
-  }
-  /* Scrollbar, for a mouse only */
-  @media (pointer: fine) {
-    ::-webkit-scrollbar {
-      width: 10px;
-      height: 10px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--color-crimson);
-    }
-    /* the bar of the page is styled on the body */
-    body::-webkit-scrollbar {
-      width: 12px;
-    }
-    body::-webkit-scrollbar-track {
-      background: var(--color-coal);
-    }
-    body::-webkit-scrollbar-thumb {
-      border-left: 2px solid var(--color-coal); /* gap beside the crimson hero */
-    }
-    ::-webkit-scrollbar-thumb:hover,
-    ::-webkit-scrollbar-thumb:active {
-      background: color-mix(in srgb, var(--color-crimson) 82%, white);
-    }
-    /* Firefox */
-    @supports not selector(::-webkit-scrollbar) {
-      html {
-        scrollbar-width: thin;
-        scrollbar-color: var(--color-crimson) var(--color-coal);
-      }
-    }
-  }
-
   :focus-visible {
-    @apply outline-2 outline-offset-4 outline-(--focus,var(--color-ink));
+    @apply outline-3 outline-offset-4 outline-ink;
   }
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 1ms !important;
-      animation-delay: 0s !important;
-      transition-duration: 1ms !important;
-      transition-delay: 0s !important;
+@layer components {
+  /* width of the hero picture */
+  .hero {
+    --pic: 130vw;
+  }
+  @media (min-aspect-ratio: 5/4) {
+    .hero {
+      --pic: min(128vw, 227svh);
     }
   }
 }
 
-/* Content width */
-@utility wrap {
-  width: min(1200px, 100% - 2 * var(--gutter));
-  margin-inline: auto;
-}
-
-@utility section-y {
-  padding-block: var(--section-y);
-}
-
-/* Row that scrolls to the screen edges, its first card in line with .wrap */
-@utility bleed {
-  --edge: max(var(--gutter), (100% - 1200px) / 2);
-  padding-inline: var(--edge);
-  scroll-padding-inline: var(--edge);
-}
-
-/* Corners in the curve of the logo's O: o-corners-26, or o-corners-full. Round where corner-shape is not supported. */
-@utility o-corners-* {
-  border-radius: calc(--value(integer) * 1px);
-  @supports (corner-shape: superellipse(1.22)) {
-    border-radius: calc(--value(integer) * 1.15px);
-    corner-shape: superellipse(1.22);
-  }
-}
-@utility o-corners-full {
-  border-radius: 50%;
-  corner-shape: superellipse(1.22);
-}
-
-/* White box */
-@utility panel {
-  @apply o-corners-26 border border-line bg-white shadow-soft;
-}
-
-/* Focus of a text field: its own border, with a soft glow */
-@utility focus-edge {
-  &:focus-visible {
-    outline-offset: -2px;
-    --tw-shadow: 0 0 0 4px color-mix(in srgb, var(--focus, var(--color-ink)) 16%, transparent);
+@layer utilities {
+  /* turn around the centre of the giver's circle */
+  .animate-moonrise {
+    transform-origin: 81.3% 50.6%;
   }
 }
 
-@utility no-bar {
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-}
-
-/* Hover of a card (`group/card`): one wave of light over its photo, from the stamp in the corner */
-.touch-light {
-  position: relative;
-}
-.touch-light::after {
-  content: '';
-  position: absolute;
-  inset-block-end: 2.25rem; /* centre of the stamp */
-  inset-inline-end: 2.25rem;
-  width: 260%;
-  aspect-ratio: 1;
-  translate: 50% 50%;
-  scale: 0;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, transparent 45%, #fff3 72%, transparent);
-  pointer-events: none;
-}
-[dir='rtl'] .touch-light::after {
-  translate: -50% 50%;
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .group\/card:hover .touch-light::after {
-    scale: 1;
-    opacity: 0;
-    transition:
-      scale 1400ms ease-out,
-      opacity 1400ms ease-in;
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
