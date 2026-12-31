@@ -45,12 +45,14 @@
   --color-green: #008569; /* buttons and titles */
   --color-yellow: #fcb400; /* small touches, never text */
   --color-ink: #10231d; /* text */
+  --color-shade: #f0f0da; /* flat drawings on the page */
   --color-line: #e2e3cc; /* borders */
 
   --font-sans: 'Shamel Family Sans', 'Alexandria Variable', system-ui, sans-serif;
 
   --shadow-soft: 0 1px 2px rgb(84 66 30 / 0.06), 0 14px 34px -18px rgb(84 66 30 / 0.35);
 
+  --shadow-bar: 0 10px 24px -10px rgb(16 35 29 / 0.45); /* under the green bar */
   --shadow-cast: 3px 4px 0 rgb(84 66 30 / 0.12), 14px 20px 26px -6px rgb(84 66 30 / 0.35);
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
