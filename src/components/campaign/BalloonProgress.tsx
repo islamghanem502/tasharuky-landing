@@ -19,7 +19,7 @@ export default function BalloonProgress({ percent, on }: Props) {
         <svg
           viewBox="0 0 100 160"
           aria-hidden="true"
-          className="absolute start-0 bottom-1 w-15 origin-bottom overflow-visible ltr:-translate-x-1/2 rtl:translate-x-1/2"
+          className="absolute start-0 bottom-1 w-15 origin-bottom overflow-visible transition-[scale] duration-500 ease-soft group-hover/card:scale-115 ltr:-translate-x-1/2 rtl:translate-x-1/2"
         >
           <g className="origin-[50px_160px] motion-safe:animate-sway">
             <path d="M50 116q-9 11 0 22t0 22" fill="none" stroke="#fff" strokeWidth="4" />
