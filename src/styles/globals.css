@@ -62,7 +62,6 @@
   --animate-travel: travel 5s linear infinite; /* the light on the cable: 2.2s on its way, then a rest */
   --animate-pass: pass 5s ease-out infinite; /* a bulb as the light passes */
   --animate-ripple: ripple 5s ease-out infinite; /* the light arrives */
-  --animate-sway: sway 3.4s ease-in-out infinite alternate; /* the balloon of a card */
   --animate-draw: draw 2.2s linear both; /* a line, together with --animate-travel */
   --animate-fill: fill 0.5s 2.1s var(--ease-soft) both; /* the shape inside that line */
   --animate-float: float 7s ease-in-out infinite alternate; /* balloons */
@@ -117,14 +116,6 @@
     100% {
       scale: 1.9;
       opacity: 0;
-    }
-  }
-  @keyframes sway {
-    from {
-      rotate: -5deg;
-    }
-    to {
-      rotate: 5deg;
     }
   }
   @keyframes draw {
@@ -240,32 +231,34 @@
   @apply rounded-3xl border border-line bg-white shadow-soft;
 }
 
-/* Hover of a card (`group/card`): a flat wave of light over its photo, from the balloon at `--percent` */
-.balloon-wave {
+/* Hover of a card (`group/card`): a soft light spreads over its photo, always from the heart in the corner */
+.light-wave {
   position: relative;
   overflow: hidden;
 }
-.balloon-wave::after {
+.light-wave::after {
   content: '';
   position: absolute;
-  inset-inline-start: clamp(10%, var(--percent), 90%);
-  bottom: 46px; /* centre of the balloon */
-  width: 240%;
+  inset-inline-end: 58px; /* centre of the heart */
+  bottom: 0;
+  width: 260%;
   aspect-ratio: 1;
-  margin-inline-start: -120%;
-  margin-bottom: -120%;
-  border: 90px solid rgb(255 255 255 / 0.4);
-  border-radius: 50%;
+  translate: 50% 50%;
   scale: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, transparent 45%, rgb(255 255 255 / 0.28) 72%, transparent);
   pointer-events: none;
 }
+[dir='rtl'] .light-wave::after {
+  translate: -50% 50%;
+}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .group\/card:hover .balloon-wave::after {
+  .group\/card:hover .light-wave::after {
     scale: 1;
     opacity: 0;
     transition:
-      scale 1.1s ease-out,
-      opacity 1.1s ease-in;
+      scale 1.4s ease-out,
+      opacity 1.4s ease-in;
   }
 }
 

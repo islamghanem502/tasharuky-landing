@@ -32,7 +32,7 @@ export const home: HomeContent = {
       },
       {
         id: 'eidiya',
-        title: 'An Eid gift for every child',
+        title: 'An Eid gift',
         text: 'A small envelope in the hand, a big joy in the heart.',
         photo: { src: '/images/campaigns/eidiya.webp', alt: 'A girl looks up and smiles as an older hand holds hers' },
         raised: 8600,
