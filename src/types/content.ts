@@ -39,4 +39,16 @@ export type EidiyaContent = {
   cta: string
 }
 
-export type HomeContent = { hero: HeroContent; eidiya: EidiyaContent }
+export type Campaign = {
+  id: string
+  title: string
+  text: string
+  photo: { src: string; alt: string } // 8:9, at least 640 px wide
+  raised: number
+  target: number
+  give: Action
+}
+
+export type CampaignsContent = { title: string; text: string; currency: string; list: Campaign[] }
+
+export type HomeContent = { hero: HeroContent; campaigns: CampaignsContent; eidiya: EidiyaContent }

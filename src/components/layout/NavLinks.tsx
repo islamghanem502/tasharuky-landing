@@ -50,7 +50,7 @@ export default function NavLinks({ nav, light }: Props) {
   const release = () => (document.activeElement as HTMLElement | null)?.blur()
   const onKey = (e: KeyboardEvent) => e.key === 'Escape' && release()
 
-  const colour = (item: NavItem) => (item.label === hovered ? (light ? 'text-blue' : 'text-white') : light ? 'text-white' : 'text-ink')
+  const colour = (item: NavItem) => (item.label === hovered ? (light ? 'text-night' : 'text-white') : light ? 'text-white' : 'text-ink')
 
   return (
     <nav aria-label={t.menu} className="hidden lg:block">
@@ -60,7 +60,7 @@ export default function NavLinks({ nav, light }: Props) {
       >
         <li
           aria-hidden="true"
-          className={cn('absolute inset-y-1 left-0 rounded-full', light ? 'bg-white' : 'bg-blue')}
+          className={cn('absolute inset-y-1 left-0 rounded-full', light ? 'bg-white' : 'bg-night')}
           style={{
             width: pill.w,
             transform: `translateX(${pill.x}px)`,
@@ -96,7 +96,7 @@ export default function NavLinks({ nav, light }: Props) {
                           href={c.href}
                           onClick={release}
                           onKeyDown={onKey}
-                          className="block w-full cursor-pointer rounded-full px-4 py-2 text-start text-[15px] font-medium whitespace-nowrap text-ink transition-colors hover:bg-mist hover:text-blue"
+                          className="block w-full cursor-pointer rounded-full px-4 py-2 text-start text-[15px] font-medium whitespace-nowrap text-ink transition-colors hover:bg-mist hover:text-night"
                         >
                           {c.label}
                         </Link>

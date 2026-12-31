@@ -30,7 +30,7 @@ export default function MobileMenu({ site, onClose }: Props) {
               <details name="site-menu" className="group/fold">
                 <summary className={cn(row, 'flex list-none items-center justify-between [&::-webkit-details-marker]:hidden')}>
                   {item.label}
-                  <CaretDown aria-hidden="true" weight="bold" className="size-4 text-blue transition-transform group-open/fold:rotate-180" />
+                  <CaretDown aria-hidden="true" weight="bold" className="size-4 text-night transition-transform group-open/fold:rotate-180" />
                 </summary>
                 <ul className="ms-4 mb-1 grid gap-0.5 border-s-[1.5px] border-gold/60 ps-1.5">
                   {item.children.map((c) => (

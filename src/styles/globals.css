@@ -41,27 +41,43 @@
 }
 
 @theme {
-  --color-blue: #173063; /* hero and header */
-  --color-gold: #f3b229; /* main button, first word of the title and small touches, never text on light */
-  --color-ink: #0f2147; /* text on light */
-  --color-mist: #eef2f9; /* quiet backgrounds */
-  --color-line: #dbe2ee; /* borders */
+  --color-night: #0f2b3c; /* hero and header */
+  --color-gold: #e8a838; /* window, main button and small touches, never text on light */
+  --color-red: #c94436; /* envelopes */
+  --color-ink: #0b2230; /* text on light */
+  --color-mist: #faf5ec; /* warm light background */
+  --color-line: #e8dfd0; /* borders */
 
   --font-sans: 'Shamel Family Sans', 'Alexandria Variable', system-ui, sans-serif;
 
-  --shadow-soft: 0 1px 2px rgb(15 33 71 / 0.06), 0 14px 34px -18px rgb(15 33 71 / 0.35);
+  --shadow-soft: 0 1px 2px rgb(11 34 48 / 0.06), 0 14px 34px -18px rgb(11 34 48 / 0.35);
 
-  --shadow-cast: 3px 4px 0 rgb(15 33 71 / 0.12), 14px 20px 26px -6px rgb(15 33 71 / 0.35);
+  --shadow-cast: 3px 4px 0 rgb(11 34 48 / 0.12), 14px 20px 26px -6px rgb(11 34 48 / 0.35);
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-rise: rise 0.9s var(--ease-soft) both; /* hero text */
+  --animate-light: light 0.6s ease-out both; /* a bulb turns on */
+  --animate-sway: sway 3.6s ease-in-out infinite alternate; /* a bulb in the breeze */
   --animate-fade: fade 0.25s ease-out both; /* dimmed page behind the phone menu */
   --animate-drop: drop 0.3s var(--ease-soft) both; /* phone menu */
   @keyframes rise {
     from {
       transform: translateY(18px);
       opacity: 0;
+    }
+  }
+  @keyframes light {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes sway {
+    from {
+      rotate: -5deg;
+    }
+    to {
+      rotate: 5deg;
     }
   }
   @keyframes fade {
@@ -130,10 +146,13 @@
 
 /* Paper shadows of the envelopes: on the page, and between the folds */
 @utility envelope-shadow {
-  filter: drop-shadow(5px 7px 1px rgb(15 33 71 / 0.28)) drop-shadow(14px 20px 14px rgb(15 33 71 / 0.38));
+  filter: drop-shadow(5px 7px 1px rgb(2 10 16 / 0.4)) drop-shadow(14px 20px 14px rgb(2 10 16 / 0.55));
+}
+@utility window-shadow {
+  filter: drop-shadow(4px 6px 2px rgb(11 34 48 / 0.3)) drop-shadow(12px 16px 12px rgb(11 34 48 / 0.3));
 }
 @utility fold-shadow {
-  filter: drop-shadow(0 -2px 3px rgb(8 16 40 / 0.55));
+  filter: drop-shadow(0 -2px 3px rgb(60 12 8 / 0.5));
 }
 
 @utility no-bar {

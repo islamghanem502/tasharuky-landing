@@ -6,6 +6,8 @@ const ar = {
   skipToContent: 'تخطَّ إلى المحتوى',
   menu: 'القائمة',
   closeMenu: 'إغلاق القائمة',
+  raised: 'جُمع',
+  of: 'من',
 }
 
 export type Strings = typeof ar
@@ -14,6 +16,8 @@ const en: Strings = {
   skipToContent: 'Skip to content',
   menu: 'Menu',
   closeMenu: 'Close menu',
+  raised: 'Raised',
+  of: 'of',
 }
 
 export const strings = { ar, en }

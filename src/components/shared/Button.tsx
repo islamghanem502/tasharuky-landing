@@ -16,7 +16,7 @@ type Props = {
 
 const gold = 'bg-gold ps-5 pe-2 tight:ps-4 md:ps-6 text-ink'
 const variants: Record<Variant, string> = {
-  gold: `${gold} hover:bg-blue hover:text-white`,
+  gold: `${gold} hover:bg-night hover:text-white`,
   bright: `${gold} hover:bg-white`,
   ghost: 'px-5 tight:px-3.5 md:px-6 text-white ring-[1.5px] ring-white/40 ring-inset hover:bg-white/10 hover:ring-white',
 }

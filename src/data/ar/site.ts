@@ -1,25 +1,8 @@
 import type { SiteContent } from '@/types/content'
 
-// Menu of tasharuky.org. TODO: add `href` when the pages are ready.
+// Only links of the campaign. TODO: add `href` to the last two when they are ready.
 export const site: SiteContent = {
   name: 'تشاركي للعيد',
-  nav: [
-    { label: 'الرئيسية' },
-    { label: 'من نحن', children: [{ label: 'عن تشاركي' }, { label: 'الكيان القانوني' }] },
-    {
-      label: 'آلية العمل',
-      children: [
-        { label: 'سياسة الخصوصية' },
-        { label: 'سياسة الاسترداد' },
-        { label: 'الشروط والأحكام' },
-        { label: 'مكافحة غسل الأموال' },
-        { label: 'سياسة حماية الطفل' },
-      ],
-    },
-    { label: 'المشاريع' },
-    { label: 'مجالات عملنا' },
-    { label: 'تطوع معنا' },
-    { label: 'تواصل معنا' },
-  ],
-  give: { label: 'ادعم الآن' },
+  nav: [{ label: 'عن الحملة', href: '#campaigns' }, { label: 'باقات العيدية', href: '#eidiya' }, { label: 'كيف تصل؟' }, { label: 'تواصل معنا' }],
+  give: { label: 'قدّم عيديتك', href: '#eidiya' },
 }

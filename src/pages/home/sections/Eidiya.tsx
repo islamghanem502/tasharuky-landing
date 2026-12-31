@@ -34,12 +34,12 @@ export default function Eidiya({ content, onGive }: Props) {
   const give = () => (amount ? onGive?.(amount) : field.current?.focus())
 
   return (
-    <section id="eidiya" aria-labelledby={`${id}-title`} className="bg-mist section-y">
+    <section id="eidiya" aria-labelledby={`${id}-title`} className="bg-night section-y text-white [--focus:var(--color-gold)]">
       <div className="wrap">
-        <h2 id={`${id}-title`} className="text-center text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.35] font-bold text-blue en:leading-[1.15]">
+        <h2 id={`${id}-title`} className="text-center text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.35] font-bold en:leading-[1.15]">
           {title}
         </h2>
-        <p className="mt-1.5 text-center text-base text-balance text-ink/80 lg:text-lg">{text}</p>
+        <p className="mt-1.5 text-center text-base text-balance text-white/85 lg:text-lg">{text}</p>
 
         <fieldset className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 md:mt-8 md:grid-cols-4 side:grid-cols-4 xl:gap-x-8">
           <legend className="sr-only">{title}</legend>
@@ -67,7 +67,7 @@ export default function Eidiya({ content, onGive }: Props) {
                     autoComplete="off"
                     aria-label={custom.field}
                     placeholder={custom.placeholder}
-                    className="w-full min-w-0 bg-transparent ps-1 outline-none placeholder:text-[13px] placeholder:font-medium placeholder:text-ink/65 sm:placeholder:text-base"
+                    className="w-full min-w-0 bg-transparent ps-1 outline-none placeholder:text-[13px] placeholder:font-medium placeholder:text-ink/65 lg:placeholder:text-base"
                   />
                 </Money>
               }
@@ -77,9 +77,9 @@ export default function Eidiya({ content, onGive }: Props) {
           </label>
         </fieldset>
 
-        <div className="mx-auto mt-9 flex w-fit items-center gap-8 rounded-full bg-white p-2 ps-8 shadow-cast max-sm:w-full max-sm:flex-col max-sm:gap-3 max-sm:rounded-3xl max-sm:p-4">
+        <div className="mx-auto mt-9 flex w-fit items-center gap-8 rounded-full bg-white p-2 ps-8 shadow-[14px_20px_26px_-6px_rgb(2_10_16/0.6)] max-sm:w-full max-sm:flex-col max-sm:gap-3 max-sm:rounded-3xl max-sm:p-4">
           <p aria-live="polite" className="flex items-center gap-3 font-medium text-ink">
-            <strong dir="ltr" className="text-2xl/none font-bold text-blue">
+            <strong dir="ltr" className="text-2xl/none font-bold text-night">
               {currency}
               {amount || '—'}
             </strong>
