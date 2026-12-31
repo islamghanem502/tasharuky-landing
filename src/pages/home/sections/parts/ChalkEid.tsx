@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 
 type Drawing = {
-  place: string // transform on the 1440 x 1150 grid of the photo
+  place: string // transform on the 1600 x 1120 grid of the photo
   at: number // seconds before its first line
   lines: string[]
   fill: string // coloured when it comes true
@@ -59,7 +59,7 @@ const pen = 0.9 // seconds for each line
 const end = 4.8 // all is drawn
 
 const grain = '[mask-image:url(/images/last-call/chalk.webp)] [mask-size:max(17%,110px)]'
-const box = { viewBox: '0 0 1440 1150', 'aria-hidden': true } as const
+const box = { viewBox: '0 0 1600 1120', 'aria-hidden': true } as const
 
 type Props = { on: boolean } // on: starts drawing
 

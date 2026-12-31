@@ -94,8 +94,8 @@ export const home: HomeContent = {
     photo: {
       src: '/images/last-call/wall.webp',
       small: '/images/last-call/wall-800.webp',
-      width: 1440,
-      height: 1150,
+      width: 1600,
+      height: 1120,
       alt: 'A girl in worn clothes draws Eid in chalk on a broken wall, while her little brother holds on to her and smiles at the drawing',
     },
   },
