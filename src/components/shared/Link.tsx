@@ -1,13 +1,24 @@
-import type { ComponentProps } from 'react'
+import type { KeyboardEvent, ReactNode } from 'react'
 
-type Props = ComponentProps<'a'> & { href: string }
+type Props = {
+  href?: string
+  onClick?: () => void
+  onMouseEnter?: () => void
+  onKeyDown?: (e: KeyboardEvent) => void
+  'data-key'?: string
+  className?: string
+  children: ReactNode
+}
 
-// Links to other sites open in a new tab, so the campaign stays open
+// A link, or a plain button while it has no address
 export default function Link({ href, children, ...props }: Props) {
-  const outside = /^https?:/.test(href)
-  return (
-    <a href={href} {...(outside && { target: '_blank', rel: 'noreferrer' })} {...props}>
+  return href ? (
+    <a href={href} {...props}>
       {children}
     </a>
+  ) : (
+    <button type="button" {...props}>
+      {children}
+    </button>
   )
 }

@@ -6,18 +6,24 @@ export type Photo = {
   alt: string
 }
 
-export type Action = { label: string; href: string }
+// Without `href` it shows as a button that does nothing yet
+export type Action = { label: string; href?: string }
+
+// An action, or a drop-down group
+export type NavItem = Action & { children?: Action[] }
 
 export type SiteContent = {
   name: string
-  nav: Action[] // #section, or a full address on tasharuky.org
-  give: Action
+  nav: NavItem[]
+  give: Action // main button of the header
 }
 
 export type HeroContent = {
-  title: string[] // one item per line
+  lead: string // large first word, in gold
+  rest: string // the rest of the title
   text: string
-  cta: Action
+  primary: Action
+  secondary: Action
   photo: Photo
 }
 

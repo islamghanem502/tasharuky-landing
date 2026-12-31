@@ -2,9 +2,11 @@ import type { HomeContent } from '@/types/content'
 
 export const home: HomeContent = {
   hero: {
-    title: ['Their Eid begins', 'in your hands'],
-    text: "Eid gifts, clothes and joy for Gaza's children",
-    cta: { label: 'Give an Eid gift', href: '#eidiya' },
+    lead: 'Their Eid..',
+    rest: 'begins with a gift from you',
+    text: 'We bring Eid gifts, new clothes and joy to the children of Gaza, so they live Eid the way every child deserves.',
+    primary: { label: 'Give an Eid gift' },
+    secondary: { label: 'About us' },
     photo: {
       src: '/images/hero/gift.webp',
       small: '/images/hero/gift-1000.webp',

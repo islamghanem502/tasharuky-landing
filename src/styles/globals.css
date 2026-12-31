@@ -3,8 +3,18 @@
 /* en: English page */
 @custom-variant en (&:lang(en));
 
-/* wide: room for the text beside the picture */
-@custom-variant wide (@media (min-aspect-ratio: 5/4));
+/* side: room for text and picture side by side */
+@custom-variant side (@media (min-width: 40rem) and (min-aspect-ratio: 1/1));
+
+/* tight: narrow columns, on very small phones or in half of a small window */
+@custom-variant tight {
+  @media (max-width: 379px) {
+    @slot;
+  }
+  @media (min-width: 40rem) and (max-width: 47.99rem) and (min-aspect-ratio: 1/1) {
+    @slot;
+  }
+}
 
 /* Font: Arabic and digits only, Latin letters come from Alexandria. The overrides give both the same baseline. */
 @font-face {
@@ -31,24 +41,27 @@
 }
 
 @theme {
-  --color-teal: #125a66; /* hero, header pill */
-  --color-ink: #0b3036; /* text */
-  --color-gold: #f6b73c; /* window frame and main button, never text on light */
-  --color-red: #c94436; /* Eid envelope and logo */
-  --color-mist: #eaf3f3; /* quiet backgrounds */
-  --color-line: #d5e3e4; /* borders */
+  --color-blue: #173063; /* hero and header */
+  --color-gold: #f3b229; /* main button, first word of the title and small touches, never text on light */
+  --color-ink: #0f2147; /* text on light */
+  --color-mist: #eef2f9; /* quiet backgrounds */
+  --color-line: #dbe2ee; /* borders */
 
   --font-sans: 'Shamel Family Sans', 'Alexandria Variable', system-ui, sans-serif;
 
-  --shadow-soft: 0 1px 2px rgb(11 48 54 / 0.06), 0 14px 34px -18px rgb(11 48 54 / 0.35);
-  /* same light as the picture, from the top left */
-  --shadow-cast: 5px 8px 9px rgb(2 20 24 / 0.45);
-  --text-shadow-cast: 3px 5px 4px rgb(2 20 24 / 0.45);
+  --shadow-soft: 0 1px 2px rgb(15 33 71 / 0.06), 0 14px 34px -18px rgb(15 33 71 / 0.35);
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
+  --animate-rise: rise 0.9s var(--ease-soft) both; /* hero text */
   --animate-fade: fade 0.25s ease-out both; /* dimmed page behind the phone menu */
   --animate-drop: drop 0.3s var(--ease-soft) both; /* phone menu */
+  @keyframes rise {
+    from {
+      transform: translateY(18px);
+      opacity: 0;
+    }
+  }
   @keyframes fade {
     from {
       opacity: 0;
@@ -65,16 +78,20 @@
 @layer base {
   :root {
     --gutter: 20px; /* screen edge space */
-    --nav-h: 68px;
-    /* hero picture on wide screens: as large as the height under the header allows */
-    --pic: min(84vw, (100svh - var(--nav-h)) * 1.487);
+    --nav-h: 64px;
   }
-  @media (min-width: 64rem) {
+  @media (min-width: 48rem) {
     :root {
-      --gutter: 4vw;
-      --nav-h: 88px;
+      --gutter: 40px;
+      --nav-h: 72px;
     }
   }
+  @media (min-width: 80rem) {
+    :root {
+      --gutter: 64px;
+    }
+  }
+
   html:lang(en) {
     --font-sans: 'Alexandria Variable', system-ui, sans-serif;
   }
@@ -83,10 +100,28 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-white font-sans font-medium text-ink antialiased;
+    @apply bg-white font-sans text-base/[1.85] text-ink antialiased en:leading-[1.65];
   }
   :focus-visible {
     @apply outline-3 outline-offset-4 outline-(--focus,var(--color-ink));
+  }
+}
+
+/* Content width */
+@utility wrap {
+  width: min(1200px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* White box */
+@utility panel {
+  @apply rounded-3xl border border-line bg-white shadow-soft;
+}
+
+@utility no-bar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 

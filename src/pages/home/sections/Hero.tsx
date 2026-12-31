@@ -3,43 +3,59 @@ import type { HeroContent } from '@/types/content'
 
 type Props = { content: HeroContent }
 
-// Two worlds and one Eid card: the giver's window up on the left, the child's broken wall down on the right.
-// The file is transparent and holds the shadows of every part, so the background stays one flat colour.
-// On wide screens the text sits in the corner above the child. On phones it goes above the picture.
+// Entrance: the lines rise one after the other
+const rise = (delay: number) => ({ animationDelay: `${delay}s` })
+const enter = 'motion-safe:animate-rise'
+
+// Hero: the title on one side, the giver and the child on the other. On phones the picture goes below the text.
 export default function Hero({ content }: Props) {
-  const { title, text, cta, photo } = content
+  const { lead, rest, text, primary, secondary, photo } = content
 
   return (
     <section
       id="top"
-      className="relative flex min-h-svh flex-col items-center justify-evenly gap-6 overflow-hidden bg-teal pt-(--nav-h) pb-8 text-center text-white [--focus:var(--color-gold)] wide:justify-center wide:pb-[2svh]"
+      className="relative isolate flex min-h-svh flex-col overflow-hidden bg-blue text-white [--focus:var(--color-gold)] side:min-h-[min(100svh,940px)] side:flex-row side:items-center"
     >
-      <div className="contents wide:absolute wide:end-(--gutter) wide:top-[calc(var(--nav-h)+4.5svh)] wide:z-10 wide:block wide:text-start wide:rtl:start-(--gutter) wide:rtl:end-auto">
-        <div className="px-5 text-shadow-cast wide:px-0">
-          <h1 className="text-[clamp(3rem,15.5vw,6.5rem)] leading-[1.16] font-black en:text-[clamp(2rem,10.2vw,5rem)] wide:text-[min(6vw,10.2svh)] wide:en:text-[min(4.3vw,7.6svh)]">
-            {title.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
+      <div className="relative z-10 wrap pt-[calc(var(--nav-h)+36px)] side:pt-[calc(var(--nav-h)+12px)] side:pb-10">
+        <div className="side:max-w-[47vw] xl:max-w-[640px]">
+          <h1 className="font-bold">
+            <span
+              style={rise(0)}
+              className={`${enter} block text-[clamp(4rem,min(10vw,17svh),8.5rem)] leading-[1.55] text-gold en:text-[clamp(3.5rem,min(7.4vw,14svh),6.25rem)] en:leading-none`}
+            >
+              {lead}
+            </span>{' '}
+            <span
+              style={rise(0.12)}
+              className={`${enter} block text-[clamp(1.75rem,min(4.4vw,7.6svh),3.75rem)] leading-[1.6] text-balance en:mt-3 en:leading-[1.1]`}
+            >
+              {rest}
+            </span>
           </h1>
-          <p className="mx-auto mt-4 max-w-[24ch] text-xl font-medium text-balance wide:mx-0 wide:mt-[2.2svh] wide:max-w-none wide:text-[clamp(1rem,min(2.7svh,1.7vw),1.9rem)]">
+          <p style={rise(0.24)} className={`${enter} mt-5 max-w-[30em] text-base text-white/90 lg:text-lg/[1.85]`}>
             {text}
           </p>
+          <div style={rise(0.36)} className={`${enter} mt-7 flex flex-wrap gap-2.5 sm:gap-3 lg:mt-8`}>
+            <Button href={primary.href} variant="bright">
+              {primary.label}
+            </Button>
+            <Button href={secondary.href} variant="ghost">
+              {secondary.label}
+            </Button>
+          </div>
         </div>
-        <Button href={cta.href} className="order-1 shadow-cast wide:mt-[3svh]">
-          {cta.label}
-        </Button>
       </div>
+
+      {/* any shape of picture fits this space. The file is transparent and holds its own shadows. */}
       <img
         src={photo.src}
         srcSet={`${photo.small} 1000w, ${photo.src} ${photo.width}w`}
-        sizes="(min-aspect-ratio: 5/4) 84vw, 100vw"
+        sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) 46vw, 100vw"
         width={photo.width}
         height={photo.height}
         alt={photo.alt}
         fetchPriority="high"
-        className="h-auto w-full px-1 wide:-mb-[calc(var(--pic)*0.045)] wide:w-(--pic) wide:px-0 wide:self-end wide:ltr:ms-[2vw] wide:ltr:self-start wide:rtl:me-[2vw]"
+        className="min-h-[66vw] w-full flex-1 basis-0 object-contain p-2 side:absolute side:top-(--nav-h) side:h-[calc(100%-var(--nav-h)-12px)] side:min-h-0 side:w-[46vw] side:p-0 rtl:side:left-[3vw] ltr:side:right-[3vw]"
       />
     </section>
   )

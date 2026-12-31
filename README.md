@@ -30,8 +30,8 @@ src/
 
 - Sections get their data as props, in the shapes of `types/content.ts`. No fetching inside sections.
 - Styling is Tailwind; tokens live in `@theme` in `src/styles/globals.css`.
-- Gold is for the main button and the window, red for the Eid card only.
-- No gradients. Light comes from the top left: shadows fall down and to the right (`shadow-cast`, `text-shadow-cast`).
+- Three colours: blue background, white text, gold for the main button and small touches.
+- No gradients. Light in the pictures comes from the top left: shadows fall down and to the right.
 - Fonts: Shamel Family Sans, Book and Bold (`public/fonts/`), for Arabic and digits. Alexandria for Latin letters and the English page.
 - Respect reduced motion.
 - Comments in English, short.
@@ -45,6 +45,7 @@ src/
 
 ## Before launch
 
+- Menu items and buttons have no address yet: add `href` in `src/data`.
 - Shamel came with the licence of another organization: confirm one that covers this site.
 - Set the final domain in `index.html` and `en/index.html`, remove `noindex`, and open `public/robots.txt`.
 
