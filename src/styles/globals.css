@@ -57,7 +57,10 @@
 
   --animate-rise: rise 0.9s var(--ease-soft) both; /* hero text */
   --animate-light: light 0.6s ease-out both; /* a bulb turns on */
-  --animate-sway: sway 3.6s ease-in-out infinite alternate; /* a bulb in the breeze */
+  --animate-travel: travel 5s linear infinite; /* the light on the cable: 2.2s on its way, then a rest */
+  --animate-pass: pass 5s ease-out infinite; /* a bulb as the light passes */
+  --animate-ripple: ripple 5s ease-out infinite; /* the light arrives */
+  --animate-float: float 7s ease-in-out infinite alternate; /* balloons */
   --animate-fade: fade 0.25s ease-out both; /* dimmed page behind the phone menu */
   --animate-drop: drop 0.3s var(--ease-soft) both; /* phone menu */
   @keyframes rise {
@@ -71,12 +74,52 @@
       opacity: 0;
     }
   }
-  @keyframes sway {
+  @keyframes travel {
+    0% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+    4%,
+    42% {
+      opacity: var(--peak, 1);
+    }
+    44% {
+      stroke-dashoffset: -1;
+      opacity: 0;
+    }
+    100% {
+      stroke-dashoffset: -1;
+      opacity: 0;
+    }
+  }
+  @keyframes pass {
+    0% {
+      scale: 1;
+    }
+    5% {
+      scale: 1.35;
+    }
+    22% {
+      scale: 1;
+    }
+  }
+  @keyframes ripple {
+    0% {
+      scale: 0.8;
+      opacity: 0.9;
+    }
+    22%,
+    100% {
+      scale: 1.9;
+      opacity: 0;
+    }
+  }
+  @keyframes float {
     from {
-      rotate: -5deg;
+      translate: 0 8px;
     }
     to {
-      rotate: 5deg;
+      translate: 0 -10px;
     }
   }
   @keyframes fade {
