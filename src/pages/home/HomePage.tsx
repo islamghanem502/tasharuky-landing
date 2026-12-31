@@ -2,6 +2,7 @@ import SiteHeader from '@/components/layout/SiteHeader'
 import About from '@/pages/home/sections/About'
 import Campaigns from '@/pages/home/sections/Campaigns'
 import Hero from '@/pages/home/sections/Hero'
+import HowItArrives from '@/pages/home/sections/HowItArrives'
 import type { HomeContent, SiteContent } from '@/types/content'
 
 type Props = { site: SiteContent; content: HomeContent }
@@ -14,6 +15,7 @@ export default function HomePage({ site, content }: Props) {
         <Hero content={content.hero} />
         <Campaigns content={content.campaigns} />
         <About content={content.about} />
+        <HowItArrives content={content.how} />
       </main>
     </>
   )

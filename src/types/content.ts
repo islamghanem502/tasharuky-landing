@@ -47,4 +47,6 @@ export type AboutContent = {
   figures: { value: number; label: string }[]
 }
 
-export type HomeContent = { hero: HeroContent; campaigns: CampaignsContent; about: AboutContent }
+export type StepsContent = { title: string; text: string; steps: { title: string; text: string }[] } // three steps
+
+export type HomeContent = { hero: HeroContent; campaigns: CampaignsContent; about: AboutContent; how: StepsContent }

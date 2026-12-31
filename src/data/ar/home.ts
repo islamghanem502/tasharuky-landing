@@ -6,7 +6,7 @@ export const home: HomeContent = {
     rest: 'يبدأ بعيديّة من يدك',
     text: 'نوصل العيدية والكسوة وفرحة العيد إلى أطفال غزة، ليعيشوا العيد كما يستحقه كل طفل.',
     primary: { href: '#campaigns', label: 'قدّم عيديتك' },
-    secondary: { label: 'تفاصيل الحملة' },
+    secondary: { href: '#how', label: 'كيف تصل؟' },
     photo: {
       src: '/images/hero/eidiya.webp',
       small: '/images/hero/eidiya-720.webp',
@@ -75,6 +75,15 @@ export const home: HomeContent = {
       { value: 52498, label: 'داعم' },
       { value: 102, label: 'حملة نشطة' },
       { value: 18, label: 'دولة نعمل بها' },
+    ],
+  },
+  how: {
+    title: 'كيف تصل عيديتك؟',
+    text: 'ثلاث خطوات، من يدك إلى يد طفل في غزة.',
+    steps: [
+      { title: 'تختار عيديتك', text: 'اختر الحملة والمبلغ، ويصلك إيصال مساهمتك على بريدك.' },
+      { title: 'نجهّزها للعيد', text: 'يجهّز فريقنا الميداني الكسوة والهدايا قبل صباح العيد.' },
+      { title: 'تصل ونوثّقها', text: 'نسلّمها إلى الطفل، وننشر لك تقريرًا بما تحقق.' },
     ],
   },
 }

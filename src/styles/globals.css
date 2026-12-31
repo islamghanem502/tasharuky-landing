@@ -62,6 +62,7 @@
   --animate-travel: travel 5s linear infinite; /* the light on the cable: 2.2s on its way, then a rest */
   --animate-pass: pass 5s ease-out infinite; /* a bulb as the light passes */
   --animate-ripple: ripple 5s ease-out infinite; /* the light arrives */
+  --animate-send: send 5s linear infinite; /* an envelope on its way, with the timing of the light. Phones set --down. */
   --animate-draw: draw 2.2s linear both; /* a line, together with --animate-travel */
   --animate-fill: fill 0.5s 2.1s var(--ease-soft) both; /* the shape inside that line */
   --animate-float: float 7s ease-in-out infinite alternate; /* balloons */
@@ -93,6 +94,23 @@
     }
     100% {
       stroke-dashoffset: -1;
+      opacity: 0;
+    }
+  }
+  @keyframes send {
+    0% {
+      offset-distance: 0%;
+      translate: 0 0;
+      opacity: 0;
+    }
+    4%,
+    42% {
+      opacity: 1;
+    }
+    44%,
+    100% {
+      offset-distance: 100%;
+      translate: 0 var(--down, 0);
       opacity: 0;
     }
   }

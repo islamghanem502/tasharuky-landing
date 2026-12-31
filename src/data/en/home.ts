@@ -6,7 +6,7 @@ export const home: HomeContent = {
     rest: 'begins with a gift from you',
     text: 'We bring Eid gifts, new clothes and joy to the children of Gaza, so they live Eid the way every child deserves.',
     primary: { href: '#campaigns', label: 'Give an Eid gift' },
-    secondary: { label: 'About the campaign' },
+    secondary: { href: '#how', label: 'How it arrives' },
     photo: {
       src: '/images/hero/eidiya.webp',
       small: '/images/hero/eidiya-720.webp',
@@ -75,6 +75,15 @@ export const home: HomeContent = {
       { value: 52498, label: 'supporters' },
       { value: 102, label: 'active campaigns' },
       { value: 18, label: 'countries' },
+    ],
+  },
+  how: {
+    title: 'How does your gift arrive?',
+    text: 'Three steps, from your hand to the hand of a child in Gaza.',
+    steps: [
+      { title: 'You choose', text: 'Pick a campaign and an amount, and get your receipt by email.' },
+      { title: 'We prepare it', text: 'Our field team gets the clothes and gifts ready before Eid morning.' },
+      { title: 'It arrives', text: 'We hand it to the child, and publish a report of what was achieved.' },
     ],
   },
 }
