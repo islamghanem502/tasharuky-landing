@@ -59,4 +59,22 @@ export const home: HomeContent = {
       },
     ],
   },
+  // Facts and figures from tasharuky.org and tasharuky.com
+  about: {
+    title: 'تشاركي.. وراء كل عيدية تصل',
+    text: 'تشاركي منصة رقمية للعمل الإنساني، تابعة لمنظمة غير ربحية مسجّلة في الولايات المتحدة. نطلق الحملات، ونتابعها من لحظة مساهمتك، ونوثّق وصولها.',
+    photo: {
+      src: '/images/about/team.webp',
+      small: '/images/about/team-720.webp',
+      width: 1240,
+      height: 930,
+      alt: 'أحد أفراد الفريق الميداني يسلّم صندوقًا إلى أم وابنتها المبتسمة',
+    },
+    seal: { code: '501(c)(3)', label: 'منظمة مسجّلة' },
+    figures: [
+      { value: 52498, label: 'داعم' },
+      { value: 102, label: 'حملة نشطة' },
+      { value: 18, label: 'دولة نعمل بها' },
+    ],
+  },
 }

@@ -39,4 +39,12 @@ export type Campaign = {
 
 export type CampaignsContent = { title: string; text: string; currency: string; list: Campaign[] }
 
-export type HomeContent = { hero: HeroContent; campaigns: CampaignsContent }
+export type AboutContent = {
+  title: string
+  text: string
+  photo: Photo // 4:3
+  seal: { code: string; label: string }
+  figures: { value: number; label: string }[]
+}
+
+export type HomeContent = { hero: HeroContent; campaigns: CampaignsContent; about: AboutContent }

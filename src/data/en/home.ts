@@ -59,4 +59,22 @@ export const home: HomeContent = {
       },
     ],
   },
+  // Facts and figures from tasharuky.org and tasharuky.com
+  about: {
+    title: 'Tasharuky, behind every gift that arrives',
+    text: 'Tasharuky is a digital platform for humanitarian work, part of a nonprofit registered in the United States. We launch each campaign, follow it from the moment you give, and document its arrival.',
+    photo: {
+      src: '/images/about/team.webp',
+      small: '/images/about/team-720.webp',
+      width: 1240,
+      height: 930,
+      alt: 'A member of the field team hands a box to a mother and her smiling daughter',
+    },
+    seal: { code: '501(c)(3)', label: 'Registered' },
+    figures: [
+      { value: 52498, label: 'supporters' },
+      { value: 102, label: 'active campaigns' },
+      { value: 18, label: 'countries' },
+    ],
+  },
 }
