@@ -45,6 +45,7 @@ src/
 
 ## Before launch
 
+- Eidiya section: the real amounts and what each one brings (`src/data`), and the payment through its `onGive` prop.
 - Menu items and buttons have no address yet: add `href` in `src/data`.
 - Shamel came with the licence of another organization: confirm one that covers this site.
 - Set the final domain in `index.html` and `en/index.html`, remove `noindex`, and open `public/robots.txt`.

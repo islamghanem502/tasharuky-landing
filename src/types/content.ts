@@ -27,4 +27,16 @@ export type HeroContent = {
   photo: Photo
 }
 
-export type HomeContent = { hero: HeroContent }
+// One envelope: an amount and what it brings
+export type Gift = { amount: number; label: string }
+
+export type EidiyaContent = {
+  title: string
+  text: string
+  currency: string
+  gifts: Gift[] // three envelopes
+  custom: { label: string; placeholder: string; field: string } // the fourth, the giver writes the amount
+  cta: string
+}
+
+export type HomeContent = { hero: HeroContent; eidiya: EidiyaContent }
