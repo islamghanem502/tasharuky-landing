@@ -41,8 +41,8 @@ src/
 | File                                 | Size        | Notes                                                                                                                                |
 | ------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `public/images/hero/eidiya.webp`     | 1055 x 1367 | Transparent, with its shadows and the logo on the envelope. The broken wall has no paint around it, so it reads as part of the page. |
-| `public/images/hero/eidiya-720.webp` | 720 x 926   | Same picture, for phones.                                                                                                            |
-| `public/images/campaigns/*.webp`     | 840 x 560   | One photo per campaign. The ones here are temporary.                                                                                 |
+| `public/images/hero/eidiya-720.webp` | 720 x 933   | Same picture, for phones.                                                                                                            |
+| `public/images/campaigns/*.webp`     | 840 x 560   | One photo per campaign, temporary. No faces in the bottom corners: the progress stamp sits in one of them.                           |
 
 ## Before launch
 
