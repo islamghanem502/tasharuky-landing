@@ -22,9 +22,8 @@ export default function Hero({ content }: Props) {
       id="top"
       className="relative isolate flex min-h-svh flex-col overflow-hidden side:min-h-[min(100svh,940px)] side:flex-row side:items-center"
     >
-      <Balloons className="absolute inset-0 -z-10" />
       <div className="relative z-10 wrap pt-[calc(var(--nav-h)+20px)] en:pt-[calc(var(--nav-h)+36px)] side:pt-[calc(var(--nav-h)+12px)] side:pb-10">
-        <div className="side:max-w-[47vw] xl:max-w-[640px]">
+        <div className="side:max-w-[43vw] xl:max-w-[640px]">
           <h1 className="font-bold">
             <span
               style={rise(0)}
@@ -52,11 +51,10 @@ export default function Hero({ content }: Props) {
       </div>
 
       {/* The file is transparent and holds its own shadows. Its wall has the colour of the page. */}
-      <figure className="relative mx-auto mt-5 mb-2 aspect-[1/1.28] w-[min(88%,39svh)] min-w-[270px] side:absolute side:top-(--nav-h) side:bottom-0 side:mx-0 side:my-auto side:aspect-[1/1.2] side:max-h-[calc(100%-var(--nav-h)-12px)] side:w-[min(44vw,78svh,750px)] side:min-w-0 ltr:side:right-[4.5vw] rtl:side:left-[4.5vw]">
-        <div className="absolute inset-0 mx-auto aspect-[1055/1367] h-full">
-          <Picture photo={photo} first sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) min(44vw, 72svh), min(88vw, 39svh)" className="size-full" />
-          <LightCable className="absolute inset-0 size-full" />
-        </div>
+      <figure className="relative mx-auto mt-8 mb-6 aspect-[1350/1130] w-[min(92%,62svh)] side:absolute side:top-(--nav-h) side:bottom-0 side:my-auto side:w-[min(49vw,104svh,780px)] side:end-[max(3.5vw,50vw-790px)]">
+        <Balloons className="top-[56%] left-[6%] w-[36%]" />
+        <Picture photo={photo} first sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) min(49vw, 104svh, 780px), min(92vw, 62svh)" className="size-full" />
+        <LightCable className="absolute inset-0 size-full" />
       </figure>
     </section>
   )

@@ -2,24 +2,21 @@ import { useId } from 'react'
 import Bulb from '@/components/shared/Bulb'
 import { cn } from '@/lib/utils'
 
-// On the 1055 x 1367 grid of the hero picture: from the giver's window to the child's room
-const cable = 'M640 176C850 120 1014 262 1000 450S732 640 728 790V842'
-const end = { x: 728, y: 842 }
+// On the 1350 x 1130 grid of the hero picture: one round curve from the giver's window to the child's room
+const cable = 'M760 88C960 84 1112 190 1130 376Q1138 460 1130 546'
+const end = { x: 1130, y: 546 }
 
-// x, y and tilt of each bulb, at equal steps on the cable. The first one is mostly behind the shutter.
+// x and y of each bulb, at equal steps on the cable
 const bulbs = [
-  [725, 164, 0],
-  [862, 195, 0],
-  [950, 269, -8],
-  [996, 375, -22],
-  [993, 491, -24],
-  [928, 585, -8],
-  [833, 652, 0],
-  [746, 729, 0],
+  [870, 98],
+  [978, 138],
+  [1065, 211],
+  [1118, 312],
+  [1133, 426],
 ]
 
 // All but the open shutter, so the cable comes out from behind it
-const wall = 'M733 0L738 560V700H0V1367H1400V0Z'
+const wall = 'M777-60V470H600V1130H1500V-60Z'
 
 const start = 1.2 // seconds before the first light leaves the window
 const travel = 2.2 // seconds from the window to the child, as in --animate-travel
@@ -33,7 +30,7 @@ export default function LightCable({ className }: Props) {
   const arrives = `${start + travel}s`
 
   return (
-    <svg viewBox="0 0 1055 1367" aria-hidden="true" className={cn('pointer-events-none overflow-visible text-[#d6dcd9]', className)}>
+    <svg viewBox="0 0 1350 1130" aria-hidden="true" className={cn('pointer-events-none overflow-visible text-[#d6dcd9]', className)}>
       <clipPath id={id}>
         <path d={wall} />
       </clipPath>
@@ -41,8 +38,8 @@ export default function LightCable({ className }: Props) {
         <path d={cable} fill="none" stroke="#10231d" strokeWidth="7" opacity="0.12" transform="translate(15 20)" />
         <path d={cable} fill="none" stroke="#10231d" strokeWidth="5" strokeLinecap="round" />
 
-        {bulbs.map(([x, y, tilt], i) => (
-          <g key={i} transform={`translate(${x} ${y}) rotate(${tilt}) scale(2.1)`}>
+        {bulbs.map(([x, y], i) => (
+          <g key={i} transform={`translate(${x} ${y}) scale(2.1)`}>
             <g className="motion-safe:animate-light" style={{ animationDelay: `${passes(i)}s` }}>
               <circle cy="19" r="22" className="origin-[0_19px] fill-yellow opacity-20 motion-safe:animate-pass" style={{ animationDelay: `${passes(i)}s` }} />
             </g>

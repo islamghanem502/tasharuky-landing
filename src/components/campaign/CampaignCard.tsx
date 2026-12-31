@@ -11,7 +11,7 @@ type Props = { campaign: Campaign; currency: string }
 
 // Campaign card: photo with the progress on its lower edge, title, sums and a button.
 // The whole card opens the campaign, and the button goes straight to its giving box.
-// Pointing at it brings the photo closer and sends a soft light over it from the heart.
+// Pointing at it brings the photo closer.
 export default function CampaignCard({ campaign, currency }: Props) {
   const { t } = useLocale()
   const { ref, seen } = useInView<HTMLElement>(0.45)
