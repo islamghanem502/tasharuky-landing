@@ -12,7 +12,7 @@ export const home: HomeContent = {
     primary: { href: '/#campaigns', label: 'Give an Eid gift' },
     secondary: { href: '/#how', label: 'How it arrives' },
     photo: {
-      src: '/images/hero/eidiya.webp',
+      src: '/images/hero/eid-gift.webp',
       width: 1055,
       height: 1367,
       widths: [480, 720, 1055],
@@ -174,7 +174,7 @@ export const home: HomeContent = {
     give: { label: 'Give an Eid gift', href: '/#campaigns' },
     eid: '2027-03-09', // expected, to be confirmed when the moon is seen
     photo: {
-      src: '/images/last-call/wall.webp',
+      src: '/images/last-call/broken-wall.webp',
       width: 1500,
       height: 1150,
       widths: [480, 800, 1200, 1500],
