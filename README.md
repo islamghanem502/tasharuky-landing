@@ -48,4 +48,8 @@ src/
 - Shamel came with the licence of another organization: confirm one that covers this site.
 - Set the final domain in `index.html` and `en/index.html`, remove `noindex`, and open `public/robots.txt`.
 
+## /old
+
+`/old` shows the earlier Athar site, for comparison only. `public/old/` is its build, made from `archive/athar-final` with the base `/old/`. Do not edit it by hand, and leave it out when this code goes to another repository, with its rules in `vercel.json`.
+
 Earlier designs are kept in branches: `archive/athar-final`, `archive/gayth-alkhayre`, `archive/creative-design` and others.

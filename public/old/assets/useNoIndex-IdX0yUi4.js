@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{f as t}from"./react-BiKPFbdH.js";var n=e(t(),1);function r(){(0,n.useEffect)(()=>{let e=document.createElement(`meta`);return e.name=`robots`,e.content=`noindex, nofollow`,document.head.append(e),()=>e.remove()},[])}export{r as t};
