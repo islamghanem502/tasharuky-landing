@@ -6,6 +6,8 @@ const ar = {
   skipToContent: 'تخطَّ إلى المحتوى',
   menu: 'القائمة',
   closeMenu: 'إغلاق القائمة',
+  previous: 'السابق',
+  next: 'التالي',
   raised: 'جُمع',
   of: 'من',
 }
@@ -16,6 +18,8 @@ const en: Strings = {
   skipToContent: 'Skip to content',
   menu: 'Menu',
   closeMenu: 'Close menu',
+  previous: 'Previous',
+  next: 'Next',
   raised: 'Raised',
   of: 'of',
 }

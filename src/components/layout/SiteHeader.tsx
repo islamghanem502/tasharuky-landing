@@ -68,7 +68,7 @@ export default function SiteHeader({ site }: Props) {
 
         <div className="relative wrap flex h-(--nav-h) items-center justify-between gap-2 lg:grid lg:gap-3 xl:gap-6 lg:grid-cols-[1fr_auto_1fr]">
           <a href="#top" className="justify-self-start" onClick={() => setOpen(false)}>
-            <Logo title={site.name} light={bar} className="h-8 sm:h-9" />
+            <Logo title={site.name} light={bar} className="h-8 max-[359px]:h-7 sm:h-9" />
           </a>
 
           <NavLinks nav={site.nav} light={bar} />
@@ -86,7 +86,7 @@ export default function SiteHeader({ site }: Props) {
               href={site.give.href}
               arrowClassName="hidden"
               className={cn(
-                'h-11 px-3 text-sm tight:px-3 tight:text-sm md:px-5 md:text-[15px]',
+                'h-11 px-3 text-sm tight:px-2.5 tight:text-[13px] md:px-5 md:text-[15px]',
                 bar && 'bg-yellow text-ink hover:bg-white',
                 !swap && 'max-lg:hidden',
               )}

@@ -62,7 +62,9 @@
   --animate-travel: travel 5s linear infinite; /* the light on the cable: 2.2s on its way, then a rest */
   --animate-pass: pass 5s ease-out infinite; /* a bulb as the light passes */
   --animate-ripple: ripple 5s ease-out infinite; /* the light arrives */
-  --animate-wave: wave 3.2s linear infinite; /* the light inside the progress bulb */
+  --animate-sway: sway 3.4s ease-in-out infinite alternate; /* the balloon of a card */
+  --animate-draw: draw 2.2s linear both; /* a line, together with --animate-travel */
+  --animate-fill: fill 0.5s 2.1s var(--ease-soft) both; /* the shape inside that line */
   --animate-float: float 7s ease-in-out infinite alternate; /* balloons */
   --animate-fade: fade 0.25s ease-out both; /* dimmed page behind the phone menu */
   --animate-drop: drop 0.3s var(--ease-soft) both; /* phone menu */
@@ -117,9 +119,23 @@
       opacity: 0;
     }
   }
-  @keyframes wave {
+  @keyframes sway {
+    from {
+      rotate: -5deg;
+    }
     to {
-      transform: translateX(18px);
+      rotate: 5deg;
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes fill {
+    from {
+      scale: 0.4;
+      opacity: 0;
     }
   }
   @keyframes float {
@@ -174,6 +190,29 @@
   body {
     @apply bg-cream font-sans text-base/[1.85] text-ink antialiased en:leading-[1.65];
   }
+  /* Scroll bar of the page, for a mouse only. It is styled on the body. */
+  @media (pointer: fine) {
+    body::-webkit-scrollbar {
+      width: 12px;
+    }
+    body::-webkit-scrollbar-track {
+      background: var(--color-green);
+    }
+    body::-webkit-scrollbar-thumb {
+      background: var(--color-yellow);
+    }
+    body::-webkit-scrollbar-thumb:hover,
+    body::-webkit-scrollbar-thumb:active {
+      background: color-mix(in srgb, var(--color-yellow) 75%, white);
+    }
+    /* Firefox */
+    @supports not selector(::-webkit-scrollbar) {
+      html {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-yellow) var(--color-green);
+      }
+    }
+  }
   :focus-visible {
     @apply outline-3 outline-offset-4 outline-(--focus,var(--color-ink));
   }
@@ -183,6 +222,13 @@
 @utility wrap {
   width: min(1200px, 100% - 2 * var(--gutter));
   margin-inline: auto;
+}
+
+/* Row that scrolls to the screen edges, its first card in line with .wrap */
+@utility bleed {
+  --edge: max(var(--gutter), (100% - 1200px) / 2);
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
 }
 
 @utility section-y {

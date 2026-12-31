@@ -1,5 +1,4 @@
-import CampaignPhoto from '@/components/campaign/CampaignPhoto'
-import LightGauge from '@/components/campaign/LightGauge'
+import BalloonProgress from '@/components/campaign/BalloonProgress'
 import Button from '@/components/shared/Button'
 import { useInView } from '@/hooks/useInView'
 import { useLocale } from '@/i18n/locale'
@@ -8,31 +7,36 @@ import type { Campaign } from '@/types/content'
 
 type Props = { campaign: Campaign; currency: string }
 
-// Campaign card: photo with the progress in its corner, title, sums and a button
+// Campaign card: photo, progress on its lower edge, title, sums and a button
 export default function CampaignCard({ campaign, currency }: Props) {
   const { t } = useLocale()
-  const { ref, seen } = useInView<HTMLElement>(0.35)
+  const { ref, seen } = useInView<HTMLElement>(0.45)
   const { title, text, photo, raised, target, give } = campaign
   const percent = Math.min(100, Math.floor((raised / target) * 100))
 
   return (
-    <article
-      ref={ref}
-      className="group/card flex h-full flex-col rounded-[36px] border-[1.5px] border-yellow/60 bg-cream p-2.5 shadow-cast transition-[border-color] duration-300 hover:border-yellow"
-    >
-      <CampaignPhoto photo={photo}>
-        <LightGauge percent={percent} on={seen} />
-      </CampaignPhoto>
+    <article ref={ref} className="group/card flex h-full flex-col overflow-clip rounded-[30px] bg-white shadow-cast">
+      <div className="overflow-hidden">
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          width={840}
+          height={560}
+          loading="lazy"
+          className="aspect-3/2 w-full object-cover transition-[scale] duration-700 ease-soft group-hover/card:scale-[1.03]"
+        />
+      </div>
+      <BalloonProgress percent={percent} on={seen} />
 
-      <div className="flex flex-1 flex-col px-2.5 pt-3.5 pb-2.5">
-        <h3 className="text-xl/snug font-bold text-green">{title}</h3>
+      <div className="flex flex-1 flex-col px-5 pt-4 pb-5">
+        <h3 className="text-[22px]/snug font-bold text-green">{title}</h3>
         <p className="mt-1 text-[15px]/relaxed text-ink/80">{text}</p>
 
-        {/* at the bottom, so the cards of a row line up */}
-        <div className="mt-auto pt-4">
-          <p className="text-[15px] text-ink/80 tabular-nums">
-            {t.raised}{' '}
-            <b dir="ltr" className="inline-block text-lg/none font-bold text-ink">
+        {/* at the bottom, so the cards of a row line up. On phones the button takes the full width. */}
+        <div className="mt-auto flex items-center justify-between gap-2 pt-4 max-sm:flex-col max-sm:items-stretch max-sm:gap-3">
+          <p className="text-sm/snug text-ink/80 tabular-nums">
+            <span className="sr-only">{t.raised}</span>
+            <b dir="ltr" className="inline-block text-xl/snug font-bold text-ink sm:block rtl:text-right">
               {money(raised, currency)}
             </b>{' '}
             {t.of}{' '}
@@ -40,7 +44,7 @@ export default function CampaignCard({ campaign, currency }: Props) {
               {money(target, currency)}
             </span>
           </p>
-          <Button href={give.href} className="mt-3 h-13 w-full justify-between">
+          <Button href={give.href} className="h-12 gap-3 ps-5 pe-1.5 max-sm:justify-between" arrowClassName="size-9">
             {give.label}
           </Button>
         </div>
