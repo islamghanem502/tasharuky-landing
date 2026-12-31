@@ -15,8 +15,8 @@ export default function LastCall({ content }: Props) {
   const { ref, seen } = useInView<HTMLElement>(0.5)
 
   return (
-    <section aria-labelledby="last-call-title" className="group/call section-y overflow-hidden">
-      <div className="wrap grid items-center gap-x-[clamp(1.5rem,5vw,5rem)] gap-y-9 side:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <section aria-labelledby="last-call-title" className="group/call section-y">
+      <div className="wrap grid items-center gap-x-[clamp(2rem,6vw,5.5rem)] gap-y-9 side:grid-cols-2">
         <div>
           <h2 id="last-call-title" className="text-[clamp(1.875rem,3.6vw,2.875rem)] leading-[1.4] font-bold whitespace-pre-line text-green en:leading-[1.15]">
             {title}
@@ -28,16 +28,16 @@ export default function LastCall({ content }: Props) {
           </div>
         </div>
 
-        <figure ref={ref} className="relative">
+        <figure ref={ref} className="relative mx-auto w-full max-w-[560px]">
           <img
             src={photo.src}
             srcSet={`${photo.small} 800w, ${photo.src} ${photo.width}w`}
-            sizes="(min-width: 40rem) 54vw, 92vw"
+            sizes="(min-width: 40rem) 45vw, 92vw"
             alt={photo.alt}
             width={photo.width}
             height={photo.height}
             loading="lazy"
-            className="h-auto w-full [filter:drop-shadow(3px_4px_0_rgb(84_66_30/0.14))_drop-shadow(16px_18px_16px_rgb(84_66_30/0.32))]"
+            className="h-auto w-full"
           />
           <ChalkEid on={seen} />
         </figure>

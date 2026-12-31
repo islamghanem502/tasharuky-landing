@@ -94,8 +94,8 @@ export const home: HomeContent = {
     photo: {
       src: '/images/last-call/wall.webp',
       small: '/images/last-call/wall-800.webp',
-      width: 1366,
-      height: 1080,
+      width: 1440,
+      height: 1150,
       alt: 'طفلة بملابس قديمة ترسم العيد بالطباشير على جدار مهدّم، وأخوها الصغير يمسك بها وينظر إلى الرسمة مبتسمًا',
     },
   },
