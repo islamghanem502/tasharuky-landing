@@ -27,7 +27,7 @@ export default function Hero({ content }: Props) {
             </span>{' '}
             <span
               style={rise(0.12)}
-              className={`${enter} block text-[clamp(1.75rem,min(4.4vw,7.6svh),3.75rem)] leading-[1.6] text-balance en:mt-3 en:leading-[1.1]`}
+              className={`${enter} block text-[clamp(1.75rem,min(4.4vw,7.6svh),3.75rem)] leading-[1.6] text-balance en:mt-3 en:max-w-[12em] en:leading-[1.1]`}
             >
               {rest}
             </span>
@@ -46,16 +46,16 @@ export default function Hero({ content }: Props) {
         </div>
       </div>
 
-      {/* any shape of picture fits this space. The file is transparent and holds its own shadows. */}
+      {/* The file is transparent and holds its own shadows. Its wall has the colour of the page. */}
       <img
         src={photo.src}
-        srcSet={`${photo.small} 1000w, ${photo.src} ${photo.width}w`}
-        sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) 46vw, 100vw"
+        srcSet={`${photo.small} 720w, ${photo.src} ${photo.width}w`}
+        sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) min(44vw, 72svh), min(88vw, 39svh)"
         width={photo.width}
         height={photo.height}
         alt={photo.alt}
         fetchPriority="high"
-        className="min-h-[66vw] w-full flex-1 basis-0 object-contain p-2 side:absolute side:top-(--nav-h) side:h-[calc(100%-var(--nav-h)-12px)] side:min-h-0 side:w-[46vw] side:p-0 rtl:side:left-[3vw] ltr:side:right-[3vw]"
+        className="mx-auto mt-5 mb-2 aspect-[1/1.28] w-[min(88%,39svh)] min-w-[270px] object-contain side:absolute side:top-(--nav-h) side:bottom-0 side:mx-0 side:my-auto side:aspect-[1/1.2] side:max-h-[calc(100%-var(--nav-h)-12px)] side:w-[min(44vw,78svh,750px)] side:min-w-0 ltr:side:right-[4.5vw] rtl:side:left-[4.5vw]"
       />
     </section>
   )

@@ -38,10 +38,10 @@ src/
 
 ## Pictures
 
-| File                                | Size        | Notes                                                    |
-| ----------------------------------- | ----------- | -------------------------------------------------------- |
-| `public/images/hero/gift.webp`      | 2202 x 1542 | Transparent, with its shadows, and the logo on the card. |
-| `public/images/hero/gift-1000.webp` | 1000 x 700  | Same picture, for phones.                                |
+| File                                 | Size        | Notes                                                                                                         |
+| ------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------- |
+| `public/images/hero/eidiya.webp`     | 1416 x 1821 | Transparent, with its shadows and the logo on the envelope. The wall has the page blue: change both together. |
+| `public/images/hero/eidiya-720.webp` | 720 x 926   | Same picture, for phones.                                                                                     |
 
 ## Before launch
 

@@ -1,6 +1,6 @@
 export type Photo = {
   src: string
-  small: string // about 1000px wide, for phones
+  small: string // about 720px wide, for phones
   width: number
   height: number
   alt: string

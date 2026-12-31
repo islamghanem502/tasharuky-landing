@@ -8,11 +8,11 @@ export const home: HomeContent = {
     primary: { label: 'Give an Eid gift' },
     secondary: { label: 'About us' },
     photo: {
-      src: '/images/hero/gift.webp',
-      small: '/images/hero/gift-1000.webp',
-      width: 2202,
-      height: 1542,
-      alt: 'A man leaning out of a window decorated for Eid hands a red Eid gift card to a smiling boy who reaches out of a broken wall',
+      src: '/images/hero/eidiya.webp',
+      small: '/images/hero/eidiya-720.webp',
+      width: 1416,
+      height: 1821,
+      alt: 'A smiling man leans out of a yellow window dressed for Eid and hands a Tasharuky gift envelope to a happy girl looking out of a broken wall',
     },
   },
 }

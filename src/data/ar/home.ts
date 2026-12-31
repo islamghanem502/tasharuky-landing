@@ -8,11 +8,11 @@ export const home: HomeContent = {
     primary: { label: 'قدّم عيديتك' },
     secondary: { label: 'تعرّف علينا' },
     photo: {
-      src: '/images/hero/gift.webp',
-      small: '/images/hero/gift-1000.webp',
-      width: 2202,
-      height: 1542,
-      alt: 'رجل يطل من شباك مزيّن للعيد ويمدّ يده بكارت عيدية أحمر إلى طفل مبتسم يطل من جدار مهدّم',
+      src: '/images/hero/eidiya.webp',
+      small: '/images/hero/eidiya-720.webp',
+      width: 1416,
+      height: 1821,
+      alt: 'رجل مبتسم يطل من شباك أصفر مزيّن للعيد ويمدّ ظرف عيدية من تشاركي إلى طفلة سعيدة تطل من جدار مهدّم',
     },
   },
 }
