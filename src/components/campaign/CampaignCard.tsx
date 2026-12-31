@@ -29,7 +29,7 @@ export default function CampaignCard({ campaign, currency }: Props) {
       <LightsProgress percent={percent} on={seen} />
 
       <div className="flex flex-1 flex-col px-2.5 pt-2.5 pb-2.5">
-        <h3 className="text-xl/snug font-bold text-blue">{title}</h3>
+        <h3 className="text-xl/snug font-bold text-green">{title}</h3>
         <p className="mt-1 text-[15px]/relaxed text-ink/80">{text}</p>
 
         {/* at the bottom, so the cards of a row line up */}
@@ -45,7 +45,7 @@ export default function CampaignCard({ campaign, currency }: Props) {
                 {money(target, currency)}
               </span>
             </span>
-            <b className="text-lg/none font-bold text-blue">{percent}%</b>
+            <b className="text-lg/none font-bold text-green">{percent}%</b>
           </p>
           <Button href={give.href} className="mt-3.5 h-13 w-full justify-between">
             {give.label}

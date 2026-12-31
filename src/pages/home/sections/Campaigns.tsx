@@ -8,9 +8,9 @@ export default function Campaigns({ content }: Props) {
   const { title, text, currency, list } = content
 
   return (
-    <section id="campaigns" aria-labelledby="campaigns-title" className="overflow-hidden bg-mist section-y">
+    <section id="campaigns" aria-labelledby="campaigns-title" className="overflow-hidden bg-cream section-y">
       <div className="wrap text-center">
-        <h2 id="campaigns-title" className="text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.35] font-bold text-blue en:leading-[1.15]">
+        <h2 id="campaigns-title" className="text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.35] font-bold text-green en:leading-[1.15]">
           {title}
         </h2>
         <p className="mt-1.5 text-base text-balance text-ink/80 lg:text-lg">{text}</p>

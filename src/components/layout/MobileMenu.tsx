@@ -10,7 +10,7 @@ type Props = {
   onClose: () => void
 }
 
-const row = 'block w-full cursor-pointer rounded-full px-4 py-2.5 text-base/[1.6] font-semibold text-start text-ink active:bg-mist'
+const row = 'block w-full cursor-pointer rounded-full px-4 py-2.5 text-base/[1.6] font-semibold text-start text-ink active:bg-cream'
 
 // Phone menu: a card under the header. Groups open one at a time.
 // Escape, the scroll lock and the dimmed page are in SiteHeader.
@@ -30,9 +30,9 @@ export default function MobileMenu({ site, onClose }: Props) {
               <details name="site-menu" className="group/fold">
                 <summary className={cn(row, 'flex list-none items-center justify-between [&::-webkit-details-marker]:hidden')}>
                   {item.label}
-                  <CaretDown aria-hidden="true" weight="bold" className="size-4 text-blue transition-transform group-open/fold:rotate-180" />
+                  <CaretDown aria-hidden="true" weight="bold" className="size-4 text-green transition-transform group-open/fold:rotate-180" />
                 </summary>
-                <ul className="ms-4 mb-1 grid gap-0.5 border-s-[1.5px] border-gold/60 ps-1.5">
+                <ul className="ms-4 mb-1 grid gap-0.5 border-s-[1.5px] border-yellow ps-1.5">
                   {item.children.map((c) => (
                     <li key={c.label}>
                       <Link href={c.href} onClick={onClose} className={cn(row, 'text-[15px]/[1.6] font-medium')}>

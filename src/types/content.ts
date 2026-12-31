@@ -19,7 +19,7 @@ export type SiteContent = {
 }
 
 export type HeroContent = {
-  lead: string // large first word, in gold
+  lead: string // large first word, in green
   rest: string // the rest of the title
   text: string
   primary: Action

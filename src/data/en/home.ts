@@ -10,9 +10,9 @@ export const home: HomeContent = {
     photo: {
       src: '/images/hero/eidiya.webp',
       small: '/images/hero/eidiya-720.webp',
-      width: 1416,
-      height: 1821,
-      alt: 'A smiling man leans out of a yellow window dressed for Eid and hands a red Tasharuky gift envelope to a happy girl looking out of a broken wall',
+      width: 1055,
+      height: 1367,
+      alt: 'A smiling man leans out of a yellow window dressed for Eid and hands a green Tasharuky gift envelope to a happy girl looking out of a broken wall',
     },
   },
   // TODO: sample data, replace with the real campaigns. Keep ids, figures and photos the same in both languages.

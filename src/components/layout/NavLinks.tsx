@@ -5,10 +5,7 @@ import Link from '@/components/shared/Link'
 import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 
-type Props = {
-  nav: NavItem[]
-  light: boolean // over a dark background
-}
+type Props = { nav: NavItem[] }
 
 // Position of the pill. glide: slide there, or just appear.
 type Pill = { x: number; w: number; on: boolean; glide: boolean }
@@ -17,7 +14,7 @@ const row =
   'relative block cursor-pointer rounded-full px-2 py-2 text-[15px] font-medium whitespace-nowrap transition-colors duration-300 max-xl:px-1.5 max-xl:text-sm xl:px-5 en:max-xl:text-[13px] en:xl:px-3.5'
 
 // Desktop nav: a pill slides under the hovered item, and groups open a drop-down
-export default function NavLinks({ nav, light }: Props) {
+export default function NavLinks({ nav }: Props) {
   const [hovered, setHovered] = useState<string | null>(null)
   const [pill, setPill] = useState<Pill>({ x: 0, w: 0, on: false, glide: false })
   const listRef = useRef<HTMLUListElement>(null)
@@ -50,17 +47,14 @@ export default function NavLinks({ nav, light }: Props) {
   const release = () => (document.activeElement as HTMLElement | null)?.blur()
   const onKey = (e: KeyboardEvent) => e.key === 'Escape' && release()
 
-  const colour = (item: NavItem) => (item.label === hovered ? (light ? 'text-blue' : 'text-white') : light ? 'text-white' : 'text-ink')
+  const colour = (item: NavItem) => (item.label === hovered ? 'text-white' : 'text-ink')
 
   return (
     <nav aria-label={t.menu} className="hidden lg:block">
-      <ul
-        ref={listRef}
-        className={cn('relative flex rounded-full p-1 ring-[1.5px] transition-shadow duration-300 ring-inset', light ? 'ring-white/30' : 'ring-line')}
-      >
+      <ul ref={listRef} className="relative flex rounded-full p-1 ring-[1.5px] ring-line ring-inset">
         <li
           aria-hidden="true"
-          className={cn('absolute inset-y-1 left-0 rounded-full', light ? 'bg-white' : 'bg-blue')}
+          className="absolute inset-y-1 left-0 rounded-full bg-green"
           style={{
             width: pill.w,
             transform: `translateX(${pill.x}px)`,
@@ -96,7 +90,7 @@ export default function NavLinks({ nav, light }: Props) {
                           href={c.href}
                           onClick={release}
                           onKeyDown={onKey}
-                          className="block w-full cursor-pointer rounded-full px-4 py-2 text-start text-[15px] font-medium whitespace-nowrap text-ink transition-colors hover:bg-mist hover:text-blue"
+                          className="block w-full cursor-pointer rounded-full px-4 py-2 text-start text-[15px] font-medium whitespace-nowrap text-ink transition-colors hover:bg-cream hover:text-green"
                         >
                           {c.label}
                         </Link>

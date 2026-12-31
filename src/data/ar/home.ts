@@ -10,9 +10,9 @@ export const home: HomeContent = {
     photo: {
       src: '/images/hero/eidiya.webp',
       small: '/images/hero/eidiya-720.webp',
-      width: 1416,
-      height: 1821,
-      alt: 'رجل مبتسم يطل من شباك أصفر مزيّن للعيد ويمدّ ظرف عيدية أحمر من تشاركي إلى طفلة سعيدة تطل من جدار مهدّم',
+      width: 1055,
+      height: 1367,
+      alt: 'رجل مبتسم يطل من شباك أصفر مزيّن للعيد ويمدّ ظرف عيدية أخضر من تشاركي إلى طفلة سعيدة تطل من جدار مهدّم',
     },
   },
   // TODO: sample data, replace with the real campaigns. Keep ids, figures and photos the same in both languages.

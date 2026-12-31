@@ -8,7 +8,7 @@ type Props = { on?: boolean; delay?: number } // delay: seconds before it turns 
 export default function Bulb({ on = true, delay = 0 }: Props) {
   return (
     <>
-      <path d="M-3.4-2h6.8V8h-6.8Z" fill="#0b1a3d" />
+      <path d="M-3.4-2h6.8V8h-6.8Z" fill="#10231d" />
       <path d={glass} fill="currentColor" />
       <g className={cn(on ? 'motion-safe:animate-light' : 'opacity-0')} style={{ animationDelay: `${delay}s` }}>
         <path d={glass} fill="#ffc02e" />

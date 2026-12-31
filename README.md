@@ -30,7 +30,7 @@ src/
 
 - Sections get their data as props, in the shapes of `types/content.ts`. No fetching inside sections.
 - Styling is Tailwind; tokens live in `@theme` in `src/styles/globals.css`.
-- Three colours: blue background, white text, gold for the main button and small touches.
+- Four colours: cream page, green for titles and the main button, yellow for small touches (never text), dark ink for text.
 - No gradients. Light in the pictures comes from the top left: shadows fall down and to the right.
 - Fonts: Shamel Family Sans, Book and Bold (`public/fonts/`), for Arabic and digits. Alexandria for Latin letters and the English page.
 - Respect reduced motion.
@@ -38,11 +38,11 @@ src/
 
 ## Pictures
 
-| File                                 | Size        | Notes                                                                                                         |
-| ------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------- |
-| `public/images/hero/eidiya.webp`     | 1416 x 1821 | Transparent, with its shadows and the logo on the envelope. The wall has the page blue: change both together. |
-| `public/images/hero/eidiya-720.webp` | 720 x 926   | Same picture, for phones.                                                                                     |
-| `public/images/campaigns/*.webp`     | 840 x 560   | One photo per campaign. The ones here are temporary.                                                          |
+| File                                 | Size        | Notes                                                                                                                                |
+| ------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `public/images/hero/eidiya.webp`     | 1055 x 1367 | Transparent, with its shadows and the logo on the envelope. The broken wall has no paint around it, so it reads as part of the page. |
+| `public/images/hero/eidiya-720.webp` | 720 x 926   | Same picture, for phones.                                                                                                            |
+| `public/images/campaigns/*.webp`     | 840 x 560   | One photo per campaign. The ones here are temporary.                                                                                 |
 
 ## Before launch
 

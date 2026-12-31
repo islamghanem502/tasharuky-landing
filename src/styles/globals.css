@@ -41,17 +41,17 @@
 }
 
 @theme {
-  --color-blue: #173063; /* hero and header */
-  --color-gold: #f3b229; /* main button, first word of the title and small touches, never text on light */
-  --color-ink: #0f2147; /* text on light */
-  --color-mist: #eef2f9; /* quiet backgrounds */
-  --color-line: #dbe2ee; /* borders */
+  --color-cream: #feffed; /* page */
+  --color-green: #008569; /* buttons and titles */
+  --color-yellow: #fcb400; /* small touches, never text */
+  --color-ink: #10231d; /* text */
+  --color-line: #e2e3cc; /* borders */
 
   --font-sans: 'Shamel Family Sans', 'Alexandria Variable', system-ui, sans-serif;
 
-  --shadow-soft: 0 1px 2px rgb(15 33 71 / 0.06), 0 14px 34px -18px rgb(15 33 71 / 0.35);
+  --shadow-soft: 0 1px 2px rgb(84 66 30 / 0.06), 0 14px 34px -18px rgb(84 66 30 / 0.35);
 
-  --shadow-cast: 3px 4px 0 rgb(15 33 71 / 0.12), 14px 20px 26px -6px rgb(15 33 71 / 0.35);
+  --shadow-cast: 3px 4px 0 rgb(84 66 30 / 0.12), 14px 20px 26px -6px rgb(84 66 30 / 0.35);
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -121,7 +121,7 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-white font-sans text-base/[1.85] text-ink antialiased en:leading-[1.65];
+    @apply bg-cream font-sans text-base/[1.85] text-ink antialiased en:leading-[1.65];
   }
   :focus-visible {
     @apply outline-3 outline-offset-4 outline-(--focus,var(--color-ink));
@@ -145,7 +145,7 @@
 
 /* Under the lights of a campaign card */
 @utility light-shadow {
-  filter: drop-shadow(3px 5px 2px rgb(15 33 71 / 0.28));
+  filter: drop-shadow(3px 5px 2px rgb(84 66 30 / 0.28));
 }
 
 @utility no-bar {

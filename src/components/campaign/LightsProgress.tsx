@@ -10,8 +10,8 @@ export default function LightsProgress({ percent, on }: Props) {
   const lit = percent > 0 ? Math.max(1, Math.floor(percent / count)) : 0
 
   return (
-    <svg viewBox="0 0 400 62" aria-hidden="true" className="w-full overflow-visible text-[#cfd8e8] light-shadow rtl:-scale-x-100">
-      <path d="M0 2Q200 46 400 2" fill="none" stroke="#0b1a3d" strokeWidth="2.2" />
+    <svg viewBox="0 0 400 62" aria-hidden="true" className="w-full overflow-visible text-[#dddcc6] light-shadow rtl:-scale-x-100">
+      <path d="M0 2Q200 46 400 2" fill="none" stroke="#10231d" strokeWidth="2.2" />
       {Array.from({ length: count }, (_, i) => {
         const t = (i + 0.5) / count
         return (
