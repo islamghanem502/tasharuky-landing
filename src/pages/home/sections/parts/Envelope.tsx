@@ -36,8 +36,8 @@ export default function Envelope({ card, selected, children }: Props) {
         <path className="fold-shadow" d="M4 286 127 187q13-10 26 0l123 99q-4 4-10 4H14q-6 0-10-4Z" fill="#214485" />
       </svg>
 
-      <span className="absolute inset-x-0 bottom-[17%] mx-auto grid size-[15%] place-items-center rounded-full bg-gold shadow-[2px_3px_5px_rgb(8_16_40/0.5)]">
-        <img src="/images/brand/icon-ink.webp" alt="" width={119} height={160} loading="lazy" className="h-[62%] w-auto" />
+      <span className="absolute inset-x-0 bottom-[17%] mx-auto aspect-square w-[16%] rounded-full bg-gold shadow-[2px_3px_5px_rgb(8_16_40/0.5)]">
+        <img src="/images/brand/icon-ink.webp" alt="" width={119} height={160} loading="lazy" className="absolute inset-0 m-auto h-[58%] w-auto" />
       </span>
       <span className="absolute inset-x-1 bottom-[4.5%] text-center text-[13px]/tight font-semibold text-white sm:text-base/tight">{children}</span>
     </span>
