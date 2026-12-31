@@ -43,14 +43,14 @@ English pages have the same paths after `/en`. `/projects` goes to the campaigns
 
 ## Backend
 
-Set `VITE_API_URL` to send gifts to the API: the request and its answers are in `types/api.ts`. Without it nothing is charged, and the giving box says so.
+Set `VITE_API_URL` to send gifts to the API: the request and its answers are in `types/api.ts`. Without it nothing is charged, but the giver still reaches the thanks page: do not open the site to the public before it is set.
 To load content from the API, pass it to the pages in `App.tsx` in the shapes of `types/content.ts`. A photo with only `src` works too.
 
 ## Rules
 
 - Sections get their data as props, in the shapes of `types/content.ts`. No fetching inside sections.
 - Styling is Tailwind; tokens live in `@theme` in `src/styles/globals.css`.
-- Four colours: cream page, green for titles and the main button, yellow for small touches (never text), dark ink for text.
+- Few colours: white page and light gray sections, green for titles and the main button, yellow for small touches (never text), dark ink for text.
 - No gradients. Shadows fall down and to the right; the wall of the last call has an even one under it.
 - Fonts: Shamel Family Sans, Book and Bold (`public/fonts/`), for Arabic and digits. Alexandria for Latin letters and the English page.
 - Motion is light: `transform` and `opacity`, it runs a few times then stops, and only while on screen. Respect reduced motion.

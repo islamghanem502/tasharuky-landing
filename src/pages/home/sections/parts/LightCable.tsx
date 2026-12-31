@@ -33,12 +33,12 @@ export default function LightCable({ className }: Props) {
   const arrives = `${start + travel}s`
 
   return (
-    <svg viewBox="0 0 1055 1367" aria-hidden="true" className={cn('pointer-events-none overflow-visible text-[#dddcc6]', className)}>
+    <svg viewBox="0 0 1055 1367" aria-hidden="true" className={cn('pointer-events-none overflow-visible text-[#d6dcd9]', className)}>
       <clipPath id={id}>
         <path d={wall} />
       </clipPath>
       <g clipPath={`url(#${id})`}>
-        <path d={cable} fill="none" stroke="#54421e" strokeWidth="7" opacity="0.16" transform="translate(15 20)" />
+        <path d={cable} fill="none" stroke="#10231d" strokeWidth="7" opacity="0.12" transform="translate(15 20)" />
         <path d={cable} fill="none" stroke="#10231d" strokeWidth="5" strokeLinecap="round" />
 
         {bulbs.map(([x, y, tilt], i) => (

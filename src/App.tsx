@@ -28,13 +28,10 @@ export default function App({ locale, content }: Props) {
       <Suspense>
         <Routes>
           <Route path="/" element={<HomePage site={site} content={home} />} />
-          <Route
-            path="/p/:id"
-            element={<CampaignPage site={site} campaigns={home.campaigns} how={home.how} eid={home.lastCall.eid} onGive={sendGift} missing={missing} />}
-          />
+          <Route path="/p/:id" element={<CampaignPage site={site} campaigns={home.campaigns} eid={home.lastCall.eid} onGive={sendGift} missing={missing} />} />
           <Route path="/thanks" element={<ThanksPage site={site} content={pages.thanks} campaigns={home.campaigns} />} />
           <Route path="/about" element={<AboutPage site={site} content={pages.about} about={home.about} lastCall={home.lastCall} />} />
-          <Route path="/contact" element={<ContactPage site={site} content={pages.contact} questions={home.questions} />} />
+          <Route path="/contact" element={<ContactPage site={site} content={pages.contact} />} />
           {policies.map((policy) => (
             <Route key={policy.slug} path={policy.slug} element={<PolicyPage site={site} policy={policy} list={policies} />} />
           ))}

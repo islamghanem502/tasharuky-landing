@@ -93,7 +93,7 @@ export default function NavLinks({ nav, light }: Props) {
                           href={c.href}
                           onClick={release}
                           onKeyDown={onKey}
-                          className="block w-full cursor-pointer rounded-full px-4 py-2 text-start text-[15px] font-medium whitespace-nowrap text-ink transition-colors hover:bg-cream hover:text-green"
+                          className="block w-full cursor-pointer rounded-full px-4 py-2 text-start text-[15px] font-medium whitespace-nowrap text-ink transition-colors hover:bg-shade hover:text-green"
                         >
                           {c.label}
                         </Link>

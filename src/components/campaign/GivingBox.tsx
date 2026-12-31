@@ -1,6 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
-import { ShieldCheck } from '@phosphor-icons/react'
 import AmountPicker from '@/components/campaign/AmountPicker'
 import HeartProgress from '@/components/campaign/HeartProgress'
 import TextField from '@/components/form/TextField'
@@ -11,7 +10,7 @@ import { useInView } from '@/hooks/useInView'
 import { useLocale } from '@/i18n/locale'
 import { isEmail, parseAmount } from '@/lib/giving'
 import { money, percentOf } from '@/lib/utils'
-import { isTest, type SendGift } from '@/services/gifts'
+import type { SendGift } from '@/services/gifts'
 import type { Campaign } from '@/types/content'
 
 type Props = {
@@ -71,7 +70,7 @@ export default function GivingBox({ campaign, currency, eid, onGive }: Props) {
   }
 
   return (
-    <section ref={ref} id="support" aria-labelledby="support-title" className="scroll-mt-12 rounded-[30px] bg-white p-5 shadow-cast sm:p-6">
+    <section ref={ref} id="support" aria-labelledby="support-title" className="scroll-mt-12 rounded-[30px] border border-line bg-white p-5 shadow-cast sm:p-6">
       <div className="flex items-center gap-4">
         <HeartProgress percent={percentOf(raised, target)} on={seen} className="w-19 shrink-0 overflow-visible" />
         <div>
@@ -131,11 +130,7 @@ export default function GivingBox({ campaign, currency, eid, onGive }: Props) {
           <Button type="submit" disabled={state === 'sending'} className="w-full justify-between text-lg">
             {state === 'sending' ? t.sending : amount === null ? campaign.give : t.giveSum(money(amount, currency))}
           </Button>
-          <p className="mt-3 flex items-center justify-center gap-1.5 text-[15px]/relaxed font-semibold text-ink">
-            <ShieldCheck aria-hidden="true" weight="fill" className="size-[18px] shrink-0 text-green" />
-            {isTest ? t.test : t.safe}
-          </p>
-          <p className="mt-0.5 text-center text-sm/relaxed text-balance text-ink/75">
+          <p className="mt-3 text-center text-sm/relaxed text-balance text-ink/75">
             {t.agree}{' '}
             <Link href="/terms" className="underline underline-offset-4 hover:text-green">
               {t.terms}

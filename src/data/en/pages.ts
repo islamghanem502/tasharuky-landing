@@ -4,7 +4,6 @@ export const pages: PagesContent = {
   // Promises from the policies of tasharuky.org
   about: {
     title: 'About Tasharuky',
-    text: 'We carry your gift to the people who need it, and show you what it did.',
     promises: {
       title: 'What we promise',
       list: [
@@ -25,7 +24,7 @@ export const pages: PagesContent = {
   },
   thanks: {
     title: 'Thank you. Their Eid starts with you.',
-    text: 'We received your gift, and your receipt is on its way to your inbox. After the campaign we publish a report of what it achieved.',
+    text: 'Your receipt is on its way to your inbox.',
     share: 'Invite someone',
     shareText: 'Give a child in Gaza their Eid this year',
     more: { label: 'Eid campaigns', href: '/#campaigns' },

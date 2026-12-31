@@ -1,7 +1,7 @@
+import CampaignPhoto from '@/components/campaign/CampaignPhoto'
 import HeartProgress from '@/components/campaign/HeartProgress'
 import Button from '@/components/shared/Button'
 import Link from '@/components/shared/Link'
-import Picture from '@/components/shared/Picture'
 import { useInView } from '@/hooks/useInView'
 import { useLocale } from '@/i18n/locale'
 import { money, percentOf } from '@/lib/utils'
@@ -20,13 +20,7 @@ export default function CampaignCard({ campaign, currency }: Props) {
   return (
     <article ref={ref} className="group/card relative flex h-full flex-col overflow-clip rounded-[30px] bg-white shadow-cast">
       <div className="relative">
-        <div className="light-wave">
-          <Picture
-            photo={photo}
-            sizes="350px"
-            className="aspect-3/2 w-full object-cover transition-[scale] duration-700 ease-soft group-hover/card:scale-[1.03]"
-          />
-        </div>
+        <CampaignPhoto photo={photo} sizes="350px" />
         <HeartProgress
           percent={percentOf(raised, target)}
           on={seen}

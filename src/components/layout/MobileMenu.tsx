@@ -10,7 +10,7 @@ type Props = {
   onClose: () => void
 }
 
-const row = 'block w-full cursor-pointer rounded-full px-4 py-2.5 text-base/[1.6] font-semibold text-start text-ink active:bg-cream'
+const row = 'block w-full cursor-pointer rounded-full px-4 py-2.5 text-base/[1.6] font-semibold text-start text-ink active:bg-shade'
 
 // Phone menu: a card under the header. Groups open one at a time.
 // Escape, the scroll lock and the dimmed page are in SiteHeader.

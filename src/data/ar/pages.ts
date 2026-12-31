@@ -4,7 +4,6 @@ export const pages: PagesContent = {
   // Promises from the policies of tasharuky.org
   about: {
     title: 'عن تشاركي',
-    text: 'نوصل المساهمة من يدك إلى من يحتاجها، ونعرض عليك ما تحقق.',
     promises: {
       title: 'بماذا نلتزم؟',
       list: [
@@ -25,7 +24,7 @@ export const pages: PagesContent = {
   },
   thanks: {
     title: 'شكرًا لك، عيدهم بدأ من يدك',
-    text: 'استلمنا مساهمتك، ويصلك إيصالها على بريدك. وبعد الحملة ننشر تقريرًا بما تحقق.',
+    text: 'يصلك إيصال مساهمتك على بريدك.',
     share: 'ادعُ من تحب',
     shareText: 'أهدِ طفلًا من غزة عيده هذا العام',
     more: { label: 'حملات العيد', href: '/#campaigns' },

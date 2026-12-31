@@ -41,21 +41,20 @@
 }
 
 @theme {
-  --color-cream: #feffed; /* page */
   --color-green: #008569; /* buttons and titles */
   --color-yellow: #fcb400; /* small touches, never text */
   --color-ink: #10231d; /* text */
   --color-red: #b8342a; /* errors, from the red of the logo */
   --color-footer: #073b2f; /* footer: the same green, dark */
-  --color-shade: #f0f0da; /* flat drawings and quiet sections */
-  --color-line: #e2e3cc; /* borders */
+  --color-shade: #f3f5f4; /* flat drawings and quiet sections */
+  --color-line: #dfe4e2; /* borders */
 
   --font-sans: 'Shamel Family Sans', 'Alexandria Variable', system-ui, sans-serif;
 
-  --shadow-soft: 0 1px 2px rgb(84 66 30 / 0.06), 0 14px 34px -18px rgb(84 66 30 / 0.35);
+  --shadow-soft: 0 1px 2px rgb(16 35 29 / 0.05), 0 14px 34px -18px rgb(16 35 29 / 0.3);
 
   --shadow-bar: 0 10px 24px -10px rgb(16 35 29 / 0.45); /* under the green bar */
-  --shadow-cast: 3px 4px 0 rgb(84 66 30 / 0.12), 14px 20px 26px -6px rgb(84 66 30 / 0.35);
+  --shadow-cast: 3px 4px 0 rgb(16 35 29 / 0.07), 14px 20px 26px -6px rgb(16 35 29 / 0.24);
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -198,7 +197,7 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-cream font-sans text-base/[1.85] text-ink antialiased en:leading-[1.65];
+    @apply bg-white font-sans text-base/[1.85] text-ink antialiased en:leading-[1.65];
   }
   /* Scroll bar of the page, for a mouse only. It is styled on the body. */
   @media (pointer: fine) {

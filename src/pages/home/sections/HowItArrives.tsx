@@ -17,7 +17,7 @@ type Props = { content: StepsContent }
 // Three steps on one line. When it comes into view a dot draws the line, each step appears as the dot gets there,
 // and a ripple ends it. It runs once, then everything stays still.
 export default function HowItArrives({ content }: Props) {
-  const { title, text, steps } = content
+  const { title, steps } = content
   const { ref, seen } = useInView<HTMLOListElement>(0.45)
   const drawn = cn('stroke-yellow', seen ? 'motion-safe:animate-draw' : 'motion-safe:opacity-0')
   const sent = cn('opacity-0', seen && 'motion-safe:animate-send')
@@ -28,7 +28,6 @@ export default function HowItArrives({ content }: Props) {
         <h2 id="how-title" className="text-[clamp(1.5625rem,2.9vw,2.25rem)] leading-[1.35] font-bold text-green sm:text-center en:leading-[1.15]">
           {title}
         </h2>
-        <p className="mt-1.5 text-base/[1.8] text-pretty text-ink/80 sm:text-center en:leading-[1.65]">{text}</p>
 
         <ol ref={ref} className="relative mt-9 grid auto-rows-fr [--size:84px] sm:mt-11 sm:grid-cols-3 sm:[--size:clamp(6rem,9vw,7.75rem)]">
           {/* phones: a straight line between the middle of the first step and of the last */}
@@ -69,7 +68,7 @@ export default function HowItArrives({ content }: Props) {
                     />
                   )}
                   <Drawing
-                    className={cn('relative drop-shadow-[4px_6px_5px_rgb(84_66_30/0.35)]', seen ? 'motion-safe:animate-rise' : 'motion-safe:opacity-0')}
+                    className={cn('relative drop-shadow-[4px_6px_5px_rgb(16_35_29/0.28)]', seen ? 'motion-safe:animate-rise' : 'motion-safe:opacity-0')}
                     style={{ animationDelay: `${(travel * i) / (steps.length - 1)}s` }}
                   />
                 </div>

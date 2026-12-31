@@ -144,7 +144,6 @@ export const home: HomeContent = {
   },
   how: {
     title: 'How does your gift arrive?',
-    text: 'Three steps, from your hand to the hand of a child in Gaza.',
     steps: [
       { title: 'You choose', text: 'Pick a campaign and an amount, and get your receipt by email.' },
       { title: 'We prepare it', text: 'Our field team gets the clothes and gifts ready before Eid morning.' },
@@ -154,7 +153,6 @@ export const home: HomeContent = {
   // Answers from the policies of tasharuky.org
   questions: {
     title: 'Before you give',
-    text: 'What people ask us when they give for the first time.',
     list: [
       { question: 'Who delivers my gift?', answer: 'Our own field team. We do not run our campaigns through partners or middlemen.' },
       { question: 'How will I know it arrived?', answer: 'You get a receipt by email right away, and after Eid we publish a report of what was done.' },

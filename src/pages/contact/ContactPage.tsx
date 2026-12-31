@@ -2,16 +2,15 @@ import Layout from '@/components/layout/Layout'
 import PageMeta from '@/components/layout/PageMeta'
 import PageTop from '@/components/layout/PageTop'
 import Button from '@/components/shared/Button'
-import Questions from '@/components/shared/Questions'
 import { useLocale } from '@/i18n/locale'
-import type { ContactPageContent, QuestionsContent, SiteContent } from '@/types/content'
+import type { ContactPageContent, SiteContent } from '@/types/content'
 
-type Props = { site: SiteContent; content: ContactPageContent; questions: QuestionsContent }
+type Props = { site: SiteContent; content: ContactPageContent }
 
 const label = 'text-base font-bold text-green'
 
-// How to reach us, then the quick questions
-export default function ContactPage({ site, content, questions }: Props) {
+// How to reach us
+export default function ContactPage({ site, content }: Props) {
   const { t } = useLocale()
   const { title, text, email, write, address, follow } = content
   const { contact } = site
@@ -22,7 +21,7 @@ export default function ContactPage({ site, content, questions }: Props) {
       <PageTop title={title} text={text} />
 
       <div className="wrap pt-6 pb-(--section-y)">
-        <div className="grid gap-x-10 gap-y-7 rounded-[30px] bg-white p-6 shadow-cast sm:p-8 lg:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-x-10 gap-y-7 rounded-[30px] border border-line bg-white p-6 shadow-cast sm:p-8 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <h2 className={label}>{email}</h2>
             <p dir="ltr" className="mt-1 text-xl/relaxed font-bold text-ink sm:text-2xl/relaxed rtl:text-right">
@@ -57,8 +56,6 @@ export default function ContactPage({ site, content, questions }: Props) {
           </div>
         </div>
       </div>
-
-      <Questions content={questions} className="bg-shade section-y" />
     </Layout>
   )
 }

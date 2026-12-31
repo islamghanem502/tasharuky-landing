@@ -1,24 +1,22 @@
 import type { ReactNode } from 'react'
 import { useParams } from 'react-router'
 import CampaignCard from '@/components/campaign/CampaignCard'
+import CampaignPhoto from '@/components/campaign/CampaignPhoto'
 import GivingBox from '@/components/campaign/GivingBox'
 import StickyGive from '@/components/campaign/StickyGive'
 import Layout from '@/components/layout/Layout'
 import PageMeta from '@/components/layout/PageMeta'
 import PageTop from '@/components/layout/PageTop'
-import Picture from '@/components/shared/Picture'
 import Rail from '@/components/shared/Rail'
 import ShareButton from '@/components/shared/ShareButton'
 import { useLocale } from '@/i18n/locale'
 import { money } from '@/lib/utils'
-import Story from '@/pages/campaign/Story'
 import type { SendGift } from '@/services/gifts'
-import type { Campaign, CampaignsContent, SiteContent, StepsContent } from '@/types/content'
+import type { Campaign, CampaignsContent, SiteContent } from '@/types/content'
 
 type Props = {
   site: SiteContent
   campaigns: CampaignsContent
-  how: StepsContent
   eid: string // first day of Eid, YYYY-MM-DD
   onGive: SendGift
   missing: ReactNode // shown for an unknown campaign
@@ -34,10 +32,10 @@ export default function CampaignPage({ missing, ...props }: Props) {
 type ViewProps = Omit<Props, 'missing'> & { campaign: Campaign }
 
 // One campaign: its photo and story, with the giving box beside them
-function CampaignView({ site, campaign, campaigns, how, eid, onGive }: ViewProps) {
+function CampaignView({ site, campaign, campaigns, eid, onGive }: ViewProps) {
   const { t } = useLocale()
   const { list, currency } = campaigns
-  const { id, title, text, photo, give, raised, target } = campaign
+  const { id, title, text, photo, give, story, raised, target } = campaign
   const others = list.filter((c) => c.id !== id)
 
   return (
@@ -47,19 +45,23 @@ function CampaignView({ site, campaign, campaigns, how, eid, onGive }: ViewProps
 
       {/* phones: photo, box, story. Wide screens: the box stays beside the other two. */}
       <div className="wrap grid items-start gap-x-10 gap-y-7 pt-6 pb-(--section-y) lg:grid-cols-[minmax(0,1fr)_400px] lg:grid-rows-[auto_1fr] xl:gap-x-14">
-        <Picture
-          photo={photo}
-          first
-          sizes="(min-width: 80rem) 744px, (min-width: 64rem) 58vw, 92vw"
-          className="aspect-3/2 w-full rounded-[30px] object-cover shadow-cast"
-        />
+        <div className="group/card overflow-clip rounded-[30px] shadow-cast">
+          <CampaignPhoto photo={photo} first sizes="(min-width: 80rem) 744px, (min-width: 64rem) 58vw, 92vw" />
+        </div>
         <div className="lg:sticky lg:top-[calc(var(--nav-h)+1.25rem)] lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <GivingBox campaign={campaign} currency={currency} eid={eid} onGive={onGive} />
           <div className="mt-3 text-center">
             <ShareButton label={t.share} title={title} />
           </div>
         </div>
-        <Story campaign={campaign} how={how} />
+        <article className="max-w-[42rem]">
+          <h2 className="text-[clamp(1.375rem,2.2vw,1.75rem)] leading-[1.4] font-bold text-green">{t.story}</h2>
+          <div className="mt-2 grid gap-3 text-[17px]/[1.95] text-pretty text-ink/85 en:leading-[1.75]">
+            {story.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </article>
       </div>
 
       <section aria-labelledby="others-title" className="overflow-hidden bg-shade pt-(--section-y) pb-[calc(var(--section-y)-24px)]">

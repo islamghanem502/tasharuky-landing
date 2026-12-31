@@ -2,21 +2,18 @@ import { Plus } from '@phosphor-icons/react'
 import Link from '@/components/shared/Link'
 import type { QuestionsContent } from '@/types/content'
 
-type Props = { content: QuestionsContent; className?: string }
+type Props = { content: QuestionsContent }
 
 // Short questions. One is open at a time.
-export default function Questions({ content, className }: Props) {
-  const { title, text, list } = content
+export default function Questions({ content }: Props) {
+  const { title, list } = content
 
   return (
-    <section id="questions" aria-labelledby="questions-title" className={className}>
+    <section id="questions" aria-labelledby="questions-title" className="section-y">
       <div className="wrap grid items-start gap-x-[clamp(2rem,6vw,5.5rem)] gap-y-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <div>
-          <h2 id="questions-title" className="text-[clamp(1.5625rem,2.9vw,2.25rem)] leading-[1.35] font-bold text-balance text-green en:leading-[1.15]">
-            {title}
-          </h2>
-          <p className="mt-2 text-[17px]/[1.9] text-pretty text-ink/80 en:leading-[1.7]">{text}</p>
-        </div>
+        <h2 id="questions-title" className="text-[clamp(1.5625rem,2.9vw,2.25rem)] leading-[1.35] font-bold text-balance text-green en:leading-[1.15]">
+          {title}
+        </h2>
 
         <div className="divide-y divide-line border-y border-line">
           {list.map(({ question, answer, more }, i) => (

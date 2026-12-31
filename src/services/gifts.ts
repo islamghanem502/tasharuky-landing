@@ -1,8 +1,7 @@
 import type { GiftRequest, GiftResult } from '@/types/api'
 
-// Set VITE_API_URL to use the backend. Without it nothing is charged, and the form says so.
+// Set VITE_API_URL to use the backend. Without it nothing is charged.
 const API_URL: string | undefined = import.meta.env.VITE_API_URL
-export const isTest = !API_URL
 
 // Starts the payment of a gift.
 // TODO(backend): confirm the endpoint and the response.

@@ -1,6 +1,6 @@
 import Layout from '@/components/layout/Layout'
 import PageMeta from '@/components/layout/PageMeta'
-import Questions from '@/components/shared/Questions'
+import Questions from '@/pages/home/sections/Questions'
 import About from '@/pages/home/sections/About'
 import Campaigns from '@/pages/home/sections/Campaigns'
 import Hero from '@/pages/home/sections/Hero'
@@ -18,7 +18,7 @@ export default function HomePage({ site, content }: Props) {
       <Campaigns content={content.campaigns} />
       <About content={content.about} />
       <HowItArrives content={content.how} />
-      <Questions content={content.questions} className="section-y" />
+      <Questions content={content.questions} />
       <LastCall content={content.lastCall} className="bg-shade" />
     </Layout>
   )

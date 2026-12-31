@@ -10,12 +10,12 @@ type Props = { site: SiteContent; content: AboutPageContent; about: AboutContent
 
 // Who we are and what we promise
 export default function AboutPage({ site, content, about, lastCall }: Props) {
-  const { title, text, promises } = content
+  const { title, promises } = content
 
   return (
     <Layout site={site}>
-      <PageMeta title={`${title} | ${site.name}`} text={text} />
-      <PageTop title={title} text={text} />
+      <PageMeta title={`${title} | ${site.name}`} text={about.text} />
+      <PageTop title={title} />
       <About content={{ ...about, more: undefined }} />
       <Promises content={promises} />
       <LastCall content={lastCall} />

@@ -52,10 +52,10 @@ export type AboutContent = {
   more?: Action
 }
 
-export type StepsContent = { title: string; text: string; steps: { title: string; text: string }[] } // three steps
+export type StepsContent = { title: string; steps: { title: string; text: string }[] } // three steps
 
 export type Question = { question: string; answer: string; more?: Action }
-export type QuestionsContent = { title: string; text: string; list: Question[] }
+export type QuestionsContent = { title: string; list: Question[] }
 
 export type LastCallContent = {
   title: string // two lines
@@ -79,7 +79,7 @@ export type HomeContent = {
 }
 
 // Other pages
-export type AboutPageContent = { title: string; text: string; promises: { title: string; list: { title: string; text: string }[] } }
+export type AboutPageContent = { title: string; promises: { title: string; list: { title: string; text: string }[] } }
 export type ContactPageContent = { title: string; text: string; email: string; write: string; address: string; follow: string }
 export type ThanksPageContent = { title: string; text: string; share: string; shareText: string; more: Action }
 export type NotFoundContent = { title: string; text: string; more: Action }
