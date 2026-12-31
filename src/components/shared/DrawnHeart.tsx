@@ -15,7 +15,11 @@ export default function DrawnHeart({ className }: Props) {
   return (
     <span ref={ref} aria-hidden="true" className={cn('inline-block w-[0.92em]', className)}>
       <svg viewBox="0 0 32 30" className="block w-full overflow-visible">
-        <path d={heart} className={cn('origin-center fill-yellow', run('motion-safe:animate-fill'))} />
+        <g className={cn('origin-center', run('motion-safe:animate-fill'))}>
+          <path d={heart} className="fill-yellow" />
+          {/* the same shine as on the balloons */}
+          <path d="M5.8 10.8q.4-3.9 4-5" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity="0.8" />
+        </g>
         <path {...line} strokeWidth="2.5" strokeDasharray="1" className={cn('stroke-yellow', run('motion-safe:animate-draw'))} />
         <path
           {...line}
