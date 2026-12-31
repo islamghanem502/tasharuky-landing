@@ -4,10 +4,7 @@ const thread = 'q-14 40 4 76t-6 80'
 
 // Eid balloons, on a 140 x 300 grid
 const shapes = {
-  round: [
-    'M70 8c32 0 50 24 50 54 0 34-26 62-45 70l5 9H60l5-9c-19-8-45-36-45-70C20 32 38 8 70 8ZM70 80l15-15a9.5 9.5 0 0 0-15-11.5 9.5 9.5 0 0 0-15 11.5Z',
-    `M70 140${thread}`,
-  ],
+  round: ['M70 8c32 0 50 24 50 54 0 34-26 62-45 70l5 9H60l5-9c-19-8-45-36-45-70C20 32 38 8 70 8Z', `M70 140${thread}`],
   star: [
     'M70 12q5 0 8 7l13 29 32 4q7 1 8 5t-4 9l-24 22 6 32q1 7-3 9.5t-10-1L70 113l-26 15.5q-6 3.5-10 1t-3-9.5l6-32-24-22q-5-5-4-9t8-5l32-4 13-29q3-7 8-7Z',
     `M70 113${thread}`,
@@ -44,7 +41,7 @@ const Group = ({ list, className }: { list: Balloon[]; className: string }) => (
         className="absolute overflow-visible motion-safe:animate-float"
         style={{ insetInlineStart: `${x}%`, top: `${y}%`, width: `${width}%`, rotate: `${tilt}deg`, animationDelay: `${i * -2.3}s` }}
       >
-        <path d={shapes[shape][0]} fillRule="evenodd" className="fill-shade" />
+        <path d={shapes[shape][0]} className="fill-shade" />
         <path d={shapes[shape][1]} fill="none" strokeWidth="3" className="stroke-shade" />
       </svg>
     ))}
