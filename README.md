@@ -43,10 +43,13 @@ src/
 | `public/images/hero/eidiya.webp`     | 1055 x 1367 | Transparent, with its shadows and the logo on the envelope. The broken wall has no paint around it, so it reads as part of the page. |
 | `public/images/hero/eidiya-720.webp` | 720 x 933   | Same picture, for phones.                                                                                                            |
 | `public/images/campaigns/*.webp`     | 840 x 560   | One photo per campaign, temporary. Keep faces away from the lower corners: the progress heart sits on one of them.                   |
+| `public/images/last-call/wall.webp`  | 1366 x 1080 | Transparent. The chalk drawing of `ChalkEid.tsx` is placed on its grid: a new picture needs the drawing moved with it.               |
+| `public/images/last-call/chalk.webp` | 256 x 256   | Grain of the chalk, a tile that repeats.                                                                                             |
 
 ## Before launch
 
 - Campaigns: real texts, sums and photos (`src/data`).
+- First day of Eid (`lastCall.eid` in `src/data`): the expected date is 9 March 2027, to be confirmed.
 - Payment: the giving buttons have no address yet.
 - Menu items and buttons have no address yet: add `href` in `src/data`.
 - Shamel came with the licence of another organization: confirm one that covers this site.

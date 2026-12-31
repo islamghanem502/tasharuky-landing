@@ -49,4 +49,12 @@ export type AboutContent = {
 
 export type StepsContent = { title: string; text: string; steps: { title: string; text: string }[] } // three steps
 
-export type HomeContent = { hero: HeroContent; campaigns: CampaignsContent; about: AboutContent; how: StepsContent }
+export type LastCallContent = {
+  title: string // two lines
+  text: string
+  give: Action
+  eid: string // first day of Eid, YYYY-MM-DD
+  photo: Photo
+}
+
+export type HomeContent = { hero: HeroContent; campaigns: CampaignsContent; about: AboutContent; how: StepsContent; lastCall: LastCallContent }

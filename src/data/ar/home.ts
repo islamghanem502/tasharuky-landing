@@ -86,4 +86,17 @@ export const home: HomeContent = {
       { title: 'تصل ونوثّقها', text: 'نسلّمها إلى الطفل، وننشر لك تقريرًا بما تحقق.' },
     ],
   },
+  lastCall: {
+    title: 'هم يرسمون العيد..\nوأنت تُحضره',
+    text: 'كسوة، وعيدية، وكعك العيد. أمنيات صغيرة على جدار، تكتمل بمساهمتك.',
+    give: { label: 'قدّم عيديتك', href: '#campaigns' },
+    eid: '2027-03-09', // expected, to be confirmed when the moon is seen
+    photo: {
+      src: '/images/last-call/wall.webp',
+      small: '/images/last-call/wall-800.webp',
+      width: 1366,
+      height: 1080,
+      alt: 'طفلة بملابس قديمة ترسم العيد بالطباشير على جدار مهدّم، وأخوها الصغير يمسك بها وينظر إلى الرسمة مبتسمًا',
+    },
+  },
 }

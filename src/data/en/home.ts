@@ -86,4 +86,17 @@ export const home: HomeContent = {
       { title: 'It arrives', text: 'We hand it to the child, and publish a report of what was achieved.' },
     ],
   },
+  lastCall: {
+    title: 'They draw Eid.\nYou bring it.',
+    text: 'New clothes, a gift, Eid cakes. Small wishes on a wall, and you can make them real.',
+    give: { label: 'Give an Eid gift', href: '#campaigns' },
+    eid: '2027-03-09', // expected, to be confirmed when the moon is seen
+    photo: {
+      src: '/images/last-call/wall.webp',
+      small: '/images/last-call/wall-800.webp',
+      width: 1366,
+      height: 1080,
+      alt: 'A girl in worn clothes draws Eid in chalk on a broken wall, while her little brother holds on to her and smiles at the drawing',
+    },
+  },
 }
