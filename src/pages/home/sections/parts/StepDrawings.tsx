@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react'
+import type { ReactNode, SVGProps } from 'react'
 import { heart } from '@/components/shared/heart'
 
-type Props = { className?: string }
+type Props = SVGProps<SVGSVGElement>
 
 // The three steps of an Eid gift, drawn flat like stickers. `outline` is the white edge around the drawing.
-const Sticker = ({ outline, className, children }: Props & { outline: ReactNode; children: ReactNode }) => (
-  <svg viewBox="0 0 120 120" aria-hidden="true" className={className}>
+const Sticker = ({ outline, children, ...props }: Props & { outline: ReactNode }) => (
+  <svg viewBox="0 0 120 120" aria-hidden="true" {...props}>
     <g strokeWidth="13" strokeLinejoin="round" className="fill-white stroke-white">
       {outline}
     </g>
@@ -15,8 +15,8 @@ const Sticker = ({ outline, className, children }: Props & { outline: ReactNode;
 
 const paper = <rect x="12" y="27" width="96" height="68" rx="8" />
 
-export const Envelope = ({ className }: Props) => (
-  <Sticker outline={paper} className={className}>
+export const Envelope = (props: Props) => (
+  <Sticker outline={paper} {...props}>
     <g className="fill-green">{paper}</g>
     <path d="M15 32l45 35 45-35" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.55" />
     <path d={heart} transform="translate(42.4 50) scale(1.1)" className="fill-yellow" />
@@ -31,7 +31,7 @@ const box = (
 )
 const bow = <path d="M60 37C44 37 32 30 35 20s20-4 25 17c5-21 22-27 25-17s-9 17-25 17Z" />
 
-export const GiftBox = ({ className }: Props) => (
+export const GiftBox = (props: Props) => (
   <Sticker
     outline={
       <>
@@ -39,7 +39,7 @@ export const GiftBox = ({ className }: Props) => (
         {bow}
       </>
     }
-    className={className}
+    {...props}
   >
     <g className="fill-yellow">{box}</g>
     <path d="M22 60h76" stroke="#10231d" strokeWidth="4" opacity="0.14" />
@@ -52,8 +52,8 @@ export const GiftBox = ({ className }: Props) => (
 
 const pin = <path d="M60 112C40 86 24 68 24 46a36 36 0 0 1 72 0c0 22-16 40-36 66Z" />
 
-export const Pin = ({ className }: Props) => (
-  <Sticker outline={pin} className={className}>
+export const Pin = (props: Props) => (
+  <Sticker outline={pin} {...props}>
     <g className="fill-green">{pin}</g>
     <circle cx="60" cy="46" r="25" fill="#fff" />
     <path d={heart} transform="translate(42.4 31) scale(1.1)" className="fill-yellow" />
