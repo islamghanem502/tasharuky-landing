@@ -30,7 +30,7 @@ src/
 
 - Sections get their data as props, in the shapes of `types/content.ts`. No fetching inside sections.
 - Styling is Tailwind; tokens live in `@theme` in `src/styles/globals.css`.
-- Colours: night blue and warm white backgrounds, gold for the window and the main button, red for the envelopes.
+- Three colours: blue background, white text, gold for the main button and small touches.
 - No gradients. Light in the pictures comes from the top left: shadows fall down and to the right.
 - Fonts: Shamel Family Sans, Book and Bold (`public/fonts/`), for Arabic and digits. Alexandria for Latin letters and the English page.
 - Respect reduced motion.
@@ -38,17 +38,16 @@ src/
 
 ## Pictures
 
-| File                                 | Size                 | Notes                                                                                                              |
-| ------------------------------------ | -------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `public/images/hero/eidiya.webp`     | 1416 x 1821          | Transparent, with its shadows and the logo on the envelope. The wall has the colour `night`: change both together. |
-| `public/images/hero/eidiya-720.webp` | 720 x 926            | Same picture, for phones.                                                                                          |
-| `public/images/window/*.webp`        | 824 x 728, 248 x 649 | Frame and shutters of the campaign cards, cut from the hero picture.                                               |
-| `public/images/campaigns/*.webp`     | 640 x 720            | One photo per campaign. The ones here are temporary.                                                               |
+| File                                 | Size        | Notes                                                                                                         |
+| ------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------- |
+| `public/images/hero/eidiya.webp`     | 1416 x 1821 | Transparent, with its shadows and the logo on the envelope. The wall has the page blue: change both together. |
+| `public/images/hero/eidiya-720.webp` | 720 x 926   | Same picture, for phones.                                                                                     |
+| `public/images/campaigns/*.webp`     | 840 x 560   | One photo per campaign. The ones here are temporary.                                                          |
 
 ## Before launch
 
 - Campaigns: real texts, sums and photos (`src/data`).
-- Eidiya section: the real amounts and what each one brings (`src/data`), and the payment through its `onGive` prop.
+- Payment: the giving buttons have no address yet.
 - Menu items and buttons have no address yet: add `href` in `src/data`.
 - Shamel came with the licence of another organization: confirm one that covers this site.
 - Set the final domain in `index.html` and `en/index.html`, remove `noindex`, and open `public/robots.txt`.

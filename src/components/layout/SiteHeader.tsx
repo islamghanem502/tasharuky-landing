@@ -79,7 +79,7 @@ export default function SiteHeader({ site }: Props) {
             <LanguageLink
               className={cn(
                 'grid size-11 place-items-center rounded-full text-sm font-semibold ring-[1.5px] transition-colors duration-300 ring-inset',
-                light ? 'text-white ring-white/40 hover:bg-white hover:text-night' : 'text-ink ring-line hover:bg-night hover:text-white',
+                light ? 'text-white ring-white/40 hover:bg-white hover:text-blue' : 'text-ink ring-line hover:bg-blue hover:text-white',
                 swap && 'max-lg:hidden',
               )}
             />
@@ -89,7 +89,7 @@ export default function SiteHeader({ site }: Props) {
               arrowClassName="hidden"
               className={cn(
                 'h-11 px-3 text-sm tight:px-3 tight:text-sm md:px-5 md:text-[15px]',
-                light && 'bg-white text-night hover:bg-gold hover:text-ink',
+                light && 'bg-white text-blue hover:bg-gold hover:text-ink',
                 !swap && 'max-lg:hidden',
               )}
             >
@@ -102,7 +102,7 @@ export default function SiteHeader({ site }: Props) {
               aria-controls="site-menu"
               aria-label={open ? t.closeMenu : t.menu}
               onClick={() => setOpen(!open)}
-              className={cn('group relative size-11 rounded-full lg:hidden', light ? 'bg-white text-night' : 'bg-night text-white')}
+              className={cn('group relative size-11 rounded-full lg:hidden', light ? 'bg-white text-blue' : 'bg-blue text-white')}
             >
               <span className="absolute inset-x-3 top-[17px] h-0.5 rounded-full bg-current transition-transform duration-250 group-aria-expanded:translate-y-1 group-aria-expanded:rotate-45" />
               <span className="absolute inset-x-3 top-[25px] h-0.5 rounded-full bg-current transition-transform duration-250 group-aria-expanded:-translate-y-1 group-aria-expanded:-rotate-45" />

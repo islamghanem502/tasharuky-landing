@@ -5,8 +5,8 @@ export const home: HomeContent = {
     lead: 'عيدهم..',
     rest: 'يبدأ بعيديّة من يدك',
     text: 'نوصل العيدية والكسوة وفرحة العيد إلى أطفال غزة، ليعيشوا العيد كما يستحقه كل طفل.',
-    primary: { href: '#eidiya', label: 'قدّم عيديتك' },
-    secondary: { href: '#campaigns', label: 'تفاصيل الحملة' },
+    primary: { href: '#campaigns', label: 'قدّم عيديتك' },
+    secondary: { label: 'تفاصيل الحملة' },
     photo: {
       src: '/images/hero/eidiya.webp',
       small: '/images/hero/eidiya-720.webp',
@@ -17,16 +17,16 @@ export const home: HomeContent = {
   },
   // TODO: sample data, replace with the real campaigns. Keep ids, figures and photos the same in both languages.
   campaigns: {
-    title: 'افتح لهم شباك العيد',
-    text: 'اختر حملتك، وكن اليد التي تصل منها الفرحة.',
+    title: 'لكل طفل فرحة عيد',
+    text: 'اختر حملتك، وساهم في عيد طفل من غزة.',
     currency: '$',
     list: [
       {
         id: 'clothes',
         title: 'كسوة العيد',
         text: 'ملابس جديدة يستقبل بها الطفل صباح العيد.',
-        photo: { src: '/images/campaigns/clothes.webp', alt: 'سيدة تساعد طفلًا مبتسمًا على ارتداء معطف جديد' },
-        raised: 6400,
+        photo: { src: '/images/campaigns/clothes.webp', alt: 'طفل مبتسم في معطف جديد وجدته تحتضنه' },
+        raised: 9600,
         target: 15000,
         give: { label: 'قدّم كسوة' },
       },
@@ -35,32 +35,19 @@ export const home: HomeContent = {
         title: 'عيدية لكل طفل',
         text: 'ظرف صغير في يده، وفرحة كبيرة في قلبه.',
         photo: { src: '/images/campaigns/eidiya.webp', alt: 'طفلة تنظر إلى أعلى مبتسمة ويد كبير تمسك يدها' },
-        raised: 4150,
+        raised: 8600,
         target: 10000,
-        give: { label: 'قدّم عيدية', href: '#eidiya' },
+        give: { label: 'قدّم عيدية' },
       },
       {
         id: 'needs',
         title: 'احتياجات العيد',
         text: 'سلة طعام وحلوى تكفي الأسرة أيام العيد.',
         photo: { src: '/images/campaigns/needs.webp', alt: 'أب وابنته يبتسمان أمام صندوق طعام' },
-        raised: 9800,
+        raised: 8400,
         target: 20000,
         give: { label: 'قدّم سلة العيد' },
       },
     ],
-  },
-  // TODO: amounts and what they bring come from the team
-  eidiya: {
-    title: 'كل ظرف.. فرحة طفل',
-    text: 'اختر ظرف عيديتك، ونحن نوصله إلى طفل في غزة.',
-    currency: '$',
-    gifts: [
-      { amount: 25, label: 'عيدية لطفل' },
-      { amount: 50, label: 'عيدية وكسوة لطفل' },
-      { amount: 100, label: 'عيد كامل لأسرة' },
-    ],
-    custom: { label: 'مبلغ من اختيارك', placeholder: 'اكتب المبلغ', field: 'المبلغ بالدولار' },
-    cta: 'قدّم عيديتك',
   },
 }

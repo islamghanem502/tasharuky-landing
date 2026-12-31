@@ -27,23 +27,11 @@ export type HeroContent = {
   photo: Photo
 }
 
-// One envelope: an amount and what it brings
-export type Gift = { amount: number; label: string }
-
-export type EidiyaContent = {
-  title: string
-  text: string
-  currency: string
-  gifts: Gift[] // three envelopes
-  custom: { label: string; placeholder: string; field: string } // the fourth, the giver writes the amount
-  cta: string
-}
-
 export type Campaign = {
   id: string
   title: string
   text: string
-  photo: { src: string; alt: string } // 8:9, at least 640 px wide
+  photo: { src: string; alt: string } // 3:2, at least 840 px wide
   raised: number
   target: number
   give: Action
@@ -51,4 +39,4 @@ export type Campaign = {
 
 export type CampaignsContent = { title: string; text: string; currency: string; list: Campaign[] }
 
-export type HomeContent = { hero: HeroContent; campaigns: CampaignsContent; eidiya: EidiyaContent }
+export type HomeContent = { hero: HeroContent; campaigns: CampaignsContent }

@@ -17,7 +17,7 @@ export default function Hero({ content }: Props) {
   return (
     <section
       id="top"
-      className="relative isolate flex min-h-svh flex-col overflow-hidden bg-night text-white [--focus:var(--color-gold)] side:min-h-[min(100svh,940px)] side:flex-row side:items-center"
+      className="relative isolate flex min-h-svh flex-col overflow-hidden bg-blue text-white [--focus:var(--color-gold)] side:min-h-[min(100svh,940px)] side:flex-row side:items-center"
     >
       <div className="relative z-10 wrap pt-[calc(var(--nav-h)+36px)] en:pt-[calc(var(--nav-h)+56px)] side:pt-[calc(var(--nav-h)+12px)] en:side:pt-[calc(var(--nav-h)+72px)] side:pb-10">
         <div className="side:max-w-[47vw] xl:max-w-[640px]">
