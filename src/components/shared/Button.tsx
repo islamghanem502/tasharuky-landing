@@ -7,6 +7,8 @@ type Variant = 'main' | 'quiet'
 
 type Props = {
   href?: string // without it, renders a button
+  type?: 'button' | 'submit'
+  disabled?: boolean
   onClick?: () => void
   variant?: Variant
   children: ReactNode
@@ -20,9 +22,9 @@ const variants: Record<Variant, string> = {
 }
 
 // Pill button. `main` has an arrow, `quiet` is the second one.
-export default function Button({ href, onClick, variant = 'main', children, className, arrowClassName }: Props) {
+export default function Button({ href, type, disabled, onClick, variant = 'main', children, className, arrowClassName }: Props) {
   const look = cn(
-    'group inline-flex h-14 cursor-pointer items-center justify-center gap-3 rounded-full text-base tight:gap-2 tight:text-[15px] md:gap-4 font-semibold whitespace-nowrap transition-[background-color,box-shadow,scale] duration-300 active:scale-[0.98]',
+    'group inline-flex h-14 cursor-pointer items-center justify-center gap-3 rounded-full text-base tight:gap-2 tight:text-[15px] md:gap-4 font-semibold whitespace-nowrap transition-[background-color,box-shadow,scale] duration-300 active:scale-[0.98] disabled:cursor-wait disabled:opacity-60',
     variants[variant],
     className,
   )
@@ -41,7 +43,7 @@ export default function Button({ href, onClick, variant = 'main', children, clas
   )
 
   return (
-    <Link href={href} onClick={onClick} className={look}>
+    <Link href={href} type={type} disabled={disabled} onClick={onClick} className={look}>
       {inside}
     </Link>
   )

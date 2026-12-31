@@ -5,6 +5,7 @@ import LanguageLink from '@/components/layout/LanguageLink'
 import MobileMenu from '@/components/layout/MobileMenu'
 import NavLinks from '@/components/layout/NavLinks'
 import Button from '@/components/shared/Button'
+import Link from '@/components/shared/Link'
 import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 
@@ -16,7 +17,8 @@ export default function SiteHeader({ site }: Props) {
   const [scrolled, setScrolled] = useState(false)
   const [past, setPast] = useState(false) // scrolled past most of the hero
   const { t } = useLocale()
-  const swap = past && !open // phones: the giving button replaces the language link
+  // phones: the giving button replaces the language link, unless the page has its own giving bar
+  const swap = past && !open && !site.give.href?.startsWith('#')
   const bar = scrolled || open
 
   useEffect(() => {
@@ -67,9 +69,9 @@ export default function SiteHeader({ site }: Props) {
         {open && <MobileMenu site={site} onClose={() => setOpen(false)} />}
 
         <div className="relative wrap flex h-(--nav-h) items-center justify-between gap-2 lg:grid lg:gap-3 xl:gap-6 lg:grid-cols-[1fr_auto_1fr]">
-          <a href="#top" className="justify-self-start" onClick={() => setOpen(false)}>
+          <Link href="/" className="justify-self-start" onClick={() => setOpen(false)}>
             <Logo title={site.name} light={bar} className="h-8 max-[359px]:h-7 sm:h-9" />
-          </a>
+          </Link>
 
           <NavLinks nav={site.nav} light={bar} />
 

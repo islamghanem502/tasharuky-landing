@@ -1,21 +1,23 @@
 import Button from '@/components/shared/Button'
+import Picture from '@/components/shared/Picture'
 import { useDaysUntil } from '@/hooks/useDaysUntil'
 import { useInView } from '@/hooks/useInView'
 import { useLocale } from '@/i18n/locale'
+import { cn } from '@/lib/utils'
 import ChalkEid from '@/pages/home/sections/parts/ChalkEid'
 import type { LastCallContent } from '@/types/content'
 
-type Props = { content: LastCallContent }
+type Props = { content: LastCallContent; className?: string }
 
 // The last call: a girl draws her Eid on a broken wall, and the giver makes it real
-export default function LastCall({ content }: Props) {
+export default function LastCall({ content, className }: Props) {
   const { title, text, give, eid, photo } = content
   const { t } = useLocale()
   const days = useDaysUntil(eid)
   const { ref, seen } = useInView<HTMLElement>(0.5)
 
   return (
-    <section aria-labelledby="last-call-title" className="group/call overflow-x-clip section-y">
+    <section aria-labelledby="last-call-title" className={cn('group/call section-y', className)}>
       <div className="wrap grid items-center gap-x-[clamp(2rem,6vw,5.5rem)] gap-y-9 side:grid-cols-2">
         <div>
           <h2 id="last-call-title" className="text-[clamp(1.875rem,3.6vw,2.875rem)] leading-[1.4] font-bold whitespace-pre-line text-green en:leading-[1.15]">
@@ -28,21 +30,9 @@ export default function LastCall({ content }: Props) {
           </div>
         </div>
 
-        {/* The shadow of the wall goes past the column, always to the right */}
-        <figure ref={ref} dir="ltr" className="mx-auto w-[94%] max-w-[560px] side:w-full">
-          <div className="relative w-[111%]">
-            <img
-              src={photo.src}
-              srcSet={`${photo.small} 800w, ${photo.src} ${photo.width}w`}
-              sizes="(min-width: 40rem) 45vw, 92vw"
-              alt={photo.alt}
-              width={photo.width}
-              height={photo.height}
-              loading="lazy"
-              className="h-auto w-full"
-            />
-            <ChalkEid on={seen} />
-          </div>
+        <figure ref={ref} className="relative mx-auto w-full max-w-[580px]">
+          <Picture photo={photo} sizes="(min-width: 80rem) 556px, (min-width: 40rem) 45vw, 92vw" className="h-auto w-full" />
+          <ChalkEid on={seen} />
         </figure>
       </div>
     </section>

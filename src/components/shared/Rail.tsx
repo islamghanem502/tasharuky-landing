@@ -2,8 +2,9 @@ import { useId, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight } from '@phosphor-icons/react'
 import { useRail } from '@/hooks/useRail'
 import { useLocale } from '@/i18n/locale'
+import { cn } from '@/lib/utils'
 
-type Props = { title: ReactNode; text: ReactNode; children: ReactNode[] }
+type Props = { title: ReactNode; text?: ReactNode; children: ReactNode[] }
 
 const arrow =
   'grid size-11 cursor-pointer place-items-center rounded-full bg-green text-white transition-[background-color,color,scale] duration-300 hover:bg-ink active:scale-95 disabled:cursor-default disabled:bg-ink/10 disabled:text-ink/35 sm:size-12'
@@ -16,12 +17,12 @@ export default function Rail({ title, text, children }: Props) {
 
   return (
     <>
-      {/* on phones the title has a line of its own */}
+      {/* on phones the title has a line of its own, and the arrows are beside the text */}
       <div className="wrap grid grid-cols-[1fr_auto] items-end gap-x-4">
-        <div className="max-sm:col-span-2">{title}</div>
-        <div className="row-start-2">{text}</div>
+        <div className={text ? 'max-sm:col-span-2' : undefined}>{title}</div>
+        {text && <div className="row-start-2">{text}</div>}
         {!(start && end) && (
-          <div className="col-start-2 row-start-2 flex gap-2 sm:row-span-2 sm:row-start-1 sm:gap-3">
+          <div className={cn('col-start-2 flex gap-2 sm:gap-3', text ? 'row-start-2 sm:row-span-2 sm:row-start-1' : 'row-start-1')}>
             <button type="button" aria-label={t.previous} aria-controls={id} disabled={start} onClick={() => go(-1)} className={arrow}>
               <ArrowRight weight="bold" className="size-5 ltr:-scale-x-100" />
             </button>

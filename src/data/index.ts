@@ -1,10 +1,10 @@
-import { home as homeAr } from './ar/home'
-import { site as siteAr } from './ar/site'
-import { home as homeEn } from './en/home'
-import { site as siteEn } from './en/site'
+import type { Locale } from '@/i18n/strings'
+import type { HomeContent, PagesContent, Policy, SiteContent } from '@/types/content'
 
-// Page content per language
-export const content = {
-  ar: { site: siteAr, home: homeAr },
-  en: { site: siteEn, home: homeEn },
+export type Content = { site: SiteContent; home: HomeContent; pages: PagesContent; policies: Policy[] }
+
+// Page content per language. A visitor loads one language only.
+export const loadContent: Record<Locale, () => Promise<{ content: Content }>> = {
+  ar: () => import('./ar'),
+  en: () => import('./en'),
 }

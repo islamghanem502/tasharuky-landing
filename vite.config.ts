@@ -11,6 +11,7 @@ export default defineConfig({
     alias: { '@': path('./src') },
   },
   build: {
+    manifest: true, // for scripts/prerender.mjs
     // one HTML file per language
     rolldownOptions: { input: { ar: path('index.html'), en: path('en/index.html') } },
   },

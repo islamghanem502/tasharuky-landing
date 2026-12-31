@@ -1,3 +1,5 @@
+import Button from '@/components/shared/Button'
+import Picture from '@/components/shared/Picture'
 import Seal from '@/components/shared/Seal'
 import { count } from '@/lib/utils'
 import type { AboutContent } from '@/types/content'
@@ -6,7 +8,7 @@ type Props = { content: AboutContent }
 
 // Who is behind the campaigns: a photo with the seal of the organization, two lines and three figures
 export default function About({ content }: Props) {
-  const { title, text, photo, seal, figures } = content
+  const { title, text, photo, seal, figures, more } = content
 
   return (
     <section id="about" aria-labelledby="about-title" className="section-y">
@@ -27,21 +29,25 @@ export default function About({ content }: Props) {
               </div>
             ))}
           </dl>
+
+          {more && (
+            <Button href={more.href} variant="quiet" className="mt-7 h-12">
+              {more.label}
+            </Button>
+          )}
         </div>
 
         <div className="relative side:order-first">
-          <img
-            src={photo.src}
-            srcSet={`${photo.small} 720w, ${photo.src} ${photo.width}w`}
-            sizes="(min-width: 40rem) 45vw, 92vw"
-            alt={photo.alt}
-            width={photo.width}
-            height={photo.height}
-            loading="lazy"
+          <Picture
+            photo={photo}
+            sizes="(min-width: 80rem) 556px, (min-width: 40rem) 45vw, 92vw"
             className="aspect-4/3 w-full rounded-[30px] object-cover shadow-cast"
           />
           {/* always on the left, away from the faces */}
-          <Seal {...seal} className="absolute -bottom-7 left-3 w-[clamp(7.25rem,11vw,9.25rem)] drop-shadow-[4px_6px_5px_rgb(16_35_29/0.3)] sm:-left-6" />
+          <Seal
+            {...seal}
+            className="absolute -bottom-7 left-3 w-[clamp(7.25rem,11vw,9.25rem)] drop-shadow-[4px_6px_5px_rgb(16_35_29/0.3)] sm:-left-4 md:-left-6"
+          />
         </div>
       </div>
     </section>

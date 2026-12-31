@@ -2,18 +2,35 @@ import '@fontsource-variable/alexandria'
 import '@/styles/globals.css'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router'
 import App from '@/App'
+import { loadContent } from '@/data'
+import { locales } from '@/i18n/strings'
+import { loaders } from '@/pages/loaders'
 
-// The language comes from <html lang>
-const locale = document.documentElement.lang === 'en' ? 'en' : 'ar'
+// The language comes from the address. The dev server and the 404 page use one HTML file for both.
+const locale = /^\/en(\/|$)/.test(location.pathname) ? 'en' : 'ar'
+Object.assign(document.documentElement, { lang: locale, dir: locale === 'en' ? 'ltr' : 'rtl' })
 
-const app = (
-  <StrictMode>
-    <App locale={locale} />
-  </StrictMode>
-)
+// A file of the previous deploy is gone: take the new page, once
+window.addEventListener('vite:preloadError', () => {
+  if (sessionStorage.getItem('reloaded')) return
+  sessionStorage.setItem('reloaded', 'yes')
+  location.reload()
+})
 
-// The build prerenders the page; in dev the root is empty
-const root = document.getElementById('root')!
-if (root.firstElementChild) hydrateRoot(root, app)
-else createRoot(root).render(app)
+void loadContent[locale]().then(({ content }) => {
+  const app = (
+    <StrictMode>
+      <BrowserRouter basename={locales[locale].base}>
+        <App locale={locale} content={content} />
+      </BrowserRouter>
+    </StrictMode>
+  )
+  // The build prerenders the pages; in dev, on /thanks and on the 404 page the root is empty
+  const root = document.getElementById('root')!
+  if (root.firstElementChild) hydrateRoot(root, app)
+  else createRoot(root).render(app)
+  // most visitors open a campaign next
+  window.addEventListener('load', () => void loaders.campaign().catch(() => {}), { once: true })
+})

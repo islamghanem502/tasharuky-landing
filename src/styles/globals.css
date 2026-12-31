@@ -45,6 +45,8 @@
   --color-green: #008569; /* buttons and titles */
   --color-yellow: #fcb400; /* small touches, never text */
   --color-ink: #10231d; /* text */
+  --color-red: #b8342a; /* errors, from the red of the logo */
+  --color-footer: #073b2f; /* footer: the same green, dark */
   --color-shade: #f0f0da; /* flat drawings and quiet sections */
   --color-line: #e2e3cc; /* borders */
 
@@ -59,9 +61,9 @@
 
   --animate-rise: rise 0.9s var(--ease-soft) both; /* hero text */
   --animate-light: light 0.6s ease-out both; /* a bulb turns on */
-  --animate-travel: travel 5s linear infinite; /* the light on the cable: 2.2s on its way, then a rest */
-  --animate-pass: pass 5s ease-out infinite; /* a bulb as the light passes */
-  --animate-ripple: ripple 5s ease-out infinite; /* the light arrives */
+  --animate-travel: travel 5s linear 3; /* the light on the cable: 2.2s on its way, then a rest. Three times. */
+  --animate-pass: pass 5s ease-out 3; /* a bulb as the light passes */
+  --animate-ripple: ripple 5s ease-out 3; /* the light arrives */
   --animate-send: send 3s ease-in-out both; /* a dot goes along a path once. Phones set --down. */
   --animate-draw: draw 2.2s linear both; /* a line, together with --animate-travel */
   --animate-fill: fill 0.5s 2.1s var(--ease-soft) both; /* the shape inside that line */
@@ -148,10 +150,10 @@
   }
   @keyframes float {
     from {
-      translate: 0 8px;
+      transform: translateY(8px);
     }
     to {
-      translate: 0 -10px;
+      transform: translateY(-10px);
     }
   }
   @keyframes fade {
@@ -276,6 +278,18 @@
     transition:
       scale 1.4s ease-out,
       opacity 1.4s ease-in;
+  }
+}
+
+/* Endless animations stop while off screen (hooks/useAway.ts) */
+[data-away] * {
+  animation-play-state: paused !important;
+}
+
+/* Room at the end of the page for the giving bar of phones (StickyGive.tsx) */
+@media (max-width: 63.99rem) {
+  body:has([data-bar]) {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
   }
 }
 

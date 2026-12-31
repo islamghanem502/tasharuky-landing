@@ -1,4 +1,6 @@
 import Button from '@/components/shared/Button'
+import Picture from '@/components/shared/Picture'
+import { useAway } from '@/hooks/useAway'
 import Balloons from '@/pages/home/sections/parts/Balloons'
 import LightCable from '@/pages/home/sections/parts/LightCable'
 import type { HeroContent } from '@/types/content'
@@ -11,10 +13,15 @@ const enter = 'motion-safe:animate-rise'
 
 // Hero: the title on one side, the giver and the child on the other. On phones the picture goes below the text.
 export default function Hero({ content }: Props) {
+  const ref = useAway<HTMLElement>()
   const { lead, rest, text, primary, secondary, photo } = content
 
   return (
-    <section id="top" className="relative isolate flex min-h-svh flex-col overflow-hidden side:min-h-[min(100svh,940px)] side:flex-row side:items-center">
+    <section
+      ref={ref}
+      id="top"
+      className="relative isolate flex min-h-svh flex-col overflow-hidden side:min-h-[min(100svh,940px)] side:flex-row side:items-center"
+    >
       <Balloons className="absolute inset-0 -z-10" />
       <div className="relative z-10 wrap pt-[calc(var(--nav-h)+20px)] en:pt-[calc(var(--nav-h)+36px)] side:pt-[calc(var(--nav-h)+12px)] side:pb-10">
         <div className="side:max-w-[47vw] xl:max-w-[640px]">
@@ -47,16 +54,7 @@ export default function Hero({ content }: Props) {
       {/* The file is transparent and holds its own shadows. Its wall has the colour of the page. */}
       <figure className="relative mx-auto mt-5 mb-2 aspect-[1/1.28] w-[min(88%,39svh)] min-w-[270px] side:absolute side:top-(--nav-h) side:bottom-0 side:mx-0 side:my-auto side:aspect-[1/1.2] side:max-h-[calc(100%-var(--nav-h)-12px)] side:w-[min(44vw,78svh,750px)] side:min-w-0 ltr:side:right-[4.5vw] rtl:side:left-[4.5vw]">
         <div className="absolute inset-0 mx-auto aspect-[1055/1367] h-full">
-          <img
-            src={photo.src}
-            srcSet={`${photo.small} 720w, ${photo.src} ${photo.width}w`}
-            sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) min(44vw, 72svh), min(88vw, 39svh)"
-            width={photo.width}
-            height={photo.height}
-            alt={photo.alt}
-            fetchPriority="high"
-            className="size-full"
-          />
+          <Picture photo={photo} first sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) min(44vw, 72svh), min(88vw, 39svh)" className="size-full" />
           <LightCable className="absolute inset-0 size-full" />
         </div>
       </figure>
