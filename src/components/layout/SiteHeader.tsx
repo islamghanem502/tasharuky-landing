@@ -74,7 +74,7 @@ export default function SiteHeader({ site }: Props) {
           <div className="flex items-center gap-2 lg:justify-self-end">
             <LanguageLink
               className={cn(
-                'grid size-11 place-items-center rounded-full pt-0.5 text-sm font-bold ring-[1.5px] transition-colors duration-300 ring-inset',
+                'grid size-11 place-items-center rounded-full text-sm font-bold ring-[1.5px] transition-colors duration-300 ring-inset',
                 light ? 'text-white ring-white/40 hover:bg-white hover:text-ink' : 'text-ink ring-line hover:bg-teal hover:text-white',
               )}
             />

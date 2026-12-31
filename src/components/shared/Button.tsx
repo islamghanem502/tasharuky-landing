@@ -17,7 +17,7 @@ export default function Button({ href, onClick, variant = 'gold', small, childre
       href={href}
       onClick={onClick}
       className={cn(
-        'inline-flex items-center justify-center rounded-full pt-0.5 font-bold whitespace-nowrap transition-[background-color,color,scale] duration-300 active:scale-[0.98]',
+        'inline-flex items-center justify-center rounded-full font-bold whitespace-nowrap transition-[background-color,color,scale] duration-300 active:scale-[0.98]',
         small ? 'h-11 px-5 text-[15px]' : 'h-15 px-10 text-xl',
         variants[variant],
         className,

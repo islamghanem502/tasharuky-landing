@@ -26,7 +26,7 @@ export default function MobileMenu({ site, active, onClose }: Props) {
               href={href}
               onClick={onClose}
               aria-current={href === active ? 'location' : undefined}
-              className="block rounded-full px-4 pt-3 pb-2 text-lg font-bold text-ink active:bg-mist aria-[current]:bg-teal aria-[current]:text-white"
+              className="block rounded-full px-4 py-2.5 text-lg font-bold text-ink active:bg-mist aria-[current]:bg-teal aria-[current]:text-white"
             >
               {label}
             </Link>

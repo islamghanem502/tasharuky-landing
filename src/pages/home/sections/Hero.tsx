@@ -16,14 +16,14 @@ export default function Hero({ content }: Props) {
     >
       <div className="contents wide:absolute wide:end-(--gutter) wide:top-[calc(var(--nav-h)+4.5svh)] wide:z-10 wide:block wide:text-start wide:rtl:start-(--gutter) wide:rtl:end-auto">
         <div className="px-5 text-shadow-cast wide:px-0">
-          <h1 className="text-[clamp(3rem,15.5vw,6.5rem)] leading-[1.16] font-black en:text-[clamp(2.4rem,11.5vw,5rem)] wide:text-[min(6vw,10.2svh)] wide:en:text-[min(4.3vw,7.6svh)]">
+          <h1 className="text-[clamp(3rem,15.5vw,6.5rem)] leading-[1.16] font-black en:text-[clamp(2rem,10.2vw,5rem)] wide:text-[min(6vw,10.2svh)] wide:en:text-[min(4.3vw,7.6svh)]">
             {title.map((line) => (
               <span key={line} className="block">
                 {line}
               </span>
             ))}
           </h1>
-          <p className="mx-auto mt-3 max-w-[24ch] text-xl font-medium text-balance wide:mx-0 wide:mt-[1.4svh] wide:max-w-none wide:text-[clamp(1rem,2.7svh,1.9rem)]">
+          <p className="mx-auto mt-4 max-w-[24ch] text-xl font-medium text-balance wide:mx-0 wide:mt-[2.2svh] wide:max-w-none wide:text-[clamp(1rem,min(2.7svh,1.7vw),1.9rem)]">
             {text}
           </p>
         </div>

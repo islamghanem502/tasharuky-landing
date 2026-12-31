@@ -32,6 +32,7 @@ src/
 - Styling is Tailwind; tokens live in `@theme` in `src/styles/globals.css`.
 - Gold is for the main button and the window, red for the Eid card only.
 - No gradients. Light comes from the top left: shadows fall down and to the right (`shadow-cast`, `text-shadow-cast`).
+- Fonts: Shamel Family Sans, Book and Bold (`public/fonts/`), for Arabic and digits. Alexandria for Latin letters and the English page.
 - Respect reduced motion.
 - Comments in English, short.
 
@@ -44,6 +45,7 @@ src/
 
 ## Before launch
 
+- Shamel came with the licence of another organization: confirm one that covers this site.
 - Set the final domain in `index.html` and `en/index.html`, remove `noindex`, and open `public/robots.txt`.
 
 Earlier designs are kept in branches: `archive/athar-final`, `archive/gayth-alkhayre`, `archive/creative-design` and others.

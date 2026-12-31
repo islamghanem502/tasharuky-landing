@@ -1,3 +1,4 @@
+import '@fontsource-variable/alexandria'
 import '@/styles/globals.css'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'

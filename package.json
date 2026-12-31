@@ -11,7 +11,7 @@
     "lint": "oxlint"
   },
   "dependencies": {
-    "@fontsource/tajawal": "^6.0.0",
+    "@fontsource-variable/alexandria": "^5.3.1",
     "clsx": "^2.1.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

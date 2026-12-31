@@ -3,7 +3,7 @@ import type { HomeContent } from '@/types/content'
 export const home: HomeContent = {
   hero: {
     title: ['Their Eid begins', 'in your hands'],
-    text: 'Eid gifts, new clothes and joy for the children of Gaza',
+    text: "Eid gifts, clothes and joy for Gaza's children",
     cta: { label: 'Give an Eid gift', href: '#eidiya' },
     photo: {
       src: '/images/hero/gift.webp',
