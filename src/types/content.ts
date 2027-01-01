@@ -22,26 +22,33 @@ export type SiteContent = {
 
 export type HeroContent = {
   lead: string // large first word, in green
-  rest: string // the rest of the title
+  rest: [string, string, string] // the rest of the title, its middle part in red
   text: string
   primary: Action
   secondary: Action
   photo: Photo
 }
 
-export type Campaign = {
-  id: string
-  title: string
+export type GiftIcon = 'clothes' | 'eidiya' | 'basket' | 'cakes' | 'toy' | 'sweets' | 'shoes' | 'balloons' // GiftDrawing.tsx
+
+// A small gift to add to the others
+export type Extra = { id: string; title: string; icon: GiftIcon; price: number }
+
+export type Gift = Extra & {
   text: string
   photo: Photo // 3:2, at least 840 px wide
   raised: number
   target: number
-  give: string // label of its button
-  story: string[] // paragraphs of its page
-  gifts: { amount: number; text: string }[] // three ready amounts, and what each one brings
 }
 
-export type CampaignsContent = { title: string; text: string; currency: string; list: Campaign[] }
+export type GiftsContent = {
+  title: string
+  text: string
+  currency: string
+  list: Gift[] // four
+  other: { title: string; text: string } // any amount
+  extras: { title: string; text: string; list: Extra[] } // four
+}
 
 export type AboutContent = {
   title: string
@@ -55,7 +62,7 @@ export type AboutContent = {
 export type StepsContent = { title: string; steps: { title: string; text: string }[] } // three steps
 
 export type Question = { question: string; answer: string; more?: Action }
-export type QuestionsContent = { title: string; list: Question[] }
+export type QuestionsContent = { title: string; list: Question[]; contact: { text: string; more: Action } }
 
 export type LastCallContent = {
   title: string // two lines
@@ -71,7 +78,7 @@ export type Meta = { title: string; text: string }
 export type HomeContent = {
   meta: Meta
   hero: HeroContent
-  campaigns: CampaignsContent
+  gifts: GiftsContent
   about: AboutContent
   how: StepsContent
   questions: QuestionsContent

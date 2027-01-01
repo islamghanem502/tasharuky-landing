@@ -4,19 +4,19 @@ import type { SiteContent } from '@/types/content'
 export const site: SiteContent = {
   name: 'تشاركي للعيد',
   nav: [
-    { label: 'حملات العيد', href: '/#campaigns' },
+    { label: 'هدايا العيد', href: '/#gifts' },
     { label: 'عن تشاركي', href: '/#about' },
     { label: 'كيف تصل؟', href: '/#how' },
     { label: 'تواصل معنا', href: '/contact' },
   ],
-  give: { label: 'قدّم عيديتك', href: '/#campaigns' },
+  give: { label: 'قدّم عيديتك', href: '/#gifts' },
   footer: {
     text: 'حملة عيد الفطر من تشاركي، لأطفال غزة.',
     groups: [
       {
         title: 'الحملة',
         links: [
-          { label: 'حملات العيد', href: '/#campaigns' },
+          { label: 'هدايا العيد', href: '/#gifts' },
           { label: 'كيف تصل عيديتك؟', href: '/#how' },
           { label: 'أسئلة سريعة', href: '/#questions' },
         ],

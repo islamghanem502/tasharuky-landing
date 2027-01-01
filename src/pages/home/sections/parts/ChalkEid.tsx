@@ -18,7 +18,7 @@ const balloon = 'M-36 52C-70 32 -82 8 -82 -14A46 48 0 0 1 10 -14C10 8 -2 32 -36 
 const smallBalloon = 'M58 78C30 62 20 42 20 24A38 40 0 0 1 96 24C96 42 86 62 58 78Z'
 const heart = 'M0 0C-36 -24 -48 -42 -48 -60A25 25 0 0 1 0 -70A25 25 0 0 1 48 -60C48 -42 36 -24 0 0Z'
 
-// What the girl wishes for on Eid, the same as the campaigns. The heart ends at the chalk in her hand.
+// What the girl wishes for on Eid, the same as the gifts. The heart ends at the chalk in her hand.
 const drawings: Drawing[] = [
   {
     // she and her little brother

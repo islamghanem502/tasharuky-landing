@@ -5,8 +5,8 @@ const [top, bottom] = [2.5, 28] // of the heart
 
 type Props = { percent: number; on: boolean; className?: string } // on: fills once, then stays still
 
-// Progress of a campaign: a heart filled up to the percent of the goal
-export default function HeartProgress({ percent, on, className }: Props) {
+// Progress of a gift: a heart filled up to the percent of the goal
+export default function HeartLevel({ percent, on, className }: Props) {
   const id = useId()
   const level = bottom - ((bottom - top) * (on ? percent : 0)) / 100
 

@@ -4,19 +4,19 @@ import type { SiteContent } from '@/types/content'
 export const site: SiteContent = {
   name: 'Tasharuky For Eid',
   nav: [
-    { label: 'Eid campaigns', href: '/#campaigns' },
+    { label: 'Eid gifts', href: '/#gifts' },
     { label: 'About us', href: '/#about' },
     { label: 'How it arrives', href: '/#how' },
     { label: 'Contact', href: '/contact' },
   ],
-  give: { label: 'Give an Eid gift', href: '/#campaigns' },
+  give: { label: 'Give an Eid gift', href: '/#gifts' },
   footer: {
     text: 'The Eid al-Fitr campaign of Tasharuky, for the children of Gaza.',
     groups: [
       {
         title: 'The campaign',
         links: [
-          { label: 'Eid campaigns', href: '/#campaigns' },
+          { label: 'Eid gifts', href: '/#gifts' },
           { label: 'How it arrives', href: '/#how' },
           { label: 'Quick questions', href: '/#questions' },
         ],

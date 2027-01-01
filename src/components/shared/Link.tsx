@@ -5,6 +5,7 @@ type Props = {
   href?: string // a page ('/about'), a section ('/#about', '#support') or another address. Without it, renders a button.
   type?: 'button' | 'submit'
   disabled?: boolean
+  target?: '_blank' // a new tab
   onClick?: () => void
   onMouseEnter?: () => void
   onKeyDown?: (e: KeyboardEvent) => void
@@ -16,7 +17,7 @@ type Props = {
 }
 
 // A link of the site, a plain link or a button. The router adds the language to the pages of the site.
-export default function Link({ href, type = 'button', disabled, children, ...props }: Props) {
+export default function Link({ href, type = 'button', disabled, target, children, ...props }: Props) {
   if (!href)
     return (
       <button type={type} disabled={disabled} {...props}>
@@ -25,12 +26,12 @@ export default function Link({ href, type = 'button', disabled, children, ...pro
     )
   if (/^[/#]/.test(href))
     return (
-      <RouterLink to={href} {...props}>
+      <RouterLink to={href} target={target} {...props}>
         {children}
       </RouterLink>
     )
   return (
-    <a href={href} {...props}>
+    <a href={href} target={target} {...props}>
       {children}
     </a>
   )

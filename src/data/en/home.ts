@@ -7,117 +7,76 @@ export const home: HomeContent = {
   },
   hero: {
     lead: 'Their Eid..',
-    rest: 'begins with a gift from you',
+    rest: ['begins with', 'a\u00a0gift', 'from you'],
     text: 'We bring Eid gifts, new clothes and joy to the children of Gaza, so they live Eid the way every child deserves.',
-    primary: { href: '/#campaigns', label: 'Give an Eid gift' },
+    primary: { href: '/#gifts', label: 'Give an Eid gift' },
     secondary: { href: '/#how', label: 'How it arrives' },
     photo: {
-      src: '/images/hero/eid-envelope.webp',
+      src: '/images/hero/red-envelope.webp',
       width: 1560,
       height: 976,
       small: true,
-      alt: 'A smiling man leans out of a yellow window dressed for Eid and hands a green Tasharuky gift envelope to a happy girl looking out of a broken wall',
+      alt: 'A smiling man leans out of a yellow window dressed for Eid and hands a red Tasharuky gift envelope to a happy girl looking out of a broken wall',
     },
   },
-  // TODO: sample data, replace with the real campaigns. Keep ids, figures and photos the same in both languages.
-  campaigns: {
+  // TODO: sample data, replace with the real gifts, prices and sums. Keep ids, figures and photos the same in both languages.
+  gifts: {
     title: 'An Eid for every child',
-    text: 'Choose a campaign and bring Eid to a child in Gaza.',
+    text: 'Choose one gift or more, and bring Eid to a child in Gaza.',
     currency: '$',
     list: [
       {
         id: 'clothes',
         title: 'Eid clothes',
         text: 'New clothes for a child to wear on Eid morning.',
-        photo: {
-          src: '/images/campaigns/clothes.webp',
-          width: 840,
-          height: 560,
-          alt: 'A smiling boy in a new coat, held by his grandmother',
-        },
+        icon: 'clothes',
+        price: 25,
+        photo: { src: '/images/gifts/clothes.webp', width: 840, height: 560, alt: 'A smiling boy in a new coat, held by his grandmother' },
         raised: 9600,
         target: 15000,
-        give: 'Give new clothes',
-        story: [
-          'In many homes in Gaza, Eid arrives with the same clothes as months ago. This campaign brings each child a full outfit in the right size: clothes, shoes and a coat.',
-          'Our field team buys the clothes and hands them out in the days before Eid, so every child picks what they like and wears it on Eid morning.',
-        ],
-        gifts: [
-          { amount: 25, text: 'New clothes for one child' },
-          { amount: 50, text: 'New clothes for two children' },
-          { amount: 100, text: 'New clothes for four children' },
-        ],
       },
       {
         id: 'eidiya',
         title: 'An Eid gift',
         text: 'A small envelope in the hand, a big joy in the heart.',
-        photo: {
-          src: '/images/campaigns/eidiya.webp',
-          width: 840,
-          height: 560,
-          alt: 'A girl looks up and smiles as an older hand holds hers',
-        },
+        icon: 'eidiya',
+        price: 10,
+        photo: { src: '/images/gifts/eidiya.webp', width: 840, height: 560, alt: 'A girl looks up and smiles as an older hand holds hers' },
         raised: 8600,
         target: 10000,
-        give: 'Give an Eid gift',
-        story: [
-          'The Eid gift is the first thing a child waits for on Eid morning. We put it in a neat envelope and place it in their hand, to buy whatever makes them happy.',
-          'The gifts reach children in shelters and damaged neighbourhoods during the days of Eid.',
-        ],
-        gifts: [
-          { amount: 10, text: 'An Eid gift for one child' },
-          { amount: 30, text: 'Eid gifts for three children' },
-          { amount: 50, text: 'Eid gifts for five children' },
-        ],
       },
       {
         id: 'needs',
-        title: 'Eid essentials',
-        text: 'A basket of food that lasts a family through Eid.',
-        photo: {
-          src: '/images/campaigns/needs.webp',
-          width: 840,
-          height: 560,
-          alt: 'A father and his daughter smile over a box of food',
-        },
+        title: 'Eid basket',
+        text: 'Food that lasts a whole family through Eid.',
+        icon: 'basket',
+        price: 40,
+        photo: { src: '/images/gifts/needs.webp', width: 840, height: 560, alt: 'A father and his daughter smile over a box of food' },
         raised: 8400,
         target: 20000,
-        give: 'Give a basket',
-        story: [
-          'The Eid basket holds what a family needs for the holiday: flour, rice, oil, sugar and dates, enough for a table that brings everyone together.',
-          "We prepare the baskets locally and bring them to the family's door, starting with families who lost their provider.",
-        ],
-        gifts: [
-          { amount: 40, text: 'A basket for a small family' },
-          { amount: 80, text: 'A basket for a large family' },
-          { amount: 160, text: 'Baskets for two large families' },
-        ],
       },
       {
         id: 'cakes',
         title: 'Eid cakes',
-        text: 'Cakes and sweets that bring the family together on Eid morning.',
-        photo: {
-          src: '/images/campaigns/cakes.webp',
-          width: 840,
-          height: 560,
-          alt: 'A smiling grandfather with his granddaughter leaning on his shoulder',
-        },
+        text: 'Cakes and sweets for a family on Eid morning.',
+        icon: 'cakes',
+        price: 15,
+        photo: { src: '/images/gifts/cakes.webp', width: 840, height: 560, alt: 'A smiling grandfather with his granddaughter leaning on his shoulder' },
         raised: 6200,
         target: 12000,
-        give: 'Give Eid cakes',
-        story: [
-          'The smell of baking is how every home knows Eid has come. We give families their Eid cakes and sweets, so they gather around them as they always did.',
-          'The cakes are baked locally: joy for the family, and income for the baker.',
-        ],
-        gifts: [
-          { amount: 15, text: 'Eid cakes for one family' },
-          { amount: 30, text: 'Eid cakes for two families' },
-          { amount: 75, text: 'Eid cakes for five families' },
-        ],
       },
     ],
+    other: { title: 'Any amount', text: 'Every amount brings Eid closer to a child.' },
+    extras: {
+      title: 'Add to the joy',
+      text: 'Small extras that complete your gift. Pick the ones you like.',
+      list: [
+        { id: 'toy', title: 'An Eid toy', icon: 'toy', price: 8 },
+        { id: 'sweets', title: 'Eid sweets', icon: 'sweets', price: 3 },
+        { id: 'shoes', title: 'New shoes', icon: 'shoes', price: 12 },
+        { id: 'balloons', title: 'Balloons', icon: 'balloons', price: 5 },
+      ],
+    },
   },
   // Facts and figures from tasharuky.org and tasharuky.com
   about: {
@@ -140,7 +99,7 @@ export const home: HomeContent = {
   how: {
     title: 'How does your gift arrive?',
     steps: [
-      { title: 'You choose', text: 'Pick a campaign and an amount, and get your receipt by email.' },
+      { title: 'You choose', text: 'Pick what you want to give, and get your receipt by email.' },
       { title: 'We prepare it', text: 'Our field team gets the clothes and gifts ready before Eid morning.' },
       { title: 'It arrives', text: 'We hand it to the child, and publish a report of what was achieved.' },
     ],
@@ -162,11 +121,12 @@ export const home: HomeContent = {
         more: { label: 'Refund policy', href: '/refund-policy' },
       },
     ],
+    contact: { text: 'Another question? Write to us and we will answer.', more: { label: 'Contact us', href: '/contact' } },
   },
   lastCall: {
     title: 'They draw Eid.\nYou bring it.',
     text: 'New clothes, a gift, Eid cakes. Small wishes on a wall, and you can make them real.',
-    give: { label: 'Give an Eid gift', href: '/#campaigns' },
+    give: { label: 'Give an Eid gift', href: '/#gifts' },
     eid: '2027-03-09', // expected, to be confirmed when the moon is seen
     photo: {
       src: '/images/last-call/child-wall.webp',

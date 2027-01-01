@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react'
 import Button from '@/components/shared/Button'
+import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 
 type Props = {
-  label: string
-  title: string
-  text: string
+  total: string
   box: string // id of the giving box: the bar hides while it is on screen
 }
 
-// Bar with the giving button at the bottom of the screen, on phones and tablets
-export default function StickyGive({ label, title, text, box }: Props) {
+// Bar with the total at the bottom of the screen, on phones and tablets. It goes to the giving box.
+export default function StickyGive({ total, box }: Props) {
+  const { t } = useLocale()
   const [hidden, setHidden] = useState(true)
 
   useEffect(() => {
@@ -31,12 +31,14 @@ export default function StickyGive({ label, title, text, box }: Props) {
       )}
     >
       <div className="wrap flex items-center justify-between gap-4">
-        <div className="min-w-0 leading-snug">
-          <p className="truncate font-bold text-ink">{title}</p>
-          <p className="text-sm text-green">{text}</p>
-        </div>
+        <p className="text-sm/snug text-ink/80">
+          {t.yourGift}
+          <b dir="ltr" className="block text-[22px]/tight font-bold text-ink tabular-nums rtl:text-right">
+            {total}
+          </b>
+        </p>
         <Button href={`#${box}`} className="h-12 shrink-0 gap-3 pe-1.5" arrowClassName="size-9">
-          {label}
+          {t.finish}
         </Button>
       </div>
     </div>

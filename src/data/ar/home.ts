@@ -4,97 +4,76 @@ export const home: HomeContent = {
   meta: { title: 'عيدهم يبدأ من يدك | تشاركي', text: 'حملة عيد الفطر من تشاركي: عيدية وكسوة وفرحة لأطفال غزة.' },
   hero: {
     lead: 'عيدهم..',
-    rest: 'يبدأ بعيديّة من يدك',
+    rest: ['يبدأ', 'بعيديّة', 'من يدك'],
     text: 'نوصل العيدية والكسوة وفرحة العيد إلى أطفال غزة، ليعيشوا العيد كما يستحقه كل طفل.',
-    primary: { href: '/#campaigns', label: 'قدّم عيديتك' },
+    primary: { href: '/#gifts', label: 'قدّم عيديتك' },
     secondary: { href: '/#how', label: 'كيف تصل؟' },
     photo: {
-      src: '/images/hero/eid-envelope.webp',
+      src: '/images/hero/red-envelope.webp',
       width: 1560,
       height: 976,
       small: true,
-      alt: 'رجل مبتسم يطل من شباك أصفر مزيّن للعيد ويمدّ بيده ظرف عيدية أخضر من تشاركي إلى طفلة سعيدة تطل من جدار مهدّم',
+      alt: 'رجل مبتسم يطل من شباك أصفر مزيّن للعيد ويمدّ بيده ظرف عيدية أحمر من تشاركي إلى طفلة سعيدة تطل من جدار مهدّم',
     },
   },
-  // TODO: sample data, replace with the real campaigns. Keep ids, figures and photos the same in both languages.
-  campaigns: {
+  // TODO: sample data, replace with the real gifts, prices and sums. Keep ids, figures and photos the same in both languages.
+  gifts: {
     title: 'لكل طفل فرحة عيد',
-    text: 'اختر حملتك، وساهم في عيد طفل من غزة.',
+    text: 'اختر هدية أو أكثر، وساهم في عيد طفل من غزة.',
     currency: '$',
     list: [
       {
         id: 'clothes',
         title: 'كسوة العيد',
-        text: 'ملابس جديدة يستقبل بها الطفل صباح العيد.',
-        photo: { src: '/images/campaigns/clothes.webp', width: 840, height: 560, alt: 'طفل مبتسم في معطف جديد وجدته تحتضنه' },
+        text: 'ملابس جديدة لطفل في صباح العيد.',
+        icon: 'clothes',
+        price: 25,
+        photo: { src: '/images/gifts/clothes.webp', width: 840, height: 560, alt: 'طفل مبتسم في معطف جديد وجدته تحتضنه' },
         raised: 9600,
         target: 15000,
-        give: 'قدّم كسوة',
-        story: [
-          'في كثير من بيوت غزة، يصل العيد والملابس نفسها منذ شهور. بهذه الحملة نجهّز لكل طفل كسوة كاملة على مقاسه: ثوب وحذاء ومعطف.',
-          'يشتري فريقنا الميداني الملابس ويوزّعها قبل العيد بأيام، ليختار كل طفل ما يحب ويرتديه صباح العيد.',
-        ],
-        gifts: [
-          { amount: 25, text: 'كسوة طفل واحد' },
-          { amount: 50, text: 'كسوة طفلين' },
-          { amount: 100, text: 'كسوة أربعة أطفال' },
-        ],
       },
       {
         id: 'eidiya',
-        title: 'عيدية لكل طفل',
+        title: 'عيدية لطفل',
         text: 'ظرف صغير في يده، وفرحة كبيرة في قلبه.',
-        photo: { src: '/images/campaigns/eidiya.webp', width: 840, height: 560, alt: 'طفلة تنظر إلى أعلى مبتسمة ويد كبير تمسك يدها' },
+        icon: 'eidiya',
+        price: 10,
+        photo: { src: '/images/gifts/eidiya.webp', width: 840, height: 560, alt: 'طفلة تنظر إلى أعلى مبتسمة ويد كبير تمسك يدها' },
         raised: 8600,
         target: 10000,
-        give: 'قدّم عيدية',
-        story: [
-          'العيدية أول ما ينتظره الطفل صباح العيد. نضعها في ظرف أنيق ونسلّمها إلى يده، ليشتري بها ما يفرحه.',
-          'تصل العيديات إلى الأطفال في مراكز النزوح والأحياء المتضررة خلال أيام العيد.',
-        ],
-        gifts: [
-          { amount: 10, text: 'عيدية طفل واحد' },
-          { amount: 30, text: 'عيدية ثلاثة أطفال' },
-          { amount: 50, text: 'عيدية خمسة أطفال' },
-        ],
       },
       {
         id: 'needs',
-        title: 'احتياجات العيد',
-        text: 'سلة طعام تكفي الأسرة أيام العيد.',
-        photo: { src: '/images/campaigns/needs.webp', width: 840, height: 560, alt: 'أب وابنته يبتسمان أمام صندوق طعام' },
+        title: 'سلة العيد',
+        text: 'طعام يكفي أسرة كاملة أيام العيد.',
+        icon: 'basket',
+        price: 40,
+        photo: { src: '/images/gifts/needs.webp', width: 840, height: 560, alt: 'أب وابنته يبتسمان أمام صندوق طعام' },
         raised: 8400,
         target: 20000,
-        give: 'قدّم سلة',
-        story: [
-          'سلة العيد فيها ما تحتاجه الأسرة لأيام العيد: طحين وأرز وزيت وسكر وتمر، وما يكفي لمائدة تجمع الجميع.',
-          'نجهّز السلال محليًا ونوصلها إلى باب الأسرة، ونبدأ بالأسر التي فقدت معيلها.',
-        ],
-        gifts: [
-          { amount: 40, text: 'سلة لأسرة صغيرة' },
-          { amount: 80, text: 'سلة لأسرة كبيرة' },
-          { amount: 160, text: 'سلتان لأسرتين كبيرتين' },
-        ],
       },
       {
         id: 'cakes',
         title: 'كعك العيد',
-        text: 'كعك وحلوى تجمع العائلة صباح العيد.',
-        photo: { src: '/images/campaigns/cakes.webp', width: 840, height: 560, alt: 'جدّ مبتسم وحفيدته تسند رأسها على كتفه' },
+        text: 'كعك وحلوى تجمع أسرة صباح العيد.',
+        icon: 'cakes',
+        price: 15,
+        photo: { src: '/images/gifts/cakes.webp', width: 840, height: 560, alt: 'جدّ مبتسم وحفيدته تسند رأسها على كتفه' },
         raised: 6200,
         target: 12000,
-        give: 'قدّم كعكًا',
-        story: [
-          'رائحة الكعك هي إعلان العيد في كل بيت. نوفّر للأسر كعك العيد وحلواه، ليجتمعوا حوله كما اعتادوا.',
-          'يُخبز الكعك محليًا، فتصل الفرحة إلى الأسرة، ويصل الرزق إلى من يصنعه.',
-        ],
-        gifts: [
-          { amount: 15, text: 'كعك أسرة واحدة' },
-          { amount: 30, text: 'كعك أسرتين' },
-          { amount: 75, text: 'كعك خمس أسر' },
-        ],
       },
     ],
+    other: { title: 'مبلغ من اختيارك', text: 'كل مبلغ يقرّب العيد من طفل.' },
+    extras: {
+      title: 'زِد فرحة العيد',
+      text: 'إضافات صغيرة تُكمل عيديتك، اختر منها ما تحب.',
+      list: [
+        { id: 'toy', title: 'لعبة العيد', icon: 'toy', price: 8 },
+        { id: 'sweets', title: 'حلوى العيد', icon: 'sweets', price: 3 },
+        { id: 'shoes', title: 'حذاء جديد', icon: 'shoes', price: 12 },
+        { id: 'balloons', title: 'بالونات وزينة', icon: 'balloons', price: 5 },
+      ],
+    },
   },
   // Facts and figures from tasharuky.org and tasharuky.com
   about: {
@@ -117,7 +96,7 @@ export const home: HomeContent = {
   how: {
     title: 'كيف تصل عيديتك؟',
     steps: [
-      { title: 'تختار عيديتك', text: 'اختر الحملة والمبلغ، ويصلك إيصال مساهمتك على بريدك.' },
+      { title: 'تختار عيديتك', text: 'اختر ما تحب أن تهديه، ويصلك إيصال مساهمتك على بريدك.' },
       { title: 'نجهّزها للعيد', text: 'يجهّز فريقنا الميداني الكسوة والهدايا قبل صباح العيد.' },
       { title: 'تصل ونوثّقها', text: 'نسلّمها إلى الطفل، وننشر لك تقريرًا بما تحقق.' },
     ],
@@ -139,11 +118,12 @@ export const home: HomeContent = {
         more: { label: 'سياسة الاسترداد', href: '/refund-policy' },
       },
     ],
+    contact: { text: 'لديك سؤال آخر؟ راسلنا ونردّ عليك.', more: { label: 'تواصل معنا', href: '/contact' } },
   },
   lastCall: {
     title: 'هم يرسمون العيد..\nوأنت تُحضره',
     text: 'كسوة، وعيدية، وكعك العيد. أمنيات صغيرة على جدار، تكتمل بمساهمتك.',
-    give: { label: 'قدّم عيديتك', href: '/#campaigns' },
+    give: { label: 'قدّم عيديتك', href: '/#gifts' },
     eid: '2027-03-09', // expected, to be confirmed when the moon is seen
     photo: {
       src: '/images/last-call/child-wall.webp',

@@ -27,11 +27,11 @@ export const pages: PagesContent = {
     text: 'Your receipt is on its way to your inbox.',
     share: 'Invite someone',
     shareText: 'Give a child in Gaza their Eid this year',
-    more: { label: 'Eid campaigns', href: '/#campaigns' },
+    more: { label: 'Eid gifts', href: '/#gifts' },
   },
   notFound: {
     title: 'This page does not exist',
-    text: 'The link may have changed. The Eid campaigns are still waiting for you.',
-    more: { label: 'Eid campaigns', href: '/#campaigns' },
+    text: 'The link may have changed. The Eid gifts are still waiting for you.',
+    more: { label: 'Eid gifts', href: '/#gifts' },
   },
 }

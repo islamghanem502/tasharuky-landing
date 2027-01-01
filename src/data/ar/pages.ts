@@ -27,7 +27,7 @@ export const pages: PagesContent = {
     text: 'يصلك إيصال مساهمتك على بريدك.',
     share: 'ادعُ من تحب',
     shareText: 'أهدِ طفلًا من غزة عيده هذا العام',
-    more: { label: 'حملات العيد', href: '/#campaigns' },
+    more: { label: 'هدايا العيد', href: '/#gifts' },
   },
-  notFound: { title: 'هذه الصفحة غير موجودة', text: 'ربما تغيّر الرابط. حملات العيد ما زالت بانتظارك.', more: { label: 'حملات العيد', href: '/#campaigns' } },
+  notFound: { title: 'هذه الصفحة غير موجودة', text: 'ربما تغيّر الرابط. هدايا العيد ما زالت بانتظارك.', more: { label: 'هدايا العيد', href: '/#gifts' } },
 }

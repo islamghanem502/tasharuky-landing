@@ -17,8 +17,7 @@ export default function SiteHeader({ site }: Props) {
   const [scrolled, setScrolled] = useState(false)
   const [past, setPast] = useState(false) // scrolled past most of the hero
   const { t } = useLocale()
-  // phones: the giving button replaces the language link, unless the page has its own giving bar
-  const swap = past && !open && !site.give.href?.startsWith('#')
+  const swap = past && !open // phones: the giving button replaces the language link
   const bar = scrolled || open
 
   useEffect(() => {

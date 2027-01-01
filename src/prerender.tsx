@@ -13,7 +13,6 @@ export async function listPages(locale: Locale) {
   const { content } = await loadContent[locale]()
   return [
     { path: '/', file: undefined },
-    ...content.home.campaigns.list.map(({ id }) => ({ path: `/p/${id}`, file: 'campaign/CampaignPage' })),
     ...content.policies.map(({ slug }) => ({ path: `/${slug}`, file: 'policy/PolicyPage' })),
     ...Object.entries(pages).map(([path, file]) => ({ path: `/${path}`, file })),
   ]

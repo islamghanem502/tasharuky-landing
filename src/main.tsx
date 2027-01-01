@@ -31,6 +31,6 @@ void loadContent[locale]().then(({ content }) => {
   const root = document.getElementById('root')!
   if (root.firstElementChild) hydrateRoot(root, app)
   else createRoot(root).render(app)
-  // most visitors open a campaign next
-  window.addEventListener('load', () => void loaders.campaign().catch(() => {}), { once: true })
+  // a giver opens the thanks page next
+  window.addEventListener('load', () => void loaders.thanks().catch(() => {}), { once: true })
 })

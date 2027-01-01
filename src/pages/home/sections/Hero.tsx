@@ -35,7 +35,7 @@ export default function Hero({ content }: Props) {
               style={rise(0.12)}
               className={`${enter} block text-[clamp(1.75rem,min(4.4vw,7.6svh),3.75rem)] leading-[1.5] text-balance en:mt-3 en:max-w-[12em] en:leading-[1.1]`}
             >
-              {rest}
+              {rest[0]} <span className="text-red">{rest[1]}</span> {rest[2]}
             </span>
           </h1>
           <p style={rise(0.24)} className={`${enter} mt-5 max-w-[28em] text-base text-ink/80 lg:text-lg/[1.85]`}>
@@ -51,7 +51,7 @@ export default function Hero({ content }: Props) {
       </div>
 
       {/* The file is transparent and holds its own shadows. Its wall has the colour of the page. */}
-      <figure className="relative mx-auto mt-9 mb-12 aspect-[1560/976] w-[min(90%,76svh)] side:absolute side:end-[max(5.5vw,50vw-790px)] side:top-[calc(50%+var(--nav-h)/2)] side:my-0 side:-translate-y-1/2 side:w-[min(45vw,112svh,720px)]">
+      <figure className="relative mx-auto mt-9 mb-[24vw] aspect-[1560/976] w-[min(90%,76svh)] side:absolute side:end-[max(5.5vw,50vw-790px)] side:top-[calc(50%+var(--nav-h)/2)] side:my-0 side:-translate-y-1/2 side:w-[min(45vw,112svh,720px)]">
         <Picture
           photo={photo}
           first

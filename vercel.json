@@ -2,13 +2,23 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/p/:id",
+      "destination": "/#gifts",
+      "permanent": false
+    },
+    {
+      "source": "/en/p/:id",
+      "destination": "/en#gifts",
+      "permanent": false
+    },
+    {
       "source": "/projects",
-      "destination": "/#campaigns",
+      "destination": "/#gifts",
       "permanent": false
     },
     {
       "source": "/en/projects",
-      "destination": "/en#campaigns",
+      "destination": "/en#gifts",
       "permanent": false
     }
   ],

@@ -1,23 +1,13 @@
-import type { ReactNode, SVGProps } from 'react'
 import { heart } from '@/components/shared/heart'
+import Sticker, { type StickerProps as Props } from '@/components/shared/Sticker'
 
-type Props = SVGProps<SVGSVGElement>
-
-// The three steps of an Eid gift, drawn flat like stickers. `outline` is the white edge around the drawing.
-const Sticker = ({ outline, children, ...props }: Props & { outline: ReactNode }) => (
-  <svg viewBox="0 0 120 120" aria-hidden="true" {...props}>
-    <g strokeWidth="13" strokeLinejoin="round" className="fill-white stroke-white">
-      {outline}
-    </g>
-    {children}
-  </svg>
-)
+// The three steps of an Eid gift
 
 const paper = <rect x="12" y="27" width="96" height="68" rx="8" />
 
 export const Envelope = (props: Props) => (
   <Sticker outline={paper} {...props}>
-    <g className="fill-green">{paper}</g>
+    <g className="fill-red">{paper}</g>
     <path d="M15 32l45 35 45-35" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.55" />
     <path d={heart} transform="translate(42.4 50) scale(1.1)" className="fill-yellow" />
   </Sticker>
@@ -43,8 +33,8 @@ export const GiftBox = (props: Props) => (
   >
     <g className="fill-yellow">{box}</g>
     <path d="M22 60h76" stroke="#10231d" strokeWidth="4" opacity="0.14" />
-    <path d="M53 37h14v69H53z" className="fill-green" />
-    <g fill="none" strokeWidth="7" strokeLinejoin="round" className="stroke-green">
+    <path d="M53 37h14v69H53z" className="fill-red" />
+    <g fill="none" strokeWidth="7" strokeLinejoin="round" className="stroke-red">
       {bow}
     </g>
   </Sticker>

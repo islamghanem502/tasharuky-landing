@@ -2,7 +2,7 @@ import type { Photo } from '@/types/content'
 
 type Props = {
   photo: Photo
-  sizes: string // its width on the page
+  sizes?: string // its width on the page, when it has a small copy
   first?: boolean // seen as the page opens: loads before the rest
   className?: string
 }

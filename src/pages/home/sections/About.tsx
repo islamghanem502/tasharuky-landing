@@ -6,7 +6,7 @@ import type { AboutContent } from '@/types/content'
 
 type Props = { content: AboutContent }
 
-// Who is behind the campaigns: a photo with the seal of the organization, two lines and three figures
+// Who is behind the gifts: a photo with the seal of the organization, two lines and three figures
 export default function About({ content }: Props) {
   const { title, text, photo, seal, figures, more } = content
 
