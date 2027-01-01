@@ -1,32 +1,21 @@
-// Makes the smaller copies of the page pictures: photo.webp -> photo-480.webp, photo-720.webp ...
-// Run `npm run images` after changing a picture (or `npm run images hero` for one folder), and commit the copies. `widths` in src/data lists the same sizes.
-import { readdir, unlink } from 'node:fs/promises'
+// Makes the small copy of each large picture: photo.webp -> photo-800.webp, for phones and small screens.
+// Run `npm run images` after changing a picture, and commit the copy. A picture that has one is marked `small` in src/data.
+import { readdir } from 'node:fs/promises'
 import sharp from 'sharp'
 
 const root = new URL('../public/images/', import.meta.url).pathname
-const sets = {
-  hero: [480, 720, 1080, 1560],
-  campaigns: [420, 640, 840],
-  about: [480, 720, 1240],
-  'last-call': [480, 800, 1200, 1500],
-}
+const folders = ['hero', 'last-call']
 const skip = ['chalk.webp'] // a texture, used as it is
 
-const only = process.argv[2]
-
-for (const [folder, widths] of Object.entries(sets)) {
-  if (only && only !== folder) continue
-  const dir = root + folder
-  const files = await readdir(dir)
-  await Promise.all(files.filter((f) => /-\d+\.webp$/.test(f)).map((f) => unlink(`${dir}/${f}`)))
+for (const folder of folders) {
+  const files = await readdir(root + folder)
 
   for (const file of files.filter((f) => /^[a-z-]+\.webp$/.test(f) && !skip.includes(f))) {
-    const name = `${dir}/${file.replace('.webp', '')}`
-    for (const width of widths) {
-      await sharp(`${dir}/${file}`)
-        .resize({ width, withoutEnlargement: true })
-        .webp({ quality: 80, alphaQuality: 85, effort: 6 })
-        .toFile(`${name}-${width}.webp`)
-    }
+    const path = `${root}${folder}/${file}`
+    await sharp(path)
+      .resize({ width: 800 })
+      .sharpen({ sigma: 0.5, m1: 1.5, m2: 1.5 }) // a picture gets softer as it gets smaller
+      .webp({ quality: 82, alphaQuality: 90, effort: 6, smartSubsample: true })
+      .toFile(path.replace('.webp', '-800.webp'))
   }
 }

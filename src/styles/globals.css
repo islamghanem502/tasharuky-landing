@@ -59,9 +59,8 @@
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-rise: rise 0.9s var(--ease-soft) both; /* hero text */
-  --animate-light: light 0.6s ease-out both; /* a bulb turns on */
-  --animate-travel: travel 5s linear 3; /* the light on the cable: 2.2s on its way, then a rest. Three times. */
-  --animate-pass: pass 5s ease-out 3; /* a bulb as the light passes */
+  --animate-light: light 0.6s ease-out both; /* a light turns on */
+  --animate-travel: travel 5s linear 3; /* a light along a line: 2.2s on its way, then a rest. Three times. */
   --animate-ripple: ripple 5s ease-out 3; /* the light arrives */
   --animate-send: send 3s ease-in-out both; /* a dot goes along a path once. Phones set --down. */
   --animate-draw: draw 2.2s linear both; /* a line, together with --animate-travel */
@@ -87,7 +86,7 @@
     }
     4%,
     42% {
-      opacity: var(--peak, 1);
+      opacity: 1;
     }
     44% {
       stroke-dashoffset: -1;
@@ -112,17 +111,6 @@
       offset-distance: 100%;
       translate: 0 var(--down, 0);
       opacity: 0;
-    }
-  }
-  @keyframes pass {
-    0% {
-      scale: 1;
-    }
-    5% {
-      scale: 1.35;
-    }
-    22% {
-      scale: 1;
     }
   }
   @keyframes ripple {

@@ -2,7 +2,6 @@ import Button from '@/components/shared/Button'
 import Picture from '@/components/shared/Picture'
 import { useAway } from '@/hooks/useAway'
 import Balloons from '@/pages/home/sections/parts/Balloons'
-import LightCable from '@/pages/home/sections/parts/LightCable'
 import type { HeroContent } from '@/types/content'
 
 type Props = { content: HeroContent }
@@ -59,7 +58,6 @@ export default function Hero({ content }: Props) {
           sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) min(50vw, 122svh, 800px), min(94vw, 76svh)"
           className="size-full object-contain"
         />
-        <LightCable className="absolute inset-0 size-full" />
       </figure>
     </section>
   )

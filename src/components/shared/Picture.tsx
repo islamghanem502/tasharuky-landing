@@ -7,15 +7,15 @@ type Props = {
   className?: string
 }
 
-// A photo in the smallest size that stays sharp on the screen
+// A photo as it is. Large ones also have a small copy, for small screens.
 export default function Picture({ photo, sizes, first, className }: Props) {
-  const { src, widths, alt, width, height } = photo
+  const { src, small, alt, width, height } = photo
 
   return (
     <img
       src={src}
-      srcSet={widths?.map((w) => `${src.replace('.webp', '')}-${w}.webp ${w}w`).join(', ')}
-      sizes={widths && sizes}
+      srcSet={small ? `${src.replace('.webp', '-800.webp')} 800w, ${src} ${width}w` : undefined}
+      sizes={small ? sizes : undefined}
       alt={alt}
       width={width}
       height={height}

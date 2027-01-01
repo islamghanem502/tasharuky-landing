@@ -9,7 +9,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # type-check, build to dist/ and prerender every page in both languages
 npm run lint
-npm run images     # light copies of the pictures, after changing one
+npm run images     # small copies of the large pictures, after changing one
 ```
 
 ## Structure
@@ -58,15 +58,15 @@ To load content from the API, pass it to the pages in `App.tsx` in the shapes of
 
 ## Pictures
 
-`npm run images` makes smaller copies of each picture in the widths of `scripts/images.mjs`, and `Picture.tsx` lets the browser take the one it needs. Write the same widths in `src/data`. Browsers keep pictures for a week, so give a changed picture a new name.
+All pictures are WebP and shown as they are. The largest ones (hero, last call) also have an 800 px copy for small screens: `npm run images` makes it, and `small: true` in `src/data` turns it on. Browsers keep pictures for a week, so give a changed picture a new name.
 
-| File                                       | Size        | Notes                                                                                                                                                         |
-| ------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `public/images/hero/eid-together.webp`     | 1560 x 976  | Transparent, with its shadows and the logo on the envelope. The curve of `LightCable.tsx` is placed on its grid: a new picture needs the curve moved with it. |
-| `public/images/campaigns/*.webp`           | 840 x 560   | One photo per campaign, temporary. Keep faces away from the lower corners: the progress heart sits on one of them.                                            |
-| `public/images/last-call/broken-wall.webp` | 1500 x 1150 | Transparent, with its floor shadow. The drawing of `ChalkEid.tsx` is placed on its grid: a new picture needs the drawing moved with it.                       |
-| `public/images/last-call/chalk.webp`       | 256 x 256   | Grain of the chalk, a tile that repeats.                                                                                                                      |
-| `public/images/og/*.jpg`                   | 1200 x 630  | Share card of each campaign, named by its id.                                                                                                                 |
+| File                                      | Size        | Notes                                                                                                                                   |
+| ----------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `public/images/hero/eid-envelope.webp`    | 1560 x 976  | Transparent, with its shadows and the logo on the envelope.                                                                             |
+| `public/images/campaigns/*.webp`          | 840 x 560   | One photo per campaign, temporary. Keep faces away from the lower corners: the progress heart sits on one of them.                      |
+| `public/images/last-call/child-wall.webp` | 1500 x 1150 | Transparent, with its floor shadow. The drawing of `ChalkEid.tsx` is placed on its grid: a new picture needs the drawing moved with it. |
+| `public/images/last-call/chalk.webp`      | 256 x 256   | Grain of the chalk, a tile that repeats.                                                                                                |
+| `public/images/og/*.jpg`                  | 1200 x 630  | Share card of each campaign, named by its id.                                                                                           |
 
 ## Before launch
 

@@ -3,7 +3,7 @@ export type Photo = {
   width: number
   height: number
   alt: string
-  widths?: number[] // of its smaller copies, made by `npm run images`. Without them only `src` is used.
+  small?: boolean // it has an 800 px copy for small screens, made by `npm run images`
 }
 
 // Without `href` it shows as a button that does nothing yet
