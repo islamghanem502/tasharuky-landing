@@ -22,6 +22,7 @@ export default function Hero({ content }: Props) {
       id="top"
       className="relative isolate flex min-h-svh flex-col overflow-hidden side:min-h-[min(100svh,940px)] side:flex-row side:items-center"
     >
+      <Balloons />
       <div className="relative z-10 wrap pt-[calc(var(--nav-h)+20px)] en:pt-[calc(var(--nav-h)+36px)] side:pt-[calc(var(--nav-h)+12px)] side:pb-10">
         <div className="side:max-w-[43vw] xl:max-w-[640px]">
           <h1 className="font-bold">
@@ -38,7 +39,7 @@ export default function Hero({ content }: Props) {
               {rest}
             </span>
           </h1>
-          <p style={rise(0.24)} className={`${enter} mt-5 max-w-[30em] text-base text-ink/80 lg:text-lg/[1.85]`}>
+          <p style={rise(0.24)} className={`${enter} mt-5 max-w-[28em] text-base text-ink/80 lg:text-lg/[1.85]`}>
             {text}
           </p>
           <div style={rise(0.36)} className={`${enter} mt-7 flex flex-wrap gap-2.5 sm:gap-3 lg:mt-8`}>
@@ -51,9 +52,8 @@ export default function Hero({ content }: Props) {
       </div>
 
       {/* The file is transparent and holds its own shadows. Its wall has the colour of the page. */}
-      <figure className="relative mx-auto mt-8 mb-6 aspect-[1350/1130] w-[min(92%,62svh)] side:absolute side:top-(--nav-h) side:bottom-0 side:my-auto side:w-[min(49vw,104svh,780px)] side:end-[max(3.5vw,50vw-790px)]">
-        <Balloons className="top-[56%] left-[6%] w-[36%]" />
-        <Picture photo={photo} first sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) min(49vw, 104svh, 780px), min(92vw, 62svh)" className="size-full" />
+      <figure className="relative mx-auto mt-9 mb-12 aspect-[1480/990] w-[min(94%,76svh)] side:absolute side:end-[max(2.5vw,50vw-810px)] side:top-(--nav-h) side:bottom-0 side:my-auto side:w-[min(50vw,118svh,800px)]">
+        <Picture photo={photo} first sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) min(50vw, 118svh, 800px), min(94vw, 76svh)" className="size-full" />
         <LightCable className="absolute inset-0 size-full" />
       </figure>
     </section>

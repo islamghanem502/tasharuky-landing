@@ -9,11 +9,11 @@ export const home: HomeContent = {
     primary: { href: '/#campaigns', label: 'قدّم عيديتك' },
     secondary: { href: '/#how', label: 'كيف تصل؟' },
     photo: {
-      src: '/images/hero/together.webp',
-      width: 1350,
-      height: 1130,
-      widths: [480, 720, 1080, 1350],
-      alt: 'رجل مبتسم يطل من شباك أصفر مزيّن للعيد ويمدّ ظرف عيدية أخضر من تشاركي إلى طفلة سعيدة تطل من جدار مهدّم',
+      src: '/images/hero/eid-moment.webp',
+      width: 1480,
+      height: 990,
+      widths: [480, 720, 1080, 1480],
+      alt: 'رجل مبتسم يطل من شباك أصفر مزيّن للعيد ويمدّ بيده ظرف عيدية أخضر من تشاركي إلى طفلة سعيدة تطل من جدار مهدّم',
     },
   },
   // TODO: sample data, replace with the real campaigns. Keep ids, figures and photos the same in both languages.
