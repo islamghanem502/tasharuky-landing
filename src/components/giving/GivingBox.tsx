@@ -5,6 +5,7 @@ import Button from '@/components/shared/Button'
 import { heart } from '@/components/shared/heart'
 import Link from '@/components/shared/Link'
 import { useDaysUntil } from '@/hooks/useDaysUntil'
+import { useOwnHeight } from '@/hooks/useOwnHeight'
 import type { Giving } from '@/hooks/useGiving'
 import { useLocale } from '@/i18n/locale'
 import { cn, money } from '@/lib/utils'
@@ -25,6 +26,7 @@ export default function GivingBox({ id, giving, currency, other, eid, className 
   const { lines, otherAmount, total, email, wrong, state, emailRef, setCount, setOther, setEmail } = giving
   const { t } = useLocale()
   const days = useDaysUntil(eid)
+  const ref = useOwnHeight<HTMLElement>() // a box taller than the screen stays with its button in view
 
   const rows = lines.map(({ id, title, icon, price, count }) => ({
     id,
@@ -50,6 +52,7 @@ export default function GivingBox({ id, giving, currency, other, eid, className 
 
   return (
     <section
+      ref={ref}
       id={id}
       aria-labelledby={`${id}-title`}
       className={cn('scroll-mt-[calc(var(--section-y)*0.5+1rem)] overflow-clip rounded-[30px] bg-white shadow-cast', className)}
@@ -76,12 +79,9 @@ export default function GivingBox({ id, giving, currency, other, eid, className 
         <p className="min-h-[1.7em] text-center text-sm/relaxed text-ink/80">{days && t.daysToEid(days)}</p>
 
         {rows.length > 0 ? (
-          <ul
-            aria-label={t.yourGift}
-            className="mt-1 divide-y divide-line lg:max-h-[max(9rem,calc(100svh-31.5rem))] lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-color:var(--color-green)_var(--color-line)] lg:[scrollbar-width:thin]"
-          >
+          <ul aria-label={t.yourGift} className="mt-1 divide-y divide-line">
             {rows.map(({ id, title, sum, count, drawing, remove }) => (
-              <li key={id} className="flex items-center gap-2.5 py-1 motion-safe:animate-rise">
+              <li key={id} className="flex items-center gap-2.5 py-1 motion-safe:animate-fade">
                 {drawing}
                 <p className="min-w-0 flex-1 text-base/snug font-semibold text-ink">
                   {title}

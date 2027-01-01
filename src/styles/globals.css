@@ -66,7 +66,7 @@
   --animate-draw: draw 2.2s linear both; /* a line, together with --animate-travel */
   --animate-fill: fill 0.5s 2.1s var(--ease-soft) both; /* the shape inside that line */
   --animate-float: float 7s ease-in-out infinite alternate; /* balloons */
-  --animate-fade: fade 0.25s ease-out both; /* dimmed page behind the phone menu */
+  --animate-fade: fade 0.25s ease-out both; /* dimmed page behind the phone menu, a new line in the envelope */
   --animate-drop: drop 0.3s var(--ease-soft) both; /* phone menu */
   @keyframes rise {
     from {

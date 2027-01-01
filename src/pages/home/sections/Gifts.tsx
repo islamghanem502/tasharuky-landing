@@ -63,14 +63,21 @@ export default function Gifts({ content, eid, onGive }: Props) {
               <ul className="mt-4 grid grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-4">
                 {extras.list.map((extra) => (
                   <li key={extra.id}>
-                    <ExtraTile extra={extra} currency={currency} on={Boolean(counts[extra.id])} onChange={(on) => setCount(extra.id, on ? 1 : 0)} />
+                    <ExtraTile extra={extra} currency={currency} count={counts[extra.id] ?? 0} onCount={(count) => setCount(extra.id, count)} />
                   </li>
                 ))}
               </ul>
             </fieldset>
           </div>
 
-          <GivingBox id="your-gift" giving={giving} currency={currency} other={other.title} eid={eid} className="lg:sticky lg:top-[calc(var(--nav-h)+1rem)]" />
+          <GivingBox
+            id="your-gift"
+            giving={giving}
+            currency={currency}
+            other={other.title}
+            eid={eid}
+            className="lg:sticky lg:top-[min(calc(var(--nav-h)+1rem),calc(100svh-var(--height,0px)-1rem))]"
+          />
         </div>
       </form>
       {total > 0 && <StickyGive total={money(total, currency)} box="your-gift" />}
