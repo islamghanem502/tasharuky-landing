@@ -9,16 +9,17 @@ import Link from '@/components/shared/Link'
 import { useLocale } from '@/i18n/locale'
 import { cn } from '@/lib/utils'
 
-type Props = { site: SiteContent }
+type Props = { site: SiteContent; light?: boolean } // light: it starts over a green section
 
 // Site header: clear at the top of the page, a green bar after scrolling
-export default function SiteHeader({ site }: Props) {
+export default function SiteHeader({ site, light: start = false }: Props) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [past, setPast] = useState(false) // scrolled past most of the hero
   const { t } = useLocale()
   const swap = past && !open // phones: the giving button replaces the language link
   const bar = scrolled || open
+  const light = bar || start
 
   useEffect(() => {
     const onScroll = () => {
@@ -55,7 +56,8 @@ export default function SiteHeader({ site }: Props) {
       <header
         className={cn(
           'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300',
-          bar && 'bg-green shadow-bar [--focus:var(--color-yellow)]',
+          bar && 'bg-green shadow-bar',
+          light && '[--focus:var(--color-yellow)]',
         )}
       >
         <a
@@ -69,28 +71,25 @@ export default function SiteHeader({ site }: Props) {
 
         <div className="relative wrap flex h-(--nav-h) items-center justify-between gap-2 lg:grid lg:gap-3 xl:gap-6 lg:grid-cols-[1fr_auto_1fr]">
           <Link href="/" className="justify-self-start" onClick={() => setOpen(false)}>
-            <Logo title={site.name} light={bar} className="h-8 max-[359px]:h-7 sm:h-9" />
+            <Logo title={site.name} light={light} className="h-8 max-[359px]:h-7 sm:h-9" />
           </Link>
 
-          <NavLinks nav={site.nav} light={bar} />
+          <NavLinks nav={site.nav} light={light} />
 
           <div className="flex items-center gap-2 lg:justify-self-end">
             <LanguageLink
               className={cn(
                 'grid size-11 place-items-center rounded-full text-sm font-semibold ring-[1.5px] transition-colors duration-300 ring-inset',
-                bar ? 'text-white ring-white/45 hover:bg-white hover:text-green' : 'text-ink ring-line hover:bg-green hover:text-white',
+                light ? 'text-white ring-white/45 hover:bg-white hover:text-green' : 'text-ink ring-line hover:bg-green hover:text-white',
                 swap && 'max-lg:hidden',
               )}
             />
 
             <Button
               href={site.give.href}
+              light={light}
               arrowClassName="hidden"
-              className={cn(
-                'h-11 px-3 text-sm tight:px-2.5 tight:text-[13px] md:px-5 md:text-[15px]',
-                bar && 'bg-yellow text-ink hover:bg-white',
-                !swap && 'max-lg:hidden',
-              )}
+              className={cn('h-11 px-3 text-sm tight:px-2.5 tight:text-[13px] md:px-5 md:text-[15px]', !swap && 'max-lg:hidden')}
             >
               {site.give.label}
             </Button>
@@ -103,7 +102,7 @@ export default function SiteHeader({ site }: Props) {
               onClick={() => setOpen(!open)}
               className={cn(
                 'group relative size-11 rounded-full transition-colors duration-300 lg:hidden',
-                bar ? 'bg-white text-green' : 'bg-green text-white',
+                light ? 'bg-white text-green' : 'bg-green text-white',
               )}
             >
               <span className="absolute inset-x-3 top-[17px] h-0.5 rounded-full bg-current transition-transform duration-250 group-aria-expanded:translate-y-1 group-aria-expanded:rotate-45" />

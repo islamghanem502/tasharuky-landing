@@ -13,9 +13,9 @@ type Props = { site: SiteContent; content: HomeContent; onGive: SendGift }
 
 export default function HomePage({ site, content, onGive }: Props) {
   return (
-    <Layout site={site}>
+    <Layout site={site} light>
       <PageMeta {...content.meta} />
-      <Hero content={content.hero} />
+      <Hero content={content.hero} gifts={content.gifts} eid={content.lastCall.eid} />
       <Gifts content={content.gifts} eid={content.lastCall.eid} onGive={onGive} />
       <About content={content.about} />
       <HowItArrives content={content.how} />

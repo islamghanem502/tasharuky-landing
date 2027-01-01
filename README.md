@@ -51,7 +51,7 @@ To load content from the API, pass it to the pages in `App.tsx` in the shapes of
 
 - Sections get their data as props, in the shapes of `types/content.ts`. No fetching inside sections.
 - Styling is Tailwind; tokens live in `@theme` in `src/styles/globals.css`.
-- Few colours: white page and light gray sections, green for titles and the main button, yellow for small touches (never text), red for the Eid envelope, one word of the hero, one badge and errors, dark ink for text.
+- Few colours: a deep green wall for the hero, then white and light gray sections, green for titles and the main button, yellow for small touches (never text), red for the Eid envelope, one word of the hero, one badge, paper flags and errors, dark ink for text.
 - No gradients. Shadows fall down and to the right; the wall of the last call has an even one under it.
 - Fonts: Shamel Family Sans, Book and Bold (`public/fonts/`), for Arabic and digits. Alexandria for Latin letters and the English page.
 - Motion is light: `transform` and `opacity`, it runs a few times then stops, and only while on screen. Respect reduced motion.

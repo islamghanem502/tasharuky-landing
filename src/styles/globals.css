@@ -45,6 +45,7 @@
   --color-yellow: #fcb400; /* small touches, never text */
   --color-ink: #10231d; /* text */
   --color-red: #c93e30; /* the Eid envelope, small touches and errors */
+  --color-wall: #006b55; /* hero: the same green, deeper, as the wall of the window */
   --color-footer: #073b2f; /* footer: the same green, dark */
   --color-shade: #f3f5f4; /* flat drawings and quiet sections */
   --color-line: #dfe4e2; /* borders */
