@@ -18,7 +18,8 @@ export default function Gifts({ content, eid, onGive }: Props) {
   const { t } = useLocale()
   const giving = useGiving([...list, ...extras.list], onGive)
   const { counts, setCount, total } = giving
-  const closest = Math.max(...list.map(({ raised, target }) => percentOf(raised, target)))
+  const percents = list.map(({ raised, target }) => percentOf(raised, target))
+  const closest = Math.max(...percents.filter((percent) => percent < 100))
 
   return (
     <section id="gifts" aria-labelledby="gifts-title" className="section-y bg-shade">
@@ -33,12 +34,12 @@ export default function Gifts({ content, eid, onGive }: Props) {
         <div className="mt-6 grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_21.5rem]">
           <div>
             <ul className="grid grid-cols-2 gap-3.5 sm:gap-6">
-              {list.map((gift) => (
+              {list.map((gift, i) => (
                 <li key={gift.id}>
                   <GiftCard
                     gift={gift}
                     currency={currency}
-                    badge={percentOf(gift.raised, gift.target) === closest ? t.closest : undefined}
+                    badge={percents[i] === 100 ? t.completed : percents[i] === closest ? t.closest : undefined}
                     count={counts[gift.id] ?? 0}
                     onCount={(count) => setCount(gift.id, count)}
                   />

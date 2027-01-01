@@ -17,7 +17,8 @@ export default function SiteHeader({ site, light: start = false }: Props) {
   const [scrolled, setScrolled] = useState(false)
   const [past, setPast] = useState(false) // scrolled past most of the hero
   const { t } = useLocale()
-  const swap = past && !open // phones: the giving button replaces the language link
+  // phones: the giving button replaces the language link, until the bar with the total shows its own (StickyGive)
+  const swap = past && !open
   const bar = scrolled || open
   const light = bar || start
 
@@ -56,7 +57,7 @@ export default function SiteHeader({ site, light: start = false }: Props) {
       <header
         className={cn(
           'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300',
-          bar && 'bg-green shadow-bar',
+          bar && 'bg-wall shadow-bar',
           light && '[--focus:var(--color-yellow)]',
         )}
       >
@@ -81,7 +82,7 @@ export default function SiteHeader({ site, light: start = false }: Props) {
               className={cn(
                 'grid size-11 place-items-center rounded-full text-sm font-semibold ring-[1.5px] transition-colors duration-300 ring-inset',
                 light ? 'text-white ring-white/45 hover:bg-white hover:text-green' : 'text-ink ring-line hover:bg-green hover:text-white',
-                swap && 'max-lg:hidden',
+                swap && 'max-lg:hidden max-lg:in-[body:has([data-bar])]:grid',
               )}
             />
 
@@ -89,7 +90,10 @@ export default function SiteHeader({ site, light: start = false }: Props) {
               href={site.give.href}
               light={light}
               arrowClassName="hidden"
-              className={cn('h-11 px-3 text-sm tight:px-2.5 tight:text-[13px] md:px-5 md:text-[15px]', !swap && 'max-lg:hidden')}
+              className={cn(
+                'h-11 px-3 text-sm tight:px-2.5 tight:text-[13px] md:px-5 md:text-[15px]',
+                swap ? 'max-lg:in-[body:has([data-bar])]:hidden' : 'max-lg:hidden',
+              )}
             >
               {site.give.label}
             </Button>

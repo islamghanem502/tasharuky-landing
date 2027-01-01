@@ -5,26 +5,25 @@ import { useLocale } from '@/i18n/locale'
 import { money, percentOf } from '@/lib/utils'
 import type { GiftsContent } from '@/types/content'
 
-type Props = { gifts: GiftsContent; eid: string } // eid: first day of Eid, YYYY-MM-DD
+type Props = Pick<GiftsContent, 'raised' | 'target' | 'currency'> & { eid: string } // eid: first day of Eid, YYYY-MM-DD
 
-// How far all the gifts together are, and the days left. It fills once.
-export default function GoalBar({ gifts, eid }: Props) {
+// How far the whole campaign is, and the days left. It fills once.
+export default function GoalBar({ raised, target, currency, eid }: Props) {
   const { t } = useLocale()
   const { ref, seen } = useInView<HTMLDivElement>()
   const days = useDaysUntil(eid)
-  const sum = (key: 'raised' | 'target') => gifts.list.reduce((all, gift) => all + gift[key], 0)
-  const percent = percentOf(sum('raised'), sum('target'))
+  const percent = percentOf(raised, target)
 
   return (
     <div ref={ref} className="grid max-w-[28rem] gap-y-1.5 text-[15px]/relaxed sm:grid-cols-[1fr_auto] sm:items-baseline">
       <p>
         {t.raised}{' '}
         <b dir="ltr" className="inline-block text-xl font-bold">
-          {money(sum('raised'), gifts.currency)}
+          {money(raised, currency)}
         </b>{' '}
         {t.of}{' '}
         <span dir="ltr" className="inline-block">
-          {money(sum('target'), gifts.currency)}
+          {money(target, currency)}
         </span>
       </p>
       <p className="min-h-[1.625em] max-sm:order-last">{days && t.daysToEid(days)}</p>

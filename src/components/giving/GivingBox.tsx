@@ -1,4 +1,4 @@
-import { X } from '@phosphor-icons/react'
+import { LockSimple, X } from '@phosphor-icons/react'
 import TextField from '@/components/form/TextField'
 import GiftDrawing from '@/components/giving/GiftDrawing'
 import Button from '@/components/shared/Button'
@@ -137,7 +137,11 @@ export default function GivingBox({ id, giving, currency, other, eid, className 
         <Button type="submit" disabled={state === 'sending'} className="mt-3.5 w-full justify-between text-lg">
           {state === 'sending' ? t.sending : total ? t.giveSum(money(total, currency)) : t.give}
         </Button>
-        <p className="mt-2.5 text-center text-sm/relaxed text-balance text-ink/75">
+        <p className="mt-2.5 flex items-center justify-center gap-1.5 text-sm/relaxed font-semibold text-ink">
+          <LockSimple aria-hidden="true" weight="fill" className="size-4 shrink-0 text-green" />
+          {t.safe}
+        </p>
+        <p className="mt-0.5 text-center text-sm/relaxed text-balance text-ink/75">
           {t.agree}{' '}
           <Link href="/terms" target="_blank" className={legal}>
             {t.terms}

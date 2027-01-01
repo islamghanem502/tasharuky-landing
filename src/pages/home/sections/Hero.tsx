@@ -57,7 +57,7 @@ export default function Hero({ content, gifts, eid }: Props) {
             </Button>
           </div>
           <div style={rise(0.48)} className={`${enter} mt-7`}>
-            <GoalBar gifts={gifts} eid={eid} />
+            <GoalBar raised={gifts.raised} target={gifts.target} currency={gifts.currency} eid={eid} />
           </div>
         </div>
       </div>

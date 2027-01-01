@@ -21,6 +21,8 @@ export const home: HomeContent = {
     title: 'لكل طفل فرحة عيد',
     text: 'اختر هدية أو أكثر، وساهم في عيد طفل من غزة.',
     currency: '$',
+    raised: 32800,
+    target: 57000,
     list: [
       {
         id: 'clothes',

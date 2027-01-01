@@ -45,6 +45,8 @@ export type GiftsContent = {
   title: string
   text: string
   currency: string
+  raised: number // by the whole campaign: gifts, extras and typed amounts
+  target: number
   list: Gift[] // four
   other: { title: string; text: string } // any amount
   extras: { title: string; text: string; list: Extra[] } // four

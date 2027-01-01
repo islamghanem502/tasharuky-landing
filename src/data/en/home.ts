@@ -24,6 +24,8 @@ export const home: HomeContent = {
     title: 'An Eid for every child',
     text: 'Choose one gift or more, and bring Eid to a child in Gaza.',
     currency: '$',
+    raised: 32800,
+    target: 57000,
     list: [
       {
         id: 'clothes',
