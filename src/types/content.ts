@@ -3,7 +3,7 @@ export type Photo = {
   width: number
   height: number
   alt: string
-  small?: boolean // it has an 800 px copy for small screens, made by `npm run images`
+  small?: boolean // it also has an 800 px copy for small screens: photo.webp, photo-800.webp
 }
 
 // Without `href` it shows as a button that does nothing yet
@@ -95,7 +95,7 @@ export type HomeContent = {
 export type AboutPageContent = { title: string; promises: { title: string; list: { title: string; text: string }[] } }
 export type ContactPageContent = { title: string; text: string; email: string; write: string; address: string; follow: string }
 export type ThanksPageContent = { title: string; text: string; share: string; shareText: string; more: Action }
-export type NotFoundContent = { title: string; text: string; more: Action }
+export type NotFoundContent = { title: string; text: string; primary: Action; secondary: Action }
 export type PagesContent = { about: AboutPageContent; contact: ContactPageContent; thanks: ThanksPageContent; notFound: NotFoundContent }
 
 // A paragraph, a small title or a list

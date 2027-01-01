@@ -32,6 +32,7 @@ export const pages: PagesContent = {
   notFound: {
     title: 'This page does not exist',
     text: 'The link may have changed. The Eid gifts are still waiting for you.',
-    more: { label: 'Eid gifts', href: '/#gifts' },
+    primary: { label: 'Eid gifts', href: '/#gifts' },
+    secondary: { label: 'Contact us', href: '/contact' },
   },
 }

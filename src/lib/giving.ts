@@ -13,3 +13,9 @@ export function parseAmount(value: string | null): number | null {
 }
 
 export const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+
+// Address of the thanks page. The payment page of the backend returns to the same one.
+export const thanksPath = (amount: number, reference: string) => `/thanks?${new URLSearchParams({ amount: String(amount), reference })}`
+
+// A reference from the address, or null when it does not look like one
+export const parseReference = (value: string | null) => (value && /^[\w-]{1,40}$/.test(value) ? value : null)

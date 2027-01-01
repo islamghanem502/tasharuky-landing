@@ -1,7 +1,7 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { useLocale } from '@/i18n/locale'
-import { isEmail, parseAmount } from '@/lib/giving'
+import { isEmail, parseAmount, thanksPath } from '@/lib/giving'
 import type { SendGift } from '@/services/gifts'
 import type { Extra } from '@/types/content'
 
@@ -9,13 +9,14 @@ type Line = Extra & { count: number }
 
 // What the giver chose, and sending it. `items`: all that can be chosen.
 export function useGiving(items: Extra[], onGive: SendGift) {
-  const { locale } = useLocale()
+  const { locale, t } = useLocale()
   const navigate = useNavigate()
   const [counts, setCounts] = useState<Record<string, number>>({})
   const [other, setOther] = useState('')
   const [email, setEmail] = useState('')
   const [wrong, setWrong] = useState<'other' | 'empty' | 'email' | null>(null)
-  const [state, setState] = useState<'idle' | 'sending' | 'failed'>('idle')
+  const [sending, setSending] = useState(false)
+  const [failure, setFailure] = useState<string | null>(null) // why the payment did not start
   const otherRef = useRef<HTMLInputElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
 
@@ -23,16 +24,24 @@ export function useGiving(items: Extra[], onGive: SendGift) {
   const otherAmount = parseAmount(other) ?? 0
   const total = lines.reduce((sum, { price, count }) => sum + price * count, otherAmount)
 
+  // back from the payment page: the browser may show this page as it was left, still sending
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => e.persisted && setSending(false)
+    window.addEventListener('pageshow', onShow)
+    return () => window.removeEventListener('pageshow', onShow)
+  }, [])
+
   const submit = async (e: FormEvent) => {
     e.preventDefault()
-    if (state === 'sending') return
+    if (sending) return
     const problem = other.trim() && !otherAmount ? 'other' : !total ? 'empty' : !isEmail(email.trim()) ? 'email' : null
     setWrong(problem)
+    setFailure(null)
     if (problem === 'other') otherRef.current?.focus()
     if (problem === 'email') emailRef.current?.focus()
     if (problem) return
 
-    setState('sending')
+    setSending(true)
     try {
       const result = await onGive({
         items: lines.map(({ id, count }) => ({ id, count })),
@@ -43,11 +52,12 @@ export function useGiving(items: Extra[], onGive: SendGift) {
         locale,
       })
       if (result.status === 'redirect') return location.assign(result.url)
-      if (result.status === 'paid') return await navigate(`/thanks?amount=${total}`)
-      setState('failed')
+      if (result.status === 'paid') return await navigate(thanksPath(total, result.reference))
+      setFailure(result.message ?? t.failed)
     } catch {
-      setState('failed')
+      setFailure(t.noAnswer)
     }
+    setSending(false)
   }
 
   // a change clears the message
@@ -72,7 +82,8 @@ export function useGiving(items: Extra[], onGive: SendGift) {
     lines,
     total,
     wrong,
-    state,
+    sending,
+    failure,
     otherRef,
     emailRef,
     submit,

@@ -9,6 +9,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # type-check, build to dist/ and prerender every page in both languages
 npm run lint
+npm run test
 npm run images     # small copies of the large pictures, after changing one
 ```
 
@@ -25,19 +26,20 @@ src/
   hooks/  lib/       small helpers
   i18n/              UI labels and current language
   pages/             one folder per page; home has its sections
-  services/gifts.ts  starts the payment
+  services/          backend calls: sendGift
   styles/globals.css design tokens and base styles
   types/             shapes of the content (content.ts) and of the API (api.ts)
 ```
 
 ## Pages
 
-| Path                                 | Page                                     |
-| ------------------------------------ | ---------------------------------------- |
-| `/`                                  | Home                                     |
-| `/thanks?amount=AMOUNT`              | After the payment                        |
-| `/about` `/contact`                  | About us, contact                        |
-| `/privacy` `/terms` `/refund-policy` | Policies, the same text as tasharuky.org |
+| Path                                        | Page                                     |
+| ------------------------------------------- | ---------------------------------------- |
+| `/`                                         | Home                                     |
+| `/thanks?amount=AMOUNT&reference=REFERENCE` | After the payment                        |
+| `/about` `/contact`                         | About us, contact                        |
+| `/privacy` `/terms` `/refund-policy`        | Policies, the same text as tasharuky.org |
+| anything else                               | 404                                      |
 
 English pages have the same paths after `/en`. `/projects` and the earlier `/p/:id` go to the gifts.
 

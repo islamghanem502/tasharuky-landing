@@ -71,7 +71,7 @@ export default function SiteHeader({ site, light: start = false }: Props) {
         {open && <MobileMenu site={site} onClose={() => setOpen(false)} />}
 
         <div className="relative wrap flex h-(--nav-h) items-center justify-between gap-2 lg:grid lg:gap-3 xl:gap-6 lg:grid-cols-[1fr_auto_1fr]">
-          <Link href="/" className="justify-self-start" onClick={() => setOpen(false)}>
+          <Link href="/" className="flex min-h-11 items-center justify-self-start" onClick={() => setOpen(false)}>
             <Logo title={site.name} light={light} className="h-8 max-[359px]:h-7 sm:h-9" />
           </Link>
 

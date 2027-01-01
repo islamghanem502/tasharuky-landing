@@ -12,10 +12,10 @@ import { loaders } from '@/pages/loaders'
 const locale = /^\/en(\/|$)/.test(location.pathname) ? 'en' : 'ar'
 Object.assign(document.documentElement, { lang: locale, dir: locale === 'en' ? 'ltr' : 'rtl' })
 
-// A file of the previous deploy is gone: take the new page, once
+// A file of the previous deploy is gone: take the new page, but never in a loop
 window.addEventListener('vite:preloadError', () => {
-  if (sessionStorage.getItem('reloaded')) return
-  sessionStorage.setItem('reloaded', 'yes')
+  if (Date.now() - Number(sessionStorage.getItem('reloaded')) < 10_000) return
+  sessionStorage.setItem('reloaded', String(Date.now()))
   location.reload()
 })
 

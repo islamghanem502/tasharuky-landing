@@ -23,7 +23,7 @@ const legal = 'underline underline-offset-4 hover:text-green'
 
 // The giver's envelope: its lines, the total, the email and the button. Used inside the form of Gifts.tsx.
 export default function GivingBox({ id, giving, currency, other, eid, className }: Props) {
-  const { lines, otherAmount, total, email, wrong, state, emailRef, setCount, setOther, setEmail } = giving
+  const { lines, otherAmount, total, email, wrong, sending, failure, emailRef, setCount, setOther, setEmail } = giving
   const { t } = useLocale()
   const days = useDaysUntil(eid)
   const ref = useOwnHeight<HTMLElement>() // a box taller than the screen stays with its button in view
@@ -129,13 +129,13 @@ export default function GivingBox({ id, giving, currency, other, eid, className 
           onChange={setEmail}
           className="rtl:text-right"
         />
-        {state === 'failed' && (
+        {failure && (
           <p role="alert" className="mt-3 text-[15px]/relaxed font-semibold text-red">
-            {t.failed}
+            {failure}
           </p>
         )}
-        <Button type="submit" disabled={state === 'sending'} className="mt-3.5 w-full justify-between text-lg">
-          {state === 'sending' ? t.sending : total ? t.giveSum(money(total, currency)) : t.give}
+        <Button type="submit" disabled={sending} className="mt-3.5 w-full justify-between text-lg">
+          {sending ? t.sending : total ? t.giveSum(money(total, currency)) : t.give}
         </Button>
         <p className="mt-2.5 flex items-center justify-center gap-1.5 text-sm/relaxed font-semibold text-ink">
           <LockSimple aria-hidden="true" weight="fill" className="size-4 shrink-0 text-green" />

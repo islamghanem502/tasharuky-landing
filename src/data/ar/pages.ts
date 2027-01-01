@@ -29,5 +29,10 @@ export const pages: PagesContent = {
     shareText: 'أهدِ طفلًا من غزة عيده هذا العام',
     more: { label: 'هدايا العيد', href: '/#gifts' },
   },
-  notFound: { title: 'هذه الصفحة غير موجودة', text: 'ربما تغيّر الرابط. هدايا العيد ما زالت بانتظارك.', more: { label: 'هدايا العيد', href: '/#gifts' } },
+  notFound: {
+    title: 'هذه الصفحة غير موجودة',
+    text: 'ربما تغيّر الرابط. هدايا العيد ما زالت بانتظارك.',
+    primary: { label: 'هدايا العيد', href: '/#gifts' },
+    secondary: { label: 'تواصل معنا', href: '/contact' },
+  },
 }

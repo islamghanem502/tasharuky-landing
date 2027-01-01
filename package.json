@@ -1,5 +1,5 @@
 {
-  "name": "tasharuky-eid",
+  "name": "eid-ui",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "lint": "oxlint",
+    "test": "vitest run",
     "images": "node scripts/images.mjs"
   },
   "dependencies": {
@@ -30,6 +31,7 @@
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
-    "vite": "^8.4.2"
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   }
 }
