@@ -21,7 +21,7 @@ type Props = {
 
 const legal = 'underline underline-offset-4 hover:text-green'
 
-// The envelope of the giver: what is in it, the total, the email and the button. It sits inside the form of Gifts.tsx.
+// The giver's envelope: its lines, the total, the email and the button. Used inside the form of Gifts.tsx.
 export default function GivingBox({ id, giving, currency, other, eid, className }: Props) {
   const { lines, otherAmount, total, email, wrong, state, emailRef, setCount, setOther, setEmail } = giving
   const { t } = useLocale()

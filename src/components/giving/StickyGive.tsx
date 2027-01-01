@@ -8,7 +8,7 @@ type Props = {
   box: string // id of the giving box: the bar hides while it is on screen
 }
 
-// Bar with the total at the bottom of the screen, on phones and tablets. It goes to the giving box.
+// Bar with the total on phones and tablets. It goes to the giving box.
 export default function StickyGive({ total, box }: Props) {
   const { t } = useLocale()
   const [hidden, setHidden] = useState(true)

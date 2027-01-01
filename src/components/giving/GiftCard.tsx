@@ -14,8 +14,7 @@ type Props = {
   onCount: (count: number) => void
 }
 
-// One of the main gifts: photo with the progress on its lower edge, title, price and how many.
-// Pointing at it brings the photo closer and sends a soft light over it from the heart.
+// One main gift: photo, progress, title, price and how many
 export default function GiftCard({ gift, currency, badge, count, onCount }: Props) {
   const { t } = useLocale()
   const { ref, seen } = useInView<HTMLElement>(0.45)

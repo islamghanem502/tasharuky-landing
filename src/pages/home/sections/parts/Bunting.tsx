@@ -4,8 +4,7 @@ import { heart } from '@/components/shared/heart'
 const [width, drop] = [344, 24] // of one swag
 const moon = 'M3 -6A6.4 6.4 0 1 0 6.4 2.8A5.2 5.2 0 1 1 3 -6Z'
 
-// A heart on red and a green moon on yellow, like the gift envelope. No moon on red or white: those are flags and
-// emblems of others.
+// The moon is on yellow only: on red or white it looks like known flags and emblems
 const red = { paper: 'fill-red', drawing: heart, color: 'fill-yellow', place: 'translate(-8 -7) scale(0.5)' }
 const yellow = { paper: 'fill-yellow', drawing: moon, color: 'fill-wall', place: '' }
 const white = { paper: 'fill-white', drawing: heart, color: 'fill-wall', place: 'translate(-8 -7) scale(0.5)' }
@@ -15,7 +14,7 @@ const step = width / flags.length
 const cord = (x: number) => 2 + 4 * drop * (x / width) * (1 - x / width) // how low the cord is at x
 const line = Array.from({ length: 33 }, (_, i) => `${i ? 'L' : 'M'}${(width * i) / 32} ${cord((width * i) / 32).toFixed(1)}`).join('')
 
-// The paper flags that hang over the street on Eid, in swags that repeat to the width of the screen
+// Paper flags of Eid, in swags that repeat to the width of the screen
 export default function Bunting() {
   const id = useId()
 

@@ -8,13 +8,14 @@ import { useGiving } from '@/hooks/useGiving'
 import { useLocale } from '@/i18n/locale'
 import { money, percentOf } from '@/lib/utils'
 import type { SendGift } from '@/services/gifts'
-import type { GiftsContent } from '@/types/content'
+import type { Campaign, GiftsContent } from '@/types/content'
 
-type Props = { content: GiftsContent; eid: string; onGive: SendGift } // eid: first day of Eid, YYYY-MM-DD
+type Props = { content: GiftsContent; campaign: Campaign; onGive: SendGift }
 
 // All the giving in one place: the main gifts, any amount, small extras, and the envelope that collects them
-export default function Gifts({ content, eid, onGive }: Props) {
-  const { title, text, currency, list, other, extras } = content
+export default function Gifts({ content, campaign, onGive }: Props) {
+  const { title, text, list, other, extras } = content
+  const { currency, eid } = campaign
   const { t } = useLocale()
   const giving = useGiving([...list, ...extras.list], onGive)
   const { counts, setCount, total } = giving
@@ -24,7 +25,7 @@ export default function Gifts({ content, eid, onGive }: Props) {
   return (
     <section id="gifts" aria-labelledby="gifts-title" className="section-y bg-shade">
       <form onSubmit={giving.submit} noValidate className="wrap">
-        <h2 id="gifts-title" className="text-[clamp(1.5625rem,2.9vw,2.25rem)] leading-[1.35] font-bold text-green en:leading-[1.15]">
+        <h2 id="gifts-title" className="section-title">
           {title}
           {'\u00a0'}
           <DrawnHeart className="align-[-0.12em]" />

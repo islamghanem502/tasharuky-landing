@@ -9,7 +9,7 @@ export default function Promises({ content }: Props) {
   return (
     <section aria-labelledby="promises-title" className="bg-shade section-y">
       <div className="wrap">
-        <h2 id="promises-title" className="text-[clamp(1.5625rem,2.9vw,2.25rem)] leading-[1.35] font-bold text-green en:leading-[1.15]">
+        <h2 id="promises-title" className="section-title">
           {title}
         </h2>
         <ul className="mt-6 grid gap-x-12 gap-y-7 sm:grid-cols-2">

@@ -6,7 +6,7 @@ import type { AboutContent } from '@/types/content'
 
 type Props = { content: AboutContent }
 
-// Who is behind the gifts: a photo with the seal of the organization, two lines and three figures
+// Who is behind the gifts: text, figures, and a photo with the seal
 export default function About({ content }: Props) {
   const { title, text, photo, seal, figures, more } = content
 
@@ -14,7 +14,7 @@ export default function About({ content }: Props) {
     <section id="about" aria-labelledby="about-title" className="section-y">
       <div className="wrap grid items-center gap-x-[clamp(2rem,6vw,5.5rem)] gap-y-9 side:grid-cols-2">
         <div>
-          <h2 id="about-title" className="text-[clamp(1.5625rem,2.9vw,2.25rem)] leading-[1.35] font-bold text-balance text-green en:leading-[1.15]">
+          <h2 id="about-title" className="section-title text-balance">
             {title}
           </h2>
           <p className="mt-3 max-w-[34rem] text-[17px]/[1.9] text-pretty text-ink/80 en:leading-[1.7]">{text}</p>

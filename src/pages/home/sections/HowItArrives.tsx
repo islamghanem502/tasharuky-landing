@@ -14,8 +14,7 @@ const pace = { animationDuration: `${travel}s`, animationTimingFunction: 'ease-i
 
 type Props = { content: StepsContent }
 
-// Three steps on one line. When it comes into view a dot draws the line, each step appears as the dot gets there,
-// and a ripple ends it. It runs once, then everything stays still.
+// Three steps: a dot draws the line, and each step appears as it passes. It runs once.
 export default function HowItArrives({ content }: Props) {
   const { title, steps } = content
   const { ref, seen } = useInView<HTMLOListElement>(0.45)
@@ -25,7 +24,7 @@ export default function HowItArrives({ content }: Props) {
   return (
     <section id="how" aria-labelledby="how-title" className="section-y overflow-hidden bg-shade">
       <div className="wrap">
-        <h2 id="how-title" className="text-[clamp(1.5625rem,2.9vw,2.25rem)] leading-[1.35] font-bold text-green sm:text-center en:leading-[1.15]">
+        <h2 id="how-title" className="section-title sm:text-center">
           {title}
         </h2>
 

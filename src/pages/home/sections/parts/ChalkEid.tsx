@@ -4,7 +4,7 @@ type Drawing = {
   place: string // transform on the grid of the photo, from its wall
   at: number // seconds before its first line
   lines: string[]
-  fill: string // coloured when it comes true
+  fill: string // colored when it comes true
 }
 
 const moon = 'M-105 8A105 105 0 0 1 66 -82A92 92 0 1 0 58 88A105 105 0 0 1 -105 8Z'
@@ -18,7 +18,7 @@ const balloon = 'M-36 52C-70 32 -82 8 -82 -14A46 48 0 0 1 10 -14C10 8 -2 32 -36 
 const smallBalloon = 'M58 78C30 62 20 42 20 24A38 40 0 0 1 96 24C96 42 86 62 58 78Z'
 const heart = 'M0 0C-36 -24 -48 -42 -48 -60A25 25 0 0 1 0 -70A25 25 0 0 1 48 -60C48 -42 36 -24 0 0Z'
 
-// What the girl wishes for on Eid, the same as the gifts. The heart ends at the chalk in her hand.
+// What the girl wishes for, the same as the gifts. The heart ends at the chalk in her hand.
 const drawings: Drawing[] = [
   {
     // she and her little brother
@@ -63,8 +63,7 @@ const box = { viewBox: '-70 0 1500 1150', 'aria-hidden': true } as const
 
 type Props = { on: boolean } // on: starts drawing
 
-// Eid in chalk on the broken wall. It is drawn once. Pointing at the button of the section (`group/call`) brings the
-// colours, and screens without a pointer get them when the drawing ends.
+// Eid in chalk on the broken wall, drawn once. Its colors come with the button (`group/call`), or at the end on touch screens.
 export default function ChalkEid({ on }: Props) {
   return (
     <>

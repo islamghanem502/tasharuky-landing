@@ -10,7 +10,7 @@ const edge = `M${point(0)}${Array.from({ length: bumps }, (_, i) => `A9.2 9.2 0 
 
 type Props = { code: string; label: string; className?: string }
 
-// Seal of a registered organization, shaped like an Eid cookie. Its check mark is drawn once, when it comes into view.
+// Seal of a registered organization, shaped like an Eid cookie
 export default function Seal({ code, label, className }: Props) {
   const { ref, seen } = useInView<SVGSVGElement>(0.8)
 

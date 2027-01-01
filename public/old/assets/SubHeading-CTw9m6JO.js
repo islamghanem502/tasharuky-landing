@@ -1,1 +1,0 @@
-import{b as e}from"./usePageMeta-CncYSYL3.js";import{t}from"./react-BiKPFbdH.js";var n=t();function r({id:t,children:r,className:i}){return(0,n.jsx)(`h2`,{id:t,className:e(`text-2xl/[1.4] font-bold text-ink md:text-[28px]/[1.4]`,i),children:r})}export{r as t};

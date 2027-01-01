@@ -52,10 +52,9 @@
 
   --font-sans: 'Shamel Family Sans', 'Alexandria Variable', system-ui, sans-serif;
 
-  --shadow-soft: 0 1px 2px rgb(16 35 29 / 0.05), 0 14px 34px -18px rgb(16 35 29 / 0.3);
-
-  --shadow-bar: 0 10px 24px -10px rgb(16 35 29 / 0.45); /* under the green bar */
-  --shadow-cast: 3px 4px 0 rgb(16 35 29 / 0.07), 14px 20px 26px -6px rgb(16 35 29 / 0.24);
+  --shadow-soft: 0 1px 2px rgb(16 35 29 / 0.05), 0 14px 34px -18px rgb(16 35 29 / 0.3); /* phone menu */
+  --shadow-bar: 0 10px 24px -10px rgb(16 35 29 / 0.45); /* under the header bar */
+  --shadow-cast: 3px 4px 0 rgb(16 35 29 / 0.07), 14px 20px 26px -6px rgb(16 35 29 / 0.24); /* cards and photos */
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -222,18 +221,16 @@
   margin-inline: auto;
 }
 
-/* Row that scrolls to the screen edges, its first card in line with .wrap */
-@utility bleed {
-  --edge: max(var(--gutter), (100% - 1200px) / 2);
-  padding-inline: var(--edge);
-  scroll-padding-inline: var(--edge);
-}
-
 @utility section-y {
   padding-block: var(--section-y);
 }
 
-/* White box */
+/* Title of a section */
+@utility section-title {
+  @apply text-[clamp(1.5625rem,2.9vw,2.25rem)] leading-[1.35] font-bold text-green en:leading-[1.15];
+}
+
+/* White card of the phone menu */
 @utility panel {
   @apply rounded-3xl border border-line bg-white shadow-soft;
 }
@@ -281,6 +278,7 @@
   }
 }
 
+/* Scrolls without a bar */
 @utility no-bar {
   scrollbar-width: none;
   &::-webkit-scrollbar {

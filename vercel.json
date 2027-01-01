@@ -24,10 +24,6 @@
   ],
   "rewrites": [
     {
-      "source": "/old/:path*/contribute",
-      "destination": "/old/:path*/index.html"
-    },
-    {
       "source": "/:path*",
       "destination": "/:path*/index.html"
     }
@@ -56,15 +52,6 @@
     },
     {
       "source": "/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/old/assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

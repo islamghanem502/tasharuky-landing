@@ -18,16 +18,16 @@ type Props = { locale: Locale; content: Content }
 
 // Routes. Pages get their data as props: to use the API, pass its data here in the shapes of types/content.ts.
 export default function App({ locale, content }: Props) {
-  const { site, home, pages, policies } = content
+  const { site, campaign, home, pages, policies } = content
 
   return (
     <LocaleContext value={locale}>
       <ScrollManager />
       <Suspense>
         <Routes>
-          <Route path="/" element={<HomePage site={site} content={home} onGive={sendGift} />} />
-          <Route path="/thanks" element={<ThanksPage site={site} content={pages.thanks} currency={home.gifts.currency} />} />
-          <Route path="/about" element={<AboutPage site={site} content={pages.about} about={home.about} lastCall={home.lastCall} />} />
+          <Route path="/" element={<HomePage site={site} campaign={campaign} content={home} onGive={sendGift} />} />
+          <Route path="/thanks" element={<ThanksPage site={site} content={pages.thanks} currency={campaign.currency} />} />
+          <Route path="/about" element={<AboutPage site={site} content={pages.about} about={home.about} lastCall={home.lastCall} eid={campaign.eid} />} />
           <Route path="/contact" element={<ContactPage site={site} content={pages.contact} />} />
           {policies.map((policy) => (
             <Route key={policy.slug} path={policy.slug} element={<PolicyPage site={site} policy={policy} list={policies} />} />

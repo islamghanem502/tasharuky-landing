@@ -3,12 +3,13 @@ import { useDaysUntil } from '@/hooks/useDaysUntil'
 import { useInView } from '@/hooks/useInView'
 import { useLocale } from '@/i18n/locale'
 import { money, percentOf } from '@/lib/utils'
-import type { GiftsContent } from '@/types/content'
+import type { Campaign } from '@/types/content'
 
-type Props = Pick<GiftsContent, 'raised' | 'target' | 'currency'> & { eid: string } // eid: first day of Eid, YYYY-MM-DD
+type Props = { campaign: Campaign }
 
 // How far the whole campaign is, and the days left. It fills once.
-export default function GoalBar({ raised, target, currency, eid }: Props) {
+export default function GoalBar({ campaign }: Props) {
+  const { raised, target, currency, eid } = campaign
   const { t } = useLocale()
   const { ref, seen } = useInView<HTMLDivElement>()
   const days = useDaysUntil(eid)

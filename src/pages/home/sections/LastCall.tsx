@@ -7,11 +7,11 @@ import { cn } from '@/lib/utils'
 import ChalkEid from '@/pages/home/sections/parts/ChalkEid'
 import type { LastCallContent } from '@/types/content'
 
-type Props = { content: LastCallContent; className?: string }
+type Props = { content: LastCallContent; eid: string; className?: string } // eid: first day of Eid, YYYY-MM-DD
 
 // The last call: a girl draws her Eid on a broken wall, and the giver makes it real
-export default function LastCall({ content, className }: Props) {
-  const { title, text, give, eid, photo } = content
+export default function LastCall({ content, eid, className }: Props) {
+  const { title, text, give, photo } = content
   const { t } = useLocale()
   const days = useDaysUntil(eid)
   const { ref, seen } = useInView<HTMLElement>(0.5)

@@ -19,13 +19,10 @@ export const home: HomeContent = {
       alt: 'A smiling man leans out of a yellow window dressed for Eid and hands a red Tasharuky gift envelope to a happy girl looking out of a broken wall',
     },
   },
-  // TODO: sample data, replace with the real gifts, prices and sums. Keep ids, figures and photos the same in both languages.
+  // TODO: sample gifts, prices and sums. Keep ids, figures and photos the same in both languages.
   gifts: {
     title: 'An Eid for every child',
     text: 'Choose one gift or more, and bring Eid to a child in Gaza.',
-    currency: '$',
-    raised: 32800,
-    target: 57000,
     list: [
       {
         id: 'clothes',
@@ -129,7 +126,6 @@ export const home: HomeContent = {
     title: 'They draw Eid.\nYou bring it.',
     text: 'New clothes, a gift, Eid cakes. Small wishes on a wall, and you can make them real.',
     give: { label: 'Give an Eid gift', href: '/#gifts' },
-    eid: '2027-03-09', // expected, to be confirmed when the moon is seen
     photo: {
       src: '/images/last-call/child-wall.webp',
       width: 1500,

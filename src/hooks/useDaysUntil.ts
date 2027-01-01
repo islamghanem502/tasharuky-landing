@@ -15,8 +15,7 @@ function subscribe(onChange: () => void) {
   return () => clearInterval(timer)
 }
 
-// Whole days from today to a date (YYYY-MM-DD). Null once the date has come, and in the built HTML, which does not know
-// the visitor's day.
+// Whole days until a date (YYYY-MM-DD). Null once it has come, and in the built HTML.
 export function useDaysUntil(date: string) {
   return useSyncExternalStore(
     subscribe,

@@ -47,7 +47,7 @@ export default function NavLinks({ nav, light }: Props) {
   const release = () => (document.activeElement as HTMLElement | null)?.blur()
   const onKey = (e: KeyboardEvent) => e.key === 'Escape' && release()
 
-  const colour = (item: NavItem) => (item.label === hovered ? (light ? 'text-green' : 'text-white') : light ? 'text-white' : 'text-ink')
+  const color = (item: NavItem) => (item.label === hovered ? (light ? 'text-green' : 'text-white') : light ? 'text-white' : 'text-ink')
 
   return (
     <nav aria-label={t.menu} className="hidden lg:block">
@@ -75,7 +75,7 @@ export default function NavLinks({ nav, light }: Props) {
                   aria-haspopup="true"
                   onMouseEnter={() => setHovered(item.label)}
                   onKeyDown={onKey}
-                  className={cn(row, 'flex items-center gap-1.5', colour(item))}
+                  className={cn(row, 'flex items-center gap-1.5', color(item))}
                 >
                   {item.label}
                   <CaretDown
@@ -103,7 +103,7 @@ export default function NavLinks({ nav, light }: Props) {
                 </div>
               </>
             ) : (
-              <Link href={item.href} data-key={item.label} onMouseEnter={() => setHovered(item.label)} className={cn(row, colour(item))}>
+              <Link href={item.href} data-key={item.label} onMouseEnter={() => setHovered(item.label)} className={cn(row, color(item))}>
                 {item.label}
               </Link>
             )}

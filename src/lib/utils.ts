@@ -6,7 +6,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-// 6400 -> "$6,400". The first character is an invisible mark that keeps the $ on the left in Arabic text.
+// 6400 -> "$6,400", with an invisible mark that keeps the $ on the left in Arabic
 export const money = (value: number, currency: string) => '\u200E' + currency + value.toLocaleString('en-US')
 
 // 9600 of 15000 -> 64

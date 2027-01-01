@@ -11,6 +11,6 @@ export type GiftRequest = {
 }
 
 export type GiftResult =
-  | { status: 'redirect'; url: string } // the payment page, which comes back to /thanks?amount=AMOUNT
+  | { status: 'redirect'; url: string } // the payment page. It returns to /thanks?amount=AMOUNT, or /en/thanks
   | { status: 'paid' } // done
   | { status: 'failed' }

@@ -1,4 +1,4 @@
-// Runs after the build: writes every page as an HTML file, so it shows before the script loads, and preloads its files
+// After the build: writes every page as an HTML file, so it shows before the script loads
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { text } from 'node:stream/consumers'

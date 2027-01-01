@@ -20,9 +20,17 @@ export type SiteContent = {
   contact: { email: string; address: string; social: { name: 'facebook' | 'instagram' | 'youtube'; href: string }[] }
 }
 
+// Figures of the campaign, the same in both languages
+export type Campaign = {
+  eid: string // first day of Eid, YYYY-MM-DD
+  currency: string // sign before an amount
+  raised: number // by gifts, extras and typed amounts together
+  target: number
+}
+
 export type HeroContent = {
-  lead: string // large first word, in green
-  rest: [string, string, string] // the rest of the title, its middle part in red
+  lead: string // large first word
+  rest: [string, string, string] // the rest of the title, its middle part on a red label
   text: string
   primary: Action
   secondary: Action
@@ -44,9 +52,6 @@ export type Gift = Extra & {
 export type GiftsContent = {
   title: string
   text: string
-  currency: string
-  raised: number // by the whole campaign: gifts, extras and typed amounts
-  target: number
   list: Gift[] // four
   other: { title: string; text: string } // any amount
   extras: { title: string; text: string; list: Extra[] } // four
@@ -63,14 +68,13 @@ export type AboutContent = {
 
 export type StepsContent = { title: string; steps: { title: string; text: string }[] } // three steps
 
-export type Question = { question: string; answer: string; more?: Action }
+type Question = { question: string; answer: string; more?: Action }
 export type QuestionsContent = { title: string; list: Question[]; contact: { text: string; more: Action } }
 
 export type LastCallContent = {
   title: string // two lines
   text: string
   give: Action
-  eid: string // first day of Eid, YYYY-MM-DD
   photo: Photo
 }
 

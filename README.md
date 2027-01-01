@@ -20,6 +20,7 @@ src/
   App.tsx            routes; passes the data down to the pages
   prerender.tsx      the pages as HTML, at build time
   components/        brand, layout, giving, form and shared pieces
+  data/campaign.ts   figures of the campaign: first day of Eid, currency, sum and goal
   data/{ar,en}/      content of the site, home, other pages and policies
   hooks/  lib/       small helpers
   i18n/              UI labels and current language
@@ -45,7 +46,12 @@ All the giving is in one section of the home page, `#gifts`: four main gifts, an
 ## Backend
 
 Set `VITE_API_URL` to send gifts to the API: the request and its answers are in `types/api.ts`. Without it nothing is charged, but the giver still reaches the thanks page: do not open the site to the public before it is set.
-To load content from the API, pass it to the pages in `App.tsx` in the shapes of `types/content.ts`. A photo with only `src` works too.
+To load content from the API, pass it to the pages in `App.tsx` in the shapes of `types/content.ts`:
+
+| Data                                     | Type           | Sample in `src/data` |
+| ---------------------------------------- | -------------- | -------------------- |
+| Sum, goal, currency and first day of Eid | `Campaign`     | `campaign.ts`        |
+| Gifts and extras, with prices and sums   | `GiftsContent` | `{ar,en}/home.ts`    |
 
 ## Rules
 
@@ -70,15 +76,9 @@ All pictures are WebP and shown as they are. The largest ones (hero, last call) 
 
 ## Before launch
 
-- Gifts and extras: real prices, texts, sums and photos (`gifts` in `src/data`). The current ones are samples.
-- First day of Eid (`lastCall.eid` in `src/data`): the expected date is 9 March 2027, to be confirmed.
+- Gifts and extras: real prices, texts, sums and photos (`gifts` in `src/data/{ar,en}/home.ts`). The current ones are samples.
+- Campaign (`src/data/campaign.ts`): the real sum and goal, and the first day of Eid. 9 March 2027 is expected, to be confirmed.
 - Payment: connect the API (see Backend).
 - Policies: confirm that they cover the domain of this site.
 - Shamel came with the licence of another organization: confirm one that covers this site.
 - Set the final domain in `src/lib/site.ts`, remove `noindex` from `index.html` and `en/index.html`, and open `public/robots.txt`.
-
-## /old
-
-`/old` shows the earlier Athar site, for comparison only. `public/old/` is its build, made from `archive/athar-final` with the base `/old/`. Do not edit it by hand, and leave it out when this code goes to another repository, with its rules in `vercel.json`.
-
-Earlier designs are kept in branches: `archive/athar-final`, `archive/gayth-alkhayre`, `archive/creative-design` and others.

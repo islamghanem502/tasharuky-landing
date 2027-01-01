@@ -16,7 +16,7 @@ type Props = {
   children: ReactNode
 }
 
-// A link of the site, a plain link or a button. The router adds the language to the pages of the site.
+// Link or button. The router adds the language to the pages of the site.
 export default function Link({ href, type = 'button', disabled, target, children, ...props }: Props) {
   if (!href)
     return (

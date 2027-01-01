@@ -12,7 +12,7 @@ export default function Questions({ content }: Props) {
   return (
     <section id="questions" aria-labelledby="questions-title" className="section-y">
       <div className="wrap grid items-start gap-x-[clamp(2rem,6vw,5.5rem)] gap-y-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-rows-[auto_1fr] lg:gap-y-3">
-        <h2 id="questions-title" className="text-[clamp(1.5625rem,2.9vw,2.25rem)] leading-[1.35] font-bold text-balance text-green en:leading-[1.15]">
+        <h2 id="questions-title" className="section-title text-balance">
           {title}
         </h2>
 

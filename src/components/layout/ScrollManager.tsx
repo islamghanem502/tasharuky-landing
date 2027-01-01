@@ -3,7 +3,7 @@ import { useLocation, useNavigationType } from 'react-router'
 
 const places = new Map<string, number>() // scroll position of every visited page
 
-// Scroll after a click: to the section of the link, or to the top. Back and Forward return to the old position.
+// After a click: to the section or the top. Back and Forward return to the earlier position.
 export default function ScrollManager() {
   const { pathname, hash, key } = useLocation()
   const type = useNavigationType()

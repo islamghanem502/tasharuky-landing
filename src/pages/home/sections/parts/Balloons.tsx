@@ -19,14 +19,13 @@ const balloons: Balloon[] = [
   ['round', 'white', 72, 50, 13, 6],
 ]
 
-// Flat Eid balloons. They rise from the bottom edge of the hero, under the picture, and float slowly.
+// Eid balloons at the bottom of the hero. They float slowly.
 export default function Balloons() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <div className="absolute end-0 -bottom-[12vw] aspect-[100/46] w-full side:bottom-0 side:aspect-[100/28] side:w-1/2">
         {balloons.map(([shape, color, x, y, width, tilt], i) => (
-          // the box moves, not the drawing, so the graphics card does all the work. The picture is the same in both
-          // languages, so x always counts from the left.
+          // the box moves, not the drawing: lighter to draw. x counts from the left in both languages.
           <div
             key={i}
             className={cn('absolute motion-safe:animate-float', colors[color])}

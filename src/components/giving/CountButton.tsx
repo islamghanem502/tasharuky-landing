@@ -20,7 +20,7 @@ const round =
 const first =
   'cursor-pointer after:absolute after:inset-0 after:rounded-[22px] focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:-outline-offset-3 focus-visible:after:outline-ink sm:in-[article]:after:rounded-[30px]'
 
-// Adds a gift, then counts it. The first press works on the whole card around it (`relative`).
+// Adds a gift, then counts it
 export default function CountButton({ title, count, onChange, small, className }: Props) {
   const { t } = useLocale()
   const plus = useRef<HTMLButtonElement>(null)

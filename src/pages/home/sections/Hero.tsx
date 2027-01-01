@@ -4,16 +4,16 @@ import { useAway } from '@/hooks/useAway'
 import Balloons from '@/pages/home/sections/parts/Balloons'
 import Bunting from '@/pages/home/sections/parts/Bunting'
 import GoalBar from '@/pages/home/sections/parts/GoalBar'
-import type { GiftsContent, HeroContent } from '@/types/content'
+import type { Campaign, HeroContent } from '@/types/content'
 
-type Props = { content: HeroContent; gifts: GiftsContent; eid: string } // eid: first day of Eid, YYYY-MM-DD
+type Props = { content: HeroContent; campaign: Campaign }
 
 // Entrance: the lines rise one after the other
 const rise = (delay: number) => ({ animationDelay: `${delay}s` })
 const enter = 'motion-safe:animate-rise'
 
-// Hero, as a painted wall dressed for Eid: the title and the goal on one side, the giver and the child on the other. On phones the picture goes below the text.
-export default function Hero({ content, gifts, eid }: Props) {
+// A painted wall dressed for Eid: title and goal, then the picture (below the text on phones)
+export default function Hero({ content, campaign }: Props) {
   const ref = useAway<HTMLElement>()
   const { lead, rest, text, primary, secondary, photo } = content
 
@@ -57,7 +57,7 @@ export default function Hero({ content, gifts, eid }: Props) {
             </Button>
           </div>
           <div style={rise(0.48)} className={`${enter} mt-7`}>
-            <GoalBar raised={gifts.raised} target={gifts.target} currency={gifts.currency} eid={eid} />
+            <GoalBar campaign={campaign} />
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 const MIN = 1 // USD
 const MAX = 50000
 
-// Amount in dollars, or null when it is not valid. Accepts Arabic digits and thousands: ١٬٠٠٠ or 1,000.
+// Amount in dollars, or null when it is not valid. Accepts Arabic digits and separators of thousands.
 export function parseAmount(value: string | null): number | null {
   if (!value) return null
   const latin = value

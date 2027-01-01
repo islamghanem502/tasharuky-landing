@@ -16,13 +16,10 @@ export const home: HomeContent = {
       alt: 'رجل مبتسم يطل من شباك أصفر مزيّن للعيد ويمدّ بيده ظرف عيدية أحمر من تشاركي إلى طفلة سعيدة تطل من جدار مهدّم',
     },
   },
-  // TODO: sample data, replace with the real gifts, prices and sums. Keep ids, figures and photos the same in both languages.
+  // TODO: sample gifts, prices and sums. Keep ids, figures and photos the same in both languages.
   gifts: {
     title: 'لكل طفل فرحة عيد',
     text: 'اختر هدية أو أكثر، وساهم في عيد طفل من غزة.',
-    currency: '$',
-    raised: 32800,
-    target: 57000,
     list: [
       {
         id: 'clothes',
@@ -126,7 +123,6 @@ export const home: HomeContent = {
     title: 'هم يرسمون العيد..\nوأنت تُحضره',
     text: 'كسوة، وعيدية، وكعك العيد. أمنيات صغيرة على جدار، تكتمل بمساهمتك.',
     give: { label: 'قدّم عيديتك', href: '/#gifts' },
-    eid: '2027-03-09', // expected, to be confirmed when the moon is seen
     photo: {
       src: '/images/last-call/child-wall.webp',
       width: 1500,

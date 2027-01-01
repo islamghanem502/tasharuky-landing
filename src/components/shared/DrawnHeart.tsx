@@ -7,7 +7,7 @@ const line = { d: heart, pathLength: 1, fill: 'none', strokeLinecap: 'round', st
 
 type Props = { className?: string }
 
-// Heart beside a title: a point of light draws it, then it fills. The point comes back twice.
+// Heart beside a title: a point of light draws it, then it fills
 export default function DrawnHeart({ className }: Props) {
   const { ref, seen } = useInView<HTMLSpanElement>(0.9)
   const away = useAway<SVGSVGElement>()

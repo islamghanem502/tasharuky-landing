@@ -17,7 +17,7 @@ export default function SiteHeader({ site, light: start = false }: Props) {
   const [scrolled, setScrolled] = useState(false)
   const [past, setPast] = useState(false) // scrolled past most of the hero
   const { t } = useLocale()
-  // phones: the giving button replaces the language link, until the bar with the total shows its own (StickyGive)
+  // phones: the giving button replaces the language link, until StickyGive shows its own
   const swap = past && !open
   const bar = scrolled || open
   const light = bar || start

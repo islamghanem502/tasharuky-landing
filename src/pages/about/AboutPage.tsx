@@ -6,10 +6,10 @@ import About from '@/pages/home/sections/About'
 import LastCall from '@/pages/home/sections/LastCall'
 import type { AboutContent, AboutPageContent, LastCallContent, SiteContent } from '@/types/content'
 
-type Props = { site: SiteContent; content: AboutPageContent; about: AboutContent; lastCall: LastCallContent }
+type Props = { site: SiteContent; content: AboutPageContent; about: AboutContent; lastCall: LastCallContent; eid: string } // eid: first day of Eid, YYYY-MM-DD
 
 // Who we are and what we promise
-export default function AboutPage({ site, content, about, lastCall }: Props) {
+export default function AboutPage({ site, content, about, lastCall, eid }: Props) {
   const { title, promises } = content
 
   return (
@@ -18,7 +18,7 @@ export default function AboutPage({ site, content, about, lastCall }: Props) {
       <PageTop title={title} />
       <About content={{ ...about, more: undefined }} />
       <Promises content={promises} />
-      <LastCall content={lastCall} />
+      <LastCall content={lastCall} eid={eid} />
     </Layout>
   )
 }

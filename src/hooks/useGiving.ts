@@ -5,9 +5,9 @@ import { isEmail, parseAmount } from '@/lib/giving'
 import type { SendGift } from '@/services/gifts'
 import type { Extra } from '@/types/content'
 
-export type Line = Extra & { count: number }
+type Line = Extra & { count: number }
 
-// What the giver chose, and sending it. `items`: all that can be chosen. `onGive` starts the payment.
+// What the giver chose, and sending it. `items`: all that can be chosen.
 export function useGiving(items: Extra[], onGive: SendGift) {
   const { locale } = useLocale()
   const navigate = useNavigate()

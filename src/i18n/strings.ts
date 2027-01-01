@@ -47,7 +47,7 @@ const ar = {
   },
 }
 
-export type Strings = typeof ar
+type Strings = typeof ar
 
 const en: Strings = {
   skipToContent: 'Skip to content',
