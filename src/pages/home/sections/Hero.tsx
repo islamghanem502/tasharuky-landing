@@ -52,8 +52,13 @@ export default function Hero({ content }: Props) {
       </div>
 
       {/* The file is transparent and holds its own shadows. Its wall has the colour of the page. */}
-      <figure className="relative mx-auto mt-9 mb-12 aspect-[1480/990] w-[min(94%,76svh)] side:absolute side:end-[max(2.5vw,50vw-810px)] side:top-(--nav-h) side:bottom-0 side:my-auto side:w-[min(50vw,118svh,800px)]">
-        <Picture photo={photo} first sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) min(50vw, 118svh, 800px), min(94vw, 76svh)" className="size-full" />
+      <figure className="relative mx-auto mt-9 mb-12 aspect-[1480/990] w-[min(94%,76svh)] side:absolute side:end-[max(2.5vw,50vw-810px)] side:top-[calc(50%+var(--nav-h)/2)] side:my-0 side:-translate-y-1/2 side:w-[min(50vw,118svh,800px)]">
+        <Picture
+          photo={photo}
+          first
+          sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) min(50vw, 118svh, 800px), min(94vw, 76svh)"
+          className="size-full object-contain"
+        />
         <LightCable className="absolute inset-0 size-full" />
       </figure>
     </section>

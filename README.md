@@ -58,7 +58,7 @@ To load content from the API, pass it to the pages in `App.tsx` in the shapes of
 
 ## Pictures
 
-`npm run images` makes AVIF and WebP copies of each picture in the widths of `scripts/images.mjs`, and `Picture.tsx` lets the browser take the lightest one. Write the same widths in `src/data`. Browsers keep pictures for a week, so give a changed picture a new name.
+`npm run images` makes smaller copies of each picture in the widths of `scripts/images.mjs`, and `Picture.tsx` lets the browser take the one it needs. Write the same widths in `src/data`. Browsers keep pictures for a week, so give a changed picture a new name.
 
 | File                                       | Size        | Notes                                                                                                                                                         |
 | ------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -249,6 +249,38 @@
   @apply rounded-3xl border border-line bg-white shadow-soft;
 }
 
+/* Photo hover, as on our other sites: a flat band of light, turned 45 degrees, grows from the centre until it covers
+   the photo and fades as it does. Put it on the box of the photo. The card (`group/card`) starts it. */
+.photo-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.photo-sweep::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 0;
+  translate: -50% -50%;
+  rotate: 45deg;
+  background-color: rgb(255 255 255 / 0.3);
+  pointer-events: none;
+}
+:is(.photo-sweep:hover, .group\/card:hover .photo-sweep)::after {
+  height: 250%;
+  background-color: transparent;
+  transition:
+    height 600ms linear,
+    background-color 600ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-sweep::after {
+    display: none;
+  }
+}
+
 /* Endless animations stop while off screen (hooks/useAway.ts) */
 [data-away] * {
   animation-play-state: paused !important;

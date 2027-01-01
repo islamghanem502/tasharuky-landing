@@ -7,25 +7,22 @@ type Props = {
   className?: string
 }
 
-const copies = ({ src, widths }: Photo, type: 'avif' | 'webp') => widths?.map((w) => `${src.replace(/\.\w+$/, '')}-${w}.${type} ${w}w`).join(', ')
-
-// A photo in the lightest format and size for the screen
+// A photo in the smallest size that stays sharp on the screen
 export default function Picture({ photo, sizes, first, className }: Props) {
+  const { src, widths, alt, width, height } = photo
+
   return (
-    <picture className="contents *:[source]:hidden">
-      {photo.widths && <source type="image/avif" srcSet={copies(photo, 'avif')} sizes={sizes} />}
-      <img
-        src={photo.src}
-        srcSet={copies(photo, 'webp')}
-        sizes={photo.widths && sizes}
-        alt={photo.alt}
-        width={photo.width}
-        height={photo.height}
-        loading={first ? undefined : 'lazy'}
-        decoding={first ? undefined : 'async'}
-        fetchPriority={first ? 'high' : undefined}
-        className={className}
-      />
-    </picture>
+    <img
+      src={src}
+      srcSet={widths?.map((w) => `${src.replace('.webp', '')}-${w}.webp ${w}w`).join(', ')}
+      sizes={widths && sizes}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={first ? undefined : 'lazy'}
+      decoding={first ? undefined : 'async'}
+      fetchPriority={first ? 'high' : undefined}
+      className={className}
+    />
   )
 }

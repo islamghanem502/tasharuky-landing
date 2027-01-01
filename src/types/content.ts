@@ -3,7 +3,7 @@ export type Photo = {
   width: number
   height: number
   alt: string
-  widths?: number[] // of its AVIF and WebP copies, made by `npm run images`. Without them only `src` is used.
+  widths?: number[] // of its smaller copies, made by `npm run images`. Without them only `src` is used.
 }
 
 // Without `href` it shows as a button that does nothing yet
