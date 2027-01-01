@@ -2,22 +2,20 @@ import { useId } from 'react'
 import Bulb from '@/components/shared/Bulb'
 import { cn } from '@/lib/utils'
 
-// On the 1055 x 1367 grid of the hero picture: one round curve from the giver's window to the child's room
-const cable = 'M640 140C820 140 905 290 895 510Q888 690 850 826'
-const end = { x: 850, y: 826 }
+// On the 1560 x 976 grid of the hero picture: one round curve from the giver's window to the child's room
+const cable = 'M700 72C880 58 1066 104 1112 226Q1130 276 1128 316'
+const end = { x: 1128, y: 316 }
 
 // x and y of each bulb, at equal steps on the cable
 const bulbs = [
-  [792, 190],
-  [858, 278],
-  [889, 384],
-  [896, 496],
-  [889, 607],
-  [874, 717],
+  [817, 72],
+  [927, 89],
+  [1029, 132],
+  [1106, 211],
 ]
 
 // All but the open shutter, so the cable comes out from behind it
-const wall = 'M733-60V60L738 610V1367H1200V-60Z'
+const wall = 'M746-60V60L753 610V976H1680V-60Z'
 
 const start = 1.2 // seconds before the first light leaves the window
 const travel = 2.2 // seconds from the window to the child, as in --animate-travel
@@ -31,7 +29,7 @@ export default function LightCable({ className }: Props) {
   const arrives = `${start + travel}s`
 
   return (
-    <svg viewBox="0 0 1055 1367" aria-hidden="true" className={cn('pointer-events-none overflow-visible text-[#d6dcd9]', className)}>
+    <svg viewBox="0 0 1560 976" aria-hidden="true" className={cn('pointer-events-none overflow-visible text-[#d6dcd9]', className)}>
       <clipPath id={id}>
         <path d={wall} />
       </clipPath>

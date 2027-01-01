@@ -5,7 +5,7 @@ import sharp from 'sharp'
 
 const root = new URL('../public/images/', import.meta.url).pathname
 const sets = {
-  hero: [480, 720, 1055],
+  hero: [480, 720, 1080, 1560],
   campaigns: [420, 640, 840],
   about: [480, 720, 1240],
   'last-call': [480, 800, 1200, 1500],

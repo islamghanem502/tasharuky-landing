@@ -18,7 +18,7 @@ const underText: Balloon[] = [
 ]
 
 const underWindow: Balloon[] = [
-  ['round', 8, 17, 16, 8],
+  ['round', 8, 27, 16, 8],
   ['moon', 31, 38, 13.5, -8],
 ]
 

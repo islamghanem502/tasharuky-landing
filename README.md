@@ -62,7 +62,7 @@ To load content from the API, pass it to the pages in `App.tsx` in the shapes of
 
 | File                                       | Size        | Notes                                                                                                                                                         |
 | ------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `public/images/hero/eid-gift.webp`         | 1055 x 1367 | Transparent, with its shadows and the logo on the envelope. The curve of `LightCable.tsx` is placed on its grid: a new picture needs the curve moved with it. |
+| `public/images/hero/eid-together.webp`     | 1560 x 976  | Transparent, with its shadows and the logo on the envelope. The curve of `LightCable.tsx` is placed on its grid: a new picture needs the curve moved with it. |
 | `public/images/campaigns/*.webp`           | 840 x 560   | One photo per campaign, temporary. Keep faces away from the lower corners: the progress heart sits on one of them.                                            |
 | `public/images/last-call/broken-wall.webp` | 1500 x 1150 | Transparent, with its floor shadow. The drawing of `ChalkEid.tsx` is placed on its grid: a new picture needs the drawing moved with it.                       |
 | `public/images/last-call/chalk.webp`       | 256 x 256   | Grain of the chalk, a tile that repeats.                                                                                                                      |
