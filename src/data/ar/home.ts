@@ -9,7 +9,7 @@ export const home: HomeContent = {
     primary: { href: '/#gifts', label: 'قدّم عيديتك' },
     secondary: { href: '/#how', label: 'كيف تصل؟' },
     photo: {
-      src: '/images/hero/red-envelope.webp',
+      src: '/images/hero/eid-wall.webp',
       width: 1560,
       height: 976,
       small: true,

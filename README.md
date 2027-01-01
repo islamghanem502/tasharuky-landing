@@ -63,7 +63,7 @@ All pictures are WebP and shown as they are. The largest ones (hero, last call) 
 
 | File                                      | Size        | Notes                                                                                                                                                    |
 | ----------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `public/images/hero/red-envelope.webp`    | 1560 x 976  | Transparent, with its shadows and the logo on the envelope.                                                                                              |
+| `public/images/hero/eid-wall.webp`        | 1560 x 976  | Transparent, with its shadows and the logo on the envelope.                                                                                              |
 | `public/images/gifts/*.webp`              | 840 x 560   | One photo per main gift, temporary. Phones show its middle, as a square. Keep faces away from the lower corners: the progress heart sits on one of them. |
 | `public/images/last-call/child-wall.webp` | 1500 x 1150 | Transparent, with its floor shadow. The drawing of `ChalkEid.tsx` is placed on its grid: a new picture needs the drawing moved with it.                  |
 | `public/images/last-call/chalk.webp`      | 256 x 256   | Grain of the chalk, a tile that repeats.                                                                                                                 |
