@@ -51,11 +51,11 @@ export default function Hero({ content }: Props) {
       </div>
 
       {/* The file is transparent and holds its own shadows. Its wall has the colour of the page. */}
-      <figure className="relative mx-auto mt-9 mb-12 aspect-[1560/976] w-[min(94%,76svh)] side:absolute side:end-[max(2vw,50vw-830px)] side:top-[calc(50%+var(--nav-h)/2)] side:my-0 side:-translate-y-1/2 side:w-[min(50vw,122svh,800px)]">
+      <figure className="relative mx-auto mt-9 mb-12 aspect-[1560/976] w-[min(90%,76svh)] side:absolute side:end-[max(5.5vw,50vw-790px)] side:top-[calc(50%+var(--nav-h)/2)] side:my-0 side:-translate-y-1/2 side:w-[min(45vw,112svh,720px)]">
         <Picture
           photo={photo}
           first
-          sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) min(50vw, 122svh, 800px), min(94vw, 76svh)"
+          sizes="(min-width: 40rem) and (min-aspect-ratio: 1/1) min(45vw, 112svh, 720px), min(90vw, 76svh)"
           className="size-full object-contain"
         />
       </figure>
